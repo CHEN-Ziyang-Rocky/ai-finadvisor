@@ -33,7 +33,7 @@
 
 1. 在独立 MySQL 测试库执行新增两表的迁移。脚本 `node backend/scripts/init-assistant-usage.js` 面向配置指向的 FinAdvisor 应用数据库，既可重复执行，也可用单独迁移账号执行对应 SQL。
 2. 测试单账户额度、跨账户全站额度、并发、存储故障和重启。迁移可用后再发布 Express。回退时先恢复上一版 Express，保留审计记录。
-3. 在管理员终端运行 `node backend/scripts/report-assistant-usage.js YYYY-MM-DD`，查看按模型、入口、接收状态汇总的调用和 token 数。对服务商用量时，用日期、时区和模型对齐。遇到超时或进程中断的记录单独标记。近期实测使用独立测试库，生产迁移和真实账单对账待验证。
+3. 在管理员终端运行 `node backend/scripts/report-assistant-usage.js YYYY-MM-DD`，查看按模型、入口、接收状态汇总的调用和 token 数。对服务商用量时，用日期、时区和模型对齐。遇到超时或进程中断的记录单独标记。2026-12-07 已执行生产迁移并验证三入口的实际用量入库，供应商账单金额仍待同口径核对。
 
 要复跑真实数据库测试，可在新建的本地仅 socket 测试实例创建空库 `finadvisor_usage_test`，再从仓库根目录执行：
 
