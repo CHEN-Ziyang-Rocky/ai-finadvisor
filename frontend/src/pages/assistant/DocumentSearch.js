@@ -14,21 +14,24 @@ export function SourceResults({result,hideQuestion=false}) {
   </div>;
 }
 
+const quickQuestions = [
+  ['Costco total revenue', 'What was Costco’s FY2026 total revenue in USD millions?'],
+  ['Compare three companies', 'Compare Apple, Microsoft and Costco consolidated revenue in FY2026 in USD millions.']
+];
+
 export default function DocumentSearch({capabilities}) {
   const [question,setQuestion] = useState('');
   const [consent,setConsent] = useState(false);
   const [result,setResult] = useState(null);
   const [error,setError] = useState('');
   const [busy,setBusy] = useState(false);
-  async function submit(event) {
-    event.preventDefault();
+  async function search(text, live) {
     setBusy(true);
     setError('');
     setResult(null);
     try {
-      const live = Boolean(capabilities?.live_enabled && consent);
       const {data} = await api.post('/assistant/documents', {
-        question:question.trim(), mode:live ? 'llm' : 'workflow', consent:live
+        question:text.trim(), mode:live ? 'llm' : 'workflow', consent:live
       });
       setResult(data);
     } catch (e) {
@@ -38,8 +41,17 @@ export default function DocumentSearch({capabilities}) {
     }
   }
   return <div className="assistant-disclosure-body">
-    <p>Search the portfolio methods, selected Federal Reserve holdings, or Apple and Microsoft annual figures for FY2024–2026 in USD millions.</p>
-    <form onSubmit={submit}>
+    <p>Search the portfolio methods, selected Federal Reserve holdings, or annual figures for Apple, Microsoft and Costco for FY2024–2026 in USD millions.</p>
+    <div className="assistant-actions" style={{marginBottom:12}}>
+      {quickQuestions.map(([label,text])=><Button key={label} variant="outlined" disabled={busy||!capabilities}
+        onClick={()=>{setQuestion(text);setConsent(false);search(text,false);}}>{label}</Button>)}
+    </div>
+    <form onSubmit={event=>{
+      event.preventDefault();
+      const live=Boolean(capabilities?.live_enabled && consent);
+      if(live) setConsent(false);
+      search(question,live);
+    }}>
       <TextField fullWidth label="Document question" placeholder="What was Microsoft operating income in FY2026?" value={question}
         onChange={e=>setQuestion(e.target.value)} disabled={busy} inputProps={{maxLength:500}}/>
       {capabilities?.live_enabled && <FormControlLabel control={<Checkbox checked={consent} disabled={busy}

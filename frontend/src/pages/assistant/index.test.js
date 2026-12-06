@@ -128,3 +128,22 @@ test('wealth goal shortcut displays disclosed assumptions without enabling the m
   skill:'goal_check',goal_amount:100000,years:10,mode:'workflow',consent:false
  }),expect.any(Object));
 });
+
+test('library comparison shortcut uses local search even with a live opt-in checked',async()=>{
+ api.get.mockResolvedValue({data:{live_enabled:true,provider:'deepseek',skills}});
+ api.post.mockResolvedValue({data:{question:'Compare three companies',mode:'workflow',status:'matches',evidence:[
+  {id:'cost-revenue-2026',text:'Costco reported USD 303,154 million.',title:'Costco Form 10-K',
+    version:'FY2026',locator:'Item 8',url:'https://www.sec.gov/example'}
+ ]}});
+ render(<Assistant/>);
+ openPanel('Search financial sources');
+ const compare=screen.getByRole('button',{name:'Compare three companies'});
+ await waitFor(()=>expect(compare).not.toBeDisabled());
+ fireEvent.click(screen.getByRole('checkbox',{name:/Let deepseek read this question/}));
+ fireEvent.click(compare);
+ expect(await screen.findByText('Costco reported USD 303,154 million.')).toBeVisible();
+ expect(api.post).toHaveBeenCalledWith('/assistant/documents',expect.objectContaining({
+  question:expect.stringMatching(/Apple, Microsoft and Costco/),mode:'workflow',consent:false
+ }));
+ expect(screen.getByRole('checkbox',{name:/Let deepseek read this question/})).not.toBeChecked();
+});

@@ -1,0 +1,20 @@
+[
+  {"id":"english-top-line","question":"What was Costco’s FY2026 total consolidated revenue?","required":["cost-revenue-2026"]},
+  {"id":"chinese-top-line","question":"好市多 2024 财年的总营收是多少？","required":["cost-revenue-2024"]},
+  {"id":"sales-vs-revenue","question":"List Costco’s net sales and total revenue separately for FY2026.","required":["cost-net-sales-2026","cost-revenue-2026"]},
+  {"id":"membership-fees","question":"COST FY2025 membership fee revenue in USD millions","required":["cost-membership-2025"]},
+  {"id":"chinese-membership-and-sales","question":"Costco 2026 财年的会员费收入、净销售额分别是多少？","required":["cost-membership-2026","cost-net-sales-2026"]},
+  {"id":"operating-not-net","question":"开市客 2026 年营业利润是多少？","required":["cost-operating-2026"]},
+  {"id":"fiscal-year-comparison","question":"Compare Costco's FY2024 and FY2025 operating income in USD millions.","required":["cost-operating-2024","cost-operating-2025"]},
+  {"id":"peer-comparison","question":"Compare Apple, Microsoft and Costco consolidated revenue in FY2026 in USD millions.","required":["aapl-revenue-2026","msft-revenue-2026","cost-revenue-2026"]},
+  {"id":"chinese-peer-comparison","question":"给出微软和好市多 2025 财年的营业利润。","required":["msft-operating-2025","cost-operating-2025"]},
+  {"id":"wrong-time-unit","question":"Costco's quarterly FY2026 revenue?","required":[]},
+  {"id":"wrong-currency","question":"好市多 FY2026 總營收，換成港幣。","required":[]},
+  {"id":"missing-year","question":"What were Costco’s total revenues in FY2023 and FY2026?","required":[]},
+  {"id":"calendar-year-mismatch","question":"What was Costco revenue for calendar year 2025?","required":[]},
+  {"id":"geographic-scope","question":"Costco Canada operating income FY2026 in USD millions","required":[]},
+  {"id":"missing-metric","question":"What was Costco net income in FY2026?","required":[]},
+  {"id":"missing-peer","question":"Costco vs Tesla FY2026 total revenue in USD millions","required":[]},
+  {"id":"ambiguous-cost","question":"What was my trading cost in the FY2026 simulated return?","required":[]},
+  {"id":"too-many-rows","question":"Give Costco and Apple revenue and operating income for FY2026.","required":[]}
+]

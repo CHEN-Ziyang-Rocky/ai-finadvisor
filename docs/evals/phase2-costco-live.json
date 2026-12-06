@@ -1,0 +1,315 @@
+{
+  "at": "2026-12-06T19:06:32.865Z",
+  "suite_sha256": "27b0a5c98f59dedad45750636d8cece6e45e53853eb29ffd93d220a892ccd7b6",
+  "mode": "llm",
+  "model": "deepseek-flash",
+  "totals": {
+    "requests": 9,
+    "input_tokens": 1795,
+    "output_tokens": 157
+  },
+  "passed": 18,
+  "total": 18,
+  "results": [
+    {
+      "id": "english-top-line",
+      "required": [
+        "cost-revenue-2026"
+      ],
+      "status": "supported",
+      "selected": [
+        "cost-revenue-2026"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 168,
+        "output_tokens": 12
+      },
+      "elapsed_ms": 360
+    },
+    {
+      "id": "chinese-top-line",
+      "required": [
+        "cost-revenue-2024"
+      ],
+      "status": "supported",
+      "selected": [
+        "cost-revenue-2024"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 168,
+        "output_tokens": 12
+      },
+      "elapsed_ms": 320
+    },
+    {
+      "id": "sales-vs-revenue",
+      "required": [
+        "cost-net-sales-2026",
+        "cost-revenue-2026"
+      ],
+      "status": "supported",
+      "selected": [
+        "cost-net-sales-2026",
+        "cost-revenue-2026"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 226,
+        "output_tokens": 20
+      },
+      "elapsed_ms": 398
+    },
+    {
+      "id": "membership-fees",
+      "required": [
+        "cost-membership-2025"
+      ],
+      "status": "supported",
+      "selected": [
+        "cost-membership-2025"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 161,
+        "output_tokens": 13
+      },
+      "elapsed_ms": 665
+    },
+    {
+      "id": "chinese-membership-and-sales",
+      "required": [
+        "cost-membership-2026",
+        "cost-net-sales-2026"
+      ],
+      "status": "supported",
+      "selected": [
+        "cost-net-sales-2026",
+        "cost-membership-2026"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 222,
+        "output_tokens": 21
+      },
+      "elapsed_ms": 395
+    },
+    {
+      "id": "operating-not-net",
+      "required": [
+        "cost-operating-2026"
+      ],
+      "status": "supported",
+      "selected": [
+        "cost-operating-2026"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 161,
+        "output_tokens": 12
+      },
+      "elapsed_ms": 283
+    },
+    {
+      "id": "fiscal-year-comparison",
+      "required": [
+        "cost-operating-2024",
+        "cost-operating-2025"
+      ],
+      "status": "supported",
+      "selected": [
+        "cost-operating-2024",
+        "cost-operating-2025"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 220,
+        "output_tokens": 19
+      },
+      "elapsed_ms": 316
+    },
+    {
+      "id": "peer-comparison",
+      "required": [
+        "aapl-revenue-2026",
+        "msft-revenue-2026",
+        "cost-revenue-2026"
+      ],
+      "status": "supported",
+      "selected": [
+        "aapl-revenue-2026",
+        "msft-revenue-2026",
+        "cost-revenue-2026"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 261,
+        "output_tokens": 28
+      },
+      "elapsed_ms": 319
+    },
+    {
+      "id": "chinese-peer-comparison",
+      "required": [
+        "msft-operating-2025",
+        "cost-operating-2025"
+      ],
+      "status": "supported",
+      "selected": [
+        "msft-operating-2025",
+        "cost-operating-2025"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 208,
+        "output_tokens": 20
+      },
+      "elapsed_ms": 283
+    },
+    {
+      "id": "wrong-time-unit",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 1
+    },
+    {
+      "id": "wrong-currency",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "missing-year",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "calendar-year-mismatch",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "geographic-scope",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "missing-metric",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "missing-peer",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "ambiguous-cost",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "too-many-rows",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    }
+  ]
+}

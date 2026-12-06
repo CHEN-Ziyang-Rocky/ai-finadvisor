@@ -35,6 +35,10 @@ test('packaged plugin launches its MCP connector and executes the public evidenc
     assert.equal(allocation.scope,'public example');
     assert.ok(allocation.facts.some(f=>f.id==='effective_holdings' && f.source.calculation_id));
     assert.equal((await call('search_research_library',{question:'Apple FY2026 revenue'})).evidence[0].id,'aapl-revenue-2026');
+    const comparison=await call('search_research_library',{question:'Compare Apple, Microsoft and Costco FY2026 consolidated revenue.'});
+    assert.deepEqual(comparison.evidence.map(row=>row.id).sort(),[
+      'aapl-revenue-2026','cost-revenue-2026','msft-revenue-2026'
+    ]);
     const unsupported=await call('search_research_library',{question:'What was Tesla FY2030 revenue?'});
     assert.deepEqual(unsupported.evidence,[]);
   } finally {

@@ -1,7 +1,7 @@
 const {createHash}=require('node:crypto');
 const {readFileSync}=require('node:fs');
 const {reviewQuestions}=require('../../tools/research-desk/review.cjs');
-const raw=readFileSync(require.resolve('./citation-cases.json'));
+const raw=readFileSync(process.argv.includes('--costco')?require.resolve('./costco-cases.json'):require.resolve('./citation-cases.json'));
 const cases=JSON.parse(raw);
 
 async function main() {

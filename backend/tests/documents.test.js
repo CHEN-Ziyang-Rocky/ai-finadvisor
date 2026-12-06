@@ -57,3 +57,30 @@ test('fixed filing evaluation covers currency mismatches, comparisons and fiscal
     assert.ok(rows.every(r=>r.url.startsWith('https://www.sec.gov/') && r.locator && r.excerpt_sha256.length===64),id);
   }
 });
+
+test('Costco annual evidence preserves measure, form and fiscal year',()=>{
+  const cases=require('../../evals/retrieval/costco-cases.json');
+  for(const item of cases){
+    const rows=retrieve(item.question);
+    assert.deepEqual(rows.map(row=>row.id).sort(),[...item.required].sort(),item.id);
+    for(const row of rows.filter(row=>row.issuer==='cost')){
+      assert.match(row.locator,/p\. 37/);
+      assert.equal(row.filing_date,'2026-10-07');
+      assert.equal(require('node:crypto').createHash('sha256').update(row.text).digest('hex'),row.excerpt_sha256);
+      assert.match(row.fiscal_period_end,new RegExp('^'+row.year+'-'));
+    }
+  }
+  const netSales=retrieve('Costco FY2026 sales in USD millions');
+  assert.equal(netSales[0].id,'cost-net-sales-2026');
+  assert.equal(retrieve('Costco FY2026 revenue in billions of dollars').length,0);
+});
+
+test('missing or duplicate filing dimensions cannot masquerade as a complete comparison',()=>{
+  const rows=require('../assistant/library/filings.json');
+  const {eligiblePassages}=require('../assistant/library/filing-scope');
+  const query='Compare Apple and Costco FY2026 consolidated revenue.';
+  const incomplete=rows.filter(row=>row.id!=='cost-revenue-2026');
+  assert.deepEqual(eligiblePassages(query,incomplete),[]);
+  const duplicate=rows.find(row=>row.id==='cost-revenue-2026');
+  assert.deepEqual(eligiblePassages(query,[...rows,{...duplicate,id:'duplicate'}]),[]);
+});
