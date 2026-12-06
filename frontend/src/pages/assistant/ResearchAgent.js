@@ -1,12 +1,12 @@
 import React,{useState} from 'react';
-import {Alert,Button,Checkbox,FormControlLabel,Paper,TextField} from '@mui/material';
+import {Alert,Button,Checkbox,FormControlLabel,TextField} from '@mui/material';
 import api from '../../api';
 import {downloadCalculation} from '../../components/research/CalculationRecord';
 
 const reviewExample='Explain turnover in my current allocation.';
 const trialExample='Test the holding cap and explain the turnover trade-off.';
 
-export default function ResearchAgent({capabilities,attachment}) {
+export default function ResearchAgent({capabilities,attachment,onOpenSavedReports}) {
   const [question,setQuestion]=useState(attachment?'How is this figure calculated?':reviewExample);
   const [allowTrial,setAllowTrial]=useState(false);
   const [cap,setCap]=useState('35');
@@ -27,8 +27,7 @@ export default function ResearchAgent({capabilities,attachment}) {
       setError(e.response?.data?.error || 'Research run unavailable. Please retry.');
     } finally { setBusy(false); }
   }
-  return <Paper className="research-card" component="section" id="portfolio-study" sx={{my:2}}>
-    <h2>Portfolio research agent</h2>
+  return <div className="assistant-disclosure-body">
     <p>Ask about your current allocation or test a holding cap. Each run includes the calculation evidence and a method reference.</p>
     {attachment && <p>Attached calculation {attachment.receipt.slice(0,12)} · {attachment.metric}. To start a new trial, choose “Latest allocation” in the saved report reader.</p>}
     <form onSubmit={submit}>
@@ -51,7 +50,7 @@ export default function ResearchAgent({capabilities,attachment}) {
       <h3>{result.question}</h3>
       <p>{result.model || 'Local workflow'} · {result.status}{result.trace.some(step=>step.step==='compare_cap' && step.receipt) && ` · Simulated cap ${result.cap_pct}%`}</p>
       <Alert severity={result.status==='completed'?'success':'warning'}>{result.reason}</Alert>
-      {result.needs_saved_report && <a href="#saved-report">Open saved report reader</a>}
+      {result.needs_saved_report && <a href="#saved-report" onClick={onOpenSavedReports}>Open saved report reader</a>}
       {result.focus && <div><strong>{result.focus.label} · {result.focus.unit==='percent'?(result.focus.value*100).toFixed(2)+'%':result.focus.value.toFixed(2)}</strong>
         <p>{result.focus.explanation} {result.focus.window.start} – {result.focus.window.end} · {result.focus.window.months} months.</p>
         <small>Attached calculation {result.saved_receipt.slice(0,12)} · {result.focus.path}</small></div>}
@@ -72,5 +71,5 @@ export default function ResearchAgent({capabilities,attachment}) {
         <p>{result.elapsed_ms} ms · {result.usage?.requests || 0} model requests</p></details>
       <Button onClick={()=>downloadCalculation({...result,calculation:{kind:'research-study',calculation_id:result.run_id}})}>Download study record</Button>
     </div>}
-  </Paper>;
+  </div>;
 }

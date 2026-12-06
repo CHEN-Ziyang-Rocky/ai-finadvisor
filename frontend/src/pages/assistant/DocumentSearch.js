@@ -1,6 +1,18 @@
 import React, {useState} from 'react';
-import {Alert, Button, Checkbox, FormControlLabel, Paper, TextField, Typography} from '@mui/material';
+import {Alert, Button, Checkbox, FormControlLabel, TextField} from '@mui/material';
 import api from '../../api';
+
+export function SourceResults({result,hideQuestion=false}) {
+  return <div className="assistant-sources" aria-live="polite">
+    {!hideQuestion && <h3>{result.question}</h3>}
+    {result.status==='insufficient' && <Alert severity="info">Insufficient evidence in the indexed documents.</Alert>}
+    {result.mode==='llm' && result.evidence.length>0 && <p>Supporting passages selected by {result.model}</p>}
+    {result.evidence.map(p=><div className="assistant-source" key={p.id}>
+      <blockquote>{p.text}</blockquote>
+      <a href={p.url} target="_blank" rel="noreferrer">{p.title} · {p.version} · {p.locator}</a>
+    </div>)}
+  </div>;
+}
 
 export default function DocumentSearch({capabilities}) {
   const [question,setQuestion] = useState('');
@@ -25,21 +37,16 @@ export default function DocumentSearch({capabilities}) {
       setBusy(false);
     }
   }
-  return <Paper component="section" className="research-card" sx={{mt:3}}>
-    <Typography variant="h5" component="h2">Ask the research library</Typography>
-    <p>Search the portfolio methodology, selected Federal Reserve holdings, or Apple and Microsoft annual results. Company figures cover consolidated revenue and operating income for fiscal 2024–2026 in USD millions.</p>
+  return <div className="assistant-disclosure-body">
+    <p>Search the portfolio methods, selected Federal Reserve holdings, or Apple and Microsoft annual figures for FY2024–2026 in USD millions.</p>
     <form onSubmit={submit}>
       <TextField fullWidth label="Document question" placeholder="What was Microsoft operating income in FY2026?" value={question}
         onChange={e=>setQuestion(e.target.value)} disabled={busy} inputProps={{maxLength:500}}/>
       {capabilities?.live_enabled && <FormControlLabel control={<Checkbox checked={consent} disabled={busy}
         onChange={e=>setConsent(e.target.checked)}/>} label={`Let ${capabilities.provider} read this question and public passages to select supporting evidence`}/>}
-      <Button type="submit" disabled={busy || !question.trim() || !capabilities}>{busy ? 'Searching…' : consent ? 'Find a cited answer' : 'Search sources'}</Button>
+      <Button variant="outlined" type="submit" disabled={busy || !question.trim() || !capabilities}>{busy ? 'Searching…' : consent ? 'Find a cited answer' : 'Search sources'}</Button>
     </form>
     {error && <Alert severity="error">{error}</Alert>}
-    {result && <div aria-live="polite"><h3>{result.question}</h3>
-      <p>{result.status === 'insufficient' ? 'Insufficient evidence in the indexed documents.' :
-        result.mode === 'llm' ? `Supporting passages selected by ${result.model}` : 'Matching source passages'}</p>
-      {result.evidence.map(p=><div key={p.id}><blockquote>{p.text}</blockquote><a href={p.url} target="_blank" rel="noreferrer">{p.title} · {p.version} · {p.locator}</a></div>)}
-    </div>}
-  </Paper>;
+    {result && <SourceResults result={result}/>}
+  </div>;
 }

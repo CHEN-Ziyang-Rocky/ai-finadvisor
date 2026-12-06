@@ -3,20 +3,55 @@ import {render,screen,fireEvent,waitFor} from '@testing-library/react';
 import Assistant from './index';
 import api from '../../api';
 jest.mock('../../api',()=>({__esModule:true,default:{get:jest.fn(),post:jest.fn()}}));
+const openPanel=name=>fireEvent.click(screen.getByText(name,{selector:'summary'}));
 const skills=[{id:'allocation_review',title:'Review allocation'},{id:'goal_check',title:'Check goal'},{id:'cap_comparison',title:'Compare cap'}];
 beforeEach(()=>{jest.clearAllMocks();api.get.mockResolvedValue({data:{live_enabled:false,skills}});});
-test('workflow explicitly labels no LLM and renders verified evidence',async()=>{
- api.post.mockResolvedValue({data:{mode:'workflow',skill:skills[0],notice:'No model was called.',evidence:{context:{start:'2021-10',end:'2026-09',observations:60}},answer:[{id:'v',text:'Estimated volatility: 24.3%.',source:{path:'diagnostics.volatility',calculation_id:'receipt-123'}}],limitations:[{id:'l',text:'Historical results are not forecasts.'}],trace:[],version:'test',elapsed_ms:10}});
- render(<Assistant/>);const button=screen.getByRole('button',{name:'Run research task'});await waitFor(()=>expect(button).not.toBeDisabled());
- fireEvent.click(button);await screen.findByText('Estimated volatility: 24.3%.');expect(screen.getByText(/Evidence: diagnostics.volatility/)).toBeInTheDocument();
- expect(api.post).toHaveBeenCalledWith('/assistant/run',expect.objectContaining({mode:'workflow',question:'',consent:false}),expect.any(Object));
+test('one click retrieves portfolio figures and preserves the source disclosure',async()=>{
+ api.post.mockResolvedValue({data:{mode:'workflow',skill:skills[0],notice:'No model was called.',evidence:{context:{start:'2021-10',end:'2026-09',observations:60}},answer:[{id:'largest_holding',value:.413,text:'Largest stock weight: 41.3%.',source:{path:'max(allocations)',calculation_id:'receipt-123'}}],limitations:[{id:'l',text:'Historical results are not forecasts.'}],trace:[],version:'test',elapsed_ms:10}});
+ render(<Assistant/>);
+ const button=screen.getByRole('button',{name:/How concentrated is my portfolio/});
+ await waitFor(()=>expect(button).not.toBeDisabled());
+ expect(api.post).not.toHaveBeenCalled();
+ fireEvent.click(button);
+ expect(await screen.findByText('41.3%')).toBeVisible();
+ expect(screen.getByText('Local calculation · no model called')).toBeVisible();
+ expect(api.post).toHaveBeenCalledWith('/assistant/run',expect.objectContaining({skill:'allocation_review',mode:'workflow',question:'',consent:false}),expect.any(Object));
  expect(screen.getByText('Historical results are not forecasts.')).toBeInTheDocument();
+ openPanel('Figures, sources and calculation details');
+ expect(screen.getByText(/Evidence: max/)).toBeInTheDocument();
 });
+
+test('annual report shortcut shows a citation with a single local request',async()=>{
+ api.post.mockResolvedValue({data:{mode:'workflow',status:'matches',evidence:[
+  {id:'apple',text:'Apple reported USD 478,834 million.',url:'https://www.sec.gov/example',title:'Apple Form 10-K',version:'FY2026',locator:'Item 8'}
+ ]}});
+ render(<Assistant/>);
+ const button=screen.getByRole('button',{name:/What was Apple/});
+ await waitFor(()=>expect(button).not.toBeDisabled());
+ fireEvent.click(button);
+ expect(await screen.findByText('Apple reported USD 478,834 million.')).toBeVisible();
+ expect(screen.getByRole('link',{name:'Apple Form 10-K · FY2026 · Item 8'})).toHaveAttribute('href','https://www.sec.gov/example');
+ expect(api.post).toHaveBeenCalledTimes(1);
+ expect(api.post).toHaveBeenCalledWith('/assistant/documents',expect.objectContaining({mode:'workflow',consent:false,question:expect.stringContaining('FY2026')}),expect.any(Object));
+});
+
+test('trial shortcut runs the labeled cap directly and offers an input adjustment',async()=>{
+ api.post.mockResolvedValue({data:{mode:'workflow',skill:skills[2],answer:[],limitations:[],evidence:{inputs:{max_weight:.35}}}});
+ render(<Assistant/>);
+ const button=screen.getByRole('button',{name:/What if I cap each stock at 35%/});
+ await waitFor(()=>expect(button).not.toBeDisabled());
+ fireEvent.click(button);
+ expect(await screen.findByText(/Trial holding cap 35%/)).toBeVisible();
+ expect(api.post).toHaveBeenCalledWith('/assistant/run',expect.objectContaining({skill:'cap_comparison',cap_pct:35,mode:'workflow',consent:false}),expect.any(Object));
+ fireEvent.click(screen.getByRole('button',{name:'Change the trial cap'}));
+ expect(screen.getByRole('spinbutton',{name:'Trial holding cap (%)'})).toHaveValue(35);
+});
+
 test('goal controls use explicit real target and errors do not pretend success',async()=>{
- api.post.mockRejectedValue({response:{data:{error:'Recalculate baseline first.'}}});render(<Assistant/>);
- await waitFor(()=>expect(screen.getByRole('button',{name:'Run research task'})).not.toBeDisabled());
+ api.post.mockRejectedValue({response:{data:{error:'Recalculate baseline first.'}}});render(<Assistant/>);openPanel('Choose a task and change its settings');
+ await waitFor(()=>expect(screen.getByRole('button',{name:'Run custom study'})).not.toBeDisabled());
  fireEvent.mouseDown(screen.getByLabelText('Research task'));fireEvent.click(screen.getByRole('option',{name:'Check goal'}));
- fireEvent.change(screen.getByLabelText("Target wealth (today's USD)"),{target:{value:'50000'}});fireEvent.click(screen.getByRole('button',{name:'Run research task'}));
+ fireEvent.change(screen.getByRole('spinbutton',{name:/Target wealth/}),{target:{value:'50000'}});fireEvent.click(screen.getByRole('button',{name:'Run custom study'}));
  await screen.findByText('Recalculate baseline first.');expect(api.post).toHaveBeenCalledWith('/assistant/run',expect.objectContaining({skill:'goal_check',goal_amount:50000,years:10}),expect.any(Object));
  expect(screen.queryByRole('button',{name:'Download assistant evidence'})).not.toBeInTheDocument();
 });
@@ -24,8 +59,8 @@ test('goal controls use explicit real target and errors do not pretend success',
 test('live model mode requires explicit consent and sends the selected question',async()=>{
  api.get.mockResolvedValue({data:{live_enabled:true,provider:'deepseek',skills}});
  api.post.mockRejectedValue({response:{data:{error:'Fixture stopped before provider.'}}});
- render(<Assistant/>);const run=screen.getByRole('button',{name:'Run research task'});await waitFor(()=>expect(run).not.toBeDisabled());
- fireEvent.mouseDown(screen.getByLabelText('Execution mode'));fireEvent.click(screen.getByRole('option',{name:'Live model · function calling'}));
+ render(<Assistant/>);openPanel('Choose a task and change its settings');const run=screen.getByRole('button',{name:'Run custom study'});await waitFor(()=>expect(run).not.toBeDisabled());
+ fireEvent.mouseDown(screen.getByLabelText('Execution mode'));fireEvent.click(screen.getByRole('option',{name:'Ask deepseek to select evidence'}));
  expect(run).toBeDisabled();fireEvent.change(screen.getByLabelText('Question about the selected task'),{target:{value:'Explain concentration'}});
  fireEvent.click(screen.getByRole('checkbox',{name:/Send this question/}));expect(run).not.toBeDisabled();fireEvent.click(run);
  await screen.findByText('Fixture stopped before provider.');
@@ -34,7 +69,7 @@ test('live model mode requires explicit consent and sends the selected question'
 
 test('library search shows passage citations and sends only the public question',async()=>{
  api.post.mockResolvedValue({data:{question:'How is turnover calculated?',mode:'workflow',status:'matches',evidence:[{id:'turnover',title:'Methods',version:'v1',locator:'Line 21',text:'Gross turnover formula.',url:'https://example.org/method#L21'}]}});
- render(<Assistant/>);
+ render(<Assistant/>);openPanel('Search financial sources');
  fireEvent.change(screen.getByLabelText('Document question'),{target:{value:'How is turnover calculated?'}});
  const search=screen.getByRole('button',{name:'Search sources'});
  await waitFor(()=>expect(search).not.toBeDisabled());fireEvent.click(search);
@@ -44,7 +79,7 @@ test('library search shows passage citations and sends only the public question'
 
 test('multi-step study sends the displayed cap and offers correction after clarification',async()=>{
  api.post.mockResolvedValue({data:{run_id:'run123',mode:'workflow',question:'Test 25%',cap_pct:35,status:'clarify',reason:'Align the percentages.',elapsed_ms:1,trace:[]}});
- render(<Assistant/>);const run=screen.getByRole('button',{name:'Run with local workflow'});
+ render(<Assistant/>);openPanel('Ask about my portfolio');const run=screen.getByRole('button',{name:'Run with local workflow'});
  await waitFor(()=>expect(run).not.toBeDisabled());
  fireEvent.click(screen.getByLabelText('Allow a holding-cap simulation for this run'));
  fireEvent.change(screen.getByLabelText('Research question'),{target:{value:'Test 25%'}});
@@ -72,8 +107,24 @@ test('an insufficient-evidence response explains why there are no answer figures
  api.post.mockResolvedValue({data:{status:'insufficient_evidence',mode:'llm',provider:'fixture',model:'fixture',skill:skills[0],
   notice:'No recorded figure answers this question.',evidence:{context:{start:'2025-01',end:'2026-01',observations:12}},
   answer:[],limitations:[],trace:[],version:'fixture',elapsed_ms:1}});
- render(<Assistant/>);const run=screen.getByRole('button',{name:'Run research task'});
+ render(<Assistant/>);openPanel('Choose a task and change its settings');const run=screen.getByRole('button',{name:'Run custom study'});
  await waitFor(()=>expect(run).not.toBeDisabled());fireEvent.click(run);
  expect(await screen.findByText('Insufficient evidence')).toBeInTheDocument();
  expect(screen.getByText('No recorded figure answers this question.')).toBeInTheDocument();
+});
+
+
+test('wealth goal shortcut displays disclosed assumptions without enabling the model',async()=>{
+ api.post.mockResolvedValue({data:{mode:'workflow',skill:skills[1],answer:[
+  {id:'probability_goal_met_real',value:.68,text:'Fraction: 68%.',source:{path:'probability',calculation_id:'receipt'}}
+ ],limitations:[],evidence:{inputs:{initial_amount:10000,goal_amount:100000,investment_years:10,num_simulations:500}}}});
+ render(<Assistant/>);
+ const button=screen.getByRole('button',{name:/Can \$10,000 reach \$100,000/});
+ await waitFor(()=>expect(button).not.toBeDisabled());
+ fireEvent.click(button);
+ expect(await screen.findByText('68.0%')).toBeVisible();
+ expect(screen.getByText(/\$10,000 start.*500 paths/)).toBeVisible();
+ expect(api.post).toHaveBeenCalledWith('/assistant/run',expect.objectContaining({
+  skill:'goal_check',goal_amount:100000,years:10,mode:'workflow',consent:false
+ }),expect.any(Object));
 });

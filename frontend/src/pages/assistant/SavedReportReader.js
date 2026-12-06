@@ -1,5 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {Alert,Paper} from '@mui/material';
+import {Alert} from '@mui/material';
 import api from '../../api';
 
 const formatted = f => f.unit==='percent' ? (f.value*100).toFixed(2)+'%' : f.value.toFixed(2);
@@ -48,9 +48,6 @@ export default function SavedReportReader({onContext}) {
     }).catch(e=>{if(active)setError(errorText(e));});
     return ()=>{active=false;};
   },[receipt]);
-  useEffect(()=>{
-    if(window.location.hash==='#saved-report') document.getElementById('saved-report')?.scrollIntoView?.();
-  },[]);
   const fileVersion=useRef(0);
   async function openFile(event) {
     const version=++fileVersion.current;
@@ -65,9 +62,8 @@ export default function SavedReportReader({onContext}) {
     if(version===fileVersion.current)input.value='';
   }
   const figure=report?.figures?.find(f=>f.id===metric);
-  return <Paper component="section" id="saved-report" className="research-card" sx={{my:2}}>
-    <h2>Saved report reader</h2>
-    <label>Saved allocation <select style={{maxWidth:'100%'}} value={receipt} onChange={e=>{setReceipt(e.target.value);setReport(null);setError('');}}>
+  return <div className="assistant-disclosure-body assistant-saved">
+    <label><span>Saved allocation</span><select value={receipt} onChange={e=>{setReceipt(e.target.value);setReport(null);setError('');}}>
       <option value="">Latest allocation (no pinned report)</option>
       {receipt && !reports.some(r=>r.receipt===receipt) && <option value={receipt}>Linked calculation · {receipt.slice(0,12)}</option>}
       {reports.map(r=><option key={r.receipt} value={r.receipt}>{new Date(r.saved_at).toLocaleString()} · {r.tickers?.join(', ')} · cap {r.cap==null?'unavailable':Math.round(r.cap*10000)/100+'%'} · {r.receipt.slice(0,8)}</option>)}
@@ -76,7 +72,7 @@ export default function SavedReportReader({onContext}) {
     {!listError && !reports.length && <p>Saved allocations with calculation receipts appear here when available.</p>}
     {error && <Alert severity="warning">{error}</Alert>}
     {report && <div aria-live="polite">
-      <label>Report metric <select value={metric} onChange={e=>setMetric(e.target.value)}>
+      <label><span>Report metric</span><select value={metric} onChange={e=>setMetric(e.target.value)}>
         {!figure && <option value={metric}>Choose an available metric</option>}
         {report.figures.map(f=><option key={f.id} value={f.id}>{f.label}</option>)}
       </select></label>
@@ -85,7 +81,7 @@ export default function SavedReportReader({onContext}) {
         <small>Calculation {report.receipt.slice(0,12)} · {figure.path}</small></div> :
         <p>This metric is unavailable in the selected report.</p>}
     </div>}
-    <details><summary>Open a downloaded cap trial</summary>
+    <details className="method-details"><summary>Open a downloaded cap trial</summary>
       <p>Choose the JSON from Download study record. Your browser reads it locally. These figures reflect the copy you provide.</p>
       <input type="file" accept="application/json,.json" aria-label="Downloaded cap trial" onChange={openFile}/>
       {fileError && <Alert severity="warning">{fileError}</Alert>}
@@ -97,5 +93,5 @@ export default function SavedReportReader({onContext}) {
           {fileResult.rows.map(row=><tr key={row.label}><th>{row.label}</th><td>{formatted({value:row.saved,unit:row.unit})}</td><td>{formatted({value:row.trial,unit:row.unit})}</td></tr>)}
         </tbody></table></div>}
     </details>
-  </Paper>;
+  </div>;
 }

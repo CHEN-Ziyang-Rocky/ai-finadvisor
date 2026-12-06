@@ -4,7 +4,7 @@ import { ThemeProvider } from '@mui/material/styles'
 import researchTheme from './researchTheme'
 import './research.css'
 import React from 'react'
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import { Layout, Grid } from 'antd'
 import CommonHeader from '../components/commonHeader'
 import CommonAside from '../components/commonAside';
@@ -16,6 +16,9 @@ const { Content } = Layout
 const Main = () => {
   const menuCollapsed = useSelector(state => state.tab.isCollapse)
   const screens = Grid.useBreakpoint()
+  const { pathname } = useLocation()
+  const assistantPage = pathname === '/tools/assistant'
+  const notice = <p className="research-notice">{demoToken() ? DEMO_DESCRIPTION : 'Research demo · Use fictional personal inputs; results are historical or simulated and are not investment advice.'}</p>
   const collapsed = menuCollapsed || !screens.md
 
   return (
@@ -35,8 +38,9 @@ const Main = () => {
               minHeight: 280
             }}
           >
-            <p className="research-notice">{demoToken() ? DEMO_DESCRIPTION : 'Research demo · Use fictional personal inputs; results are historical or simulated and are not investment advice.'}</p>
+            {!assistantPage && notice}
             <Outlet />
+            {assistantPage && notice}
           </Content>
 
         </Layout>
