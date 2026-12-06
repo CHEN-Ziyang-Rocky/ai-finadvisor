@@ -109,6 +109,7 @@ app.use('/api/assistant/reports',createHistoryRouter({
     }
 }));
 app.use('/api/assistant', require('./assistant/router').createAssistantRouter({
+    usageLedger:require('./assistant/usage').createUsageLedger(pool),
     getContext: async (req, documents, receipt) => ({
         owner:req.user.id, report:documents ? null : receipt ? (await findSavedReport(pool,req.user.id,receipt))?.report : (await readResearch(pool,req.user.id)).latest_run?.report
     })

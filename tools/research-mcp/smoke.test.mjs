@@ -1,17 +1,42 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {mkdtempSync, readFileSync, rmSync, symlinkSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {Client} from '@modelcontextprotocol/sdk/client/index.js';
 import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js';
-test('stdio client discovers and runs both public tools',async()=>{
-  const transport=new StdioClientTransport({command:process.execPath,args:[fileURLToPath(new URL('./server.mjs',import.meta.url))]});
+
+const here=path.dirname(fileURLToPath(import.meta.url));
+test('packaged plugin launches its MCP connector and executes the public evidence workflow',async()=>{
+  const temp=mkdtempSync(path.join(tmpdir(),'finadvisor-plugin-'));
+  const root=path.join(temp,'plugin');
   const client=new Client({name:'verification',version:'1'});
   try {
+    execFileSync(process.execPath,[path.join(here,'../finadvisor-plugin/package.cjs'),root]);
+    const manifest=JSON.parse(readFileSync(path.join(root,'.codex-plugin/plugin.json'),'utf8'));
+    const skill=readFileSync(path.join(root,manifest.skills,'review-portfolio-evidence/SKILL.md'),'utf8');
+    const config=JSON.parse(readFileSync(path.join(root,manifest.mcpServers),'utf8')).mcpServers['finadvisor-public'];
+    symlinkSync(path.join(here,'node_modules'),path.join(root,'tools/research-mcp/node_modules'),'dir');
+    const transport=new StdioClientTransport({
+      command:config.command==='node'?process.execPath:config.command,
+      args:config.args.map(arg=>arg.replace('${PLUGIN_ROOT}',root)),
+      cwd:config.cwd.replace('${PLUGIN_ROOT}',root)
+    });
     await client.connect(transport);
     const {tools}=await client.listTools();
-    assert.equal(tools.length,2); assert.ok(tools.every(t=>t.annotations.readOnlyHint));
+    assert.equal(tools.length,2);
+    assert.ok(tools.every(t=>t.annotations.readOnlyHint && skill.includes(t.name)));
     const call=async(name,args)=>JSON.parse((await client.callTool({name,arguments:args})).content[0].text);
-    assert.equal((await call('read_example_allocation',{})).scope,'public example');
+    const allocation=await call('read_example_allocation',{});
+    assert.equal(allocation.scope,'public example');
+    assert.ok(allocation.facts.some(f=>f.id==='effective_holdings' && f.source.calculation_id));
     assert.equal((await call('search_research_library',{question:'Apple FY2026 revenue'})).evidence[0].id,'aapl-revenue-2026');
-  } finally { await client.close(); }
+    const unsupported=await call('search_research_library',{question:'What was Tesla FY2030 revenue?'});
+    assert.deepEqual(unsupported.evidence,[]);
+  } finally {
+    await client.close();
+    rmSync(temp,{recursive:true,force:true});
+  }
 });

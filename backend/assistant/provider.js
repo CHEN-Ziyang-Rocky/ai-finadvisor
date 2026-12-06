@@ -5,17 +5,18 @@ function status(env=process.env){
  const ready=env.FINANCE_AI_ENABLED==='true'&&Boolean(endpoints[env.FINANCE_AI_PROVIDER]&&env.FINANCE_AI_KEY&&env.FINANCE_AI_MODEL);
  return {live_enabled:ready,provider:ready?env.FINANCE_AI_PROVIDER:null,model:ready?env.FINANCE_AI_MODEL:null};
 }
-function createProvider({env=process.env,transport=axios}={}){
+function createProvider({env=process.env,transport=axios,recordCall=(_metadata,send)=>send()}={}){
  const state=status(env);if(!state.live_enabled)return null;
  const usage={requests:0,input_tokens:0,output_tokens:0};
  async function call(body){
   if(++usage.requests>2)throw fail('Model request budget exhausted.',429);
   try{
-   const {data}=await transport.post(endpoints[state.provider],{model:state.model,...body,...(state.provider==='deepseek'?{thinking:{type:'disabled'},max_tokens:800}:{max_completion_tokens:800,store:false})},
-    {headers:{Authorization:`Bearer ${env.FINANCE_AI_KEY}`,'Content-Type':'application/json'},timeout:20000,maxRedirects:0,maxContentLength:128*1024});
+   const {data}=await recordCall({provider:state.provider,model:state.model},()=>transport.post(endpoints[state.provider],{model:state.model,...body,...(state.provider==='deepseek'?{thinking:{type:'disabled'},max_tokens:800}:{max_completion_tokens:800,store:false})},
+    {headers:{Authorization:`Bearer ${env.FINANCE_AI_KEY}`,'Content-Type':'application/json'},timeout:20000,maxRedirects:0,maxContentLength:128*1024}));
    usage.input_tokens+=data.usage?.prompt_tokens??0;usage.output_tokens+=data.usage?.completion_tokens??0;
    const choice=data.choices?.[0];if(!choice||!['stop','tool_calls'].includes(choice.finish_reason))throw Error('Incomplete output');return choice.message;
   }catch(error){
+   if(error.usageAdmission)throw error;
    if(error.response?.status===402)throw fail('Live model billing is unavailable. Use local workflow; the site operator needs to check the provider balance.',503);
    throw fail('The model provider did not return a complete supported response. No model answer was published; use workflow mode.',502);}
  }

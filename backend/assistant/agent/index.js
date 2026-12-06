@@ -135,7 +135,7 @@ async function runAgent({body,readReport,calculate,provider,assertActive=()=>{}}
   } catch(error) {
     // Keep partial traces for diagnosis. Only expose messages from known application errors.
     trace.push({step,outcome:'stopped'});
-    const safeStatuses=[400,409,422,502,503];
+    const safeStatuses=[400,409,422,429,502,503];
     return finish('stopped',safeStatuses.includes(error.status) && !error.isAxiosError ? error.message : 'The research step was unavailable. Retry the run.');
   }
 }

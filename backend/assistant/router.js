@@ -4,12 +4,12 @@ const axios=require('axios');
 const {runAgent,validateAgent}=require('./agent');
 const {runAssistant,validate,skills,fail}=require('./service');
 const {createProvider,status}=require('./provider');
-// Process-local abuse limits, not a persistent monetary budget. Provider billing limits remain necessary.
-const buckets=new Map();let active=0,day='',dailyLive=0;
+// Burst and concurrency limits remain local. Daily model calls are reserved in MySQL.
+const buckets=new Map();let active=0;
 function cleanTransport(body){
  const copy={...body};for(const key of ['encryptedMessage','iv','authTag','SessionKeyId','clientPublicKey','_security','user_id'])delete copy[key];return copy;
 }
-function createAssistantRouter({getContext,upstream=axios,isDemo=false,providerFactory=createProvider}={}){
+function createAssistantRouter({getContext,upstream=axios,isDemo=false,providerFactory=createProvider,usageLedger}={}){
  const router=express.Router();
  router.get('/capabilities',(req,res)=>{res.set('Cache-Control','no-store');res.json({skills,workflow_available:true,...(isDemo?{live_enabled:false,provider:null,model:null}:status()),note:'Workflow uses local tools. Live model mode requires operator configuration and per-request consent. This endpoint exposes no credentials.'});});
  router.post(['/run','/documents','/agent'],async(req,res)=>{
@@ -26,9 +26,11 @@ function createAssistantRouter({getContext,upstream=axios,isDemo=false,providerF
    hits.push(now);buckets.set(key,hits);
    let provider=null;
    if(body.mode==='llm'){
-    provider=providerFactory();if(!provider)throw fail('Live model is not configured. Use workflow mode.',503);
-    const today=new Date().toISOString().slice(0,10);if(today!==day){day=today;dailyLive=0;}
-    if(dailyLive>=20)throw fail('The process daily live-run allowance has been reached.',429);dailyLive++;
+    if(!usageLedger)throw fail('Model usage recording is unavailable. Use local workflow.',503);
+    provider=providerFactory({recordCall:(metadata,send)=>usageLedger.recordCall(
+      {...metadata,account:context.owner,route:req.path.slice(1)},send
+    )});
+    if(!provider)throw fail('Live model is not configured. Use workflow mode.',503);
    }
    active++;occupied=true;
    const calculate=async(name,payload)=>{
