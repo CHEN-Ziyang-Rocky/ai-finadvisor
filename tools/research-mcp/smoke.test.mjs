@@ -39,6 +39,9 @@ test('packaged plugin launches its MCP connector and executes the public evidenc
     assert.deepEqual(comparison.evidence.map(row=>row.id).sort(),[
       'aapl-revenue-2026','cost-revenue-2026','msft-revenue-2026'
     ]);
+    const quarterly=await call('search_research_library',{question:'Costco FY2026 total revenue, Q3 vs. YTD'});
+    assert.deepEqual(quarterly.evidence.map(row=>row.weeks).sort((a,b)=>a-b),[12,36]);
+    assert.ok(quarterly.evidence.every(row=>new URL(row.url).pathname.endsWith('cost-20260510.htm')));
     const unsupported=await call('search_research_library',{question:'What was Tesla FY2030 revenue?'});
     assert.deepEqual(unsupported.evidence,[]);
   } finally {

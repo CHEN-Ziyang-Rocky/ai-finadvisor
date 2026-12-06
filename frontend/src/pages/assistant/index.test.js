@@ -147,3 +147,22 @@ test('library comparison shortcut uses local search even with a live opt-in chec
  }));
  expect(screen.getByRole('checkbox',{name:/Let deepseek read this question/})).not.toBeChecked();
 });
+
+test('Costco quarterly shortcut requests both reporting periods and displays their citations',async()=>{
+ const url='https://www.sec.gov/Archives/edgar/data/909832/000090983226000051/cost-20260510.htm';
+ api.post.mockResolvedValue({data:{question:'Costco FY2026 Q3 and year to date',mode:'workflow',status:'matches',evidence:[
+  {id:'cost-revenue-2026-q3',text:'12 weeks: USD 70,527 million.',title:'Costco Form 10-Q',version:'FY2026 Q3',locator:'12 weeks',url},
+  {id:'cost-revenue-2026-q3-ytd',text:'36 weeks: USD 207,431 million.',title:'Costco Form 10-Q',version:'FY2026 Q3',locator:'36 weeks',url}
+ ]}});
+ render(<Assistant/>);
+ openPanel('Search financial sources');
+ const button=screen.getByRole('button',{name:'Costco Q3 vs. year to date'});
+ await waitFor(()=>expect(button).not.toBeDisabled());
+ fireEvent.click(button);
+ expect(await screen.findByText(/USD 70,527 million/)).toBeVisible();
+ expect(screen.getByText(/USD 207,431 million/)).toBeVisible();
+ expect(screen.getAllByRole('link',{name:/Costco Form 10-Q/}).map(link=>link.getAttribute('href'))).toEqual([url,url]);
+ expect(api.post).toHaveBeenCalledWith('/assistant/documents',expect.objectContaining({
+  question:expect.stringMatching(/12-week.*36-week/),mode:'workflow',consent:false
+ }));
+});

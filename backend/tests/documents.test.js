@@ -84,3 +84,32 @@ test('missing or duplicate filing dimensions cannot masquerade as a complete com
   const duplicate=rows.find(row=>row.id==='cost-revenue-2026');
   assert.deepEqual(eligiblePassages(query,[...rows,{...duplicate,id:'duplicate'}]),[]);
 });
+
+test('Costco quarterly matches preserve the duration and citation for both reporting periods',()=>{
+  const cases=require('../../evals/retrieval/quarterly-cases.json');
+  const {createHash}=require('node:crypto');
+  for(const {id,question,required} of cases){
+    const rows=retrieve(question);
+    assert.deepEqual(rows.map(row=>row.id).sort(),[...required].sort(),id);
+    for(const row of rows.filter(row=>row.quarter)){
+      assert.equal(row.quarter,3);
+      assert.equal(row.weeks,row.period_kind==='ytd'?36:12);
+      assert.equal(row.filing_date,'2026-06-03');
+      assert.match(row.locator,/p\. 3/);
+      assert.match(row.url,/^https:\/\/www\.sec\.gov\/.*cost-20260510\.htm#:~:text=/);
+      assert.equal(createHash('sha256').update(row.text).digest('hex'),row.excerpt_sha256);
+    }
+  }
+  for(const question of ['Costco FY2026 revenue through the third quarter','好市多 2026 财年截至第三季度的营收']){
+    assert.deepEqual(retrieve(question).map(row=>row.id),['cost-revenue-2026-q3-ytd']);
+  }
+});
+
+test('a partial citation cannot answer a quarter versus year-to-date comparison',async()=>{
+  const body={...live,question:'Costco FY2026 total revenue, Q3 vs. YTD'};
+  const candidates=retrieve(body.question);
+  assert.deepEqual(candidates.map(row=>row.id).sort(),['cost-revenue-2026-q3','cost-revenue-2026-q3-ytd']);
+  const result=await answerDocuments(body,{documentEvidence:async()=>['cost-revenue-2026-q3']});
+  assert.equal(result.status,'insufficient');
+  assert.deepEqual(result.evidence,[]);
+});

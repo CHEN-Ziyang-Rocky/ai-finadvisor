@@ -15,6 +15,7 @@ export function SourceResults({result,hideQuestion=false}) {
 }
 
 const quickQuestions = [
+  ['Costco Q3 vs. year to date', 'Show Costco FY2026 Q3 revenue for the 12-week quarter and the 36-week YTD period in USD millions.'],
   ['Costco total revenue', 'What was Costco’s FY2026 total revenue in USD millions?'],
   ['Compare three companies', 'Compare Apple, Microsoft and Costco consolidated revenue in FY2026 in USD millions.']
 ];
@@ -41,7 +42,7 @@ export default function DocumentSearch({capabilities}) {
     }
   }
   return <div className="assistant-disclosure-body">
-    <p>Search the portfolio methods, selected Federal Reserve holdings, or annual figures for Apple, Microsoft and Costco for FY2024–2026 in USD millions.</p>
+    <p>Look up portfolio methods, selected Federal Reserve holdings, or company filings. Financial figures are in USD millions. Annual figures cover Apple, Microsoft and Costco for FY2024–2026. Costco also includes Q3 and year-to-date figures for FY2025–2026.</p>
     <div className="assistant-actions" style={{marginBottom:12}}>
       {quickQuestions.map(([label,text])=><Button key={label} variant="outlined" disabled={busy||!capabilities}
         onClick={()=>{setQuestion(text);setConsent(false);search(text,false);}}>{label}</Button>)}

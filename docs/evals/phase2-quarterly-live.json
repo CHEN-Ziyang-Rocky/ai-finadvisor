@@ -1,0 +1,365 @@
+{
+  "at": "2026-12-06T19:14:49.052Z",
+  "suite_sha256": "867921f6b55c7fed0869f973c6b9f5e07516e2115e17593ab5c746be9a1008b9",
+  "mode": "llm",
+  "model": "deepseek-flash",
+  "totals": {
+    "requests": 9,
+    "input_tokens": 1868,
+    "output_tokens": 165
+  },
+  "passed": 22,
+  "total": 22,
+  "results": [
+    {
+      "id": "cost-q3-revenue",
+      "required": [
+        "cost-revenue-2026-q3"
+      ],
+      "status": "supported",
+      "selected": [
+        "cost-revenue-2026-q3"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 183,
+        "output_tokens": 14
+      },
+      "elapsed_ms": 365
+    },
+    {
+      "id": "cost-ytd-revenue",
+      "required": [
+        "cost-revenue-2026-q3-ytd"
+      ],
+      "status": "supported",
+      "selected": [
+        "cost-revenue-2026-q3-ytd"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 186,
+        "output_tokens": 17
+      },
+      "elapsed_ms": 297
+    },
+    {
+      "id": "q3-year-compare",
+      "required": [
+        "cost-revenue-2025-q3",
+        "cost-revenue-2026-q3"
+      ],
+      "status": "supported",
+      "selected": [
+        "cost-revenue-2025-q3",
+        "cost-revenue-2026-q3"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 250,
+        "output_tokens": 23
+      },
+      "elapsed_ms": 346
+    },
+    {
+      "id": "q3-two-metrics",
+      "required": [
+        "cost-net-sales-2026-q3",
+        "cost-operating-2026-q3"
+      ],
+      "status": "supported",
+      "selected": [
+        "cost-net-sales-2026-q3",
+        "cost-operating-2026-q3"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 253,
+        "output_tokens": 24
+      },
+      "elapsed_ms": 285
+    },
+    {
+      "id": "q3-zh",
+      "required": [
+        "cost-operating-2026-q3"
+      ],
+      "status": "supported",
+      "selected": [
+        "cost-operating-2026-q3"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 183,
+        "output_tokens": 14
+      },
+      "elapsed_ms": 393
+    },
+    {
+      "id": "ytd-zh",
+      "required": [
+        "cost-membership-2026-q3-ytd"
+      ],
+      "status": "supported",
+      "selected": [
+        "cost-membership-2026-q3-ytd"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 188,
+        "output_tokens": 18
+      },
+      "elapsed_ms": 308
+    },
+    {
+      "id": "ytd-comparator",
+      "required": [
+        "cost-operating-2025-q3-ytd"
+      ],
+      "status": "supported",
+      "selected": [
+        "cost-operating-2025-q3-ytd"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 189,
+        "output_tokens": 17
+      },
+      "elapsed_ms": 276
+    },
+    {
+      "id": "period-comparison",
+      "required": [
+        "cost-revenue-2026-q3",
+        "cost-revenue-2026-q3-ytd"
+      ],
+      "status": "supported",
+      "selected": [
+        "cost-revenue-2026-q3",
+        "cost-revenue-2026-q3-ytd"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 265,
+        "output_tokens": 26
+      },
+      "elapsed_ms": 325
+    },
+    {
+      "id": "annual-regression",
+      "required": [
+        "cost-revenue-2026"
+      ],
+      "status": "supported",
+      "selected": [
+        "cost-revenue-2026"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 171,
+        "output_tokens": 12
+      },
+      "elapsed_ms": 972
+    },
+    {
+      "id": "missing-quarter",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 1
+    },
+    {
+      "id": "missing-year",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "unindexed-quarter",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "unindexed-quarter-year",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "quarter-peer-incomplete",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "calendar-quarter",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "trailing-period",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "wrong-currency",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "unrelated-dates",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "mixed-quarters",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "mixed-annual-quarter",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 1
+    },
+    {
+      "id": "ambiguous-ytd",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "wrong-duration",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    }
+  ]
+}
