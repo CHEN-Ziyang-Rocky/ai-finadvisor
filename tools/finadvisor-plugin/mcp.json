@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "finadvisor-public": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/tools/research-mcp/server.mjs"]
+    }
+  }
+}

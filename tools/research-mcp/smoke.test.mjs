@@ -15,14 +15,16 @@ test('packaged plugin launches its MCP connector and executes the public evidenc
   const client=new Client({name:'verification',version:'1'});
   try {
     execFileSync(process.execPath,[path.join(here,'../finadvisor-plugin/package.cjs'),root]);
-    const manifest=JSON.parse(readFileSync(path.join(root,'.codex-plugin/plugin.json'),'utf8'));
-    const skill=readFileSync(path.join(root,manifest.skills,'review-portfolio-evidence/SKILL.md'),'utf8');
-    const config=JSON.parse(readFileSync(path.join(root,manifest.mcpServers),'utf8')).mcpServers['finadvisor-public'];
+    const manifest=JSON.parse(readFileSync(path.join(root,'plugin.json'),'utf8'));
+    const skill=readFileSync(path.join(root,'skills/review-portfolio-evidence/SKILL.md'),'utf8');
+    const config=JSON.parse(readFileSync(path.join(root,'mcp.json'),'utf8')).mcpServers['finadvisor-public'];
+    assert.equal(manifest.name,'finadvisor-research');
+    assert.equal(config.type,'stdio');
     symlinkSync(path.join(here,'node_modules'),path.join(root,'tools/research-mcp/node_modules'),'dir');
     const transport=new StdioClientTransport({
       command:config.command==='node'?process.execPath:config.command,
       args:config.args.map(arg=>arg.replace('${PLUGIN_ROOT}',root)),
-      cwd:config.cwd.replace('${PLUGIN_ROOT}',root)
+      cwd:root
     });
     await client.connect(transport);
     const {tools}=await client.listTools();

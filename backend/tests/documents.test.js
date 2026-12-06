@@ -37,3 +37,23 @@ test('out-of-scope fiscal periods and financial measures abstain before paid inf
     assert.equal(result.status,'insufficient');
   }
 });
+
+test('the filing library requires every requested row for a dated comparison',async()=>{
+  const body={...live,question:'Compare Apple and Microsoft FY2026 consolidated revenue.'};
+  const ids=['aapl-revenue-2026','msft-revenue-2026'];
+  const partial=await answerDocuments(body,{documentEvidence:async()=>ids.slice(0,1)});
+  assert.equal(partial.status,'insufficient');
+  assert.deepEqual(partial.evidence,[]);
+  const complete=await answerDocuments(body,{documentEvidence:async()=>ids});
+  assert.equal(complete.status,'supported');
+  assert.deepEqual(complete.evidence.map(row=>row.id),ids);
+});
+
+test('fixed filing evaluation covers currency mismatches, comparisons and fiscal periods',()=>{
+  const cases=require('../../evals/retrieval/citation-cases.json');
+  for (const {id,question,required} of cases) {
+    const rows=retrieve(question);
+    assert.deepEqual(rows.map(r=>r.id).sort(),[...required].sort(),id);
+    assert.ok(rows.every(r=>r.url.startsWith('https://www.sec.gov/') && r.locator && r.excerpt_sha256.length===64),id);
+  }
+});

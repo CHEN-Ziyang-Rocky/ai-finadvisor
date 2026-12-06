@@ -9,8 +9,8 @@ node tools/finadvisor-plugin/package.cjs /tmp/finadvisor-research-plugin
 (cd /tmp/finadvisor-research-plugin/tools/research-mcp && npm ci --omit=dev)
 ```
 
-Use the generated directory as the local plugin root. It carries a Codex compatibility manifest and names its MCP server `finadvisor-public`.
+Use the generated directory as the local plugin root. It uses the portable Agent Plugins manifest and names its MCP server `finadvisor-public`.
 
-For reproducible validation from the checkout, run `npm ci --prefix tools/research-mcp` and `npm test --prefix tools/research-mcp`. The test packages the files and uses the configured stdio command to discover and call both tools. It checks the public receipt, an Apple filing citation and missing evidence. In a desktop host, try “How concentrated is FinAdvisor's public sample portfolio? Include the calculation ID.” Skill invocation in a desktop host and directory distribution are next acceptance steps.
+For reproducible validation from the checkout, run `npm ci --prefix tools/research-mcp` and `npm test --prefix tools/research-mcp`. The test packages the files and uses the configured stdio command to discover and call both tools. It checks the public receipt, an Apple filing citation and missing evidence. In a desktop host, try “How concentrated is FinAdvisor's public sample portfolio? Include the calculation ID.” Version 0.2.0 was installed from a temporary local marketplace and tested with the Codex CLI. One research run loaded the Skill and invoked the actual MCP server for all three questions. The desktop app interface and public directory distribution have separate acceptance steps. See the project acceptance record.
 
 [OpenAI plugin packaging reference](https://developers.openai.com/plugins/build/plugins)

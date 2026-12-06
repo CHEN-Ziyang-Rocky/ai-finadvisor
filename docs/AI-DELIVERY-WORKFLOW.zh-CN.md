@@ -44,3 +44,25 @@ FIN_ASSISTANT_TEST_MYSQL_SOCKET=/path/to/test/mysql.sock node --test backend/tes
 测试生成模拟调用记录。没有提供测试 socket 时，常规测试仍会验证三个 HTTP 入口和存储故障处理。
 
 [数据库迁移](../backend/db/migrations/assistant-usage.sql) · [自动测试](../backend/tests/assistant-usage.test.js)
+
+### 对照服务商用量
+
+先用 `report-assistant-usage.js` 导出站内某个 UTC 日期的报告。把服务商同日用量按模型汇总到另一份 JSON，再运行：
+
+```sh
+node backend/scripts/reconcile-assistant-usage.js /tmp/site-usage.json /tmp/provider-usage.json
+```
+
+服务商侧文件采用如下结构。以下数值为测试示例。
+
+```json
+{
+  "usage_day_utc": "2026-12-06",
+  "coverage": "site_only",
+  "rows": [
+    {"provider":"deepseek","model":"deepseek-flash","input_tokens":250,"output_tokens":25}
+  ]
+}
+```
+
+仅当服务商总量确实覆盖同一批站内流量时使用 `site_only`。同一个账号或密钥另有批处理、开发验证等流量时用 `shared`，不确定时用 `unknown`。程序标出无法核对的范围、缺失行、未测调用和实际差额。Token 差值可用于定位差异，金额还要按服务商账单的缓存命中和时间计价规则核对。

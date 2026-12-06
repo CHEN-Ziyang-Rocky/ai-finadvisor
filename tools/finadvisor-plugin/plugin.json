@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "finadvisor-research",
+  "version": "0.2.0",
+  "description": "Review the public FinAdvisor portfolio and filing evidence with read-only tools.",
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true
+    }
+  }
+}

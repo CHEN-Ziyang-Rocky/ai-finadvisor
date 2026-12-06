@@ -1,5 +1,5 @@
 const passages = [...require('./passages.json'), ...require('./filings.json')];
-const {eligiblePassages} = require('./filing-scope');
+const {eligiblePassages,fiscalYears} = require('./filing-scope');
 const {fail} = require('../service');
 const stop = new Set('a an the for and of is in on it are where do does why what how to my i can me from as or at has was be explain our your which when by with this about many did much its'.split(' '));
 const glossary = {
@@ -53,7 +53,9 @@ async function answerDocuments(body, provider) {
     if (!Array.isArray(ids) || new Set(ids).size !== ids.length || ids.some(id => !candidates.some(p => p.id === id))) {
       throw fail('The model supplied an unverified citation. Try searching the sources.', 502);
     }
-    evidence = ids.map(id => candidates.find(p => p.id === id));
+    const isFilingComparison = candidates.length>1 && candidates.every(p=>p.issuer) && fiscalYears(body.question).length>0;
+    evidence = isFilingComparison && ids.length!==candidates.length
+      ? [] : ids.map(id => candidates.find(p => p.id === id));
   }
   return {question:body.question, mode:body.mode, model:provider?.model || null, usage:provider?.usage || null,
     status:evidence.length ? (provider ? 'supported' : 'matches') : 'insufficient', evidence};

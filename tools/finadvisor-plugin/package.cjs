@@ -9,7 +9,7 @@ if (!process.argv[2]) {
 }
 const out=path.resolve(process.argv[2]);
 fs.mkdirSync(out);
-const manifestFiles=['.codex-plugin/plugin.json','.mcp.json','skills/review-portfolio-evidence/SKILL.md'];
+const manifestFiles=['plugin.json','mcp.json','skills/review-portfolio-evidence/SKILL.md'];
 const runtimeFiles=[
     'tools/research-mcp/server.mjs','tools/research-mcp/package.json','tools/research-mcp/package-lock.json',
     'backend/assistant/service.js','backend/assistant/skills.json','backend/demo/example.json',

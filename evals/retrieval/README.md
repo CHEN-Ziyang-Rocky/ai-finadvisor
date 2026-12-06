@@ -18,3 +18,9 @@ python evals/retrieval/compare.py /tmp/finance-e5
 ```
 
 The three measured outcomes are presence of the labelled row among the first three results, its reciprocal rank, and empty retrieval on unsupported questions. The original 57 methodology/report questions are reported separately. Generation and investment performance are outside these ranking metrics.
+
+## Dated comparisons and currency regression
+
+The [16 fixed questions](citation-cases.json) were frozen before applying the fix (Git blob `9ef178a674af4ce0028e241f0078aded590f3209`). A match requires every expected citation and the correct supported/insufficient outcome. On the original local lookup, 13 of 16 met these criteria. The three failures requested HKD, CNY or EUR and received USD rows. The revised local lookup passed 16/16. A separate negative test makes a provider select only one valid citation for a two-company comparison; the revised service withholds the incomplete result.
+
+Both local and [real DeepSeek](../../docs/evals/phase2-citations-live.json) replays produced complete matches on all six supported questions and withheld evidence for all ten unsupported requests. The real replay used six provider requests, 1,158 input tokens and 118 output tokens. Reproduce with `node evals/retrieval/citation-check.cjs`, adding `--live` under the configured provider environment. These are coverage regressions for the existing catalog; independent users and entirely new source documents remain a separate validation population.

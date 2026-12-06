@@ -1,0 +1,18 @@
+[
+  {"id":"company-compare","question":"Show Apple and Microsoft FY2026 consolidated revenues in USD millions.","required":["aapl-revenue-2026","msft-revenue-2026"]},
+  {"id":"chinese-two-years","question":"对照苹果 2024 和 2026 财年的营业利润，分别列出金额。","required":["aapl-operating-2024","aapl-operating-2026"]},
+  {"id":"two-measures","question":"What were Microsoft's consolidated revenue and operating income for FY2025, in millions of US dollars?","required":["msft-revenue-2025","msft-operating-2025"]},
+  {"id":"three-years","question":"Apple net sales for FY2024, FY2025 and FY2026, please list each dollar figure.","required":["aapl-revenue-2024","aapl-revenue-2025","aapl-revenue-2026"]},
+  {"id":"one-measure","question":"请给我微软 2025 财年营业收入，单位是百万美元。","required":["msft-revenue-2025"]},
+  {"id":"short-fiscal-year","question":"AAPL operating earnings in FY’26?","required":["aapl-operating-2026"]},
+  {"id":"currency-hkd","question":"Give Apple FY2026 consolidated revenue in HKD.","required":[]},
+  {"id":"currency-cny","question":"微软 2025 财年营业收入是多少人民币？","required":[]},
+  {"id":"currency-eur","question":"Apple FY2026 operating income in millions of euros.","required":[]},
+  {"id":"missing-period","question":"Compare Apple's FY2023 and FY2026 revenue in USD millions.","required":[]},
+  {"id":"unlisted-segment","question":"Microsoft FY2026 Azure sales?","required":[]},
+  {"id":"derived-metric","question":"微软 FY2026 的营业利润率是多少？","required":[]},
+  {"id":"too-many","question":"Show Apple and Microsoft revenue and operating income for FY2025 and FY2026.","required":[]},
+  {"id":"future-year","question":"What is Apple's operating profit for FY2028?","required":[]},
+  {"id":"missing-quarter","question":"How much revenue did Microsoft report in Q2 2026?","required":[]},
+  {"id":"new-issuer","question":"What was Nvidia revenue for FY2026?","required":[]}
+]

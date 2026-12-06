@@ -1,8 +1,0 @@
-{
-  "name": "finadvisor-research",
-  "version": "0.1.0",
-  "description": "Review public FinAdvisor portfolio evidence and source passages using local read-only tools.",
-  "skills": "./skills/",
-  "mcpServers": "./.mcp.json",
-  "requires_local_executor": true
-}

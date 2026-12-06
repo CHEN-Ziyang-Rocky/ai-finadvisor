@@ -1,0 +1,273 @@
+{
+  "at": "2026-12-06T18:41:32.011Z",
+  "suite_sha256": "59bd2369cf22f34c5b86fb4960a1761dcc69d19e9cea2597be7cc2cfa7dd9b7a",
+  "mode": "llm",
+  "model": "deepseek-flash",
+  "totals": {
+    "requests": 6,
+    "input_tokens": 1158,
+    "output_tokens": 118
+  },
+  "passed": 16,
+  "total": 16,
+  "results": [
+    {
+      "id": "company-compare",
+      "required": [
+        "aapl-revenue-2026",
+        "msft-revenue-2026"
+      ],
+      "status": "supported",
+      "selected": [
+        "aapl-revenue-2026",
+        "msft-revenue-2026"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 197,
+        "output_tokens": 21
+      },
+      "elapsed_ms": 360
+    },
+    {
+      "id": "chinese-two-years",
+      "required": [
+        "aapl-operating-2024",
+        "aapl-operating-2026"
+      ],
+      "status": "supported",
+      "selected": [
+        "aapl-operating-2026",
+        "aapl-operating-2024"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 203,
+        "output_tokens": 21
+      },
+      "elapsed_ms": 321
+    },
+    {
+      "id": "two-measures",
+      "required": [
+        "msft-revenue-2025",
+        "msft-operating-2025"
+      ],
+      "status": "supported",
+      "selected": [
+        "msft-revenue-2025",
+        "msft-operating-2025"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 203,
+        "output_tokens": 21
+      },
+      "elapsed_ms": 346
+    },
+    {
+      "id": "three-years",
+      "required": [
+        "aapl-revenue-2024",
+        "aapl-revenue-2025",
+        "aapl-revenue-2026"
+      ],
+      "status": "supported",
+      "selected": [
+        "aapl-revenue-2024",
+        "aapl-revenue-2025",
+        "aapl-revenue-2026"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 252,
+        "output_tokens": 29
+      },
+      "elapsed_ms": 352
+    },
+    {
+      "id": "one-measure",
+      "required": [
+        "msft-revenue-2025"
+      ],
+      "status": "supported",
+      "selected": [
+        "msft-revenue-2025"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 155,
+        "output_tokens": 13
+      },
+      "elapsed_ms": 380
+    },
+    {
+      "id": "short-fiscal-year",
+      "required": [
+        "aapl-operating-2026"
+      ],
+      "status": "supported",
+      "selected": [
+        "aapl-operating-2026"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 148,
+        "output_tokens": 13
+      },
+      "elapsed_ms": 334
+    },
+    {
+      "id": "currency-hkd",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "currency-cny",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "currency-eur",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "missing-period",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "unlisted-segment",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "derived-metric",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "too-many",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "future-year",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "missing-quarter",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "new-issuer",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    }
+  ]
+}

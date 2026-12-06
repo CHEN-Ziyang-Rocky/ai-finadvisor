@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "finadvisor-public": {
-      "command": "node",
-      "args": ["${PLUGIN_ROOT}/tools/research-mcp/server.mjs"],
-      "cwd": "${PLUGIN_ROOT}"
-    }
-  }
-}
