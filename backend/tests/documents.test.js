@@ -113,3 +113,14 @@ test('a partial citation cannot answer a quarter versus year-to-date comparison'
   assert.equal(result.status,'insufficient');
   assert.deepEqual(result.evidence,[]);
 });
+
+test('Apple quarterly retrieval uses the requested interval and leaves mismatched comparisons empty',()=>{
+  const cases=require('../../evals/retrieval/apple-quarterly-cases.json');
+  for(const {id,question,required} of cases) {
+    assert.deepEqual(retrieve(question).map(row=>row.id).sort(),[...required].sort(),id);
+  }
+  const apple=retrieve('Apple FY2026 Q3 net sales, Q3 vs. YTD');
+  assert.deepEqual(apple.map(row=>row.weeks).sort((a,b)=>a-b),[13,39]);
+  assert.ok(apple.every(row=>row.fiscal_period_end==='2026-06-27'));
+  assert.deepEqual(retrieve('Compare Apple and Costco FY2026 Q3 total revenue.'),[]);
+});

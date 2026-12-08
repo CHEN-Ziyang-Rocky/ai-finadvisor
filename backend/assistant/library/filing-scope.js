@@ -26,20 +26,24 @@ function reportingPeriod(question, years) {
     ...Array.from(question.matchAll(/(?:第|前)?([一二三四1-4])\s*(?:财季|財季|季(?:度)?)/gu),
       m=>/[1-4]/u.test(m[1])?Number(m[1]):'一二三四'.indexOf(m[1])+1)
   ];
-  const weeks=Array.from(question.matchAll(/\b(\d+)\s*[- ]?weeks?\b|(\d+)\s*周/giu),m=>Number(m[1]||m[2]));
-  const ytd=/\b(?:ytd|year[- ]to[- ]date|through\s+(?:q\s*[1-4]|(?:the\s+)?(?:first|second|third|fourth)\s+(?:fiscal\s+)?quarter))\b|截至第?[一二三四1-4]\s*(?:财季|財季|季(?:度)?)|(?:财年|財年)?累计|累計|前[一二三四1-4]\s*(?:财季|財季|季度)/iu.test(question)||weeks.includes(36);
-  if(!quarterNumbers.length && !ytd && !weeks.length &&
+  const weekCounts=Array.from(question.matchAll(/\b(\d+)\s*[- ]?weeks?\b|(\d+)\s*周/giu),m=>Number(m[1]||m[2]));
+  const monthNames={three:3,six:6,nine:9,twelve:12,'三':3,'六':6,'九':9,'十二':12};
+  const monthCounts=Array.from(question.matchAll(/\b(\d+|three|six|nine|twelve)\s*[- ]?months?\b|(\d+|三|六|九|十二)\s*[个個]?月(?!\s*\d{1,2}日)/giu),
+    m=>monthNames[(m[1]||m[2]).toLowerCase()]??Number(m[1]||m[2]));
+  const ytdLength=weekCounts.some(n=>n>14) || monthCounts.some(n=>n>3);
+  const quarterLength=weekCounts.some(n=>n<=14) || monthCounts.some(n=>n<=3);
+  const ytd=/\b(?:ytd|year[- ]to[- ]date|through\s+(?:q\s*[1-4]|(?:the\s+)?(?:first|second|third|fourth)\s+(?:fiscal\s+)?quarter))\b|截至第?[一二三四1-4]\s*(?:财季|財季|季(?:度)?)|(?:财年|財年)?累计|累計|前[一二三四1-4]\s*(?:财季|財季|季度)/iu.test(question)||ytdLength;
+  if(!quarterNumbers.length && !ytd && !quarterLength &&
     !/\b(?:quarters?|quarterly|10-q)\b|季度|季报|季報/iu.test(question)) return {quarter:null,kinds:['annual']};
 
   const quarters=[...new Set(quarterNumbers)];
   // Annual and interim figures, multiple quarter numbers and relative dates need separate requests.
-  const conflicting=/\b(?:full[- ](?:fiscal )?year|annual|last|latest|previous)\b|全年|上季|最新季度|\b(?:19|20)\d{2}-\d{2}-\d{2}\b|\b(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+\d{1,2}\b|\d{1,2}月\d{1,2}日/iu;
-  if(quarters.length!==1 || !years.length || conflicting.test(question) ||
-    weeks.some(n=>n!==12 && n!==36)) return null;
+  const conflicting=/\b(?:full[- ](?:fiscal )?year|annual|10-k|last|latest|previous)\b|全年|上季|最新季度|\b(?:19|20)\d{2}-\d{2}-\d{2}\b|\b(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+\d{1,2}\b|\d{1,2}月\d{1,2}日/iu;
+  if(quarters.length!==1 || !years.length || conflicting.test(question)) return null;
   const comparesPeriods=/\b(?:q\s*[1-4]|quarter)\s+(?:vs\.?|versus|and)\s+(?:ytd|year[- ]to[- ]date)\b/iu.test(question);
-  const singleQuarter=weeks.includes(12) || comparesPeriods;
-  if(ytd && weeks.includes(12) && !weeks.includes(36)) return null;
-  return {quarter:quarters[0],kinds:ytd?(singleQuarter?['quarter','ytd']:['ytd']):['quarter']};
+  if(ytd && quarterLength && !ytdLength && !comparesPeriods) return null;
+  const kinds=ytd ? (quarterLength||comparesPeriods ? ['quarter','ytd'] : ['ytd']) : ['quarter'];
+  return {quarter:quarters[0],kinds,weekCounts,monthCounts};
 }
 
 function requestedMeasures(question, issuer) {
@@ -87,6 +91,19 @@ function eligiblePassages(question, passages) {
             if(matches.length!==1) return [];
             selected.push(matches[0]);
           }
+        }
+      }
+    }
+    if(requestedPeriod.quarter!==null) {
+      for(const year of years) {
+        for(const company of companies) {
+          const rows=selected.filter(p=>p.year===year && p.issuer===company);
+          if(!requestedPeriod.weekCounts.every(weeks=>rows.some(p=>p.weeks===weeks)) ||
+            !requestedPeriod.monthCounts.every(months=>rows.some(p=>p.months===months))) return [];
+        }
+        for(const kind of requestedPeriod.kinds) {
+          const periods=selected.filter(p=>p.year===year && p.period_kind===kind);
+          if(new Set(periods.map(p=>p.fiscal_period_end+':'+p.weeks)).size!==1) return [];
         }
       }
     }

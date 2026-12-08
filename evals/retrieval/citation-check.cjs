@@ -1,7 +1,8 @@
 const {createHash}=require('node:crypto');
 const {readFileSync}=require('node:fs');
 const {reviewQuestions}=require('../../tools/research-desk/review.cjs');
-const suite=process.argv.includes('--quarterly')?'quarterly-cases.json':
+const suite=process.argv.includes('--apple-quarterly')?'apple-quarterly-cases.json':
+    process.argv.includes('--quarterly')?'quarterly-cases.json':
     process.argv.includes('--costco')?'costco-cases.json':'citation-cases.json';
 const raw=readFileSync(require.resolve('./'+suite));
 const cases=JSON.parse(raw);

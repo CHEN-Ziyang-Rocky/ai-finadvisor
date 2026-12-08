@@ -1,0 +1,407 @@
+{
+  "at": "2026-12-08T15:21:36.793Z",
+  "suite_sha256": "28cf3868b17a7989b9262c1f713e972fe93adc1eabacec520d88900a9441ad80",
+  "mode": "llm",
+  "model": "deepseek-flash",
+  "totals": {
+    "requests": 12,
+    "input_tokens": 2511,
+    "output_tokens": 239
+  },
+  "passed": 24,
+  "total": 24,
+  "results": [
+    {
+      "id": "apple-q3-revenue",
+      "required": [
+        "aapl-revenue-2026-q3"
+      ],
+      "status": "supported",
+      "selected": [
+        "aapl-revenue-2026-q3"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 187,
+        "output_tokens": 15
+      },
+      "elapsed_ms": 1063
+    },
+    {
+      "id": "apple-ytd-revenue",
+      "required": [
+        "aapl-revenue-2026-q3-ytd"
+      ],
+      "status": "supported",
+      "selected": [
+        "aapl-revenue-2026-q3-ytd"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 187,
+        "output_tokens": 18
+      },
+      "elapsed_ms": 623
+    },
+    {
+      "id": "apple-prior-quarter",
+      "required": [
+        "aapl-operating-2025-q3"
+      ],
+      "status": "supported",
+      "selected": [
+        "aapl-operating-2025-q3"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 180,
+        "output_tokens": 15
+      },
+      "elapsed_ms": 510
+    },
+    {
+      "id": "apple-prior-ytd",
+      "required": [
+        "aapl-revenue-2025-q3-ytd"
+      ],
+      "status": "supported",
+      "selected": [
+        "aapl-revenue-2025-q3-ytd"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 187,
+        "output_tokens": 18
+      },
+      "elapsed_ms": 413
+    },
+    {
+      "id": "apple-three-months",
+      "required": [
+        "aapl-operating-2026-q3"
+      ],
+      "status": "supported",
+      "selected": [
+        "aapl-operating-2026-q3"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 180,
+        "output_tokens": 15
+      },
+      "elapsed_ms": 799
+    },
+    {
+      "id": "apple-nine-months",
+      "required": [
+        "aapl-revenue-2026-q3-ytd"
+      ],
+      "status": "supported",
+      "selected": [
+        "aapl-revenue-2026-q3-ytd"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 189,
+        "output_tokens": 18
+      },
+      "elapsed_ms": 386
+    },
+    {
+      "id": "apple-chinese-duration",
+      "required": [
+        "aapl-revenue-2026-q3"
+      ],
+      "status": "supported",
+      "selected": [
+        "aapl-revenue-2026-q3"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 183,
+        "output_tokens": 15
+      },
+      "elapsed_ms": 356
+    },
+    {
+      "id": "apple-quarters-two-years",
+      "required": [
+        "aapl-revenue-2025-q3",
+        "aapl-revenue-2026-q3"
+      ],
+      "status": "supported",
+      "selected": [
+        "aapl-revenue-2025-q3",
+        "aapl-revenue-2026-q3"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 257,
+        "output_tokens": 25
+      },
+      "elapsed_ms": 761
+    },
+    {
+      "id": "apple-compare-months",
+      "required": [
+        "aapl-revenue-2026-q3",
+        "aapl-revenue-2026-q3-ytd"
+      ],
+      "status": "supported",
+      "selected": [
+        "aapl-revenue-2026-q3",
+        "aapl-revenue-2026-q3-ytd"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 272,
+        "output_tokens": 28
+      },
+      "elapsed_ms": 455
+    },
+    {
+      "id": "apple-compare-weeks",
+      "required": [
+        "aapl-operating-2026-q3",
+        "aapl-operating-2026-q3-ytd"
+      ],
+      "status": "supported",
+      "selected": [
+        "aapl-operating-2026-q3",
+        "aapl-operating-2026-q3-ytd"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 268,
+        "output_tokens": 28
+      },
+      "elapsed_ms": 516
+    },
+    {
+      "id": "apple-ytd-two-measures",
+      "required": [
+        "aapl-revenue-2025-q3-ytd",
+        "aapl-operating-2025-q3-ytd"
+      ],
+      "status": "supported",
+      "selected": [
+        "aapl-revenue-2025-q3-ytd",
+        "aapl-operating-2025-q3-ytd"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 271,
+        "output_tokens": 31
+      },
+      "elapsed_ms": 504
+    },
+    {
+      "id": "apple-annual-control",
+      "required": [
+        "aapl-revenue-2026"
+      ],
+      "status": "supported",
+      "selected": [
+        "aapl-revenue-2026"
+      ],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 1,
+        "input_tokens": 150,
+        "output_tokens": 13
+      },
+      "elapsed_ms": 928
+    },
+    {
+      "id": "apple-wrong-week",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 1
+    },
+    {
+      "id": "apple-wrong-ytd-week",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "costco-wrong-week",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 1
+    },
+    {
+      "id": "costco-wrong-month-label",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 1
+    },
+    {
+      "id": "misaligned-companies",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 1
+    },
+    {
+      "id": "apple-missing-year",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "apple-wrong-month",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "apple-unindexed-quarter",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 1
+    },
+    {
+      "id": "apple-unsupported-segment",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "apple-fiscal-vs-calendar",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "apple-wrong-currency",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 0
+    },
+    {
+      "id": "apple-mixed-reports",
+      "required": [],
+      "status": "insufficient",
+      "selected": [],
+      "passed": true,
+      "fallback": null,
+      "usage": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed_ms": 1
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "issuer": "aapl",
+  "name": "Apple",
+  "year": 2026,
+  "quarter": 3,
+  "filing_date": "2026-07-31",
+  "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm",
+  "extraction_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320193/62aecba4-bdf1-4693-9d4a-3a9fef9780d0.html",
+  "printed_page": 1,
+  "periods": [
+    {"label": "Three Months Ended", "kind": "quarter", "months": 3, "periods": [
+      {"year": 2026, "start": "2026-03-29", "end": "2026-06-27"},
+      {"year": 2025, "start": "2025-03-30", "end": "2025-06-28"}
+    ]},
+    {"label": "Nine Months Ended", "kind": "ytd", "months": 9, "periods": [
+      {"year": 2026, "start": "2025-09-28", "end": "2026-06-27"},
+      {"year": 2025, "start": "2024-09-29", "end": "2025-06-28"}
+    ]}
+  ],
+  "measures": {"revenue": "Total net sales", "operating": "Operating income"}
+}
