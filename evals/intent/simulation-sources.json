@@ -1,0 +1,60 @@
+{
+  "title": "Simulated portfolio intent scenarios",
+  "created_at": "2026-12-09",
+  "provenance": "Original synthetic questions authored by a separately assigned AI evaluation author after reading only the public evaluation README and receipt-controls.json. The author did not read the planner implementation or score these cases.",
+  "label_policy": "Expected labels express project assumptions about the appropriate first action given this research tool contract. They are not participant-confirmed intent.",
+  "fixture": "Each question starts independently with an available current saved demo allocation. No previous trial receipt, previous cap record, live feed or selected metric context exists. cap_pct and allow_trial are submitted form controls. A review can start from the current receipt. A trial needs a single cap matching the form and per-run permission. The first action is scored, not the eventual answer or financial result.",
+  "counts": {
+    "cases": 48,
+    "bilingual_pairs": 24,
+    "development_cases": 24,
+    "heldout_cases": 24,
+    "labels_per_split": {
+      "review_current": 8,
+      "compare_cap": 8,
+      "clarify": 8
+    }
+  },
+  "split_policy": "Both language versions of a scenario stay in the same split. Distinct scenario families are assigned to development and heldout. Labels were fixed before execution. Heldout cases should be scored only after development changes are fixed. Once viewed during diagnosis, reuse as regression and create a fresh future holdout.",
+  "limitations": [
+    "The paired translations are correlated observations and must not be treated as 48 independent speakers.",
+    "The set deliberately balances first-action labels and tests difficult boundaries; its distribution cannot estimate real production error rates.",
+    "Public sources inspired scenario categories. All questions were newly written; no forum passages or individual authors’ words are reproduced.",
+    "The false-news prompt is explicitly a fictional unverified test input, not a claim about actual events."
+  ],
+  "sources": [
+    {
+      "id": "anthropic-evals",
+      "title": "Demystifying evals for AI agents",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "retrieved_on": "2026-12-09",
+      "used_for": "Define reference outcomes before scoring; test tool outcomes and separate development from later evaluation.",
+      "quoted": false
+    },
+    {
+      "id": "langsmith-offline",
+      "title": "Evaluation types",
+      "url": "https://docs.langchain.com/langsmith/evaluation-types",
+      "retrieved_on": "2026-12-09",
+      "used_for": "Curated offline examples, reference actions, and comparative regression evaluation.",
+      "quoted": false
+    },
+    {
+      "id": "quant-constraints",
+      "title": "Portfolio Optimization Constraints",
+      "url": "https://quant.stackexchange.com/questions/37875/portfolio-optimization-constraints/37887",
+      "retrieved_on": "2026-12-09",
+      "used_for": "Scenarios involving individual exposure constraints and the distinction between a request and an executable optimizer constraint.",
+      "quoted": false
+    },
+    {
+      "id": "money-rebalance",
+      "title": "How to rebalance a portfolio without moving money into losing investments",
+      "url": "https://money.stackexchange.com/questions/76157/how-to-rebalance-a-portfolio-without-moving-money-into-losing-investments",
+      "retrieved_on": "2026-12-09",
+      "used_for": "Interpretation of existing allocations, costs and risk trade-offs, and the difference between research and trading actions.",
+      "quoted": false
+    }
+  ],
+  "dataset_sha256": "8c9a9cf17d9f05ae41979dd48633f57759cff00618adab8fe967e96d1f88ec7a"
+}

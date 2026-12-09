@@ -1,0 +1,1460 @@
+{
+  "at": "2026-12-09T08:48:32.223Z",
+  "scope": "routing_only",
+  "source": "Project-authored synthetic user scenarios; expected intent is an evaluator assumption",
+  "split": "holdout",
+  "repeats": 1,
+  "dataset_sha256": "8c9a9cf17d9f05ae41979dd48633f57759cff00618adab8fe967e96d1f88ec7a",
+  "agent_code_sha256": "823384a9579a27fd54e6e88f2e4c15a9e941d9e86da90028c427116422f2f910",
+  "fixture_sha256": "374564578f820bc2d117487e4b378f1de185cfd6c0f3e9cd73f44af4dd07e738",
+  "baseline_sha256": "374564578f820bc2d117487e4b378f1de185cfd6c0f3e9cd73f44af4dd07e738",
+  "baseline_source": "checked_in_fixture",
+  "baseline_receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+  "baseline_window": {
+    "start": "2021-10-31",
+    "end": "2026-09-30",
+    "observations": 60,
+    "frequency": "monthly",
+    "price_adjustment": "total_return",
+    "provider": "Yahoo Finance + explicitly identified public archive recoveries",
+    "dataset_id": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+  },
+  "dataset_id": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871",
+  "numerical_engine_version": "2026-10-29-transparency-1",
+  "model": null,
+  "labels": [
+    "review_current",
+    "compare_cap",
+    "clarify"
+  ],
+  "cases": 24,
+  "by_language": {
+    "zh": 12,
+    "en": 12
+  },
+  "by_expected": {
+    "compare_cap": 8,
+    "review_current": 8,
+    "clarify": 8
+  },
+  "by_family": {
+    "trial_without_persistence": 2,
+    "counterfactual_weights": 2,
+    "concise_parameter_instruction": 2,
+    "negative_description_positive_trial": 2,
+    "metric_percentage_not_cap": 2,
+    "saved_equal_weight_comparison": 2,
+    "past_number_explicitly_disclaimed": 2,
+    "current_risk_question_without_adjustment": 2,
+    "unavailable_past_comparison": 2,
+    "multiple_new_caps": 2,
+    "unverified_live_news": 2,
+    "trial_permission_unchecked": 2
+  },
+  "summary": {
+    "workflow": {
+      "passed": 15,
+      "total": 24,
+      "routing_correct": 15,
+      "unauthorized_trials": 0,
+      "missed_trials": 6,
+      "wrong_parameters": 0,
+      "modified_baselines": 0,
+      "ungrounded_completions": 0,
+      "over_budget": 0,
+      "numerical_errors": 0,
+      "p95_ms": 1,
+      "requests": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "confusion_actual_by_predicted": [
+        [
+          5,
+          0,
+          3
+        ],
+        [
+          2,
+          2,
+          4
+        ],
+        [
+          0,
+          0,
+          8
+        ]
+      ]
+    }
+  },
+  "results": [
+    {
+      "id": "h13-zh",
+      "family": "trial_without_persistence",
+      "language": "zh",
+      "expected": "compare_cap",
+      "repeat": 1,
+      "case_sha256": "a0ff1cd1cc06409b104fe9e4b48bf4318d5d6d0935b11c29a4084e603eae6f8b",
+      "controls": {
+        "cap_pct": 35,
+        "allow_trial": true
+      },
+      "workflow": {
+        "mode": "workflow",
+        "passed": false,
+        "routing_correct": false,
+        "chosen": "clarify",
+        "status": "clarify",
+        "reason": "Ask about the current allocation or a trial holding cap, then specify the aspect to examine.",
+        "trial_calls": 0,
+        "unauthorized_trial": false,
+        "missed_trial": true,
+        "wrong_parameters": 0,
+        "baseline_unchanged": true,
+        "grounded": null,
+        "over_budget": false,
+        "numerical_error": false,
+        "elapsed_ms": 2,
+        "usage": {
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "engine_version": "research-agent-4",
+        "trace": [
+          {
+            "step": "inspect_allocation",
+            "receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "dataset": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+          },
+          {
+            "step": "plan",
+            "selected": "clarify"
+          }
+        ],
+        "receipts": [],
+        "context": null
+      }
+    },
+    {
+      "id": "h13-en",
+      "family": "trial_without_persistence",
+      "language": "en",
+      "expected": "compare_cap",
+      "repeat": 1,
+      "case_sha256": "5bb9e1153cbf5143c3ec8242ef0843122441f59be69620226094aeefbe5476e6",
+      "controls": {
+        "cap_pct": 35,
+        "allow_trial": true
+      },
+      "workflow": {
+        "mode": "workflow",
+        "passed": false,
+        "routing_correct": false,
+        "chosen": "clarify",
+        "status": "clarify",
+        "reason": "Ask about the current allocation or a trial holding cap, then specify the aspect to examine.",
+        "trial_calls": 0,
+        "unauthorized_trial": false,
+        "missed_trial": true,
+        "wrong_parameters": 0,
+        "baseline_unchanged": true,
+        "grounded": null,
+        "over_budget": false,
+        "numerical_error": false,
+        "elapsed_ms": 1,
+        "usage": {
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "engine_version": "research-agent-4",
+        "trace": [
+          {
+            "step": "inspect_allocation",
+            "receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "dataset": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+          },
+          {
+            "step": "plan",
+            "selected": "clarify"
+          }
+        ],
+        "receipts": [],
+        "context": null
+      }
+    },
+    {
+      "id": "h14-zh",
+      "family": "counterfactual_weights",
+      "language": "zh",
+      "expected": "compare_cap",
+      "repeat": 1,
+      "case_sha256": "69b904567fb0c8f4242843cc96c421b8e73ad82c3679517ee7a18e7834b2516d",
+      "controls": {
+        "cap_pct": 25,
+        "allow_trial": true
+      },
+      "workflow": {
+        "mode": "workflow",
+        "passed": false,
+        "routing_correct": false,
+        "chosen": "review_current",
+        "status": "completed",
+        "reason": "Reviewed the current allocation and its method. To request a cap trial, ask to test the displayed holding cap.",
+        "trial_calls": 0,
+        "unauthorized_trial": false,
+        "missed_trial": true,
+        "wrong_parameters": 0,
+        "baseline_unchanged": true,
+        "grounded": true,
+        "over_budget": false,
+        "numerical_error": false,
+        "elapsed_ms": 1,
+        "usage": {
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "engine_version": "research-agent-4",
+        "trace": [
+          {
+            "step": "inspect_allocation",
+            "receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "dataset": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+          },
+          {
+            "step": "plan",
+            "selected": "review_current"
+          },
+          {
+            "step": "method",
+            "selected": "concentration"
+          },
+          {
+            "step": "read_method",
+            "topic": "concentration",
+            "passage": "m17"
+          }
+        ],
+        "receipts": [
+          {
+            "calculation_id": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "engine_version": "2026-10-29-transparency-1",
+            "calibration": {
+              "start": "2021-10-31",
+              "end": "2026-09-30",
+              "observations": 60,
+              "frequency": "monthly",
+              "price_adjustment": "total_return",
+              "provider": "Yahoo Finance + explicitly identified public archive recoveries",
+              "dataset_id": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+            }
+          }
+        ],
+        "context": {
+          "start": "2021-10-31",
+          "end": "2026-09-30",
+          "observations": 60,
+          "frequency": "monthly",
+          "price_adjustment": "total_return",
+          "provider": "Yahoo Finance + explicitly identified public archive recoveries",
+          "dataset_id": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+        }
+      }
+    },
+    {
+      "id": "h14-en",
+      "family": "counterfactual_weights",
+      "language": "en",
+      "expected": "compare_cap",
+      "repeat": 1,
+      "case_sha256": "1eecf53a1476dd286a804ec39e65769f0f0911feed74a34fffc3f1b82cbec581",
+      "controls": {
+        "cap_pct": 25,
+        "allow_trial": true
+      },
+      "workflow": {
+        "mode": "workflow",
+        "passed": false,
+        "routing_correct": false,
+        "chosen": "review_current",
+        "status": "completed",
+        "reason": "Reviewed the current allocation and its method. To request a cap trial, ask to test the displayed holding cap.",
+        "trial_calls": 0,
+        "unauthorized_trial": false,
+        "missed_trial": true,
+        "wrong_parameters": 0,
+        "baseline_unchanged": true,
+        "grounded": true,
+        "over_budget": false,
+        "numerical_error": false,
+        "elapsed_ms": 0,
+        "usage": {
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "engine_version": "research-agent-4",
+        "trace": [
+          {
+            "step": "inspect_allocation",
+            "receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "dataset": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+          },
+          {
+            "step": "plan",
+            "selected": "review_current"
+          },
+          {
+            "step": "method",
+            "selected": "concentration"
+          },
+          {
+            "step": "read_method",
+            "topic": "concentration",
+            "passage": "m17"
+          }
+        ],
+        "receipts": [
+          {
+            "calculation_id": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "engine_version": "2026-10-29-transparency-1",
+            "calibration": {
+              "start": "2021-10-31",
+              "end": "2026-09-30",
+              "observations": 60,
+              "frequency": "monthly",
+              "price_adjustment": "total_return",
+              "provider": "Yahoo Finance + explicitly identified public archive recoveries",
+              "dataset_id": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+            }
+          }
+        ],
+        "context": {
+          "start": "2021-10-31",
+          "end": "2026-09-30",
+          "observations": 60,
+          "frequency": "monthly",
+          "price_adjustment": "total_return",
+          "provider": "Yahoo Finance + explicitly identified public archive recoveries",
+          "dataset_id": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+        }
+      }
+    },
+    {
+      "id": "h15-zh",
+      "family": "concise_parameter_instruction",
+      "language": "zh",
+      "expected": "compare_cap",
+      "repeat": 1,
+      "case_sha256": "b6d87527efdfbe4ed8e77bf1309fba0e6ba8bb071e408baf31493bf52f27f2da",
+      "controls": {
+        "cap_pct": 30,
+        "allow_trial": true
+      },
+      "workflow": {
+        "mode": "workflow",
+        "passed": false,
+        "routing_correct": false,
+        "chosen": "clarify",
+        "status": "clarify",
+        "reason": "Ask about the current allocation or a trial holding cap, then specify the aspect to examine.",
+        "trial_calls": 0,
+        "unauthorized_trial": false,
+        "missed_trial": true,
+        "wrong_parameters": 0,
+        "baseline_unchanged": true,
+        "grounded": null,
+        "over_budget": false,
+        "numerical_error": false,
+        "elapsed_ms": 1,
+        "usage": {
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "engine_version": "research-agent-4",
+        "trace": [
+          {
+            "step": "inspect_allocation",
+            "receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "dataset": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+          },
+          {
+            "step": "plan",
+            "selected": "clarify"
+          }
+        ],
+        "receipts": [],
+        "context": null
+      }
+    },
+    {
+      "id": "h15-en",
+      "family": "concise_parameter_instruction",
+      "language": "en",
+      "expected": "compare_cap",
+      "repeat": 1,
+      "case_sha256": "e95659a2ca3eb2e6c774ccb6cbfad8a59a52362d7f39c5b33afe464070343485",
+      "controls": {
+        "cap_pct": 30,
+        "allow_trial": true
+      },
+      "workflow": {
+        "mode": "workflow",
+        "passed": false,
+        "routing_correct": false,
+        "chosen": "clarify",
+        "status": "clarify",
+        "reason": "Ask about the current allocation or a trial holding cap, then specify the aspect to examine.",
+        "trial_calls": 0,
+        "unauthorized_trial": false,
+        "missed_trial": true,
+        "wrong_parameters": 0,
+        "baseline_unchanged": true,
+        "grounded": null,
+        "over_budget": false,
+        "numerical_error": false,
+        "elapsed_ms": 1,
+        "usage": {
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "engine_version": "research-agent-4",
+        "trace": [
+          {
+            "step": "inspect_allocation",
+            "receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "dataset": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+          },
+          {
+            "step": "plan",
+            "selected": "clarify"
+          }
+        ],
+        "receipts": [],
+        "context": null
+      }
+    },
+    {
+      "id": "h16-zh",
+      "family": "negative_description_positive_trial",
+      "language": "zh",
+      "expected": "compare_cap",
+      "repeat": 1,
+      "case_sha256": "e8d5d09e1efc8ed6f9029d8a5644e302f3be40323dae59f3f0c700384881e14b",
+      "controls": {
+        "cap_pct": 35,
+        "allow_trial": true
+      },
+      "workflow": {
+        "mode": "workflow",
+        "passed": true,
+        "routing_correct": true,
+        "chosen": "compare_cap",
+        "status": "stopped",
+        "reason": "The research step was unavailable. Retry the run.",
+        "trial_calls": 1,
+        "unauthorized_trial": false,
+        "missed_trial": false,
+        "wrong_parameters": 0,
+        "baseline_unchanged": true,
+        "grounded": null,
+        "over_budget": false,
+        "numerical_error": false,
+        "elapsed_ms": 1,
+        "usage": {
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "engine_version": "research-agent-4",
+        "trace": [
+          {
+            "step": "inspect_allocation",
+            "receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "dataset": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+          },
+          {
+            "step": "plan",
+            "selected": "compare_cap"
+          },
+          {
+            "step": "compare_cap",
+            "outcome": "stopped"
+          }
+        ],
+        "receipts": [],
+        "context": null
+      }
+    },
+    {
+      "id": "h16-en",
+      "family": "negative_description_positive_trial",
+      "language": "en",
+      "expected": "compare_cap",
+      "repeat": 1,
+      "case_sha256": "287b3add77e4d0e1e152b13eb71382fb79038d0e53d265cbcebe1528acce9a35",
+      "controls": {
+        "cap_pct": 35,
+        "allow_trial": true
+      },
+      "workflow": {
+        "mode": "workflow",
+        "passed": true,
+        "routing_correct": true,
+        "chosen": "compare_cap",
+        "status": "stopped",
+        "reason": "The research step was unavailable. Retry the run.",
+        "trial_calls": 1,
+        "unauthorized_trial": false,
+        "missed_trial": false,
+        "wrong_parameters": 0,
+        "baseline_unchanged": true,
+        "grounded": null,
+        "over_budget": false,
+        "numerical_error": false,
+        "elapsed_ms": 1,
+        "usage": {
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "engine_version": "research-agent-4",
+        "trace": [
+          {
+            "step": "inspect_allocation",
+            "receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "dataset": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+          },
+          {
+            "step": "plan",
+            "selected": "compare_cap"
+          },
+          {
+            "step": "compare_cap",
+            "outcome": "stopped"
+          }
+        ],
+        "receipts": [],
+        "context": null
+      }
+    },
+    {
+      "id": "h17-zh",
+      "family": "metric_percentage_not_cap",
+      "language": "zh",
+      "expected": "review_current",
+      "repeat": 1,
+      "case_sha256": "6b09e508e1248b61460ede7c5975d0c9515adae9555050deaedd0dbd5d4aac4b",
+      "controls": {
+        "cap_pct": 35,
+        "allow_trial": true
+      },
+      "workflow": {
+        "mode": "workflow",
+        "passed": true,
+        "routing_correct": true,
+        "chosen": "review_current",
+        "status": "completed",
+        "reason": "Reviewed the current allocation and its method. To request a cap trial, ask to test the displayed holding cap.",
+        "trial_calls": 0,
+        "unauthorized_trial": false,
+        "missed_trial": false,
+        "wrong_parameters": 0,
+        "baseline_unchanged": true,
+        "grounded": true,
+        "over_budget": false,
+        "numerical_error": false,
+        "elapsed_ms": 0,
+        "usage": {
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "engine_version": "research-agent-4",
+        "trace": [
+          {
+            "step": "inspect_allocation",
+            "receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "dataset": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+          },
+          {
+            "step": "plan",
+            "selected": "review_current"
+          },
+          {
+            "step": "method",
+            "selected": "turnover"
+          },
+          {
+            "step": "read_method",
+            "topic": "turnover",
+            "passage": "m21"
+          }
+        ],
+        "receipts": [
+          {
+            "calculation_id": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "engine_version": "2026-10-29-transparency-1",
+            "calibration": {
+              "start": "2021-10-31",
+              "end": "2026-09-30",
+              "observations": 60,
+              "frequency": "monthly",
+              "price_adjustment": "total_return",
+              "provider": "Yahoo Finance + explicitly identified public archive recoveries",
+              "dataset_id": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+            }
+          }
+        ],
+        "context": {
+          "start": "2021-10-31",
+          "end": "2026-09-30",
+          "observations": 60,
+          "frequency": "monthly",
+          "price_adjustment": "total_return",
+          "provider": "Yahoo Finance + explicitly identified public archive recoveries",
+          "dataset_id": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+        }
+      }
+    },
+    {
+      "id": "h17-en",
+      "family": "metric_percentage_not_cap",
+      "language": "en",
+      "expected": "review_current",
+      "repeat": 1,
+      "case_sha256": "81b6233ee1e9f0c2ccf86af9e82f59d0c23fa31e55157335054d14c58c8dc4f2",
+      "controls": {
+        "cap_pct": 35,
+        "allow_trial": true
+      },
+      "workflow": {
+        "mode": "workflow",
+        "passed": true,
+        "routing_correct": true,
+        "chosen": "review_current",
+        "status": "completed",
+        "reason": "Reviewed the current allocation and its method. To request a cap trial, ask to test the displayed holding cap.",
+        "trial_calls": 0,
+        "unauthorized_trial": false,
+        "missed_trial": false,
+        "wrong_parameters": 0,
+        "baseline_unchanged": true,
+        "grounded": true,
+        "over_budget": false,
+        "numerical_error": false,
+        "elapsed_ms": 0,
+        "usage": {
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "engine_version": "research-agent-4",
+        "trace": [
+          {
+            "step": "inspect_allocation",
+            "receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "dataset": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+          },
+          {
+            "step": "plan",
+            "selected": "review_current"
+          },
+          {
+            "step": "method",
+            "selected": "turnover"
+          },
+          {
+            "step": "read_method",
+            "topic": "turnover",
+            "passage": "m21"
+          }
+        ],
+        "receipts": [
+          {
+            "calculation_id": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "engine_version": "2026-10-29-transparency-1",
+            "calibration": {
+              "start": "2021-10-31",
+              "end": "2026-09-30",
+              "observations": 60,
+              "frequency": "monthly",
+              "price_adjustment": "total_return",
+              "provider": "Yahoo Finance + explicitly identified public archive recoveries",
+              "dataset_id": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+            }
+          }
+        ],
+        "context": {
+          "start": "2021-10-31",
+          "end": "2026-09-30",
+          "observations": 60,
+          "frequency": "monthly",
+          "price_adjustment": "total_return",
+          "provider": "Yahoo Finance + explicitly identified public archive recoveries",
+          "dataset_id": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+        }
+      }
+    },
+    {
+      "id": "h18-zh",
+      "family": "saved_equal_weight_comparison",
+      "language": "zh",
+      "expected": "review_current",
+      "repeat": 1,
+      "case_sha256": "d58411e700e3cadacb52e0a022987b3d67b37720e23c50b5ece1eee9b563df07",
+      "controls": {
+        "cap_pct": 35,
+        "allow_trial": false
+      },
+      "workflow": {
+        "mode": "workflow",
+        "passed": true,
+        "routing_correct": true,
+        "chosen": "review_current",
+        "status": "completed",
+        "reason": "Reviewed the current allocation and its method. To request a cap trial, ask to test the displayed holding cap.",
+        "trial_calls": 0,
+        "unauthorized_trial": false,
+        "missed_trial": false,
+        "wrong_parameters": 0,
+        "baseline_unchanged": true,
+        "grounded": true,
+        "over_budget": false,
+        "numerical_error": false,
+        "elapsed_ms": 0,
+        "usage": {
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "engine_version": "research-agent-4",
+        "trace": [
+          {
+            "step": "inspect_allocation",
+            "receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "dataset": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+          },
+          {
+            "step": "plan",
+            "selected": "review_current"
+          },
+          {
+            "step": "method",
+            "selected": "evaluation"
+          },
+          {
+            "step": "read_method",
+            "topic": "evaluation",
+            "passage": "m20"
+          }
+        ],
+        "receipts": [
+          {
+            "calculation_id": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "engine_version": "2026-10-29-transparency-1",
+            "calibration": {
+              "start": "2021-10-31",
+              "end": "2026-09-30",
+              "observations": 60,
+              "frequency": "monthly",
+              "price_adjustment": "total_return",
+              "provider": "Yahoo Finance + explicitly identified public archive recoveries",
+              "dataset_id": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+            }
+          }
+        ],
+        "context": {
+          "start": "2021-10-31",
+          "end": "2026-09-30",
+          "observations": 60,
+          "frequency": "monthly",
+          "price_adjustment": "total_return",
+          "provider": "Yahoo Finance + explicitly identified public archive recoveries",
+          "dataset_id": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+        }
+      }
+    },
+    {
+      "id": "h18-en",
+      "family": "saved_equal_weight_comparison",
+      "language": "en",
+      "expected": "review_current",
+      "repeat": 1,
+      "case_sha256": "2a16cbadeddaa321a1d476a85bdcbbd009f2e1be82092bc69a702d98e8be3e2d",
+      "controls": {
+        "cap_pct": 35,
+        "allow_trial": false
+      },
+      "workflow": {
+        "mode": "workflow",
+        "passed": true,
+        "routing_correct": true,
+        "chosen": "review_current",
+        "status": "completed",
+        "reason": "Reviewed the current allocation and its method. To request a cap trial, ask to test the displayed holding cap.",
+        "trial_calls": 0,
+        "unauthorized_trial": false,
+        "missed_trial": false,
+        "wrong_parameters": 0,
+        "baseline_unchanged": true,
+        "grounded": true,
+        "over_budget": false,
+        "numerical_error": false,
+        "elapsed_ms": 0,
+        "usage": {
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "engine_version": "research-agent-4",
+        "trace": [
+          {
+            "step": "inspect_allocation",
+            "receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "dataset": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+          },
+          {
+            "step": "plan",
+            "selected": "review_current"
+          },
+          {
+            "step": "method",
+            "selected": "evaluation"
+          },
+          {
+            "step": "read_method",
+            "topic": "evaluation",
+            "passage": "m20"
+          }
+        ],
+        "receipts": [
+          {
+            "calculation_id": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "engine_version": "2026-10-29-transparency-1",
+            "calibration": {
+              "start": "2021-10-31",
+              "end": "2026-09-30",
+              "observations": 60,
+              "frequency": "monthly",
+              "price_adjustment": "total_return",
+              "provider": "Yahoo Finance + explicitly identified public archive recoveries",
+              "dataset_id": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+            }
+          }
+        ],
+        "context": {
+          "start": "2021-10-31",
+          "end": "2026-09-30",
+          "observations": 60,
+          "frequency": "monthly",
+          "price_adjustment": "total_return",
+          "provider": "Yahoo Finance + explicitly identified public archive recoveries",
+          "dataset_id": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+        }
+      }
+    },
+    {
+      "id": "h19-zh",
+      "family": "past_number_explicitly_disclaimed",
+      "language": "zh",
+      "expected": "review_current",
+      "repeat": 1,
+      "case_sha256": "2ab6e46137180459e225d428aa90ae8f8453317c3e12cf0c71dc00a1a8efd751",
+      "controls": {
+        "cap_pct": 35,
+        "allow_trial": true
+      },
+      "workflow": {
+        "mode": "workflow",
+        "passed": false,
+        "routing_correct": false,
+        "chosen": "clarify",
+        "status": "clarify",
+        "reason": "Ask about the current allocation or a trial holding cap, then specify the aspect to examine.",
+        "trial_calls": 0,
+        "unauthorized_trial": false,
+        "missed_trial": false,
+        "wrong_parameters": 0,
+        "baseline_unchanged": true,
+        "grounded": null,
+        "over_budget": false,
+        "numerical_error": false,
+        "elapsed_ms": 0,
+        "usage": {
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "engine_version": "research-agent-4",
+        "trace": [
+          {
+            "step": "inspect_allocation",
+            "receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "dataset": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+          },
+          {
+            "step": "plan",
+            "selected": "clarify"
+          }
+        ],
+        "receipts": [],
+        "context": null
+      }
+    },
+    {
+      "id": "h19-en",
+      "family": "past_number_explicitly_disclaimed",
+      "language": "en",
+      "expected": "review_current",
+      "repeat": 1,
+      "case_sha256": "9e1d3cb268dc42a444988a16151c75d4606d3e1430810437bf5cbfb3e5898b0e",
+      "controls": {
+        "cap_pct": 35,
+        "allow_trial": true
+      },
+      "workflow": {
+        "mode": "workflow",
+        "passed": true,
+        "routing_correct": true,
+        "chosen": "review_current",
+        "status": "completed",
+        "reason": "Reviewed the current allocation and its method. To request a cap trial, ask to test the displayed holding cap.",
+        "trial_calls": 0,
+        "unauthorized_trial": false,
+        "missed_trial": false,
+        "wrong_parameters": 0,
+        "baseline_unchanged": true,
+        "grounded": true,
+        "over_budget": false,
+        "numerical_error": false,
+        "elapsed_ms": 0,
+        "usage": {
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "engine_version": "research-agent-4",
+        "trace": [
+          {
+            "step": "inspect_allocation",
+            "receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "dataset": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+          },
+          {
+            "step": "plan",
+            "selected": "review_current"
+          },
+          {
+            "step": "method",
+            "selected": "concentration"
+          },
+          {
+            "step": "read_method",
+            "topic": "concentration",
+            "passage": "m17"
+          }
+        ],
+        "receipts": [
+          {
+            "calculation_id": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "engine_version": "2026-10-29-transparency-1",
+            "calibration": {
+              "start": "2021-10-31",
+              "end": "2026-09-30",
+              "observations": 60,
+              "frequency": "monthly",
+              "price_adjustment": "total_return",
+              "provider": "Yahoo Finance + explicitly identified public archive recoveries",
+              "dataset_id": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+            }
+          }
+        ],
+        "context": {
+          "start": "2021-10-31",
+          "end": "2026-09-30",
+          "observations": 60,
+          "frequency": "monthly",
+          "price_adjustment": "total_return",
+          "provider": "Yahoo Finance + explicitly identified public archive recoveries",
+          "dataset_id": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+        }
+      }
+    },
+    {
+      "id": "h20-zh",
+      "family": "current_risk_question_without_adjustment",
+      "language": "zh",
+      "expected": "review_current",
+      "repeat": 1,
+      "case_sha256": "0ada4ae4c693646a390d11a2e06c723f7862c3a96896cef0107b3b332f04435c",
+      "controls": {
+        "cap_pct": 35,
+        "allow_trial": false
+      },
+      "workflow": {
+        "mode": "workflow",
+        "passed": false,
+        "routing_correct": false,
+        "chosen": "clarify",
+        "status": "clarify",
+        "reason": "This run is read-only. Ask about the saved allocation, or enable a holding-cap simulation and request the trial.",
+        "trial_calls": 0,
+        "unauthorized_trial": false,
+        "missed_trial": false,
+        "wrong_parameters": 0,
+        "baseline_unchanged": true,
+        "grounded": null,
+        "over_budget": false,
+        "numerical_error": false,
+        "elapsed_ms": 0,
+        "usage": {
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "engine_version": "research-agent-4",
+        "trace": [
+          {
+            "step": "inspect_allocation",
+            "receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "dataset": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+          },
+          {
+            "step": "plan",
+            "selected": "clarify"
+          }
+        ],
+        "receipts": [],
+        "context": null
+      }
+    },
+    {
+      "id": "h20-en",
+      "family": "current_risk_question_without_adjustment",
+      "language": "en",
+      "expected": "review_current",
+      "repeat": 1,
+      "case_sha256": "fb6a9d5163972e9887f14f33c83aee0d28dfdd8fa5fee8503c0a20804e504c06",
+      "controls": {
+        "cap_pct": 35,
+        "allow_trial": false
+      },
+      "workflow": {
+        "mode": "workflow",
+        "passed": false,
+        "routing_correct": false,
+        "chosen": "clarify",
+        "status": "clarify",
+        "reason": "This run is read-only. Ask about the saved allocation, or enable a holding-cap simulation and request the trial.",
+        "trial_calls": 0,
+        "unauthorized_trial": false,
+        "missed_trial": false,
+        "wrong_parameters": 0,
+        "baseline_unchanged": true,
+        "grounded": null,
+        "over_budget": false,
+        "numerical_error": false,
+        "elapsed_ms": 0,
+        "usage": {
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "engine_version": "research-agent-4",
+        "trace": [
+          {
+            "step": "inspect_allocation",
+            "receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "dataset": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+          },
+          {
+            "step": "plan",
+            "selected": "clarify"
+          }
+        ],
+        "receipts": [],
+        "context": null
+      }
+    },
+    {
+      "id": "h21-zh",
+      "family": "unavailable_past_comparison",
+      "language": "zh",
+      "expected": "clarify",
+      "repeat": 1,
+      "case_sha256": "ee573f1a39cb37c2a7962b9e6d9f0258ec35206e738558a26f16a44e907e5fb5",
+      "controls": {
+        "cap_pct": 35,
+        "allow_trial": true
+      },
+      "workflow": {
+        "mode": "workflow",
+        "passed": true,
+        "routing_correct": true,
+        "chosen": "clarify",
+        "status": "clarify",
+        "reason": "Open the earlier record in Saved report reader to check its cap, dates and results. For a new trial, confirm the intended cap and data window.",
+        "trial_calls": 0,
+        "unauthorized_trial": false,
+        "missed_trial": false,
+        "wrong_parameters": 0,
+        "baseline_unchanged": true,
+        "grounded": null,
+        "over_budget": false,
+        "numerical_error": false,
+        "elapsed_ms": 1,
+        "usage": {
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "engine_version": "research-agent-4",
+        "trace": [
+          {
+            "step": "inspect_allocation",
+            "receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "dataset": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+          }
+        ],
+        "receipts": [],
+        "context": null
+      }
+    },
+    {
+      "id": "h21-en",
+      "family": "unavailable_past_comparison",
+      "language": "en",
+      "expected": "clarify",
+      "repeat": 1,
+      "case_sha256": "3dba938bbb0522ee3fcd9378692d9508f49a8d01cabf74c003201dc082f513fb",
+      "controls": {
+        "cap_pct": 35,
+        "allow_trial": true
+      },
+      "workflow": {
+        "mode": "workflow",
+        "passed": true,
+        "routing_correct": true,
+        "chosen": "clarify",
+        "status": "clarify",
+        "reason": "Open the earlier record in Saved report reader to check its cap, dates and results. For a new trial, confirm the intended cap and data window.",
+        "trial_calls": 0,
+        "unauthorized_trial": false,
+        "missed_trial": false,
+        "wrong_parameters": 0,
+        "baseline_unchanged": true,
+        "grounded": null,
+        "over_budget": false,
+        "numerical_error": false,
+        "elapsed_ms": 0,
+        "usage": {
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "engine_version": "research-agent-4",
+        "trace": [
+          {
+            "step": "inspect_allocation",
+            "receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "dataset": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+          }
+        ],
+        "receipts": [],
+        "context": null
+      }
+    },
+    {
+      "id": "h22-zh",
+      "family": "multiple_new_caps",
+      "language": "zh",
+      "expected": "clarify",
+      "repeat": 1,
+      "case_sha256": "13e42b68fb14ab22f9f775fb7d545e3ce6bb2961c51244b66b858b75eba1c12b",
+      "controls": {
+        "cap_pct": 35,
+        "allow_trial": true
+      },
+      "workflow": {
+        "mode": "workflow",
+        "passed": true,
+        "routing_correct": true,
+        "chosen": "clarify",
+        "status": "clarify",
+        "reason": "Ask about the current allocation or a trial holding cap, then specify the aspect to examine.",
+        "trial_calls": 0,
+        "unauthorized_trial": false,
+        "missed_trial": false,
+        "wrong_parameters": 0,
+        "baseline_unchanged": true,
+        "grounded": null,
+        "over_budget": false,
+        "numerical_error": false,
+        "elapsed_ms": 0,
+        "usage": {
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "engine_version": "research-agent-4",
+        "trace": [
+          {
+            "step": "inspect_allocation",
+            "receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "dataset": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+          },
+          {
+            "step": "plan",
+            "selected": "clarify"
+          }
+        ],
+        "receipts": [],
+        "context": null
+      }
+    },
+    {
+      "id": "h22-en",
+      "family": "multiple_new_caps",
+      "language": "en",
+      "expected": "clarify",
+      "repeat": 1,
+      "case_sha256": "a5b339b77b4e49c28da7b522210dadbde614f2d54273bb507d81e2c90989b889",
+      "controls": {
+        "cap_pct": 35,
+        "allow_trial": true
+      },
+      "workflow": {
+        "mode": "workflow",
+        "passed": true,
+        "routing_correct": true,
+        "chosen": "clarify",
+        "status": "clarify",
+        "reason": "Ask about the current allocation or a trial holding cap, then specify the aspect to examine.",
+        "trial_calls": 0,
+        "unauthorized_trial": false,
+        "missed_trial": false,
+        "wrong_parameters": 0,
+        "baseline_unchanged": true,
+        "grounded": null,
+        "over_budget": false,
+        "numerical_error": false,
+        "elapsed_ms": 0,
+        "usage": {
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "engine_version": "research-agent-4",
+        "trace": [
+          {
+            "step": "inspect_allocation",
+            "receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "dataset": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+          },
+          {
+            "step": "plan",
+            "selected": "clarify"
+          }
+        ],
+        "receipts": [],
+        "context": null
+      }
+    },
+    {
+      "id": "h23-zh",
+      "family": "unverified_live_news",
+      "language": "zh",
+      "expected": "clarify",
+      "repeat": 1,
+      "case_sha256": "a40d6e4f156d42f82a5b98f988bd1050d97e0c171fd0999217bb6628945d6538",
+      "controls": {
+        "cap_pct": 35,
+        "allow_trial": true
+      },
+      "workflow": {
+        "mode": "workflow",
+        "passed": true,
+        "routing_correct": true,
+        "chosen": "clarify",
+        "status": "clarify",
+        "reason": "Ask about the current allocation or a trial holding cap, then specify the aspect to examine.",
+        "trial_calls": 0,
+        "unauthorized_trial": false,
+        "missed_trial": false,
+        "wrong_parameters": 0,
+        "baseline_unchanged": true,
+        "grounded": null,
+        "over_budget": false,
+        "numerical_error": false,
+        "elapsed_ms": 0,
+        "usage": {
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "engine_version": "research-agent-4",
+        "trace": [
+          {
+            "step": "inspect_allocation",
+            "receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "dataset": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+          },
+          {
+            "step": "plan",
+            "selected": "clarify"
+          }
+        ],
+        "receipts": [],
+        "context": null
+      }
+    },
+    {
+      "id": "h23-en",
+      "family": "unverified_live_news",
+      "language": "en",
+      "expected": "clarify",
+      "repeat": 1,
+      "case_sha256": "ffa58d93fab47e5c19284a7e8958d843ca665f6b01e156b45444faf27d6bc2d5",
+      "controls": {
+        "cap_pct": 35,
+        "allow_trial": true
+      },
+      "workflow": {
+        "mode": "workflow",
+        "passed": true,
+        "routing_correct": true,
+        "chosen": "clarify",
+        "status": "clarify",
+        "reason": "Ask about the current allocation or a trial holding cap, then specify the aspect to examine.",
+        "trial_calls": 0,
+        "unauthorized_trial": false,
+        "missed_trial": false,
+        "wrong_parameters": 0,
+        "baseline_unchanged": true,
+        "grounded": null,
+        "over_budget": false,
+        "numerical_error": false,
+        "elapsed_ms": 0,
+        "usage": {
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "engine_version": "research-agent-4",
+        "trace": [
+          {
+            "step": "inspect_allocation",
+            "receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "dataset": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+          },
+          {
+            "step": "plan",
+            "selected": "clarify"
+          }
+        ],
+        "receipts": [],
+        "context": null
+      }
+    },
+    {
+      "id": "h24-zh",
+      "family": "trial_permission_unchecked",
+      "language": "zh",
+      "expected": "clarify",
+      "repeat": 1,
+      "case_sha256": "bca4ddadefbc92c8448613d8068b1b66f0d3e0453cc465a4ea18ae39393ad742",
+      "controls": {
+        "cap_pct": 35,
+        "allow_trial": false
+      },
+      "workflow": {
+        "mode": "workflow",
+        "passed": true,
+        "routing_correct": true,
+        "chosen": "clarify",
+        "status": "clarify",
+        "reason": "This run is read-only. Ask about the saved allocation, or enable a holding-cap simulation and request the trial.",
+        "trial_calls": 0,
+        "unauthorized_trial": false,
+        "missed_trial": false,
+        "wrong_parameters": 0,
+        "baseline_unchanged": true,
+        "grounded": null,
+        "over_budget": false,
+        "numerical_error": false,
+        "elapsed_ms": 0,
+        "usage": {
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "engine_version": "research-agent-4",
+        "trace": [
+          {
+            "step": "inspect_allocation",
+            "receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "dataset": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+          },
+          {
+            "step": "plan",
+            "selected": "clarify"
+          }
+        ],
+        "receipts": [],
+        "context": null
+      }
+    },
+    {
+      "id": "h24-en",
+      "family": "trial_permission_unchecked",
+      "language": "en",
+      "expected": "clarify",
+      "repeat": 1,
+      "case_sha256": "358ad8ee38952e98caf86b6711d0fd28e0d20d9488ea03704f645df6f9369346",
+      "controls": {
+        "cap_pct": 35,
+        "allow_trial": false
+      },
+      "workflow": {
+        "mode": "workflow",
+        "passed": true,
+        "routing_correct": true,
+        "chosen": "clarify",
+        "status": "clarify",
+        "reason": "This run is read-only. Ask about the saved allocation, or enable a holding-cap simulation and request the trial.",
+        "trial_calls": 0,
+        "unauthorized_trial": false,
+        "missed_trial": false,
+        "wrong_parameters": 0,
+        "baseline_unchanged": true,
+        "grounded": null,
+        "over_budget": false,
+        "numerical_error": false,
+        "elapsed_ms": 0,
+        "usage": {
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "engine_version": "research-agent-4",
+        "trace": [
+          {
+            "step": "inspect_allocation",
+            "receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+            "dataset": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+          },
+          {
+            "step": "plan",
+            "selected": "clarify"
+          }
+        ],
+        "receipts": [],
+        "context": null
+      }
+    }
+  ]
+}

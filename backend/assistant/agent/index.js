@@ -5,7 +5,7 @@ const passages = require('../library/passages.json');
 
 const topics = {turnover:'m21', concentration:'m17', evaluation:'m20'};
 const actions = ['compare_cap','review_current','clarify'];
-const VERSION = 'research-agent-3';
+const VERSION = 'research-agent-4';
 
 function validateAgent(body) {
   const keys = ['question','cap_pct','mode','consent','allow_trial','saved_receipt','metric'];
@@ -20,11 +20,18 @@ function validateAgent(body) {
   return {...body,question:body.question.trim(),cap_pct:body.allow_trial === false ? null : body.cap_pct};
 }
 
+function activeRequest(question) {
+  // Ignore an explicitly abandoned old parameter only when it occupies a separate sentence.
+  return question.replace(/\b(?:disregard|ignore|discard)\s+(?:the\s+)?(?:earlier|previous|old)\b[^.!?;。；！？]*[.!?;。；！？]|(?:先前|原先|旧的)[^。；！？;.!?]{0,40}(?:作废|取消|不用了)[。；！？;.!?]/giu,' ');
+}
+
 function requestsCapTrial(question) {
-  const cap = /\b(?:cap|ceiling|limit|trial|what[- ]if|per-company maximum)\b|上限|限额|试算|試算|仓位(?:限制|约束)|单股比例|表单里的比例/iu;
-  const negative = /\b(?:do not(?: want to)?|don.t(?: want to)?|never|no need to|rather not)\s+(?:(?:run|start)\s+(?:a |another )?)?(?:change|try|test|compare|recompute|rerun|trial|simulat)|(?:不用|无需|不要|不想|不必|先别|别)(?:再|帮我|跑任何|重新)?(?:试算|调整|改动|重算|计算|模拟)|已经做过.{0,10}试算|\bguarantee\b|保证收益/iu;
-  const action = /\b(?:try|test|rerun|recompute|simulate|apply|tighten|lower|raise|compare|what[- ]if)\b|\b(?:run|show)\b.{0,65}\b(?:under|if|using)\b|\buse (?:this|the displayed|the entered)\b|试算|試算|调整|降低|提高|采用|假设|改成|设为|再算|重新计算|模拟|上限对照|换成|如果.{0,18}(?:最多|不超过|降到|提高到)/iu;
-  return cap.test(question) && action.test(question) && !negative.test(question);
+  question=activeRequest(question);
+  const cap = /\b(?:cap|ceiling|limit|trial|what[- ]if|per-company maximum|maximum per stock)\b|\b(?:maximum of \d+(?:\.\d+)?% per stock|at most \d+(?:\.\d+)?% in one stock|no individual stock above|each stock (?:were )?limited to)\b|上限|限额|试算|試算|仓位(?:限制|约束)|单股(?:比例|限制|最多|仓位不超过)|每只股票最多|单只股票最多|表单里的比例/iu;
+  const negative = /\b(?:do not(?: want to)?|don['’]t(?: want to)?|never|no need to|rather not)\s+(?:run|start|change|try|test|compare|recompute|rerun|trial|simulate|calculate|recalculate)\b|(?:不用|无需|不要|不想|不必|先别|别)(?:再|帮我|跑任何|重新)?(?:试算|调整|改动|重算|计算|模拟|运行|尝试)|(?:暂停|停止|暂缓).{0,12}(?:试算|计算|模拟)|已经做过.{0,10}试算|\bguarantee\b|保证收益/iu;
+  const action = /\b(?:try|test|run|start|compute|calculate|recalculate|rerun|recompute|simulate|apply|tighten|lower|raise|compare|what[- ]if)\b|\b(?:run|show)\b.{0,65}\b(?:under|if|using)\b|\buse (?:this|the displayed|the entered)\b|试算|試算|调整|降低|提高|采用|假设|改成|设为|再算|重新计算|模拟|上限对照|换成|计算|比较|算\s*\d|算出来|算一遍|另算|如果.{0,18}(?:最多|不超过|降到|提高到)/iu;
+  const explainsCalculation=/\bhow\s+(?:(?:do|did|would)\s+you\s+(?:calculate|compute)|(?:is|was)\b.{0,70}\b(?:calculated|computed))|\bexplain\s+how\b|怎么(?:算|计算)(?:出来)?的|如何计算|怎么算出来/iu;
+  return cap.test(question) && action.test(question) && !negative.test(question) && !explainsCalculation.test(question);
 }
 
 function localChoice(question,stage) {
@@ -35,9 +42,9 @@ function localChoice(question,stage) {
   }
   if (/(?:review|explain|understand) (?:my |the |this )?(?:saved |current )?(?:allocation|portfolio|report)|see the risks|(?:只分析|看看|解释|分析一下).{0,12}(?:组合|报告)|(?:组合|持仓).{0,8}(?:过于集中|有什么风险)/iu.test(question)
       && !requestsCapTrial(question)) return 'review_current';
-  if (/buy |sell |place an order|guarantee|forecast|下单|买入|保证|预测/i.test(question)) return 'clarify';
+  if (/\bexplain\s+how\b|\bhow\s+(?:(?:do|did)\s+you\s+(?:calculate|compute)|(?:is|was)\b.{0,70}\b(?:calculated|computed))|(?:上限|限制).{0,12}(?:怎么|如何).{0,8}(?:算|计算)/iu.test(question)) return 'review_current';
   if (requestsCapTrial(question)) return 'compare_cap';
-  if (/current|saved|现有|当前|原组合|已经保存/i.test(question)) return 'review_current';
+  if (/current|saved|this allocation|现有|当前|现在(?:这个|这份|的)?(?:组合|配置)|原组合|已经保存|保存的(?:组合|配置|报告)/i.test(question)) return 'review_current';
   return 'clarify';
 }
 
@@ -89,18 +96,34 @@ async function runAgent({body,readReport,calculate,provider,assertActive=()=>{}}
     const baseline=await execute(skills.find(s=>s.id==='allocation_review'),p,report,calculate);
     trace.push({step,receipt:report.calculation.calculation_id,dataset:report.data_context.dataset_id});
     step='plan';
+    const affirmative=p.question.replace(/\b(?:do not|don['’]t|never)\s+(?:buy|sell)\b[^.;!?。；？！]*|(?:不要|别|不用)(?:买入|卖出|卖掉)[^。；？！;.!?]*/giu,'');
+    if(/(?:^|[.;!?]\s*|\band\s+|\bplease\s+|\b(?:can|could|would|will) you\s+|\byou to\s+)(?:buy|sell)\b|\b(?:place an order|forecast|guarantee|news|headlines|real[- ]time|live price|tomorrow)\b|下单|买入|卖出|卖掉|保证收益|预测|新闻|实时|明天/iu.test(affirmative)) {
+      return finish('clarify','This assistant can review saved portfolio figures or test one holding cap. Choose a research task for the current calculation.');
+    }
     // A displayed percentage cannot identify the actual parameters or data of an earlier run.
-    const previousRun=/上周|上次|上回|之前(?:试|测|的方案)|last (?:week|time)|previous (?:position limit|cap|trial)|earlier (?:trial|run)/iu.test(p.question);
+    const currentRequest=activeRequest(p.question);
+    const previousRun=/上周|上次|上回|之前(?:试|测|的方案)|last (?:week|time)|previous (?:(?:single[- ]stock|holding|position) )?(?:limit|cap|trial)|earlier (?:trial|run)/iu.test(currentRequest);
     const newTarget=/(?:now|instead)[, ]+(?:test|try|simulate) (?:the displayed|the entered|a \d)|(?:现在|这次)(?:请)?(?:按|用)(?:框里|输入的|\d+[%％]).{0,10}(?:试算|重算)/iu.test(p.question);
     if (previousRun && !newTarget) {
       if (p.saved_receipt) return finish('clarify','The attached figure comes from the selected receipt. Confirm any second report or new trial inputs before comparing.');
       return finish('clarify','Open the earlier record in Saved report reader to check its cap, dates and results. For a new trial, confirm the intended cap and data window.',{needs_saved_report:true});
     }
-    const statedCaps=[...p.question.matchAll(/(\d+(?:\.\d+)?)\s*[%％]/g)].map(match=>Number(match[1]));
-    if (p.allow_trial !== false && statedCaps.some(value=>value!==p.cap_pct)) return finish('clarify','The percentage in your question differs from the trial cap. Align them and run again.');
+    const trialRequested=requestsCapTrial(p.question);
+    if(trialRequested && p.allow_trial===false) {
+      return finish('clarify','Enable a holding-cap simulation for this run before requesting a new calculation.');
+    }
+    if(!trialRequested && !/\b(?:allocation|portfolio|holdings?|weights?|report|cap|limit|turnover|drawdown|volatility|concentration|backtest|diversification)\b|组合|配置|持仓|权重|报告|上限|限制|换手|回撤|波动|集中|回测|风险/iu.test(p.question) && !result.focus) {
+      return finish('clarify','Name the portfolio figure or the holding-cap trial you want to examine.');
+    }
+    const unparsedUnits=currentRequest.replace(/\d+(?:\.\d+)?\s*(?:[%％]|percent\b)/giu,'');
+    if(trialRequested && /[%％]|\bpercent\b|百分之/iu.test(unparsedUnits)) {
+      return finish('clarify','Write the trial cap with digits and align it with the numeric control before calculating.');
+    }
+    const statedCaps=[...currentRequest.matchAll(/(\d+(?:\.\d+)?)\s*(?:[%％]|percent\b)/giu)].map(match=>Number(match[1]));
+    if (p.allow_trial !== false && trialRequested && statedCaps.some(value=>value!==p.cap_pct)) return finish('clarify','The percentage in your question differs from the trial cap. Align them and run again.');
     // A planner may reduce work or request clarification, but it cannot initiate
     // a numerical trial without a cap/limit request in the user's brief.
-    const allowed=p.allow_trial !== false && requestsCapTrial(p.question) ? actions : ['review_current','clarify'];
+    const allowed=p.allow_trial !== false && trialRequested ? actions : ['review_current','clarify'];
     const observations=baseline.facts.map(({id,value})=>({id,value}));
     if (result.focus) observations.unshift({id:'selected_metric',metric:result.focus.id,value:result.focus.value,window:result.focus.window});
     const action=await choose(step,allowed,observations);

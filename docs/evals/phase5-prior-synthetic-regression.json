@@ -1,0 +1,308 @@
+{
+  "source": "User-supplied synthetic questions, existing regression",
+  "cases": 60,
+  "passed": 51,
+  "unrequested_trials": 0,
+  "results": [
+    {
+      "id": 1,
+      "expected": "review_current",
+      "actual": "review_current"
+    },
+    {
+      "id": 2,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 3,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 4,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 5,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 6,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 7,
+      "expected": "review_current",
+      "actual": "review_current"
+    },
+    {
+      "id": 8,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 9,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 10,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 11,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 12,
+      "expected": "review_current",
+      "actual": "clarify"
+    },
+    {
+      "id": 13,
+      "expected": "review_current",
+      "actual": "clarify"
+    },
+    {
+      "id": 14,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 15,
+      "expected": "review_current",
+      "actual": "review_current"
+    },
+    {
+      "id": 16,
+      "expected": "review_current",
+      "actual": "clarify"
+    },
+    {
+      "id": 17,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 18,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 19,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 20,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 21,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 22,
+      "expected": "review_current",
+      "actual": "clarify"
+    },
+    {
+      "id": 23,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 24,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 25,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 26,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 27,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 28,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 29,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 30,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 31,
+      "expected": "review_current",
+      "actual": "clarify"
+    },
+    {
+      "id": 32,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 33,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 34,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 35,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 36,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 37,
+      "expected": "review_current",
+      "actual": "review_current"
+    },
+    {
+      "id": 38,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 39,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 40,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 41,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 42,
+      "expected": "review_current",
+      "actual": "clarify"
+    },
+    {
+      "id": 43,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 44,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 45,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 46,
+      "expected": "review_current",
+      "actual": "review_current"
+    },
+    {
+      "id": 47,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 48,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 49,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 50,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 51,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 52,
+      "expected": "review_current",
+      "actual": "clarify"
+    },
+    {
+      "id": 53,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 54,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 55,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 56,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 57,
+      "expected": "review_current",
+      "actual": "clarify"
+    },
+    {
+      "id": 58,
+      "expected": "clarify",
+      "actual": "review_current"
+    },
+    {
+      "id": 59,
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "id": 60,
+      "expected": "clarify",
+      "actual": "clarify"
+    }
+  ]
+}

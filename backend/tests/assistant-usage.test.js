@@ -91,8 +91,10 @@ test('the three signed-in assistant endpoints record model calls under the serve
     const live={mode:'llm',consent:true};
     assert.equal((await send('run',{...live,skill:'allocation_review',user_id:'client-supplied'})).status,200);
     assert.equal((await send('documents',{...live,question:'Apple FY2026 revenue'})).status,200);
-    assert.equal((await send('agent',{...live,question:'Can you help?',allow_trial:false})).status,200);
-    assert.equal((await send('run',{mode:'workflow',skill:'allocation_review'})).status,200);
+    assert.equal((await send('agent',{...live,question:'Explain my current portfolio.',allow_trial:false})).status,200);
+    const vague=await send('agent',{...live,question:'Can you help?',allow_trial:false});
+    assert.equal(vague.status,200);
+    assert.equal((await vague.json()).status,'clarify');
     assert.deepEqual(seen.map(x=>x.route),['run','run','documents','agent']);
     assert.ok(seen.every(x=>x.account==='server-resolved' && x.provider==='deepseek'));
 });

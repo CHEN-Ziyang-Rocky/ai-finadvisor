@@ -27,6 +27,8 @@ jobs:
       - run: npm test --prefix tools/research-mcp
       - run: npm audit --prefix tools/research-mcp --omit=dev --audit-level=high
       - run: node backend/assistant/evaluate.cjs
+      - run: node evals/intent/simulate.cjs --split all --check
+      - run: node evals/intent/simulate.cjs --dataset evals/intent/simulated-followup.json --split holdout --check
       - run: npm test --prefix backend
       - run: npm test --prefix frontend -- --watchAll=false --runInBand
         env:

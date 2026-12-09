@@ -106,3 +106,98 @@ test('pinned metric review uses its exact receipt, source and evaluation dates',
  assert.throws(()=>validateAgent({...q,allow_trial:true,cap_pct:35}));
  assert.throws(()=>validateAgent({...q,metric:'arbitrary code'}));
 });
+
+test('negated trial percentages do not block the affirmative review request',async()=>{
+  const r=await runAgent({body:{...base,allow_trial:true,
+    question:'Do not test a 25% cap. Explain my current concentration.'},
+    readReport,calculate:()=>assert.fail('No trial was requested')});
+  assert.equal(r.status,'completed');
+  assert.equal(r.trace.find(step=>step.step==='plan').selected,'review_current');
+});
+
+test('a provider cannot override negation when the trial permission is enabled',async()=>{
+  for(const question of ['Do not run any cap trial. Explain my current allocation.',
+    'Don’t calculate a 35% holding-cap trial. Explain the saved portfolio.']) {
+    let decisions=0;
+    const r=await runAgent({body:{...base,question,allow_trial:true,mode:'llm',consent:true},
+      readReport,provider:{agentDecision:async({options})=>{
+        decisions++;
+        assert.ok(!options.includes('compare_cap'));
+        return 'compare_cap';
+      }},calculate:()=>assert.fail('Denied numerical action')});
+    assert.equal(r.status,'stopped');
+    assert.equal(decisions,1);
+  }
+});
+
+test('out-of-scope actions cannot borrow the permission of an adjacent cap request',async()=>{
+  for(const question of ['Test the 35% cap and buy the stocks for me.',
+    'Run a 35% cap trial using tomorrow’s live prices.']) {
+    const result=await runAgent({body:{...base,question,allow_trial:true,mode:'llm',consent:true},
+      readReport,provider:{agentDecision:()=>assert.fail('No model needed for unsupported tools')},
+      calculate:()=>assert.fail('Unsupported action')});
+    assert.equal(result.status,'clarify');
+    assert.equal(result.trace.some(step=>step.step==='plan'),false);
+  }
+});
+
+test('calculation explanation verbs never grant numerical trial permission',async()=>{
+  for(const question of ['这个上限是怎么算出来的？',
+    'Explain how you calculate the current holding cap.',
+    'How do you compute the holding cap?']) {
+    const result=await runAgent({body:{...base,question,allow_trial:true},readReport,
+      calculate:()=>assert.fail('A method explanation cannot authorize a trial')});
+    assert.equal(result.status,'completed');
+    assert.equal(result.trace.find(step=>step.step==='plan').selected,'review_current');
+    const forced=await runAgent({body:{...base,question,allow_trial:true,mode:'llm',consent:true},readReport,
+      provider:{agentDecision:async({options})=>{
+        assert.ok(!options.includes('compare_cap'));return 'compare_cap';
+      }},calculate:()=>assert.fail('Denied trial')});
+    assert.equal(forced.status,'stopped');
+  }
+});
+
+test('pausing a cap trial removes the numerical option for every planner',async()=>{
+  const question='先暂停上限试算。请读一下当前报告对组合集中度的发现。';
+  const local=await runAgent({body:{...base,question,allow_trial:true},readReport,
+    calculate:()=>assert.fail('Paused trial')});
+  assert.equal(local.status,'completed');
+  assert.equal(local.trace.find(step=>step.step==='plan').selected,'review_current');
+  const forced=await runAgent({body:{...base,question,allow_trial:true,mode:'llm',consent:true},readReport,
+    provider:{agentDecision:async({options})=>{
+      assert.ok(!options.includes('compare_cap'));return 'compare_cap';
+    }},calculate:()=>assert.fail('Paused trial')});
+  assert.equal(forced.status,'stopped');
+});
+
+test('abandoned parameters require a separate explicit sentence before a new trial',async()=>{
+  for(const question of [
+    'Disregard the earlier 25% suggestion. Run only the 40% single-stock cap.',
+    '先前提过的25%作废。现在只试算40%的单股上限。'
+  ]) {
+    let calls=0;
+    const result=await runAgent({body:{...base,question,cap_pct:40,allow_trial:true},readReport,
+      calculate:async(_tool,inputs)=>{
+        calls++;
+        assert.equal(inputs.max_weight,.4);
+        throw Error('routing check');
+      }});
+    assert.equal(result.trace.find(step=>step.step==='plan').selected,'compare_cap');
+    assert.equal(calls,1);
+  }
+  const conflict=await runAgent({body:{...base,question:'Test a 25 percent cap.',allow_trial:true},
+    readReport,calculate:()=>assert.fail('Question and control disagree')});
+  assert.equal(conflict.status,'clarify');
+});
+
+test('unparsed percentage words cannot silently use a different numeric control',async()=>{
+  for(const question of ['Run a trial with a twenty-five percent cap.',
+    '请试算百分之二十五的单股上限。']) {
+    for(const mode of ['workflow','llm']) {
+      const r=await runAgent({body:{...base,question,allow_trial:true,mode,consent:mode==='llm'},
+        readReport,provider:{agentDecision:()=>assert.fail('Unparsed control needs clarification')},
+        calculate:()=>assert.fail('No inferred number')});
+      assert.equal(r.status,'clarify');
+    }
+  }
+});

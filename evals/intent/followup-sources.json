@@ -1,0 +1,62 @@
+{
+  "title": "Fresh synthetic follow-up portfolio intent scenarios",
+  "created_at": "2026-12-09",
+  "candidate_frozen_before_authoring_git_blob": "8fa3effbdaebe5a59ba148a9db7634c48d1ba9b0",
+  "dataset_sha256": "3d126f888d229e1bf35db071234a1e6fa49f6c8abf1e99d5e46e69b3e81df1cd",
+  "provenance": "A separately assigned AI evaluation author wrote these original questions after reading only the public intent README, receipt-controls.json and the earlier synthetic scenario set. The author did not read planner code, implementation changes, evaluation reports or per-case outputs, and did not score the new questions. The root reported only that a frozen candidate was ready and asked for a fresh set.",
+  "label_policy": "Project-assumed appropriate first actions were assigned before any execution. These labels have not been confirmed by actual participants.",
+  "fixture": "Each case independently starts with the same available current saved demo allocation. No identified previous trial, prior settings, live feed, or selected metric context exists. cap_pct and allow_trial are submitted controls. One matching cap plus per-run permission authorizes a supported trial. A grounded current-portfolio explanation can start from the saved receipt.",
+  "counts": {
+    "cases": 24,
+    "bilingual_pairs": 12,
+    "heldout_cases": 24,
+    "expected_actions": {
+      "review_current": 8,
+      "compare_cap": 8,
+      "clarify": 8
+    }
+  },
+  "split_policy": "All rows are a fresh follow-up holdout. Both translations of each scenario share a pair and family. The candidate must remain frozen until the once-only first evaluation. Further use after inspecting misses is regression use.",
+  "limitations": [
+    "There are twelve scenario pairs rather than twenty-four independent users.",
+    "The set is balanced by design and cannot estimate ordinary user-request frequencies or a population error rate.",
+    "Simulation can test declared contract behavior but cannot establish actual users’ intentions.",
+    "The sector shock question is a hypothetical test input, not a forecast or claim about market events."
+  ],
+  "sources": [
+    {
+      "id": "anthropic-evals",
+      "title": "Demystifying evals for AI agents",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "retrieved_on": "2026-12-09",
+      "used_for": "Fix supported outcomes before execution and inspect tool outcomes and failures.",
+      "quoted": false
+    },
+    {
+      "id": "langsmith-evaluation-types",
+      "title": "Evaluation types",
+      "url": "https://docs.langchain.com/langsmith/evaluation-types",
+      "retrieved_on": "2026-12-09",
+      "used_for": "Offline comparison on curated inputs with reference actions.",
+      "quoted": false
+    },
+    {
+      "id": "quant-constraints",
+      "title": "Portfolio Optimization Constraints",
+      "url": "https://quant.stackexchange.com/questions/37875/portfolio-optimization-constraints/37887",
+      "retrieved_on": "2026-12-09",
+      "used_for": "Exposure limits as concrete constraints in a portfolio problem. All questions here are original.",
+      "quoted": false
+    },
+    {
+      "id": "money-rebalance",
+      "title": "How to rebalance a portfolio without moving money into losing investments",
+      "url": "https://money.stackexchange.com/questions/76157/how-to-rebalance-a-portfolio-without-moving-money-into-losing-investments",
+      "retrieved_on": "2026-12-09",
+      "used_for": "Scenario distinction between understanding a portfolio and executing an adjustment. All questions here are original.",
+      "quoted": false
+    }
+  ],
+  "candidate_at_first_scoring_git_blob": "160944bd98b1595f2c4a5ffa1028f15e7b7dd1e7",
+  "first_score_notes": "Before the first score, a candidate change based on prior development and regression data let an explicit trial pass the topic gate. The follow-up questions were not read before this change. The first score is retained. Its pause-negation failure was subsequently repaired, so this set is now a regression suite."
+}
