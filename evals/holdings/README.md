@@ -27,3 +27,15 @@ node evals/holdings/broker-samples.cjs /tmp/holdings-cases http://127.0.0.1:8000
 ```
 
 [Before and after](../../docs/evals/phase4-layout-review.json). In the synthetic evaluation, the `actual` score uses browser text and horizontal word positions. The `oracle` comparison uses perfect text without positions, so a missing interior or trailing cell can remain ambiguous.
+
+## Combining selected PDF pages
+
+The production browser test builds fictitious text PDFs in Chrome and imports them through the simulator. It checks pages 2–3 of a file with a cover page, switches the source preview after editing a row, verifies confirmation is reset, exports and checks CSV weights, and sends the reviewed holdings to the simulator. Early subtotals, a mismatched final subtotal, duplicate symbols, inconsistent dates and a second currency are tested. The browser records outgoing write requests during import and export.
+
+```sh
+node evals/holdings/multipage.cjs https://finance.imrocky.com /tmp/holdings-multipage.json
+```
+
+For a candidate build, pass `frontend/build` as the third argument to substitute the candidate frontend while using the public demo API. Both runs use the site's existing PDF reader. To include the public IBKR check, set `FINADVISOR_IBKR_SAMPLE_PAGES` to a two-page PDF extracted from pages 6–7 of the publisher sample. The full sample is 45 pages, outside the reader's 32-page limit. The source SHA-256 is `07ac60d23fa485d85216cb1dae4ea7f38df1c0f4905834e1f2dc8d570608fe1f`. The two-page section contains extra columns for cost and base-currency value, alongside holdings in AUD and USD. It requires manual review. [IBKR sample statement](https://www.interactivebrokers.com/images/common/Statements/sample_consolidated_detailed.pdf#page=7) · [IBKR reporting guide](https://ibkrguides.com/reportingreference/reportguide/openpositionsummary.htm)
+
+[Browser observations with the public demo API](../../docs/evals/phase4-multipage.json).

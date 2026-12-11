@@ -126,6 +126,83 @@ function parsePage(lines) {
     blocked: blocked || rows.length > 50,
   };
 }
+// Combine only a deliberately selected, complete sequence of the same stock table.
+function parsePages(pages) {
+  if (!Array.isArray(pages) || pages.length < 2)
+    throw Error("Select at least two consecutive pages to combine a stock table.");
+  if (pages.some((page, index) =>
+    !page || !Number.isSafeInteger(page.pageNumber) || page.pageNumber < 1 ||
+    (index && page.pageNumber !== pages[index - 1].pageNumber + 1)
+  ))
+    throw Error("Select unique, consecutive pages in statement order.");
+  const rows = [];
+  let columns = null;
+  let statementDate = "";
+  let total = "";
+  for (const [index, page] of pages.entries()) {
+    if (
+      !Array.isArray(page.lines) ||
+      page.lines.some((line) => !line || typeof line.text !== "string")
+    )
+      throw Error(`Page ${page.pageNumber}: the extracted page text is unavailable.`);
+    const headings = page.lines.filter((line) => header(line.text));
+    if (headings.length !== 1)
+      throw Error(`Page ${page.pageNumber}: use exactly one supported stock-table header.`);
+    const schema = header(headings[0].text);
+    if (columns && schema.join("|") !== columns.join("|"))
+      throw Error(`Page ${page.pageNumber}: the repeated stock-table columns do not match.`);
+    columns = schema;
+    const totals = page.lines.flatMap((line, lineNumber) =>
+      /(?:^|\s)(?:sub[\s-]?total|total)(?=\s|:|$)|\b(?:carried|brought)\s+forward\b/i.test(line.text)
+        ? [{ text: line.text.trim(), lineNumber }]
+        : [],
+    );
+    const draft = parsePage(page.lines);
+    const totalLines = new Set(totals.map((entry) => entry.lineNumber));
+    draft.rows = draft.rows.filter((row) => !totalLines.has(row.line));
+    if (draft.blocked)
+      throw Error(`Page ${page.pageNumber}: use unscaled USD and at most 50 source rows.`);
+    if (!draft.rows.length)
+      throw Error(`Page ${page.pageNumber}: the selected stock table has no holdings rows.`);
+    if (
+      draft.rows.some((row) => !tickerPattern.test(row.ticker)) ||
+      page.lines.some((line) => /^\s*(?:cash(?:\s+(?:and cash equivalents|balance|holdings))?|bonds?|fixed income|mutual funds?|options?|futures?|other assets)\s*:?\s*$/i.test(line.text))
+    )
+      throw Error(`Page ${page.pageNumber}: unsupported or mixed rows need a separate page review.`);
+    const text = page.lines.map((line) => line.text).join("\n");
+    const dates = [...new Set(text.match(/\b\d{4}-\d{2}-\d{2}\b/g) || [])];
+    if (dates.length > 1 || (dates.length && statementDate && dates[0] !== statementDate))
+      throw Error(`Page ${page.pageNumber}: the statement dates do not match.`);
+    if (index === 0) {
+      if (!draft.currency || dates.length !== 1)
+        throw Error("The first selected page must explicitly state USD and one statement date.");
+      statementDate = dates[0];
+      if (
+        !Number.isFinite(Date.parse(statementDate)) ||
+        new Date(statementDate).toISOString().slice(0, 10) !== statementDate
+      )
+        throw Error("Verify the first selected page has a valid YYYY-MM-DD statement date.");
+    }
+    if (index < pages.length - 1 && totals.length)
+      throw Error(`Page ${page.pageNumber}: a subtotal appears before the final selected page.`);
+    if (index === pages.length - 1) {
+      if (totals.length !== 1)
+        throw Error("The final selected page must have exactly one stock-only subtotal.");
+      const match = totals[0].text.match(
+        /^(?:total\s+(?:stocks?|stock\s+holdings|equities)|(?:stocks?|stock\s+holdings|equities)\s+(?:sub[\s-]?total|total)|sub[\s-]?total\s+(?:stocks?|stock\s+holdings|equities))\s*:?\s+((?:\$\s*)?[\d,.]+)$/i,
+      );
+      if (!match || !Number.isFinite(amount(match[1])))
+        throw Error("The final subtotal must label only stocks and contain one unscaled USD amount.");
+      if (draft.rows.some((row) => row.line >= totals[0].lineNumber))
+        throw Error("The final stock-only subtotal must follow all selected holdings rows.");
+      total = match[1].replace(/\s/g, "");
+    }
+    rows.push(...draft.rows.map((row) => ({ ...row, pageNumber: page.pageNumber })));
+    if (rows.length > 50)
+      throw Error("Use at most 50 combined source rows across the selected pages.");
+  }
+  return { rows, manualLayout: false, total, date: statementDate, currency: "USD", blocked: false };
+}
 function reviewHoldings(draft, eligible, limit = 10) {
   if (draft.blocked)
     throw Error(
@@ -204,4 +281,4 @@ function exportCsv(portfolio) {
     ),
   ].join("\r\n");
 }
-module.exports = { parsePage, reviewHoldings, exportCsv };
+module.exports = { parsePage, parsePages, reviewHoldings, exportCsv };

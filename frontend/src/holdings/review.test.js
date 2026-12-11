@@ -1,4 +1,4 @@
-const { parsePage, reviewHoldings, exportCsv } = require("./review");
+const { parsePage, parsePages, reviewHoldings, exportCsv } = require("./review");
 const eligible = new Set(["AAPL", "MSFT"]);
 const lines = [
   "USD 2025-03-31",
@@ -119,4 +119,123 @@ test("keeps separate holdings tables out of a single draft", () => {
     rows: [],
     total: "",
   });
+});
+
+
+const page = (pageNumber, source) => ({
+  pageNumber,
+  lines: source.map((text) => ({ text })),
+});
+const stockPages = () => [
+  page(2, ["USD 2025-03-31", "Ticker Shares Price Market Value", "AAPL 2 150 300"]),
+  page(3, ["Ticker Shares Price Market Value", "MSFT 1 100 100", "Total Stocks 400"]),
+];
+
+test("combines a selected continued stock table and preserves page-local source locations", () => {
+  const draft = parsePages(stockPages());
+  expect(draft).toMatchObject({
+    date: "2025-03-31", currency: "USD", total: "400", manualLayout: false,
+    rows: [
+      { ticker: "AAPL", pageNumber: 2, line: 2, value: "300" },
+      { ticker: "MSFT", pageNumber: 3, line: 1, value: "100" },
+    ],
+  });
+  expect(reviewHoldings(draft, eligible).weights).toEqual([0.75, 0.25]);
+  expect(parsePages([
+    stockPages()[0],
+    page(3, ["USD 2025-03-31", "Ticker Shares Price Market Value", "MSFT 1 100 100", "Stocks Subtotal $400"]),
+  ]).total).toBe("$400");
+});
+
+test.each([
+  [[], /at least two/],
+  [[stockPages()[0]], /at least two/],
+  [[stockPages()[0], { ...stockPages()[1], pageNumber: 2 }], /consecutive/],
+  [[stockPages()[0], { ...stockPages()[1], pageNumber: 4 }], /consecutive/],
+  [[stockPages()[1], stockPages()[0]], /consecutive/],
+])("rejects incomplete or unordered page selections", (pages, error) => {
+  expect(() => parsePages(pages)).toThrow(error);
+});
+
+test.each([
+  [["USD 2025-03-31", "Ticker Value", "AAPL 300"], ["Ticker Qty Price", "MSFT 1 100", "Total Stocks 400"]],
+  [["USD 2025-03-31", "Ticker Value", "AAPL 300"], ["Description Ending Market Value", "MSFT 100", "Total Stocks 400"]],
+  [["USD 2025-03-31", "Ticker Value", "AAPL 300"], ["Ticker Value", "MSFT 100", "Ticker Value", "Total Stocks 400"]],
+])("requires one matching supported header on every page", (first, second) => {
+  expect(() => parsePages([page(2, first), page(3, second)])).toThrow(/header|columns/);
+});
+
+test.each([
+  ["EUR 2025-03-31", /unscaled USD/],
+  ["USD in thousands 2025-03-31", /unscaled USD/],
+  ["USD 2025-04-30", /dates do not match/],
+  ["USD 2025-03-31 2025-04-30", /dates do not match/],
+])("rejects conflicting continuation metadata %s", (metadata, error) => {
+  expect(() => parsePages([
+    stockPages()[0],
+    page(3, [metadata, "Ticker Shares Price Market Value", "MSFT 1 100 100", "Total Stocks 400"]),
+  ])).toThrow(error);
+});
+
+test.each([
+  ["2025-03-31", /explicitly state USD/],
+  ["USD", /statement date/],
+  ["USD 2025-02-30", /valid YYYY-MM-DD/],
+])("requires explicit first-page currency and date %s", (metadata, error) => {
+  expect(() => parsePages([
+    page(2, [metadata, "Ticker Shares Price Market Value", "AAPL 2 150 300"]),
+    stockPages()[1],
+  ])).toThrow(error);
+});
+
+test.each(["Total 300", "Total Common Stocks 300 2.40", "Stock Subtotal 300", "Carried forward 300"])(
+  "rejects any earlier candidate subtotal including ambiguous %s", (subtotal) => {
+    expect(() => parsePages([
+      page(2, ["USD 2025-03-31", "Ticker Shares Price Market Value", "AAPL 2 150 300", subtotal]),
+      stockPages()[1],
+    ])).toThrow(/before the final/);
+  },
+);
+
+test.each([
+  [],
+  ["Total Stocks 400", "Grand Total 400"],
+  ["Portfolio Total 400"],
+  ["Total 400"],
+  ["Total Stocks 400 2.40"],
+])("requires exactly one explicitly stock-only final subtotal", (...totals) => {
+  expect(() => parsePages([
+    stockPages()[0],
+    page(3, ["Ticker Shares Price Market Value", "MSFT 1 100 100", ...totals]),
+  ])).toThrow(/subtotal/);
+});
+
+test("rejects empty continuations, mixed sections and holdings after the final subtotal", () => {
+  for (const source of [
+    ["Ticker Shares Price Market Value", "Total Stocks 400"],
+    ["Ticker Shares Price Market Value", "Cash", "MSFT 1 100 100", "Total Stocks 400"],
+    ["Ticker Shares Price Market Value", "Treasury Bond 100", "Total Stocks 400"],
+    ["Ticker Shares Price Market Value", "Total Stocks 400", "MSFT 1 100 100"],
+  ]) expect(() => parsePages([stockPages()[0], page(3, source)])).toThrow(/no holdings|mixed rows|follow all/);
+});
+
+test("shared validation rejects duplicate tickers and subtotal mismatches across pages", () => {
+  const duplicate = parsePages([
+    stockPages()[0],
+    page(3, ["Ticker Shares Price Market Value", "AAPL 1 100 100", "Total Stocks 400"]),
+  ]);
+  expect(() => reviewHoldings(duplicate, eligible)).toThrow(/duplicate ticker AAPL/);
+  const wrongTotal = parsePages([
+    stockPages()[0],
+    page(3, ["Ticker Shares Price Market Value", "MSFT 1 100 100", "Total Stocks 401"]),
+  ]);
+  expect(() => reviewHoldings(wrongTotal, eligible)).toThrow(/subtotal/);
+});
+
+test("limits the complete source range to 50 rows without silently truncating it", () => {
+  const makeRows = (count) => Array.from({ length: count }, () => "AAPL 1 1 1");
+  const first = page(2, ["USD 2025-03-31", "Ticker Shares Price Market Value", ...makeRows(25)]);
+  const last = (count) => page(3, ["Ticker Shares Price Market Value", ...makeRows(count), "Total Stocks 50"]);
+  expect(parsePages([first, last(25)]).rows).toHaveLength(50);
+  expect(() => parsePages([first, last(26)])).toThrow(/50 combined/);
 });

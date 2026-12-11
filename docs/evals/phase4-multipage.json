@@ -1,0 +1,61 @@
+{
+  "scenario": "public demo with synthetic English-language USD files",
+  "no_file_upload_requests": true,
+  "observations": [
+    {
+      "id": "combined",
+      "result": "confirmed",
+      "values_usd": [
+        300,
+        100
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "pages": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "early_total",
+      "result": "blocked"
+    },
+    {
+      "id": "wrong_total",
+      "result": "blocked"
+    },
+    {
+      "id": "duplicate",
+      "result": "blocked"
+    },
+    {
+      "id": "different_date",
+      "result": "blocked"
+    },
+    {
+      "id": "different_currency",
+      "result": "blocked"
+    },
+    {
+      "id": "single_page",
+      "result": "verified"
+    },
+    {
+      "id": "ibkr_public_sample_pages_6_and_7",
+      "result": "blocked"
+    }
+  ],
+  "frontend": "Candidate production build served with the live demonstration API and file reader",
+  "public_sample": {
+    "publisher": "Interactive Brokers",
+    "source_url": "https://www.interactivebrokers.com/images/common/Statements/sample_consolidated_detailed.pdf",
+    "source_sha256": "07ac60d23fa485d85216cb1dae4ea7f38df1c0f4905834e1f2dc8d570608fe1f",
+    "original_pages": 45,
+    "examined_pages": [
+      6,
+      7
+    ]
+  }
+}

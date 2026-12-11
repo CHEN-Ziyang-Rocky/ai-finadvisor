@@ -9,7 +9,7 @@ import {
 } from "@mui/material";
 import { fetchAvailableAssets } from "../api";
 import { demoToken } from "../utils/demo";
-import { parsePage, reviewHoldings, exportCsv } from "./review";
+import { parsePage, parsePages, reviewHoldings, exportCsv } from "./review";
 
 const emptyRow = () => ({
   ticker: "",
@@ -19,6 +19,21 @@ const emptyRow = () => ({
   line: null,
   needsReview: true,
 });
+async function readPage(file, number, signal) {
+  const runtime = "/static/holdings-v1/reader.js?layout=2";
+  const { readHoldingsPage } = await import(
+    /* webpackIgnore: true */ runtime
+  );
+  return readHoldingsPage(file, number, signal);
+}
+function sourceOnly(page) {
+  return {
+    method: page.method,
+    pages: page.pages,
+    pageNumber: page.pageNumber,
+    lines: page.lines,
+  };
+}
 export default function HoldingsImport({ onUse }) {
   const [file, setFile] = useState(null),
     [page, setPage] = useState(null),
@@ -28,6 +43,10 @@ export default function HoldingsImport({ onUse }) {
     [confirmed, setConfirmed] = useState(false);
   const [busy, setBusy] = useState(false),
     [error, setError] = useState("");
+  const [sources, setSources] = useState([]),
+    [combined, setCombined] = useState(false),
+    [range, setRange] = useState({ first: "1", last: "2" }),
+    [progress, setProgress] = useState("");
   const job = useRef(null),
     picker = useRef(null);
   useEffect(() => () => job.current?.abort(), []);
@@ -37,9 +56,12 @@ export default function HoldingsImport({ onUse }) {
     setFile(null);
     setPage(null);
     setDraft(null);
+    setSources([]);
+    setCombined(false);
     setFocus(null);
     setConfirmed(false);
     setBusy(false);
+    setProgress("");
     setError("");
     if (picker.current) picker.current.value = "";
   }
@@ -49,18 +71,17 @@ export default function HoldingsImport({ onUse }) {
     job.current = controller;
     setFile(selected);
     setBusy(true);
+    setProgress("Reading the page locally…");
     setPage(null);
     setDraft(null);
+    setSources([]);
+    setCombined(false);
     setError("");
     setConfirmed(false);
     setFocus(null);
     try {
-      const runtime = "/static/holdings-v1/reader.js?layout=2";
-      const { readHoldingsPage } = await import(
-        /* webpackIgnore: true */ runtime
-      );
       const [data, catalog] = await Promise.all([
-        readHoldingsPage(selected, number, controller.signal),
+        readPage(selected, number, controller.signal),
         fetchAvailableAssets(),
       ]);
       if (controller.signal.aborted) return;
@@ -71,10 +92,84 @@ export default function HoldingsImport({ onUse }) {
         throw Error("Eligible stock list is unavailable. Please try again.");
       setEligible(approved);
       setPage(data);
+      setSources([sourceOnly(data)]);
+      setRange({ first: String(number), last: String(Math.min(number + 1, data.pages)) });
       setDraft(parsePage(data.lines));
     } catch (e) {
       if (!controller.signal.aborted)
         setError(e.message || "Could not read this file.");
+    } finally {
+      if (!controller.signal.aborted) setBusy(false);
+    }
+  }
+  const first = Number(range.first),
+    last = Number(range.last);
+  const validRange = Number.isInteger(first) && Number.isInteger(last) &&
+    first >= 1 && last > first && last <= page?.pages;
+  const rangeChanged = combined &&
+    (first !== sources[0]?.pageNumber || last !== sources.at(-1)?.pageNumber);
+  function changeRange(key, value) {
+    setConfirmed(false);
+    setRange({ ...range, [key]: value });
+  }
+  async function readRange() {
+    if (!validRange || busy) return;
+    job.current?.abort();
+    const controller = new AbortController();
+    job.current = controller;
+    setBusy(true);
+    setError("");
+    setDraft(null);
+    setCombined(false);
+    setSources([sourceOnly(page)]);
+    setConfirmed(false);
+    setFocus(null);
+    try {
+      const selected = [];
+      let firstPreview;
+      for (let number = first; number <= last; number++) {
+        setProgress(`Reading page ${number} of selected range ${first}–${last} locally…`);
+        const data = await readPage(file, number, controller.signal);
+        if (controller.signal.aborted) return;
+        if (!firstPreview) firstPreview = data;
+        selected.push(sourceOnly(data));
+      }
+      const result = parsePages(selected);
+      if (controller.signal.aborted) return;
+      setSources(selected);
+      setPage(firstPreview);
+      setDraft(result);
+      setCombined(true);
+    } catch (e) {
+      if (!controller.signal.aborted)
+        setError(e.message || "Could not review the selected pages.");
+    } finally {
+      if (!controller.signal.aborted) setBusy(false);
+    }
+  }
+  async function showSource(number, line = null) {
+    if (busy) return;
+    if (number === page.pageNumber) {
+      setFocus(line);
+      return;
+    }
+    job.current?.abort();
+    const controller = new AbortController();
+    job.current = controller;
+    setBusy(true);
+    setProgress(`Reading source page ${number} locally…`);
+    setError("");
+    try {
+      const data = await readPage(file, number, controller.signal);
+      if (controller.signal.aborted) return;
+      // Preserve the text and coordinates used for the draft, including OCR output.
+      const captured = sources.find((source) => source.pageNumber === number);
+      if (!captured) throw Error("This source page is outside the reviewed range.");
+      setPage({ ...captured, preview: data.preview });
+      setFocus(line);
+    } catch (e) {
+      if (!controller.signal.aborted)
+        setError(e.message || "Could not open the source page.");
     } finally {
       if (!controller.signal.aborted) setBusy(false);
     }
@@ -112,8 +207,8 @@ export default function HoldingsImport({ onUse }) {
       <h2>Import holdings</h2>
       <p>
         Choose a USD stock table with English headers such as Ticker, Quantity,
-        Price or Market Value. Review one page at a time. The file is processed
-        in this tab.
+        Price or Market Value. You can review consecutive PDF pages together.
+        The file is processed in this tab.
       </p>
       <p>
         <a href="/examples/holdings-sample.png" download>
@@ -130,26 +225,64 @@ export default function HoldingsImport({ onUse }) {
         }}
       />
       {(file || busy) && <Button onClick={clear}>Discard file</Button>}
-      {busy && <p role="status">Reading the page locally…</p>}
+      {busy && <p role="status">{progress}</p>}
       {error && <Alert severity="error">{error}</Alert>}
-      {draft && page && (
+      {page && (
         <>
           <p>
             {page.method} · Page {page.pageNumber} of {page.pages}
           </p>
           {page.pages > 1 && (
-            <label>
-              Statement page{" "}
-              <select
-                value={page.pageNumber}
-                onChange={(e) => read(file, Number(e.target.value))}
-              >
-                {Array.from({ length: page.pages }, (_, i) => (
-                  <option key={i}>{i + 1}</option>
-                ))}
-              </select>
-            </label>
+            <>
+              <label>
+                {combined ? "Preview page" : "Statement page"}{" "}
+                <select
+                  disabled={busy}
+                  value={page.pageNumber}
+                  onChange={(e) => combined
+                    ? showSource(Number(e.target.value))
+                    : read(file, Number(e.target.value))}
+                >
+                  {(combined ? sources.map((source) => source.pageNumber)
+                    : Array.from({ length: page.pages }, (_, i) => i + 1)).map((number) => (
+                    <option key={number} value={number}>{number}</option>
+                  ))}
+                </select>
+              </label>
+              <div style={{ display: "flex", gap: 12, flexWrap: "wrap", margin: "16px 0" }}>
+                <TextField
+                  label="First holdings page"
+                  type="number"
+                  size="small"
+                  value={range.first}
+                  disabled={busy}
+                  inputProps={{ min: 1, max: page.pages, step: 1 }}
+                  onChange={(e) => changeRange("first", e.target.value)}
+                />
+                <TextField
+                  label="Last holdings page"
+                  type="number"
+                  size="small"
+                  value={range.last}
+                  disabled={busy}
+                  inputProps={{ min: 1, max: page.pages, step: 1 }}
+                  onChange={(e) => changeRange("last", e.target.value)}
+                />
+                <Button variant="outlined" disabled={busy || !validRange} onClick={readRange}>
+                  Review selected pages
+                </Button>
+                {(combined || !draft) && <Button disabled={busy} onClick={() => read(file, page.pageNumber)}>
+                  Return to single-page review
+                </Button>}
+              </div>
+              <p>
+                Select the stock-table pages in order, ending with one stock-only subtotal.
+                Check that the range includes every holding covered by that subtotal.
+              </p>
+            </>
           )}
+          {combined && <p>{draft?.rows.length || 0} stock rows from pages {sources[0]?.pageNumber}–{sources.at(-1)?.pageNumber}.</p>}
+          {rangeChanged && <Alert severity="info">Review the selected range before using these holdings.</Alert>}
           <div style={{ position: "relative", maxWidth: 800 }}>
             <img
               src={page.preview}
@@ -170,6 +303,10 @@ export default function HoldingsImport({ onUse }) {
               />
             )}
           </div>
+        </>
+      )}
+      {draft && page && (
+        <>
           {draft.manualLayout && (
             <Alert severity="info">
               This page needs manual column review. Select a source line below
@@ -187,13 +324,11 @@ export default function HoldingsImport({ onUse }) {
                   <Button
                     size="small"
                     disabled={
-                      draft.rows.length >= 50 ||
-                      draft.rows.some((r) => r.line === i)
+                      busy || draft.rows.length >= 50 ||
+                      draft.rows.some((r) => r.line === i && (r.pageNumber ?? page.pageNumber) === page.pageNumber)
                     }
                     onClick={() => {
-                      edit({
-                        rows: [...draft.rows, { ...emptyRow(), line: i }],
-                      });
+                      edit({ rows: [...draft.rows, { ...emptyRow(), line: i, pageNumber: page.pageNumber }] });
                       setFocus(i);
                     }}
                     aria-label={"Add holding from line " + (i + 1)}
@@ -205,7 +340,7 @@ export default function HoldingsImport({ onUse }) {
             </ol>
           </details>
           <p>
-            Check every stock row against the page. Exclude cash from the
+            Check every stock row against its source page. Exclude cash from the
             holdings subtotal. Blank market values are calculated from quantity
             × price.
           </p>
@@ -226,6 +361,7 @@ export default function HoldingsImport({ onUse }) {
                 size="small"
                 key={key}
                 label={label}
+                disabled={busy}
                 type={key === "date" ? "date" : "text"}
                 InputLabelProps={{ shrink: true }}
                 value={draft[key]}
@@ -233,55 +369,53 @@ export default function HoldingsImport({ onUse }) {
               />
             ))}
           </div>
-          {draft.rows.map((r, i) => (
-            <div
-              key={i}
-              style={{
-                display: "flex",
-                gap: 8,
-                flexWrap: "wrap",
-                marginBottom: 12,
-              }}
-              onFocus={() => setFocus(r.line)}
-            >
-              {Object.entries({
-                ticker: "Ticker",
-                qty: "Quantity",
-                price: "Price (USD)",
-                value: "Market value (USD)",
-              }).map(([key, label]) => (
-                <TextField
-                  key={key}
-                  size="small"
-                  sx={{ width: 150 }}
-                  label={label + " · " + (i + 1)}
-                  value={r[key]}
-                  onChange={(e) => editRow(i, key, e.target.value)}
-                />
-              ))}
-              {r.line !== null && r.needsReview && (
-                <small style={{ flexBasis: "100%" }}>
-                  Source line {r.line + 1} · {page.lines[r.line]?.text}
-                </small>
-              )}
-              {r.line !== null && (
-                <Button onClick={() => setFocus(r.line)}>
-                  {r.needsReview ? "Check source" : "Source"} · line{" "}
-                  {r.line + 1}
-                </Button>
-              )}
-              <Button
-                onClick={() =>
-                  edit({ rows: draft.rows.filter((_, j) => j !== i) })
-                }
+          {draft.rows.map((r, i) => {
+            const sourceNumber = r.pageNumber ?? page.pageNumber;
+            const source = sources.find((item) => item.pageNumber === sourceNumber);
+            return (
+              <div
+                key={i}
+                style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}
+                onFocus={() => setFocus(sourceNumber === page.pageNumber ? r.line : null)}
               >
-                Remove row {i + 1}
-              </Button>
-            </div>
-          ))}
+                {Object.entries({
+                  ticker: "Ticker",
+                  qty: "Quantity",
+                  price: "Price (USD)",
+                  value: "Market value (USD)",
+                }).map(([key, label]) => (
+                  <TextField
+                    key={key}
+                    size="small"
+                    sx={{ width: 150 }}
+                    label={label + " · " + (i + 1)}
+                    value={r[key]}
+                    disabled={busy}
+                    onChange={(e) => editRow(i, key, e.target.value)}
+                  />
+                ))}
+                {r.line !== null && r.needsReview && (
+                  <small style={{ flexBasis: "100%" }}>
+                    {combined && `Page ${sourceNumber} · `}Source line {r.line + 1} · {source?.lines[r.line]?.text}
+                  </small>
+                )}
+                {r.line !== null && (
+                  <Button disabled={busy} onClick={() => showSource(sourceNumber, r.line)}>
+                    {r.needsReview ? "Check source" : "Source"} · {combined && `page ${sourceNumber}, `}line {r.line + 1}
+                  </Button>
+                )}
+                <Button
+                  disabled={busy}
+                  onClick={() => edit({ rows: draft.rows.filter((_, j) => j !== i) })}
+                >
+                  Remove row {i + 1}
+                </Button>
+              </div>
+            );
+          })}
           <Button
-            disabled={draft.rows.length >= 50}
-            onClick={() => edit({ rows: [...draft.rows, emptyRow()] })}
+            disabled={busy || draft.rows.length >= 50}
+            onClick={() => edit({ rows: [...draft.rows, { ...emptyRow(), pageNumber: page.pageNumber }] })}
           >
             Add missing row
           </Button>
@@ -289,10 +423,7 @@ export default function HoldingsImport({ onUse }) {
           {verified && (
             <p>
               {verified.tickers
-                .map(
-                  (t, i) =>
-                    t + " " + (100 * verified.weights[i]).toFixed(2) + "%",
-                )
+                .map((t, i) => t + " " + (100 * verified.weights[i]).toFixed(2) + "%")
                 .join(" · ")}
             </p>
           )}
@@ -300,7 +431,7 @@ export default function HoldingsImport({ onUse }) {
             control={
               <Checkbox
                 checked={confirmed}
-                disabled={!verified}
+                disabled={busy || rangeChanged || !verified}
                 onChange={(e) => setConfirmed(e.target.checked)}
               />
             }
@@ -308,7 +439,7 @@ export default function HoldingsImport({ onUse }) {
           />
           <div>
             <Button
-              disabled={!confirmed || !verified}
+              disabled={busy || rangeChanged || !confirmed || !verified}
               variant="contained"
               onClick={() => {
                 onUse(verified);
@@ -317,7 +448,7 @@ export default function HoldingsImport({ onUse }) {
             >
               Use reviewed holdings
             </Button>
-            <Button disabled={!confirmed || !verified} onClick={download}>
+            <Button disabled={busy || rangeChanged || !confirmed || !verified} onClick={download}>
               Export reviewed CSV
             </Button>
           </div>
