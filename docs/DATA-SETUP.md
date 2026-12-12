@@ -52,7 +52,11 @@ Run the Python command from the repository root. Replace the candidate path with
 
 `backend/scripts/fetch-market-history.js` is an optional downloader for an entitled Twelve Data account. It requires explicit data-usage approval and your own environment-based API key. It is not required for code review or tests and is not run as part of source publication.
 
-## Existing baseline and source permissions
+## Weekly public snapshot
+
+See [weekly market coverage and verification](WEEKLY-MARKET.zh-CN.md). The public board and the signed-in model use the [Kaggle dataset by Yash](https://www.kaggle.com/datasets/yash16jr/s-and-p500-daily-update-dataset) with a publisher-declared CC0 license checked before every download. The price basis is unverified close. Weekly changes and complete-month calibration have separate dates. The September 2026 guest calculation fixture stays fixed. Existing weekly deployments use the provider in the active CSV metadata.
+
+## Legacy baseline and source permissions
 
 The seven-stock guest journey uses a fixed snapshot. A clone can run it without a full market CSV. A signed-in report shows its actual data cutoff. When a newer complete month is missing, retain the last accepted release and display its age.
 

@@ -159,6 +159,9 @@ export default function User() {
             <div className="risk-actions no-print"><Button variant="outlined" disabled={!!busy} onClick={()=>moveTo(editor)}>Edit holdings</Button>
                 <Button variant="outlined" onClick={()=>navigate('/tools/simulator?import=1')}>Import holdings</Button></div>
         </div>
+        {market.weekly&&<p>Latest weekly close · {market.weekly.through} · Monthly calculations through {asOf}.
+            {' '}<a href="/demo#weekly">View weekly changes</a>. Split and dividend adjustments are unconfirmed.</p>}
+        {market.weekly&&(market.weekly.through<freshness?.expected_week||freshness?.update_status==='failed')&&<Alert severity="warning">Weekly refresh delayed. The last verified release remains in use.</Alert>}
         {freshness?.stale&&<Alert severity="warning" sx={{mb:2}}>The last complete month is {freshness.expected_through}. The latest refresh is unavailable. Research uses history through {asOf}.</Alert>}
         {error&&<Alert severity="error" sx={{mb:2}}>{error}</Alert>}
         {notice&&<Alert severity="info" sx={{mb:2}}>{notice}</Alert>}

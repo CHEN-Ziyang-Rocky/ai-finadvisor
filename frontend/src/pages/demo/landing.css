@@ -15,3 +15,19 @@
 .demo-bar span {background:#deebeb;border-radius:4px;}
 .demo-bar i {background:#087f80;display:block;height:9px;border-radius:4px;}
 @media(max-width:820px){.demo-home{grid-template-columns:1fr;}}
+.weekly-market,.weekly-offline {grid-column:1/-1;}
+.weekly-market {padding:22px 26px;border:1px solid #d6e6e6;border-radius:16px;background:white;}
+.weekly-market h2 {font-size:22px;margin:0;}
+.weekly-market p {margin:4px 0;font-size:14px;}
+.weekly-head {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.weekly-head label {font-size:13px;font-weight:600;color:#395968;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.weekly-head input {border:1px solid #8fa9b1;border-radius:8px;padding:9px 12px;width:150px;max-width:100%;font-size:16px;}
+.weekly-quotes {display:grid;grid-template-columns:repeat(auto-fit,minmax(101px,1fr));gap:8px;margin-top:16px;}
+.weekly-quotes>div {border-radius:9px;background:#f3f7f8;padding:12px;text-align:center;font-variant-numeric:tabular-nums;}
+.weekly-quotes b {display:block;font-weight:600;font-size:13px;overflow-wrap:anywhere;}
+.weekly-quotes p {grid-column:1/-1;}
+.week-up {color:#056f5d;}
+.week-down {color:#a33a28;}
+.weekly-market .weekly-delay {color:#874700;background:#fff6e6;padding:8px;}
+.weekly-market a {text-decoration:underline;}
+@media(max-width:600px){.weekly-market{padding:16px;}.weekly-head input{width:100%;}.weekly-head label{gap:3px;width:100%;}}

@@ -359,17 +359,30 @@ def _activate_csv(candidate, baseline, restart, weekly):
     if prices.index[-1]!=cutoff:
         raise ValueError('Candidate does not reach the latest complete model month')
     required,_=universe(baseline)
-    if set(required)!=set(prices.columns):
+    if not set(required).issubset(prices.columns):
         raise ValueError('The full existing ticker universe must be preserved')
+    if set(required) != set(prices.columns):
+        from open_market import REF
+        if json.loads(Path(str(candidate)+'.metadata.json').read_text()).get('kaggle_ref') != REF:
+            raise ValueError('Unexpected ticker expansion')
     if not any(item['eligible'] for item in catalog(prices,industries)):
         raise ValueError('Candidate has no eligible research assets')
     sidecar=Path(str(candidate)+'.metadata.json');target_meta=Path(str(baseline)+'.metadata.json')
     metadata=json.loads(sidecar.read_text())
     metadata['automatic_weekly_refresh']=weekly
     backup=DATA/'releases'/('before-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ'))
-    backup.mkdir(parents=True,exist_ok=False)
-    shutil.copy2(baseline,backup/baseline.name)
     prior_metadata=target_meta.exists()
+    rotating=False
+    if weekly and metadata.get('kaggle_ref') and prior_metadata:
+        old=json.loads(target_meta.read_text())
+        if old.get('kaggle_ref') == metadata['kaggle_ref']:
+            # Dedicated four-week ring only for subsequent open-data releases.
+            # The pre-migration snapshot and every manual backup remain intact.
+            previous_week=date.fromisoformat(old['requested_through']).toordinal()//7
+            backup=DATA/'open-rollback'/('week-'+str(previous_week%4))
+            rotating=True
+    backup.mkdir(parents=True,exist_ok=rotating)
+    shutil.copy2(baseline,backup/baseline.name)
     if prior_metadata:shutil.copy2(target_meta,backup/target_meta.name)
     def replace(source,target):
         with tempfile.NamedTemporaryFile(dir=target.parent,delete=False) as out:
@@ -417,6 +430,11 @@ def automatic_history_enabled(data_dir=DATA):
 def refresh_automatic_history(activate=False):
     from market_data import load_market
     baseline=HERE/'stock_data_with_sector.csv';metadata=json.loads(Path(str(baseline)+'.metadata.json').read_text())
+    if metadata.get('kaggle_ref'):
+        from open_market import REF, run
+        if metadata['kaggle_ref'] != REF:
+            raise ValueError('Unknown weekly dataset')
+        return run(activate,baseline,DATA)['state']
     prices,_=load_market(baseline);through=last_friday()
     status_path=DATA/'update-status.json'
     try:prior=json.loads(status_path.read_text())

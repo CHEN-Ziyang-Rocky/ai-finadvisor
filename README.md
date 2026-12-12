@@ -13,7 +13,7 @@ How much does a single stock matter to a portfolio? This React, Express and Flas
 
 ![Portfolio analysis](docs/demo-screenshots/health-check.png)
 
-The demo uses a frozen September 2026 sample. Signed-in research has a separate data cutoff displayed alongside results. Market access and refresh restrictions are documented in [data setup](docs/DATA-SETUP.md). The optional household model estimates observed risky-asset share. Reported metrics describe historical data, assumptions or test cases. No trades are submitted.
+The [weekly market board](https://finance.imrocky.com/demo#weekly) shows published close-to-close changes, with [source and coverage notes](docs/WEEKLY-MARKET.zh-CN.md). The demo uses a frozen September 2026 sample. Signed-in research has a separate data cutoff displayed alongside results. Market access and refresh restrictions are documented in [data setup](docs/DATA-SETUP.md). The optional household model estimates observed risky-asset share. Reported metrics describe historical data, assumptions or test cases. No trades are submitted.
 
 ## Run the guest workspace locally
 

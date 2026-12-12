@@ -65,6 +65,15 @@ if snapshot_path.exists():
 else:
     assets_monthly, asset_industries = load_market(HERE / 'stock_data_with_sector.csv')
 asset_catalog = catalog(assets_monthly, asset_industries)
+# Keep weekly observations separate from the monthly return panel and its calculation ID.
+weekly = None
+weekly_meta = HERE / 'stock_data_with_sector.csv.metadata.json'
+if not snapshot_path.exists() and weekly_meta.exists():
+    from open_market import REF
+    sidecar = json.loads(weekly_meta.read_text())
+    if sidecar.get('kaggle_ref') == REF and sidecar.get('csv_sha256') == assets_monthly.attrs.get('dataset_id'):
+        weekly = sidecar['weekly']
+    del sidecar
 app.config["MONTHLY_PRICES"] = assets_monthly
 
 @lru_cache(maxsize=1)
@@ -139,7 +148,7 @@ def multi_portfolio_backtest():
 def get_assets():
     try:
         available_assets = list(assets_monthly.columns)
-        return jsonify({'assets': available_assets, 'catalog': asset_catalog, 'dataset': assets_monthly.attrs,
+        return jsonify({'assets': available_assets, 'catalog': asset_catalog, 'dataset': assets_monthly.attrs, 'weekly': weekly,
                         'as_of': str(assets_monthly.index[-1].date()),
                         'freshness': freshness(assets_monthly, HERE.parent / 'data' / 'market' / 'update-status.json'),
                         'selection_policy': 'Manual universe selection with history/industry diagnostics; no expected-return stock ranking'})

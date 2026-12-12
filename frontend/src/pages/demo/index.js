@@ -2,6 +2,7 @@ import React,{useState} from 'react';
 import {Button,Alert} from '@mui/material';
 import {Link} from 'react-router-dom';
 import {startDemo} from '../../utils/demo';
+import WeeklyMarket from './WeeklyMarket';
 import './landing.css';
 
 export default function Demo(){
@@ -28,6 +29,7 @@ export default function Demo(){
                 <div className="demo-bar" key={t}><b>{t}</b><span><i style={{width:w+'%'}}/></span><strong>{w.toFixed(1)}%</strong></div>)}
             <small>AMZN and TSLA have zero weight. Try a 35% cap to see how the mix changes.</small>
         </aside>
+        <WeeklyMarket/>
         <footer>Demo sessions expire after 60 minutes idle, 24 hours total or a service restart. Your regular account stays separate. <a href="/methodology.html">Explore the methodology</a></footer>
     </main>;
 }
