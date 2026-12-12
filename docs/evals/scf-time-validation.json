@@ -1,0 +1,169 @@
+{
+  "protocol": "2019 grouped 5-fold selection by mean fold MAE, frozen candidates evaluated on 2022. Unweighted imputation rows. No clipping or production model replacement. Timing is hardware dependent.",
+  "sklearn": "1.6.1",
+  "selected_on_2019": "hist_gradient_boosting",
+  "waves": {
+    "2019": {
+      "sha256": "c5dec2349e33b4ab63afafca558a2ec935ee0051347ce8e9e92cd8177d9bfbea",
+      "url": "https://www.federalreserve.gov/econres/files/scfp2019excel.zip",
+      "rows": 28312,
+      "households": 5663
+    },
+    "2022": {
+      "sha256": "5f73e38bc9260cb0a4aa132fb62db460644c357a4f2a4ea3a6ba81e89c0115f4",
+      "url": "https://www.federalreserve.gov/econres/files/scfp2022excel.zip",
+      "rows": 22460,
+      "households": 4496
+    }
+  },
+  "models": {
+    "mean": {
+      "fold_mae": [
+        0.2797403100091351,
+        0.2800042778510524,
+        0.28736367489225956,
+        0.28861104118424696,
+        0.28721552306306264
+      ],
+      "cv_mae": 0.2845869653999513,
+      "test": {
+        "mae": 0.2921854480922037,
+        "rmse": 0.35512093680365864,
+        "r2": -0.006351345100813699,
+        "outside_unit_interval": 0
+      },
+      "train_seconds": 0.0075,
+      "predict_batch_seconds": 0.0054
+    },
+    "linear": {
+      "fold_mae": [
+        0.20365313267921528,
+        0.20570992431937457,
+        0.20740734538317301,
+        0.20564675498385607,
+        0.2131615492860948
+      ],
+      "cv_mae": 0.20711574133034275,
+      "test": {
+        "mae": 0.21132463337622098,
+        "rmse": 0.2777327826079169,
+        "r2": 0.38446696386658474,
+        "outside_unit_interval": 3332
+      },
+      "train_seconds": 0.0127,
+      "predict_batch_seconds": 0.005
+    },
+    "ridge": {
+      "fold_mae": [
+        0.20365311359512672,
+        0.20571142573592913,
+        0.2074076077023167,
+        0.20564821806769107,
+        0.2131621430795183
+      ],
+      "cv_mae": 0.20711650163611636,
+      "test": {
+        "mae": 0.2113249219526966,
+        "rmse": 0.2777324810303548,
+        "r2": 0.38446830062524817,
+        "outside_unit_interval": 3332
+      },
+      "train_seconds": 0.0084,
+      "predict_batch_seconds": 0.0057
+    },
+    "random_forest": {
+      "fold_mae": [
+        0.18376533956552096,
+        0.17967246031844997,
+        0.17723909627817427,
+        0.17673252892110353,
+        0.1877939978094425
+      ],
+      "cv_mae": 0.18104068457853825,
+      "test": {
+        "mae": 0.1901704358469457,
+        "rmse": 0.2896349277665097,
+        "r2": 0.3305796005145252,
+        "outside_unit_interval": 0
+      },
+      "train_seconds": 2.5372,
+      "predict_batch_seconds": 0.0796
+    },
+    "extra_trees": {
+      "fold_mae": [
+        0.1812513653672968,
+        0.1823465120404023,
+        0.17912896729681368,
+        0.17918447561009856,
+        0.19124335354352412
+      ],
+      "cv_mae": 0.18263093477162712,
+      "test": {
+        "mae": 0.19153476473750777,
+        "rmse": 0.2904848967200862,
+        "r2": 0.32664484415758543,
+        "outside_unit_interval": 0
+      },
+      "train_seconds": 1.1664,
+      "predict_batch_seconds": 0.0919
+    },
+    "hist_gradient_boosting": {
+      "fold_mae": [
+        0.17273129137923732,
+        0.17604415934209627,
+        0.17373582727965028,
+        0.16931914133941955,
+        0.18405257078134135
+      ],
+      "cv_mae": 0.17517659802434898,
+      "test": {
+        "mae": 0.18051503381006234,
+        "rmse": 0.26983652779716133,
+        "r2": 0.4189700013363198,
+        "outside_unit_interval": 1088
+      },
+      "train_seconds": 0.272,
+      "predict_batch_seconds": 0.0285,
+      "permutation_mae_increase": {
+        "AGE": 0.0047286355821725915,
+        "EDCL": 0.00823569297573139,
+        "MARRIED": 0.00017785878215747508,
+        "KIDS": 0.0010181452660148638,
+        "OCCAT1": 0.0014548962655740016,
+        "INCOME": 0.00957260739650444,
+        "YESFINRISK": 0.00028829139819816496,
+        "ASSET": 0.1273148056869998
+      },
+      "slices": {
+        "AGE": {
+          "[-inf, 35.0)": {
+            "rows": 2965,
+            "mae": 0.11461790414444022
+          },
+          "[35.0, 55.0)": {
+            "rows": 7750,
+            "mae": 0.15756400586651845
+          },
+          "[55.0, inf)": {
+            "rows": 11745,
+            "mae": 0.21229497898000996
+          }
+        },
+        "INCOME": {
+          "[-inf, 50000.0)": {
+            "rows": 5884,
+            "mae": 0.06875748399206062
+          },
+          "[50000.0, 150000.0)": {
+            "rows": 7716,
+            "mae": 0.15214744972632305
+          },
+          "[150000.0, inf)": {
+            "rows": 8860,
+            "mae": 0.27943892793187436
+          }
+        }
+      }
+    }
+  }
+}

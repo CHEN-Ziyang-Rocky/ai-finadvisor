@@ -1,7 +1,7 @@
 import React from 'react';
 import {Alert,Box,Typography,Table,TableHead,TableBody,TableRow,TableCell} from '@mui/material';
 const pct=x=>`${(x*100).toFixed(1)}%`;
-const names={equal_weight:'Equal weights',reference:'Your previous weights',optimized:'Optimized weights'};
+const names={equal_weight:'Equal weights',reference:'Fixed reference weights',optimized:'Optimized weights'};
 export default function PortfolioComparison({report}){
  if(!report.comparison)return null;
  const baseKey=report.comparison.reference?'reference':'equal_weight';

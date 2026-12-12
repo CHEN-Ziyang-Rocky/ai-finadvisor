@@ -1,4 +1,3 @@
-import { demoToken } from '../../utils/demo';
 import React, { useState, useEffect, useRef } from 'react';
 import { useLocation, Link } from 'react-router-dom';
 import {
@@ -14,6 +13,7 @@ import QuickSimulation from './QuickSimulation';
 import api from '../../api';
 import HoldingsImport from '../../holdings/HoldingsImport';
 import ModelGuide from '../../components/research/ModelGuide';
+import { canRestoreSimulation, linkedResearch, reviewedHoldings, simulationLimits } from './simulationContext';
 
 // Simple TabPanel helper
 const TabPanel = (props) => {
@@ -25,33 +25,55 @@ const TabPanel = (props) => {
     );
 };
 
-export default function User() {
-    const { state } = useLocation();
+export default function Simulator() {
+    const { key, state, search } = useLocation();
+    const importing = new URLSearchParams(search).get('import') === '1';
+    return <SimulationWorkspace key={key} state={state} importing={importing}/>;
+}
+
+function SimulationWorkspace({ state, importing }) {
+    const limits = simulationLimits();
     const [portfolio, setPortfolio] = useState(state?.portfolio || null);
     const [loadingPortfolio, setLoadingPortfolio] = useState(!state?.portfolio);
     const [portfolioError, setPortfolioError] = useState('');
-    useEffect(() => {
-        let active = true;
-        if (state?.portfolio) { setPortfolio(state.portfolio); setLoadingPortfolio(false); return; }
-        api.get('/saved-portfolio').then(({data}) => { if(active) setPortfolio(data.portfolio); })
-            .catch(()=>{if(active) setPortfolioError('Saved portfolio could not be loaded. You can return to your profile or try again later.');})
-            .finally(()=>{if(active) setLoadingPortfolio(false);});
-        return ()=>{active=false;};
-    }, [state]);
     const [predictionData, setPredictionData] = useState(null);
+    const [researchReport, setResearchReport] = useState(state?.researchReport || null);
     const [activeTab, setActiveTab] = useState(0);
     const [imported,setImported]=useState(null);
     const selected=imported || portfolio;
+    const comparison=imported ? null : state?.comparePortfolio;
     const [restored, setRestored] = useState(false);
     const portfolioRevision = useRef(0);
     const renderingRevision = portfolioRevision.current;
     function changePortfolio(next) {
         portfolioRevision.current += 1;
-        setImported(next);
+        setImported(next && reviewedHoldings(next));
         setPredictionData(null);
+        setActiveTab(0);
         setRestored(false);
     }
-    useEffect(()=>{if(!demoToken())return;let active=true;api.get('/simulation').then(({data})=>{if(active && portfolioRevision.current === 0){setPredictionData(data.result);setActiveTab(1);setRestored(true);}}).catch(()=>{if(active)setPortfolioError('Saved demo simulation unavailable. Try calculating again.');});return()=>{active=false;};},[]);
+    useEffect(() => {
+        // A direct hand-off always starts in Configure, including a new preview of saved weights.
+        if (state?.portfolio) return;
+        let active = true;
+        async function restore() {
+            const {data} = await api.get('/saved-portfolio');
+            if (!active) return;
+            setPortfolio(data.portfolio);
+            if (!limits.demo || importing || !data.portfolio) return;
+            const saved = await api.get('/simulation');
+            if (active) setResearchReport(saved.data.researchReport);
+            if (active && canRestoreSimulation(data.portfolio, saved.data.result)) {
+                setPredictionData(saved.data.result);
+                setActiveTab(1);
+                setRestored(true);
+            }
+        }
+        restore().catch(() => {
+            if (active) setPortfolioError('Could not restore all saved data. Check the selected weights before running a new simulation.');
+        }).finally(() => { if (active) setLoadingPortfolio(false); });
+        return () => { active=false; };
+    }, [state, importing, limits.demo]);
 
     const handlePredictionComplete = (data) => {
         if (renderingRevision !== portfolioRevision.current) return;
@@ -60,11 +82,12 @@ export default function User() {
         setActiveTab(1);
     };
 
+    const research = !imported && linkedResearch(researchReport, predictionData, comparison ? 1 : 0);
     return (
         <Box className="simulation-page" sx={{ width: '100%' }}>
             <div className="research-hero"><div><div className="eyebrow">SCENARIO LAB</div><h1>Explore possible futures.</h1><p>Compare portfolio paths, cash flows and purchasing power under explicit assumptions.</p></div></div>
             <ModelGuide />
-            {restored && <Alert severity="info">Restored saved demo result. Initial results were precomputed with the existing engine; use Configure to run a new calculation.</Alert>}
+            {restored && <Alert severity="info">Restored saved demo result. The weights and market snapshot match your saved portfolio. Open Configure to run another simulation.</Alert>}
             <Tabs value={activeTab} onChange={(e, newVal) => setActiveTab(newVal)}>
                 <Tab label="Configure" />
                 <Tab label="Results" disabled={!predictionData} />
@@ -74,16 +97,32 @@ export default function User() {
             <TabPanel value={activeTab} index={0}>
                 {loadingPortfolio ? <LinearProgress aria-label="Loading saved portfolio"/> : <>
                     {portfolioError && <Alert severity="warning">{portfolioError}</Alert>}
-                    <Accordion TransitionProps={{unmountOnExit:true}}><AccordionSummary expandIcon={<span>+</span>}>Import holdings from a file</AccordionSummary><AccordionDetails><HoldingsImport onUse={changePortfolio}/></AccordionDetails></Accordion>
-                    {imported && <Alert severity="info">Using reviewed holdings dated {imported.as_of} for this simulation. <Button onClick={()=>changePortfolio(null)}>Clear imported holdings</Button></Alert>}
-                    {selected ? <QuickSimulation key={JSON.stringify(selected)} portfolio={selected} onPredictionComplete={handlePredictionComplete}/> : <Box className="research-card" sx={{my:3}}><Typography variant="h5">Start with a portfolio.</Typography><Typography sx={{my:2}}>Choose assets and build your allocation first. It will appear here automatically, including on your next visit.</Typography><Button component={Link} to="/user" variant="contained">Build a portfolio</Button></Box>}
-                    <Accordion TransitionProps={{unmountOnExit:true}} sx={{my:2}}><AccordionSummary expandIcon={<span>+</span>}>Advanced lab — models, withdrawals and up to three portfolios</AccordionSummary><AccordionDetails><InvestorForm key={JSON.stringify(selected)} onPredictionComplete={handlePredictionComplete} initialPortfolio={selected}/></AccordionDetails></Accordion>
+                    {limits.demo && <Typography variant="body2" sx={{mb:2}}>Demo limits · seven example stocks · up to {limits.portfolios} portfolios · 1–{limits.years} years · 10–{limits.paths} paths</Typography>}
+                    <Accordion defaultExpanded={importing} TransitionProps={{unmountOnExit:true}}>
+                        <AccordionSummary expandIcon={<span>+</span>}>Import holdings from a file</AccordionSummary>
+                        <AccordionDetails><HoldingsImport onUse={changePortfolio}/></AccordionDetails>
+                    </Accordion>
+                    {imported && <Alert severity="info">
+                        Using reviewed holdings dated {imported.as_of} for this simulation.
+                        <Box sx={{display:'flex',flexWrap:'wrap',gap:1,mt:1}}>
+                            <Button variant="contained" component={Link} to="/user" state={{reviewedPortfolio:imported}}>Review portfolio risks</Button>
+                            <Button onClick={()=>changePortfolio(null)}>Clear imported holdings</Button>
+                        </Box>
+                    </Alert>}
+                    {selected ? <QuickSimulation key={JSON.stringify(selected)} portfolio={selected} comparePortfolio={comparison} onPredictionComplete={handlePredictionComplete}/> :
+                        <Box className="research-card" sx={{my:3}}><Typography variant="h5">Start with a portfolio.</Typography><Typography sx={{my:2}}>Choose assets and build your allocation first. Your saved portfolio will appear here on your next visit.</Typography><Button component={Link} to="/user" variant="contained">Build a portfolio</Button></Box>}
+                    <Accordion TransitionProps={{unmountOnExit:true}} sx={{my:2}}>
+                        <AccordionSummary expandIcon={<span>+</span>}>Advanced lab — models, withdrawals and up to {limits.portfolios} portfolios</AccordionSummary>
+                        <AccordionDetails><InvestorForm key={JSON.stringify(selected)} onPredictionComplete={handlePredictionComplete} initialPortfolio={selected} comparePortfolio={comparison}/></AccordionDetails>
+                    </Accordion>
                 </>}
             </TabPanel>
 
             {/* Results Tab */}
             <TabPanel value={activeTab} index={1}>
-                {predictionData?.scenarios && <SimulationResults key={predictionData.calculation?.calculation_id || JSON.stringify(predictionData.scenarios)} result={predictionData}/>}
+                {predictionData?.scenarios && <SimulationResults
+                    key={predictionData.calculation?.calculation_id || JSON.stringify(predictionData.scenarios)}
+                    result={research ? {...predictionData, portfolio_research: research} : predictionData}/>}
             </TabPanel>
         </Box>
     );

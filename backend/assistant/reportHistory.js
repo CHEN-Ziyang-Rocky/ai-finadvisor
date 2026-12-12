@@ -34,7 +34,10 @@ function reportFigures(run) {
     'Monthly portfolio returns after the assumed trading costs are compounded and expressed as an annual growth rate.',testWindow,'validation.metrics.optimized.cagr');
   add('drawdown','Backtested maximum drawdown',evaluation?.max_drawdown,'percent',
     'The largest decline from a prior peak in the selected strategy’s month-end wealth series, including the starting balance. Intramonth declines may be larger.',testWindow,'validation.metrics.optimized.max_drawdown');
-  return {...describeRun(run),dataset:fit.dataset_id,figures};
+  add('turnover','Monthly turnover',evaluation?.average_monthly_turnover,'percent',
+    'Average gross purchases and sales per month, including the initial investment.',testWindow,'validation.metrics.optimized.average_monthly_turnover');
+  return {...describeRun(run),dataset:fit.dataset_id,engine:report.calculation?.engine_version,
+    cost_bps:report.policy?.cost_bps,figures};
 }
 
 function createHistoryRouter({list,find}) {
@@ -61,7 +64,7 @@ function demoReviewCopy(run) {
   const v=r.validation;
   return {created_at:run.created_at,report:{
     calculation:{calculation_id:r.calculation?.calculation_id,engine_version:r.calculation?.engine_version},
-    data_context:r.data_context,policy:{max_weight:r.policy?.max_weight},stock_tickers:r.stock_tickers,
+    data_context:r.data_context,policy:{max_weight:r.policy?.max_weight,cost_bps:r.policy?.cost_bps},stock_tickers:r.stock_tickers,
     allocations:r.allocations,diagnostics:{estimated_annual_return,estimated_annual_volatility,effective_holdings},
     validation:v && {available:v.available,test_months:v.test_months,metrics:v.metrics,
       series:v.series?.map(({date})=>({date}))}

@@ -2,10 +2,12 @@ import React from 'react';
 import {render,screen,fireEvent,waitFor} from '@testing-library/react';
 import Assistant from './index';
 import api from '../../api';
+import {demoToken} from '../../utils/demo';
+jest.mock('../../utils/demo',()=>({demoToken:jest.fn()}));
 jest.mock('../../api',()=>({__esModule:true,default:{get:jest.fn(),post:jest.fn()}}));
 const openPanel=name=>fireEvent.click(screen.getByText(name,{selector:'summary'}));
 const skills=[{id:'allocation_review',title:'Review allocation'},{id:'goal_check',title:'Check goal'},{id:'cap_comparison',title:'Compare cap'}];
-beforeEach(()=>{jest.clearAllMocks();api.get.mockResolvedValue({data:{live_enabled:false,skills}});});
+beforeEach(()=>{jest.clearAllMocks();demoToken.mockReturnValue(null);api.get.mockResolvedValue({data:{live_enabled:false,skills}});});
 test('one click retrieves portfolio figures and preserves the source disclosure',async()=>{
  api.post.mockResolvedValue({data:{mode:'workflow',skill:skills[0],notice:'No model was called.',evidence:{context:{start:'2021-10',end:'2026-09',observations:60}},answer:[{id:'largest_holding',value:.413,text:'Largest stock weight: 41.3%.',source:{path:'max(allocations)',calculation_id:'receipt-123'}}],limitations:[{id:'l',text:'Historical results are not forecasts.'}],trace:[],version:'test',elapsed_ms:10}});
  render(<Assistant/>);
@@ -165,4 +167,154 @@ test('Costco quarterly shortcut requests both reporting periods and displays the
  expect(api.post).toHaveBeenCalledWith('/assistant/documents',expect.objectContaining({
   question:expect.stringMatching(/12-week.*36-week/),mode:'workflow',consent:false
  }));
+});
+
+describe('authorization and saved-report scope',()=>{
+ const first='a'.repeat(64), second='b'.repeat(64), different='c'.repeat(64);
+ const fixture=(receipt,value,overrides={})=>({
+  receipt,saved_at:'2026-02-01T00:00:00Z',tickers:['AAPL','MSFT'],cap:.6,
+  dataset:'snapshot',engine:'v1',cost_bps:10,
+  figures:[{id:'mean',label:'Estimated annual mean',value,unit:'percent',path:'diagnostics.estimated_annual_return',
+   explanation:'Fixture estimate',window:{start:'2021-01-31',end:'2025-12-31',months:60}}],
+  ...overrides
+ });
+ const reports=[fixture(first,.07),fixture(second,.095),fixture(different,.1,{dataset:'new-snapshot'})];
+ function historyApi(){
+  api.get.mockImplementation(async path=>({data:path.endsWith('/capabilities')?{skills,live_enabled:false}:
+   path.endsWith('/reports')?{reports}:reports.find(r=>path.endsWith(r.receipt))}));
+ }
+ function review(receipt){
+  return {data:{mode:'workflow',skill:skills[0],limitations:[],answer:[
+   {id:'largest_holding',value:.513,text:'Largest stock weight 51.3%.',source:{path:'max(allocations)',calculation_id:receipt}}
+  ],evidence:{baseline_calculation:{calculation_id:receipt}}}};
+ }
+ afterEach(()=>window.history.replaceState({},'','/'));
+
+ test('model and trial consent apply to one agent request even when it fails',async()=>{
+  api.get.mockResolvedValue({data:{live_enabled:true,provider:'deepseek',skills}});
+  api.post.mockRejectedValue({response:{data:{error:'Service unavailable.'}}});
+  render(<Assistant/>);
+  openPanel('Ask about my portfolio');
+  const external=await screen.findByRole('checkbox',{name:/Let deepseek plan/});
+  const trial=screen.getByLabelText('Allow a holding-cap simulation for this run');
+  fireEvent.click(trial);
+  fireEvent.click(external);
+  fireEvent.click(screen.getByRole('button',{name:'Run with model planner'}));
+  expect(await screen.findByText('Service unavailable.')).toBeVisible();
+  expect(external).not.toBeChecked();
+  expect(trial).not.toBeChecked();
+  expect(screen.queryByLabelText(/Trial cap/)).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button',{name:'Run with local workflow'}));
+  await screen.findByText('Service unavailable.');
+  expect(api.post.mock.calls[0][1]).toMatchObject({mode:'llm',consent:true,allow_trial:true,cap_pct:35});
+  expect(api.post.mock.calls[1][1]).toMatchObject({mode:'workflow',consent:false,allow_trial:false});
+  expect(api.post.mock.calls[1][1]).not.toHaveProperty('cap_pct');
+ });
+
+ test('a completed study also consumes both permissions',async()=>{
+  api.get.mockResolvedValue({data:{live_enabled:true,provider:'deepseek',skills}});
+  api.post.mockResolvedValueOnce({data:{status:'completed',mode:'llm',model:'fixture',question:'Test my cap.',
+   reason:'Comparison complete.',trace:[{step:'compare_cap',receipt:'trial'}],cap_pct:35}});
+  render(<Assistant/>);
+  openPanel('Ask about my portfolio');
+  const external=await screen.findByRole('checkbox',{name:/Let deepseek plan/});
+  const trial=screen.getByLabelText('Allow a holding-cap simulation for this run');
+  fireEvent.click(trial);
+  fireEvent.click(external);
+  fireEvent.click(screen.getByRole('button',{name:'Run with model planner'}));
+  expect(await screen.findByText('Comparison complete.')).toBeVisible();
+  expect(external).not.toBeChecked();
+  expect(trial).not.toBeChecked();
+  expect(screen.getByRole('button',{name:'Run with local workflow'})).toBeEnabled();
+ });
+
+ test('pinned shortcuts, settings and agent target the selected receipt until explicitly unpinned',async()=>{
+  historyApi();
+  api.post.mockResolvedValueOnce(review(first)).mockResolvedValueOnce(review(first))
+   .mockResolvedValueOnce({data:{status:'clarify',trace:[],reason:'Read only.',question:'Method?'}});
+  render(<Assistant/>);
+  openPanel('Open a saved report');
+  await screen.findByRole('option',{name:/aaaaaaaa/});
+  fireEvent.change(screen.getByLabelText('Saved allocation'),{target:{value:first}});
+  expect(await screen.findByText('Estimated annual mean · 7.00%')).toBeVisible();
+  expect(screen.queryByRole('button',{name:/What if I cap|Can \$10,000/})).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button',{name:/How concentrated/}));
+  expect(await screen.findByText('51.3%')).toBeVisible();
+  openPanel('Review this saved report');
+  fireEvent.click(screen.getByRole('button',{name:'Run custom study'}));
+  expect(await screen.findByText('51.3%')).toBeVisible();
+  for (const [path,data] of api.post.mock.calls) {
+   expect(path).toBe('/assistant/run');
+   expect(data).toMatchObject({skill:'allocation_review',saved_receipt:first});
+  }
+  openPanel('Ask about my portfolio');
+  expect(screen.getByLabelText('Allow a holding-cap simulation for this run')).toBeDisabled();
+  fireEvent.click(screen.getByRole('button',{name:'Run with local workflow'}));
+  expect(await screen.findByText('Read only.')).toBeVisible();
+  expect(api.post.mock.calls[2][1]).toMatchObject({saved_receipt:first,metric:'mean',allow_trial:false});
+  fireEvent.click(screen.getByRole('button',{name:'Use latest allocation'}));
+  expect(screen.queryByText('51.3%')).not.toBeInTheDocument();
+  expect(screen.getByRole('button',{name:/What if I cap/})).toBeEnabled();
+  expect(window.location.search).not.toContain('receipt=');
+ });
+
+ test('saved comparisons are read-only and suppress deltas across datasets',async()=>{
+  historyApi();
+  window.history.replaceState({},'','/tools/assistant?receipt='+first);
+  render(<Assistant/>);
+  const select=await screen.findByLabelText('Compare with another saved report');
+  fireEvent.change(select,{target:{value:second}});
+  expect(await screen.findByText('2.50 pp')).toBeVisible();
+  fireEvent.change(select,{target:{value:different}});
+  expect(await screen.findByText(/Coverage, costs, dates/)).toBeVisible();
+  expect(screen.queryByText('2.50 pp')).not.toBeInTheDocument();
+  expect(screen.getByLabelText('Saved allocation')).toHaveValue(first);
+  expect(api.post).not.toHaveBeenCalled();
+ });
+
+ test('a stale reply cannot displace another report or appear under the wrong receipt',async()=>{
+  historyApi();
+  let resolveSlow;
+  api.post.mockImplementationOnce(()=>new Promise(resolve=>{resolveSlow=resolve;}))
+   .mockResolvedValueOnce(review(first));
+  render(<Assistant/>);
+  openPanel('Open a saved report');
+  await screen.findByRole('option',{name:/bbbbbbbb/});
+  fireEvent.click(screen.getByRole('button',{name:/How concentrated/}));
+  fireEvent.change(screen.getByLabelText('Saved allocation'),{target:{value:second}});
+  await screen.findByText('Estimated annual mean · 9.50%');
+  fireEvent.click(screen.getByRole('button',{name:/How concentrated/}));
+  expect(await screen.findByText(/result did not match/)).toBeVisible();
+  await resolveSlow(review(first));
+  await waitFor(()=>expect(screen.queryByText('51.3%')).not.toBeInTheDocument());
+  expect(screen.getByText(/result did not match/)).toBeVisible();
+ });
+});
+
+test('recorded DeepSeek replay is optional, guest only and never submits a prompt',async()=>{
+ const label='Recorded demo · DeepSeek and local workflow';
+ const signed=render(<Assistant/>);
+ await waitFor(()=>expect(screen.getByRole('button',{name:/How concentrated/})).toBeEnabled());
+ expect(screen.queryByText(label)).not.toBeInTheDocument();
+ signed.unmount();
+ demoToken.mockReturnValue('test-guest');
+ render(<Assistant/>);
+ await waitFor(()=>expect(screen.getByRole('button',{name:/How concentrated/})).toBeEnabled());
+ expect(screen.getByText(label).parentElement.open).toBe(false);
+ const existingReads=api.get.mock.calls.length;
+ openPanel(label);
+ expect(screen.getByText(/Recorded 9 Dec 2026 UTC · deepseek-flash/)).toBeVisible();
+ expect(screen.getByText(/35% cap trial/)).toBeVisible();
+ expect(screen.getByText('849 / 13')).toBeVisible();
+ expect(screen.getByText(/99 requests in total/)).toBeVisible();
+ expect(screen.getByRole('link',{name:'Recorded decisions and receipts'}).href).toMatch(/phase5-simulation-followup-live-final.json#L358$/);
+ fireEvent.click(screen.getByRole('button',{name:'Decline a trial'}));
+ expect(screen.getByText(/Neither started a new trial/)).toBeVisible();
+ expect(screen.getByText('854 / 12')).toBeVisible();
+ fireEvent.click(screen.getByRole('button',{name:'Ask about earlier settings'}));
+ expect(screen.getByText(/before contacting a model/)).toBeVisible();
+ expect(screen.getByText('Model skipped')).toBeVisible();
+ expect(screen.getByRole('link',{name:'Recorded decisions and receipts'}).href).toMatch(/phase5-simulation-followup-live-final.json#L2876$/);
+ expect(api.post).not.toHaveBeenCalled();
+ expect(api.get).toHaveBeenCalledTimes(existingReads);
 });

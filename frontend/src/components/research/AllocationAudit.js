@@ -1,14 +1,14 @@
 import React from 'react';
 import {Box, Typography, Table, TableHead, TableBody, TableRow, TableCell, Alert} from '@mui/material';
 import CalculationRecord, {percent} from './CalculationRecord';
-const names={optimized:'Selected method',equal_weight:'Equal weight',minimum_variance:'Minimum variance',reference:'Previous weights'};
-export default function AllocationAudit({report}) {
+const names={optimized:'Selected method',equal_weight:'Equal weight',minimum_variance:'Minimum variance',reference:'Fixed weights'};
+export default function AllocationAudit({report,hideReceipt=false}) {
     const robustness=report.robustness, stability=robustness?.stability;
     const largest=[...report.allocations].sort((a,b)=>b-a).slice(0,2).reduce((a,b)=>a+b,0);
     return <Box sx={{mt:3}}>
         <Typography variant="h6">Can this allocation withstand different assumptions?</Typography>
         <Typography variant="body2">The two largest holdings total {percent(largest)}. The holding cap limits individual positions; it does not remove shared market or sector risk.</Typography>
-        <CalculationRecord result={report}/>
+        {!hideReceipt&&<CalculationRecord result={report}/>}
         {stability&&<>
             <Typography fontWeight={600}>Weight stability · same policy, resampled history</Typography>
             <Typography variant="body2">{stability.samples_completed} of {stability.samples_requested} joint block resamples solved · {stability.block_months}-month blocks · seed {stability.seed}. Typical one-way reallocation: {percent(stability.median_one_way_reallocation)} of capital. Wide ranges mean the precise weights are sensitive to the sample.</Typography>

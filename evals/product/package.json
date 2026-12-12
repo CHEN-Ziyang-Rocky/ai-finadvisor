@@ -1,0 +1,7 @@
+{
+  "name": "finadvisor-guest-journey",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {"test": "node journey.cjs"},
+  "devDependencies": {"playwright": "1.62.1"}
+}

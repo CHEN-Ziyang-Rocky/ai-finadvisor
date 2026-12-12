@@ -1,15 +1,32 @@
-import React from 'react';
+import React, {lazy,Suspense} from 'react';
+import {demoToken} from '../utils/demo';
+import {getValidClaims} from '../utils/auth';
 import Demo from '../pages/demo';
-import { createBrowserRouter, Navigate, Outlet } from 'react-router-dom';
+import { createBrowserRouter, Navigate, Outlet, useLocation } from 'react-router-dom';
 import ProjectLinks from '../components/ProjectLinks';
-import Overview from '../pages/overview';
-import Profile from '../pages/overview/Profile';
-import Main from '../pages/main';
-import Dashboard from '../pages/user';
-import Simulator from '../pages/tools/simulator';
-import ResearchAssistant from '../pages/assistant';
-import Login from '../pages/login';
-import SignUp from '../pages/signup';
+// Keep research libraries, charts and account forms out of the public landing page.
+function page(load){
+    const View=lazy(load);
+    return function RouteView(props){
+        return <Suspense fallback={<p role="status">Loading research workspace…</p>}><View {...props}/></Suspense>;
+    };
+}
+const Main=page(()=>import('../pages/main'));
+const Dashboard=page(()=>import('../pages/user'));
+const Overview=page(()=>import('../pages/overview'));
+const Profile=page(()=>import('../pages/overview/Profile'));
+const ResearchAssistant=page(()=>import('../pages/assistant'));
+const DraftAssistant=page(()=>import('../pages/assistant/DraftAssistant'));
+const Simulator=page(()=>import('../pages/tools/simulator'));
+const Login=page(()=>import('../pages/login'));
+const SignUp=page(()=>import('../pages/signup'));
+function AssistantPage(){
+    const {state,key}=useLocation();
+    return state?.reviewInputs?<DraftAssistant key={key} inputs={state.reviewInputs}/>:<ResearchAssistant key={key}/>;
+}
+function Home(){
+    return <Navigate to={demoToken()||getValidClaims(localStorage.getItem('token'))?'/overview':'/demo'} replace/>;
+}
 
 function PublicLayout() {
     return <>
@@ -22,13 +39,13 @@ function PublicLayout() {
 }
 
 export default createBrowserRouter([
-    { path: '/', Component: Main, children: [
-        { index: true, element: <Navigate to="/overview" replace /> },
+    { path:'/', Component:Home },
+    { Component: Main, children: [
         { path: 'overview', Component: Overview },
         { path: 'profile', Component: Profile },
         { path: 'user', Component: Dashboard },
         { path: 'tools/simulator', Component: Simulator },
-        { path: 'tools/assistant', Component: ResearchAssistant },
+        { path: 'tools/assistant', Component: AssistantPage },
     ] },
     { Component: PublicLayout, children: [
         { path: '/demo', Component: Demo },

@@ -38,8 +38,8 @@ const CommonHeader = ({ collapsed }) => {
     {
       key: '1',
       label: (
-        <Button type="text" onClick={() => navigate("/user")}>
-          User Portrait
+        <Button type="text" onClick={() => navigate("/profile")}>
+          My Profile
         </Button>
       ),
     },

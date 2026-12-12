@@ -1,4 +1,12 @@
-async function replaceAllocations(pool, userId, tickers, weights, report = null) {
+function staleCalculation() {
+    return Object.assign(Error('The calculation or saved portfolio changed. Reload and preview again before saving.'), { status: 409 });
+}
+
+function checkBase(expectedBaseId, savedId) {
+    if (expectedBaseId !== undefined && expectedBaseId !== (savedId ?? null)) throw staleCalculation();
+}
+
+async function replaceAllocations(pool, userId, tickers, weights, report = null, expectedBaseId = undefined) {
     if (!Array.isArray(weights) || weights.length !== tickers.length ||
         weights.some(w => !Number.isFinite(w) || w < 0 || w > 1) ||
         Math.abs(weights.reduce((a, b) => a + b, 0) - 1) > 1e-6) {
@@ -9,6 +17,13 @@ async function replaceAllocations(pool, userId, tickers, weights, report = null)
         await connection.beginTransaction();
         // Serialize replacements even when this user has no allocation rows yet.
         await connection.query('SELECT id FROM users WHERE id = ? FOR UPDATE', [userId]);
+        if (expectedBaseId !== undefined) {
+            // Check the same authenticated user's revision after taking the writer lock.
+            const [latest] = await connection.query(
+                `SELECT report->>'$.calculation.calculation_id' AS receipt
+                 FROM portfolio_runs WHERE user_id = ? ORDER BY id DESC LIMIT 1 FOR UPDATE`, [userId]);
+            checkBase(expectedBaseId, latest[0]?.receipt);
+        }
         await connection.query('DELETE FROM allocations WHERE user_id = ?', [userId]);
         for (let i = 0; i < tickers.length; i++) {
             await connection.query(
@@ -35,4 +50,4 @@ async function readAllocation(pool, userId) {
     const total = weights.reduce((a,b)=>a+b,0);
     return { tickers:rows.map(row=>row.asset), weights:weights.map(w=>w/total), lookback_months:60, source:'saved' };
 }
-module.exports = { replaceAllocations, readAllocation };
+module.exports = { replaceAllocations, readAllocation, checkBase, staleCalculation };

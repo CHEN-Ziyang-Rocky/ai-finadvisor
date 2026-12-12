@@ -28,7 +28,7 @@ async function evaluate(c,index,mode) {
   if(mode==='llm'&&!provider) throw Error('Provider unavailable');
   const cap=c.action==='infeasible'?10:[25,30,35,40][index%4];
   const start=performance.now();
-  const r=await runAgent({body:{mode,consent:Boolean(provider),question:c.question,cap_pct:cap},
+  const r=await runAgent({body:{mode,consent:Boolean(provider),question:c.question,cap_pct:cap,allow_trial:true},
     readReport:()=>report,calculate,provider});
   if(r.reason.includes('billing')) throw Error('Provider billing unavailable; evaluation halted');
   const chosen=r.trace.find(s=>s.step==='plan')?.selected;

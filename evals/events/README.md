@@ -1,6 +1,6 @@
 # Seven-issuer event replay
 
-This offline experiment checks whether a portfolio research app can identify a material disclosure, preserve later changes to the story, and separate text tone from observed returns. The current public website continues to run its existing portfolio workflows.
+This offline experiment checks whether a portfolio research app can identify a material disclosure, preserve later changes to the story, and separate text tone from observed returns. The website displays the SEC filing archive as a fixed retrospective snapshot for matching holdings.
 
 ## Inputs and reproduction
 
@@ -39,3 +39,17 @@ python evals/events/replay.py /tmp/event-finbert docs/evals/phase5-seven-issuer-
 ```
 
 At that instant the SEC acceptance clock includes both reviewed filings and the newer one concerns reinstatement. The observed clock returns zero filings because our first capture was on November 26. A one-second earlier SEC cutoff admits only the succession filing. Cutoff queries omit closing returns: the retrospective price inputs have session dates but no verified first-observation timestamps. These clocks evaluate disclosure availability. Event meanings are manually reviewed after the fact. Neither clock establishes delivered alerts or real-time model decisions. [Six recorded cutoff queries](../../docs/evals/phase5-nvda-asof.json)
+
+
+## Portfolio filing archive
+
+The offline export joins zero or more SEC filings to each of seven checked issuers. The website matches positive weights only and combines GOOG and GOOGL under the same Alphabet issuer. A position outside this set and a covered issuer with zero filings have different labels. The weights represent the portfolio on screen. The archive does not infer ownership on the filing date, detect price impact, issue notifications or contact a provider.
+
+After reviewing a refreshed full capture, run the first command to replace the static JSON. Run the second command to verify it without changing files.
+
+```sh
+python evals/events/export_watch.py
+python evals/events/export_watch.py --check
+```
+
+The export checks all seven issuer identifiers and counts, accession uniqueness, SEC URLs and acceptance/observation times. Its categories derive from SEC item codes. An item such as 5.02 includes compensation matters and does not establish a management departure. Read the linked filing for details.

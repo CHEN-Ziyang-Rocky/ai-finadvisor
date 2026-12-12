@@ -8,7 +8,7 @@ export default function DemoBanner(){
  async function action(reset){setBusy(true);try{if(reset){await demoRequest('/reset');window.location.reload();}else await exitDemo();}catch{setError('Action failed. Please retry.');setBusy(false);}}
  return <><Box role="region" aria-label="Demo controls" sx={{px:{xs:1.5,md:3},py:0.75,bgcolor:'#eaf5fb',borderBottom:'1px solid #dce8ee'}}>
   <Stack direction="row" flexWrap="wrap" alignItems="center" justifyContent="space-between" gap={1}>
-   <Box><Typography sx={{fontSize:12,fontWeight:600}}>Demo mode · Sample data</Typography><Typography sx={{fontSize:11,color:'#526f7c'}}>Not investment advice</Typography></Box>
+   <Box><Typography sx={{fontSize:12,fontWeight:600}}>Demo · Sep 2026 sample</Typography><Typography sx={{fontSize:11,color:'#526f7c'}}>Not investment advice</Typography></Box>
    <Stack direction="row" sx={{'& .MuiButton-root':{minWidth:0,minHeight:44,px:1,fontSize:11}}}><Button disabled={busy} onClick={()=>setConfirmReset(true)}>Reset demo</Button><Button disabled={busy} onClick={()=>action(false)}>Exit demo</Button></Stack>
   </Stack>
   {confirmReset&&<Box sx={{py:1}}><Typography variant="body2">Restore the initial fictional profile and precomputed results?</Typography><Button disabled={busy} onClick={()=>action(true)}>Confirm reset</Button><Button onClick={()=>setConfirmReset(false)}>Cancel</Button></Box>}

@@ -4,8 +4,8 @@ const {runAgent} = require('../../backend/assistant/agent');
 const report = require('../../backend/demo/example.json').latest_run.report;
 const permission = process.argv[2];
 if (permission && !['read-only', 'enabled'].includes(permission)) throw Error('Unknown trial permission');
-const controls = permission === 'read-only' ? {allow_trial:false} : {cap_pct:35};
-if (permission === 'enabled') controls.allow_trial = true;
+// The original offline benchmark included an enabled 35% cap.
+const controls = permission === 'read-only' ? {allow_trial:false} : {allow_trial:true,cap_pct:35};
 
 async function route(question, candidate) {
   const simulatedProvider = candidate ? {

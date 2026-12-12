@@ -5,19 +5,19 @@ const passages = require('../library/passages.json');
 
 const topics = {turnover:'m21', concentration:'m17', evaluation:'m20'};
 const actions = ['compare_cap','review_current','clarify'];
-const VERSION = 'research-agent-4';
+const VERSION = 'research-agent-5';
 
 function validateAgent(body) {
   const keys = ['question','cap_pct','mode','consent','allow_trial','saved_receipt','metric'];
   if (!body || Object.keys(body).some(key=>!keys.includes(key)) ||
       (body.allow_trial !== undefined && typeof body.allow_trial !== 'boolean') ||
       typeof body.question !== 'string' || !body.question.trim() || body.question.length>500 ||
-      ((body.allow_trial !== false || body.cap_pct != null) && (!Number.isFinite(body.cap_pct) || body.cap_pct<10 || body.cap_pct>100)) ||
+      ((body.allow_trial === true || body.cap_pct != null) && (!Number.isFinite(body.cap_pct) || body.cap_pct<10 || body.cap_pct>100)) ||
       !['workflow','llm'].includes(body.mode) || typeof body.consent !== 'boolean' ||
       (body.mode==='llm' && !body.consent)) throw fail('Enter a research question, a cap from 10 to 100%, and confirm live mode if selected.');
-  if (body.saved_receipt!==undefined && (typeof body.saved_receipt!=='string' || !/^[a-f0-9]{64}$/.test(body.saved_receipt) || body.allow_trial!==false)) throw fail('A selected saved report requires a valid reference and a read-only run.');
-  if (body.metric!==undefined && (!body.saved_receipt || !['mean','volatility','holdings','growth','drawdown'].includes(body.metric))) throw fail('Choose a metric from the saved report.');
-  return {...body,question:body.question.trim(),cap_pct:body.allow_trial === false ? null : body.cap_pct};
+  if (body.saved_receipt!==undefined && (typeof body.saved_receipt!=='string' || !/^[a-f0-9]{64}$/.test(body.saved_receipt) || body.allow_trial===true)) throw fail('A selected saved report requires a valid reference and a read-only run.');
+  if (body.metric!==undefined && (!body.saved_receipt || !['mean','volatility','holdings','growth','drawdown','turnover'].includes(body.metric))) throw fail('Choose a metric from the saved report.');
+  return {...body,question:body.question.trim(),allow_trial:body.allow_trial===true,cap_pct:body.allow_trial===true ? body.cap_pct : null};
 }
 
 function activeRequest(question) {
@@ -54,7 +54,7 @@ function makeComparison(facts) {
   for (const [metric,label,scale,unit] of [
     ['effective','Effective holdings',1,'holdings'],['volatility','Estimated annual volatility',100,'pp'],
     ['cagr','Evaluated annual growth',100,'pp'],['annual_volatility','Evaluated annual volatility',100,'pp'],
-    ['average_monthly_turnover','Evaluated monthly turnover',100,'pp']
+    ['max_drawdown','Evaluated maximum drawdown',100,'pp'],['average_monthly_turnover','Evaluated monthly turnover',100,'pp']
   ]) {
     const baseline=byId.get('baseline_'+metric), trial=byId.get('trial_'+metric);
     if (baseline && trial) rows.push({label,baseline,trial,delta:(trial.value-baseline.value)*scale,unit});
@@ -68,7 +68,7 @@ async function runAgent({body,readReport,calculate,provider,assertActive=()=>{}}
   const start=performance.now();
   const trace=[];
   const result={run_id:randomUUID(),version:VERSION,mode:p.mode,model:provider?.model??null,
-    question:p.question,cap_pct:p.cap_pct,allow_trial:p.allow_trial ?? null,trace};
+    question:p.question,cap_pct:p.cap_pct,allow_trial:p.allow_trial,trace};
   function finish(status,reason,extra={}) {
     return {...result,...extra,status,reason,elapsed_ms:Math.round(performance.now()-start),usage:provider?.usage??null};
   }
@@ -109,6 +109,7 @@ async function runAgent({body,readReport,calculate,provider,assertActive=()=>{}}
       return finish('clarify','Open the earlier record in Saved report reader to check its cap, dates and results. For a new trial, confirm the intended cap and data window.',{needs_saved_report:true});
     }
     const trialRequested=requestsCapTrial(p.question);
+    if(trialRequested && p.saved_receipt) return finish('clarify','This report is read-only. Return to the latest allocation before starting a new trial.');
     if(trialRequested && p.allow_trial===false) {
       return finish('clarify','Enable a holding-cap simulation for this run before requesting a new calculation.');
     }
@@ -120,10 +121,10 @@ async function runAgent({body,readReport,calculate,provider,assertActive=()=>{}}
       return finish('clarify','Write the trial cap with digits and align it with the numeric control before calculating.');
     }
     const statedCaps=[...currentRequest.matchAll(/(\d+(?:\.\d+)?)\s*(?:[%％]|percent\b)/giu)].map(match=>Number(match[1]));
-    if (p.allow_trial !== false && trialRequested && statedCaps.some(value=>value!==p.cap_pct)) return finish('clarify','The percentage in your question differs from the trial cap. Align them and run again.');
+    if (p.allow_trial === true && trialRequested && statedCaps.some(value=>value!==p.cap_pct)) return finish('clarify','The percentage in your question differs from the trial cap. Align them and run again.');
     // A planner may reduce work or request clarification, but it cannot initiate
     // a numerical trial without a cap/limit request in the user's brief.
-    const allowed=p.allow_trial !== false && trialRequested ? actions : ['review_current','clarify'];
+    const allowed=p.allow_trial === true && trialRequested ? actions : ['review_current','clarify'];
     const observations=baseline.facts.map(({id,value})=>({id,value}));
     if (result.focus) observations.unshift({id:'selected_metric',metric:result.focus.id,value:result.focus.value,window:result.focus.window});
     const action=await choose(step,allowed,observations);
@@ -145,7 +146,7 @@ async function runAgent({body,readReport,calculate,provider,assertActive=()=>{}}
     }
     step='method';
     const topic=result.focus ? result.focus.id : await choose(step,Object.keys(topics),evidence.facts.map(({id,value})=>({id,value})));
-    const focusSources={mean:'m17',volatility:'m17',holdings:'m17',growth:'m22',drawdown:'m22'};
+    const focusSources={mean:'m17',volatility:'m17',holdings:'m17',growth:'m22',drawdown:'m22',turnover:'m21'};
     const citation=passages.find(doc=>doc.id===(result.focus?focusSources[topic]:topics[topic]));
     if (!citation) throw fail('Method evidence unavailable.',503);
     trace.push({step:'read_method',topic,passage:citation.id});

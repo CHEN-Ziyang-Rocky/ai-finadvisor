@@ -1,0 +1,18 @@
+.filings-watch {
+    margin: 0 0 20px;
+    background: white;
+    border: 1px solid #d8e5e8;
+    border-radius: 14px;
+    font-size: 14px;
+    color: #183849;
+}
+.filings-watch summary { cursor: pointer; padding: 17px 20px; font-weight: 650; }
+.filings-watch summary span { margin-inline-start: 14px; color: #526b78; font-size: 12px; font-weight: 400; display: inline-block; }
+.filings-body { padding: 0 20px 20px; line-height: 1.55; }
+.filings-body p { margin: 0 0 12px; }
+.filings-body select { border: 1px solid #b5c8d0; color: inherit; border-radius: 7px; background: white; padding: 8px; max-width: 100%; }
+.filings-body ul { list-style: none; margin: 15px 0; padding: 0; }
+.filings-body li { display: flex; flex-wrap: wrap; gap: 4px 15px; padding: 12px 0; border-block-start: 1px solid #deeaec; }
+.filings-body li strong { min-width: 145px; font-variant-numeric: tabular-nums; }
+.filings-body li a { font-weight: 600; color: #007571; }
+.filings-body small { color: #536b76; display: block; margin-top: 3px; font-size: 12px; }

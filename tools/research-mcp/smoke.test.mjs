@@ -28,9 +28,20 @@ test('packaged plugin launches its MCP connector and executes the public evidenc
     });
     await client.connect(transport);
     const {tools}=await client.listTools();
-    assert.equal(tools.length,2);
-    assert.ok(tools.every(t=>t.annotations.readOnlyHint && skill.includes(t.name)));
+    assert.equal(tools.length,4);
+    const skills=[skill,...['financial-filing-research','portfolio-scenario-comparison'].map(name=>
+      readFileSync(path.join(root,'skills',name,'SKILL.md'),'utf8'))];
+    assert.ok(tools.every(t=>t.annotations.readOnlyHint && skills.some(s=>s.includes(t.name))));
     const call=async(name,args)=>JSON.parse((await client.callTool({name,arguments:args})).content[0].text);
+    const shock=await call('simulate_example_shock',{ticker:'AAPL',drop_pct:20});
+    assert.ok(Math.abs(shock.portfolio_change_fraction + .0826506680212761)<1e-10);
+    assert.equal((await client.callTool({name:'simulate_example_shock',arguments:{ticker:'AAPL',drop_pct:101}})).isError,true);
+    const caps=await call('compare_example_caps',{});
+    assert.equal(caps.months,24);
+    assert.equal(caps.baseline.holding_cap,.5);
+    assert.equal(caps.trial.holding_cap,.35);
+    assert.ok(caps.trial.rolling.cagr<caps.baseline.rolling.cagr);
+    assert.notEqual(caps.baseline.receipt,caps.trial.receipt);
     const allocation=await call('read_example_allocation',{});
     assert.equal(allocation.scope,'public example');
     assert.ok(allocation.facts.some(f=>f.id==='effective_holdings' && f.source.calculation_id));

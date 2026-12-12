@@ -15,6 +15,8 @@ export function SourceResults({result,hideQuestion=false}) {
 }
 
 const quickQuestions = [
+  ['Tesla, NVIDIA and Meta', 'Compare Tesla, NVIDIA and Meta consolidated revenue for FY2025 in USD millions.'],
+  ['Amazon vs. Alphabet', 'Compare Amazon and Alphabet operating income for FY2025 in USD millions.'],
   ['Apple Q3 vs. year to date', 'Show Apple FY2026 Q3 total net sales for the three-month quarter and the nine-month year-to-date period.'],
   ['Costco Q3 vs. year to date', 'Show Costco FY2026 Q3 revenue for the 12-week quarter and the 36-week YTD period in USD millions.'],
   ['Costco total revenue', 'What was Costco’s FY2026 total revenue in USD millions?'],
@@ -43,7 +45,7 @@ export default function DocumentSearch({capabilities}) {
     }
   }
   return <div className="assistant-disclosure-body">
-    <p>Look up portfolio methods, selected Federal Reserve holdings, or company filings. Financial figures are in USD millions. Annual figures cover Apple, Microsoft and Costco for FY2024–2026. Apple and Costco also include Q3 and year-to-date figures for FY2025–2026. Quarterly comparisons across companies require the same period length and end date.</p>
+    <p>Look up portfolio methods, selected Federal Reserve holdings, or company filings. Financial figures are in USD millions. Annual revenue and operating income cover all Magnificent Seven stocks for FY2025. Apple, Microsoft and Costco cover FY2024–2026. Fiscal year ends vary by company. Apple and Costco also include Q3 and year-to-date figures for FY2025–2026. Quarterly comparisons across companies require the same period length and end date.</p>
     <div className="assistant-actions" style={{marginBottom:12}}>
       {quickQuestions.map(([label,text])=><Button key={label} variant="outlined" disabled={busy||!capabilities}
         onClick={()=>{setQuestion(text);setConsent(false);search(text,false);}}>{label}</Button>)}

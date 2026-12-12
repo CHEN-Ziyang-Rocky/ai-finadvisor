@@ -21,6 +21,14 @@ def sample_frame(index):
 
 
 class DownloadHistoryTests(unittest.TestCase):
+    @patch.dict('os.environ', {'FINADVISOR_MARKET_USE_APPROVED':'0'})
+    def test_unverified_permission_never_starts_download(self):
+        with patch('download_market_history.download_one') as download:
+            with self.assertRaises(PermissionError):
+                rebuild(Path('missing'), Path('candidate'), date(2019,1,1), date(2020,1,1))
+            download.assert_not_called()
+
+
     def test_weekly_cutoff_is_a_completed_friday(self):
         self.assertEqual(last_friday(date(2026,10,29)),date(2026,10,23))
         self.assertEqual(last_friday(date(2026,10,30)),date(2026,10,23))
@@ -90,6 +98,7 @@ class DownloadHistoryTests(unittest.TestCase):
             meta['csv_sha256']='wrong';sidecar.write_text(json.dumps(meta))
             with self.assertRaisesRegex(ValueError,'checksum'):load_market(p)
 
+    @patch.dict('os.environ', {'FINADVISOR_MARKET_USE_APPROVED':'1'})
     def test_friday_holiday_uses_actual_last_trade_and_rejects_a_stale_week(self):
         frame=sample_frame(pd.bdate_range('2020-01-01','2020-12-31'))
         with tempfile.TemporaryDirectory() as tmp:
@@ -152,6 +161,7 @@ class DownloadHistoryTests(unittest.TestCase):
                 self.assertEqual(refresh_automatic_history(True),'current');build.assert_not_called()
                 activate.assert_called_once_with(baseline,baseline,restart=True,weekly=True)
 
+    @patch.dict('os.environ', {'FINADVISOR_MARKET_USE_APPROVED':'1'})
     def test_failed_weekly_download_keeps_active_csv(self):
         now=pd.Timestamp.now(tz=NY).tz_localize(None).normalize();cutoff=now.replace(day=1)-pd.Timedelta(days=1)
         prices=pd.DataFrame({'A':[100]},index=[cutoff])

@@ -265,7 +265,15 @@ def export_csv(frames, tickers, industries, destination):
     return len(index), hashlib.sha256(destination.read_bytes()).hexdigest()
 
 
+def collection_authorized():
+    # Explicit operator attestation for this provider combination only. Existing
+    # refresh metadata records scheduling intent, not data-provider permission.
+    return os.environ.get('FINADVISOR_MARKET_USE_APPROVED') == '1'
+
+
 def rebuild(baseline, destination, start, through, workers=3, progress=print):
+    if not collection_authorized():
+        raise PermissionError('Confirm automated collection and intended use rights for all price sources before downloading.')
     tickers,industries=universe(baseline)
     raw=pd.read_csv(baseline,usecols=lambda c:c=='Price' or c.startswith('Close'),low_memory=False)
     old=raw.iloc[3:,1:].apply(pd.to_numeric,errors='coerce');old.columns=tickers
@@ -298,6 +306,7 @@ def rebuild(baseline, destination, start, through, workers=3, progress=print):
             'requested_start':str(start),'requested_through':str(through),'requested_symbols':len(tickers),
             'source_as_of':str(source_as_of),
             'complete':not errors,'errors':errors,'archive':archive_meta,'symbols':{},
+            'usage_review':'operator confirmed automated collection and intended use for both providers',
             'price_adjustment':'total_return','currency':'USD','source_frequency':'daily',
             'provider':'Yahoo Finance + explicitly identified public archive recoveries',
             'limitations':['Personal research download; no market-data redistribution license is granted.',
@@ -423,6 +432,9 @@ def refresh_automatic_history(activate=False):
                 if active.get('as_of')!=state['as_of'] or active.get('dataset',{}).get('dataset_id')!=state['dataset_id']:
                     activate_csv(baseline,baseline,restart=True,weekly=True)
             atomic_json(status_path,{**state,'state':'current'});return 'current'
+        if not collection_authorized():
+            atomic_json(status_path,{**state,'state':'pending_source','message':'Awaiting confirmation of market data rights. Previous version retained.'})
+            return 'pending_source'
         with (DATA/'download.lock').open('a') as lock:
             try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
             except BlockingIOError:raise RuntimeError('Another history rebuild is running') from None

@@ -105,3 +105,17 @@ test('an unsupported question produces an explicit abstention and no substitute 
  }
  await assert.rejects(runAssistant({...args,body:{...args.body,question:''}}),{status:502});
 });
+
+test('pinned workflow can only review the exact owned allocation',async()=>{
+ const report=baseline();
+ const saved_receipt=report.calculation.calculation_id;
+ const args={body:{...body(),saved_receipt},readReport:()=>report,calculate:calculateNever};
+ const result=await runAssistant(args);
+ assert.ok(result.answer.every(f=>f.source.calculation_id===saved_receipt));
+ for (const skill of ['cap_comparison','goal_check']) {
+   assert.throws(()=>validate({...body(skill),saved_receipt}),{status:400});
+ }
+ assert.throws(()=>validate({...body(),saved_receipt:'invalid'}),{status:400});
+ await assert.rejects(runAssistant({...args,readReport:()=>null}),{status:404});
+ await assert.rejects(runAssistant({...args,body:{...args.body,saved_receipt:'a'.repeat(64)}}),{status:404});
+});

@@ -9,7 +9,7 @@ from functools import lru_cache
 from dotenv import load_dotenv
 from risk_model import feature_frame, explain_prediction
 import json
-from portfolio import optimize_weights, allocation_report, frontier
+from portfolio import optimize_weights, allocation_report, frontier, portfolio_review
 from market_freshness import freshness
 from market_data import load_market, catalog, monthly_panel, estimate, context
 
@@ -169,19 +169,20 @@ def predict_risk():
 @app.route('/allocate', methods=['POST'])
 def allocate_assets():
     try:
-        data = request.get_json()
-        risk_tolerance = data.get("risk_tolerance", None)
-        stock_tickers = data.get("stock_tickers", None)
-        
-        if risk_tolerance is None or not stock_tickers:
-            return jsonify({"error": "Invalid input. Provide 'risk_tolerance' and 'stock_tickers'."}), 400
-        
-        return jsonify(allocation_report(assets_monthly, asset_industries, data))
+        return jsonify(allocation_report(assets_monthly, asset_industries, request.get_json()))
     except (ValueError, TypeError) as e:
         return jsonify(error=str(e)), 400
     except Exception as e:
         return jsonify({'error': str(e)}), 500
      
+@app.post('/portfolio/review')
+def review_positions():
+    try:
+        return jsonify(portfolio_review(assets_monthly, asset_industries, request.get_json()))
+    except (ValueError, TypeError) as e:
+        return jsonify(error=str(e)), 400
+
+
 @app.route('/get_performance', methods=['POST'])
 def get_performance():
     try:

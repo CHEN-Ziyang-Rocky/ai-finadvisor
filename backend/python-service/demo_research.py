@@ -5,7 +5,7 @@ from functools import lru_cache
 import pandas as pd
 from flask import Blueprint, Flask, request, jsonify
 from risk_model import feature_frame
-from portfolio import allocation_report
+from portfolio import allocation_report, portfolio_review
 from simulation_cache import cached_simulate
 HERE = Path(__file__).resolve().parent
 
@@ -34,6 +34,12 @@ def create_demo_blueprint():
         try:
             return jsonify(allocation_report(prices,source['industries'],request.get_json()))
         except (ValueError,KeyError,TypeError) as e:
+            return jsonify(error=str(e)),400
+    @bp.post('/demo/portfolio/review')
+    def review():
+        try:
+            return jsonify(portfolio_review(prices,source['industries'],request.get_json()))
+        except (ValueError,TypeError) as e:
             return jsonify(error=str(e)),400
     @bp.post('/demo/simulator')
     def simulate():

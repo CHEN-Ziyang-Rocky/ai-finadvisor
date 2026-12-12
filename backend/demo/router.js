@@ -3,6 +3,8 @@ const axios=require('axios');
 const {DemoStore,setting}=require('./store');
 const {validateProfile}=require('../services/researchService');
 const example=require('./example.json');
+const {portfolioInputs,checkPreview}=require('../services/portfolioRoutes');
+const {checkBase}=require('../services/allocationService');
 function createDemoRouter({upstream=axios,store=new DemoStore()}={}) {
  const router=express.Router();let computing=0;
  const concurrency=setting('DEMO_COMPUTE_CONCURRENCY',2),computeLimit=setting('DEMO_COMPUTE_PER_MINUTE',6);
@@ -32,7 +34,10 @@ function createDemoRouter({upstream=axios,store=new DemoStore()}={}) {
  router.get('/assets',(req,res)=>res.json(example.assets));
  router.get('/overview',(req,res)=>{const {profile,portfolio,latest_run,example}=req.demo.state;res.json({profile,portfolio,latest_run,example});});
  router.get('/saved-portfolio',(req,res)=>res.json({portfolio:req.demo.state.portfolio}));
- router.get('/simulation',(req,res)=>res.json({result:req.demo.state.simulation,example:req.demo.state.example}));
+ router.get('/simulation',(req,res)=>{
+  const {simulation,simulationExample,example,latest_run}=req.demo.state;
+  res.json({result:simulation,example:simulationExample ?? example,researchReport:latest_run?.report});
+ });
  router.put('/profile',(req,res)=>{try{req.demo.state.profile={...validateProfile(req.body),risk_tolerance:null,updated_at:new Date().toISOString()};res.json({saved:true,score_invalidated:true});}catch(e){res.status(400).json({error:e.message});}});
  router.post('/reset',(req,res)=>{if(req.demo.busy)return res.status(409).json({error:'Wait for the current calculation before resetting.'});req.demo.state=seed();res.json({reset:true});});
  router.post('/exit',(req,res)=>{store.exit(req.demo);res.json({exited:true});});
@@ -45,23 +50,31 @@ function createDemoRouter({upstream=axios,store=new DemoStore()}={}) {
   try{
    const response=await upstream.post(`${process.env.PYTHON_SERVICE_URL||'http://127.0.0.1:5002'}/demo/${path}`,payload,{timeout:60000,maxContentLength:8*1024*1024});
    // Exit and expiry win over an in-flight response; never revive a revoked workspace.
-   store.get(req.get('Authorization'));save(s.state,response.data,req.body);res.json(response.data);
-  }catch(e){const status=e.status||e.response?.status||503;res.status(status).json({error:status===400?(e.response?.data?.error||'Check your demo inputs'):'Calculation unavailable. Your last saved result is preserved.'});}
+   store.get(req.get('Authorization'));save?.(s.state,response.data,req.body);res.json(response.data);
+  }catch(e){const status=e.status||e.response?.status||503;res.status(status).json({error:status===409?e.message:status===400?(e.response?.data?.error||'Check your demo inputs'):'Calculation unavailable. Your last saved result is preserved.'});}
   finally{s.busy=false;computing--;}
  };
  router.post('/predict',compute('predict_risk',body=>{const p=validateProfile(body.features);return {features:[p.age,p.education_level,p.married?1:2,p.kids,p.occupation,p.income,p.risk,p.asset]};},(state,result,body)=>{state.profile={...validateProfile(body.features),risk_tolerance:result.risk_tolerance,updated_at:new Date().toISOString()};}));
- router.post('/allocate',compute('allocate',body=>{
-  const fields=['risk_tolerance','stock_tickers','max_weight','lookback_months','cost_bps','method','reference_weights'];
-  if(Object.keys(body).some(k=>!fields.includes(k)))throw new Error('Unsupported allocation field');
-  if(!Array.isArray(body.stock_tickers)||body.stock_tickers.length>7)throw new Error('Use up to seven demo stocks');
-  return body;
- },(state,report)=>{const at=new Date().toISOString();state.latest_run={id:'demo',report,created_at:at};
+ router.post('/portfolio/review',compute('portfolio/review',body=>portfolioInputs(body,'review',7)));
+ router.post('/allocate/preview',compute('allocate',body=>portfolioInputs(body,'preview',7)));
+ router.post('/allocate',compute('allocate',body=>portfolioInputs(body,'save',7),(state,report,body)=>{
+  checkPreview(report,body);
+  checkBase(body.expected_base_id,state.latest_run?.report.calculation?.calculation_id);
+  const at=new Date().toISOString();
+  state.latest_run={id:'demo',report,created_at:at};
+  state.simulation=null;
+  state.simulationExample=null;
   const saved=demoReviewCopy(state.latest_run);
   state.savedReports=[saved,...state.savedReports.filter(r=>r.report.calculation.calculation_id!==report.calculation?.calculation_id)].slice(0,20);
   state.portfolio={tickers:report.stock_tickers,weights:report.allocations,lookback_months:report.policy.lookback_months,as_of:report.data_context.end,dataset_id:report.data_context.dataset_id,source:'demo_calculation',created_at:at};state.example={precomputed:false,description:'Recalculated with the existing local engine and frozen historical sample.'};}));
  router.post('/simulator',compute('simulator',body=>{
   if(!Number.isInteger(body.num_simulations)||body.num_simulations<10||body.num_simulations>500||!Number.isInteger(body.investment_years)||body.investment_years<1||body.investment_years>20)throw new Error('Demo allows 10–500 paths and 1–20 years');
-  if(!Array.isArray(body.portfolios)||body.portfolios.length>2)throw new Error('Use at most two demo portfolios');
+  if(!Array.isArray(body.portfolios)||!body.portfolios.length||body.portfolios.length>2)throw new Error('Use one or two demo portfolios');
+  const eligible=new Set(example.assets.catalog.map(asset=>asset.ticker));
+  for(const portfolio of body.portfolios){
+   const tickers=Object.keys(portfolio?.weights || {});
+   if(!tickers.length||tickers.some(ticker=>!eligible.has(ticker)))throw new Error('Use the seven demo stocks only');
+  }
   if(['user_id','userId','sessionId','SessionKeyId'].some(k=>k in body))throw new Error('Identity parameters are not accepted');return body;
  },(state,result)=>{state.simulation=result;state.simulationExample={precomputed:false};}));
  router.use((req,res)=>res.status(404).json({error:'Not available in demo'}));

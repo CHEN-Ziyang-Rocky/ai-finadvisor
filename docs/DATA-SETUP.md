@@ -52,9 +52,13 @@ Run the Python command from the repository root. Replace the candidate path with
 
 `backend/scripts/fetch-market-history.js` is an optional downloader for an entitled Twelve Data account. It requires explicit data-usage approval and your own environment-based API key. It is not required for code review or tests and is not run as part of source publication.
 
-## Existing baseline: complete free-source rebuild
+## Existing baseline and source permissions
 
-If you already have the full original CSV under permitted use, it supplies the fixed ticker universe, industries and overlapping returns for identity verification. No paid API key is required for this route:
+The seven-stock guest journey uses a fixed snapshot. A clone can run it without a full market CSV. A signed-in report shows its actual data cutoff. When a newer complete month is missing, retain the last accepted release and display its age.
+
+The legacy Yahoo and archive combination requires confirmed permission for automated collection and the intended use of each source. See [Yahoo Terms of Service](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html?.intl=us&.lang=en-US). Only an operator with those rights should set `FINADVISOR_MARKET_USE_APPROVED=1` in the downloader environment. Without it, a due weekly refresh records `pending_source` and leaves the CSV in place. The switch records operator confirmation and cannot grant rights. Existing snapshots need their own usage review. An authorized replacement CSV can use the validation and publication steps above.
+
+If you already have the full original CSV under permitted use, it supplies the fixed ticker universe, industries and overlapping returns for identity verification. Once source permissions are established, run the following commands.
 
 ```sh
 .venv/bin/python -m pip install -r requirements-data.txt

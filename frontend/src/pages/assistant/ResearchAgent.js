@@ -16,31 +16,40 @@ export default function ResearchAgent({capabilities,attachment,onOpenSavedReport
   const [error,setError]=useState('');
   async function submit(event) {
     event.preventDefault();
+    if (busy || !capabilities || !question.trim()) return;
     setBusy(true); setResult(null); setError('');
+    // Authorization is consumed even when the server cannot finish the run.
+    setLive(false);
+    setAllowTrial(false);
     try {
       const consent=Boolean(capabilities?.live_enabled && live);
       const {data}=await api.post('/assistant/agent',{
         question:question.trim(),...(attachment?{saved_receipt:attachment.receipt,metric:attachment.metric}:{}),...(allowTrial?{cap_pct:Number(cap)}:{}),allow_trial:allowTrial,consent,mode:consent?'llm':'workflow'
       },{timeout:105000});
+      if (attachment && data.status==='completed' && data.saved_receipt!==attachment.receipt) {
+        setError('The response did not match the selected report. Please try again.');
+        return;
+      }
       setResult(data);
     } catch(e) {
       setError(e.response?.data?.error || 'Research run unavailable. Please retry.');
     } finally { setBusy(false); }
   }
   return <div className="assistant-disclosure-body">
-    <p>Ask about your current allocation or test a holding cap. Each run includes the calculation evidence and a method reference.</p>
+    <p>{attachment?'Ask about the selected metric.':'Ask about a saved allocation or test a holding cap.'} Completed studies include the calculation evidence and a method reference.</p>
     {attachment && <p>Attached calculation {attachment.receipt.slice(0,12)} · {attachment.metric}. To start a new trial, choose “Latest allocation” in the saved report reader.</p>}
     <form onSubmit={submit}>
       <TextField fullWidth label="Research question" value={question} disabled={busy}
-        inputProps={{maxLength:500}} onChange={e=>setQuestion(e.target.value)}/>
+        inputProps={{maxLength:500}} onChange={e=>{setQuestion(e.target.value);setLive(false);}}/>
       <FormControlLabel control={<Checkbox checked={allowTrial} disabled={busy||Boolean(attachment)} onChange={e=>{
         const enabled=e.target.checked;
+        setLive(false);
         setAllowTrial(enabled);
         if (question===(enabled?reviewExample:trialExample)) setQuestion(enabled?trialExample:reviewExample);
       }}/>}
         label="Allow a holding-cap simulation for this run"/>
       {allowTrial && <TextField sx={{my:2}} label="Trial cap (%)" type="number" required value={cap} disabled={busy}
-        inputProps={{min:10,max:100,step:'any'}} onChange={e=>setCap(e.target.value)}/>}
+        inputProps={{min:10,max:100,step:'any'}} onChange={e=>{setCap(e.target.value);setLive(false);}}/>}
       {capabilities?.live_enabled && <FormControlLabel control={<Checkbox checked={live} disabled={busy} onChange={e=>setLive(e.target.checked)}/>}
         label={`Let ${capabilities.provider} plan the steps using this question and computed portfolio metrics`}/>}
       <div><Button variant="outlined" type="submit" disabled={!capabilities||busy||!question.trim()}>{busy?'Running study…':live?'Run with model planner':'Run with local workflow'}</Button></div>

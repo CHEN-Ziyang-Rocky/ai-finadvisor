@@ -2,7 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {runAgent,validateAgent}=require('../assistant/agent');
 const example=require('../demo/example.json').latest_run.report;
-const base={mode:'workflow',question:'Test the cap and explain turnover.',cap_pct:35,consent:false};
+const base={mode:'workflow',allow_trial:true,question:'Test the cap and explain turnover.',cap_pct:35,consent:false};
 const readReport=()=>example;
 
 test('a local cap study preserves the saved receipt and cites the actual trial',async()=>{
@@ -200,4 +200,20 @@ test('unparsed percentage words cannot silently use a different numeric control'
       assert.equal(r.status,'clarify');
     }
   }
+});
+
+test('omitted trial authorization stays read-only even with a cap and an active external planner', async()=>{
+  for(const mode of ['workflow','llm']) {
+    const body={question:'Please test a 35% cap.',mode,consent:mode==='llm',cap_pct:35};
+    const parsed=validateAgent(body);
+    assert.equal(parsed.allow_trial,false);
+    assert.equal(parsed.cap_pct,null);
+    const result=await runAgent({body,readReport,provider:mode==='llm'?{
+      agentDecision:()=>assert.fail('Permission check must precede model request')
+    }:null,calculate:()=>assert.fail('Unauthorized trial')});
+    assert.equal(result.status,'clarify');
+    assert.equal(result.allow_trial,false);
+    assert.equal(result.comparison,undefined);
+  }
+  assert.doesNotThrow(()=>validateAgent({mode:'workflow',consent:false,question:'Review my portfolio.'}));
 });

@@ -1,14 +1,19 @@
 const crypto=require('node:crypto');
 const {isDeepStrictEqual}=require('node:util');
 const skills=require('./skills.json');
-const VERSION='2026-11-28-assistant-3';
+const VERSION='2026-12-12-assistant-4';
 const limits={historical:'Historical comparisons contain selection and survivorship bias and do not establish future outperformance.',suitability:'This workflow does not assess your full financial situation or place trades.',tradeoff:'A lower holding cap can change return, variance and turnover in either direction. The trial does not replace your saved allocation.',conditional:'A goal fraction counts simulated paths under stated assumptions; it is not a calibrated real-world probability.',costs:'Simulation excludes fees and taxes. Drawdowns use monthly closes; larger intramonth losses are possible.'};
 const fail=(message,status=400)=>Object.assign(new Error(message),{status});
 function validate(body){
- if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!['skill','mode','question','cap_pct','goal_amount','years','consent'].includes(k)))throw fail('Unsupported request fields.');
+ if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!['skill','mode','question','cap_pct','goal_amount','years','consent','saved_receipt'].includes(k)))throw fail('Unsupported request fields.');
  const p={skill:body.skill,mode:body.mode??'workflow',question:body.question??'',cap_pct:body.cap_pct??35,goal_amount:body.goal_amount??100000,years:body.years??10,consent:body.consent??false};
  if(!skills.some(s=>s.id===p.skill)||!['workflow','llm'].includes(p.mode)||typeof p.question!=='string'||p.question.length>1000||typeof p.consent!=='boolean')throw fail('Choose a supported task and a question of at most 1,000 characters.');
  for(const [k,min,max] of [['cap_pct',10,100],['goal_amount',0,1e9],['years',1,20]])if(typeof p[k]!=='number'||!Number.isFinite(p[k])||p[k]<min||p[k]>max||(k==='years'&&!Number.isInteger(p[k])))throw fail('Check the numeric input ranges.');
+ if(body.saved_receipt!==undefined){
+  if(typeof body.saved_receipt!=='string'||!/^[a-f0-9]{64}$/.test(body.saved_receipt)||p.skill!=='allocation_review')
+   throw fail('A pinned report allows read-only allocation review. Select the latest allocation to run a new study.');
+  p.saved_receipt=body.saved_receipt;
+ }
  if(p.mode==='llm'&&!p.consent)throw fail('Confirm sending the question and research figures to the configured model provider.');
  return p;
 }
@@ -40,7 +45,7 @@ async function execute(skill,params,report,calculate){
    facts.push(fact(r,`${prefix}_cap`,`${prefix} holding cap`,r.policy.max_weight,'policy.max_weight'));
    facts.push(fact(r,`${prefix}_volatility`,`${prefix} estimated volatility`,r.diagnostics.estimated_annual_volatility,'diagnostics.estimated_annual_volatility'));
    facts.push(fact(r,`${prefix}_effective`,`${prefix} effective holdings`,r.diagnostics.effective_holdings,'diagnostics.effective_holdings',v=>v.toFixed(1)));
-   if(r.validation?.available)for(const k of ['cagr','annual_volatility','average_monthly_turnover'])facts.push(fact(r,`${prefix}_${k}`,`${prefix} evaluated ${k.replaceAll('_',' ')}`,r.validation.metrics.optimized[k],`validation.metrics.optimized.${k}`));
+   if(r.validation?.available)for(const k of ['cagr','annual_volatility','max_drawdown','average_monthly_turnover'])facts.push(fact(r,`${prefix}_${k}`,`${prefix} evaluated ${k.replaceAll('_',' ')}`,r.validation.metrics.optimized[k],`validation.metrics.optimized.${k}`));
   }
  }else{
   inputs={simulation_model:'historical',initial_amount:10000,investment_years:params.years,goal_amount:params.goal_amount,num_simulations:500,random_seed:42,lookback_months:report.policy.lookback_months,block_months:3,inflation_rate:2.5,rebalancing_frequency:'annually',cashflow_type:'none',scenarios:['baseline'],portfolios:[{weights:Object.fromEntries(report.stock_tickers.map((t,i)=>[t,report.allocations[i]*100]))}]};
@@ -65,6 +70,8 @@ async function runAssistant({body,readReport,calculate,provider}){
   trace.push({step:'model_tool_call',status:'passed',tool:invocation.name,detail:'Function call validated against the selected task. Numeric controls remain authoritative.'});
  }else trace.push({step:'workflow_selection',status:'passed',tool:skill.tool,detail:'Explicit task selection; no LLM was called.'});
  const report=structuredClone(await readReport());
+ if(p.saved_receipt && report?.calculation?.calculation_id!==p.saved_receipt)
+  throw fail('This calculation is unavailable in this workspace. Select a saved report.',404);
  const evidence=await execute(skill,p,report,calculate);
  trace.push({step:'tool_execution',status:'passed',tool:skill.tool,detail:'Read-only evidence produced by the saved receipt or numerical engine.'});
  let selected=evidence.facts.map(x=>x.id);

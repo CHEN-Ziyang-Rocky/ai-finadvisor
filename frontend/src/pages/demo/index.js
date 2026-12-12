@@ -1,8 +1,33 @@
 import React,{useState} from 'react';
-import {Button,Alert,Paper,Typography,Stack} from '@mui/material';
+import {Button,Alert} from '@mui/material';
 import {Link} from 'react-router-dom';
 import {startDemo} from '../../utils/demo';
+import './landing.css';
+
 export default function Demo(){
- const [busy,setBusy]=useState(false),[error,setError]=useState('');
- return <Paper sx={{maxWidth:650,m:'40px auto',p:{xs:3,md:5}}}><Stack spacing={3}><Typography variant="h4">Explore AI Financial Advisor</Typography><Typography>No registration required. Explore with sample data.</Typography><Typography>A fictional questionnaire, model score, allocation and Monte Carlo results are ready to explore. Recalculate using the existing local research engines and a frozen historical sample through September 2026. No paid APIs are used.</Typography><Typography>Research demonstration only. Results are not investment advice. No personal identity or account details are required.</Typography><Typography variant="body2">Your normal login is preserved. By default, this separate workspace expires after 60 minutes idle, 24 hours total, or service restart.</Typography>{error&&<Alert severity="error">Demo temporarily unavailable. {error} Retry below or visit the project overview.</Alert>}<Button variant="contained" disabled={busy} onClick={async()=>{setBusy(true);setError('');try{await startDemo();}catch{setError('Please try again.');sessionStorage.removeItem('portfolio_demo_key');setBusy(false);}}}>{busy?'Preparing demo…':'Try Demo'}</Button><Button component={Link} to="/login">Sign in</Button><Button variant="outlined" component={Link} to="/signup">Register</Button><Button href="https://github.com/CHEN-Ziyang-Rocky/ai-finadvisor">Project overview & GitHub</Button></Stack></Paper>;
+    const [busy,setBusy]=useState(false),[error,setError]=useState('');
+    async function enter(){
+        setBusy(true);setError('');
+        try{await startDemo();}
+        catch{setError('Could not start the demo. Please retry.');sessionStorage.removeItem('portfolio_demo_key');setBusy(false);}
+    }
+    return <main className="demo-home">
+        <section><div className="demo-tag">ROCKY FINANCE · PORTFOLIO RESEARCH</div>
+            <h1>How much risk is hiding in your portfolio?</h1>
+            <p>Start with seven familiar stocks. See what drives the risk, test a holding limit and check the math behind the answer.</p>
+            {error&&<Alert severity="error">{error}</Alert>}
+            <div><Button variant="contained" disabled={busy} onClick={enter}>{busy?'Preparing demo…':'Try Demo'}</Button>
+            <Button component={Link} to="/login">Sign in</Button>
+            <Button component={Link} to="/signup">Register</Button></div>
+            <small>No registration or paid AI calls. The sample uses frozen prices through September 2026. Research only.</small>
+        </section>
+        <aside><div className="demo-tag">MAGNIFICENT SEVEN · FROZEN EXAMPLE</div>
+            <h2>Seven stocks. Five positions.</h2>
+            <p>In this example, two stocks account for more than two thirds of the portfolio.</p>
+            {[['AAPL',41.3],['GOOGL',26.5],['NVDA',14.8],['META',13.0],['MSFT',4.4]].map(([t,w])=>
+                <div className="demo-bar" key={t}><b>{t}</b><span><i style={{width:w+'%'}}/></span><strong>{w.toFixed(1)}%</strong></div>)}
+            <small>AMZN and TSLA have zero weight. Try a 35% cap to see how the mix changes.</small>
+        </aside>
+        <footer>Demo sessions expire after 60 minutes idle, 24 hours total or a service restart. Your regular account stays separate. <a href="/methodology.html">Explore the methodology</a></footer>
+    </main>;
 }

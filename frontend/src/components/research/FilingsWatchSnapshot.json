@@ -1,0 +1,169 @@
+{
+  "from": "2026-11-01",
+  "through": "2026-11-25",
+  "checked": {
+    "AAPL": "2026-11-26T13:44:55+00:00",
+    "MSFT": "2026-11-26T13:44:56+00:00",
+    "AMZN": "2026-11-26T13:44:56+00:00",
+    "GOOGL": "2026-11-26T13:44:57+00:00",
+    "META": "2026-11-26T13:44:57+00:00",
+    "NVDA": "2026-11-26T13:44:58+00:00",
+    "TSLA": "2026-11-26T13:44:58+00:00"
+  },
+  "filings": [
+    {
+      "ticker": "GOOGL",
+      "form": "8-K",
+      "accession": "0001193125-26-475973",
+      "accepted": "2026-11-24T21:49:44+00:00",
+      "firstSeen": "2026-11-26T13:44:57+00:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/d91615d8k.htm",
+      "items": "8.01,9.01",
+      "categories": [
+        "other events"
+      ]
+    },
+    {
+      "ticker": "META",
+      "form": "8-K",
+      "accession": "0001628280-26-075541",
+      "accepted": "2026-11-23T21:54:12+00:00",
+      "firstSeen": "2026-11-26T13:44:57+00:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026075541/meta-20261118.htm",
+      "items": "8.01",
+      "categories": [
+        "other events"
+      ]
+    },
+    {
+      "ticker": "NVDA",
+      "form": "8-K",
+      "accession": "0001045810-26-000090",
+      "accepted": "2026-11-23T13:57:54+00:00",
+      "firstSeen": "2026-11-26T13:44:58+00:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm",
+      "items": "5.02,9.01",
+      "categories": [
+        "officers, directors or compensation"
+      ]
+    },
+    {
+      "ticker": "NVDA",
+      "form": "8-K",
+      "accession": "0001045810-26-000088",
+      "accepted": "2026-11-17T21:20:51+00:00",
+      "firstSeen": "2026-11-26T13:44:58+00:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/nvda-20261117.htm",
+      "items": "2.02,9.01",
+      "categories": [
+        "results of operations"
+      ]
+    },
+    {
+      "ticker": "META",
+      "form": "8-K",
+      "accession": "0001193125-26-458525",
+      "accepted": "2026-11-12T21:27:49+00:00",
+      "firstSeen": "2026-11-26T13:44:57+00:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526458525/d177728d8k.htm",
+      "items": "8.01,9.01",
+      "categories": [
+        "other events"
+      ]
+    },
+    {
+      "ticker": "NVDA",
+      "form": "8-K",
+      "accession": "0001045810-26-000082",
+      "accepted": "2026-11-12T13:52:41+00:00",
+      "firstSeen": "2026-11-26T13:44:58+00:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm",
+      "items": "5.02,9.01",
+      "categories": [
+        "officers, directors or compensation"
+      ]
+    },
+    {
+      "ticker": "AAPL",
+      "form": "8-K",
+      "accession": "0001140361-26-042798",
+      "accepted": "2026-11-09T21:30:40+00:00",
+      "firstSeen": "2026-11-26T13:44:55+00:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126042798/ef20085077_8k.htm",
+      "items": "8.01,9.01",
+      "categories": [
+        "other events"
+      ]
+    },
+    {
+      "ticker": "META",
+      "form": "8-K",
+      "accession": "0001193125-26-450074",
+      "accepted": "2026-11-05T21:58:46+00:00",
+      "firstSeen": "2026-11-26T13:44:57+00:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526450074/d166273d8k.htm",
+      "items": "8.01,9.01",
+      "categories": [
+        "other events"
+      ]
+    },
+    {
+      "ticker": "GOOGL",
+      "form": "8-K",
+      "accession": "0001193125-26-449835",
+      "accepted": "2026-11-05T21:10:44+00:00",
+      "firstSeen": "2026-11-26T13:44:57+00:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526449835/d174184d8k.htm",
+      "items": "8.01,9.01",
+      "categories": [
+        "other events"
+      ]
+    },
+    {
+      "ticker": "MSFT",
+      "form": "8-K",
+      "accession": "0001193125-26-448357",
+      "accepted": "2026-11-05T11:01:52+00:00",
+      "firstSeen": "2026-11-26T13:44:56+00:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526448357/d177209d8k.htm",
+      "items": "5.02",
+      "categories": [
+        "officers, directors or compensation"
+      ]
+    },
+    {
+      "ticker": "MSFT",
+      "form": "8-K",
+      "accession": "0001193125-26-447173",
+      "accepted": "2026-11-04T21:01:27+00:00",
+      "firstSeen": "2026-11-26T13:44:56+00:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526447173/d178557d8k.htm",
+      "items": "8.01,9.01",
+      "categories": [
+        "other events"
+      ]
+    },
+    {
+      "ticker": "AAPL",
+      "form": "10-K",
+      "accession": "0000320193-26-000026",
+      "accepted": "2026-11-03T13:05:15+00:00",
+      "firstSeen": "2026-11-26T13:44:55+00:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+      "items": "",
+      "categories": []
+    },
+    {
+      "ticker": "AAPL",
+      "form": "8-K",
+      "accession": "0000320193-26-000024",
+      "accepted": "2026-11-02T21:30:23+00:00",
+      "firstSeen": "2026-11-26T13:44:55+00:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/aapl-20261102.htm",
+      "items": "2.02,9.01",
+      "categories": [
+        "results of operations"
+      ]
+    }
+  ]
+}

@@ -12,6 +12,6 @@ export default function AllocationDonut({tickers,weights,industries}){
  <ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={items} dataKey="value" nameKey="name" innerRadius={75} outerRadius={110} paddingAngle={items.length>1?2:0} isAnimationActive={false}>{items.map((i,n)=><Cell key={i.name} fill={colors[n%colors.length]}/>)}</Pie><Tooltip formatter={v=>`${(v*100).toFixed(2)}%`}/></PieChart></ResponsiveContainer>
  <Box sx={{position:'absolute',inset:0,display:'flex',alignItems:'center',justifyContent:'center',flexDirection:'column',pointerEvents:'none'}}><Typography variant="h5">{items.length}</Typography><Typography variant="body2" color="text.secondary">{mode==='stocks'?'holdings':'industries'}</Typography></Box>
  </Box>
- <Box>{items.map((item,n)=><Box key={item.name} sx={{display:'flex',gap:1,alignItems:'center',py:.8,borderBottom:'1px solid #edf1f3'}}><span style={{background:colors[n%colors.length],width:10,height:10,borderRadius:3,flexShrink:0}}/><Typography sx={{flex:1}}>{item.name}</Typography><strong>{(item.value*100).toFixed(1)}%</strong></Box>)}</Box>
+ <Box>{items.map((item,n)=><Box key={item.name} sx={{display:'flex',gap:1,alignItems:'center',py:.8,borderBottom:'1px solid #edf1f3'}}><span style={{background:colors[n%colors.length],width:10,height:10,borderRadius:3,flexShrink:0}}/><Typography sx={{flex:1}}>{item.name}</Typography><strong>{(item.value*100).toFixed(2)}%</strong></Box>)}</Box>
  </Box></Box>;
 }

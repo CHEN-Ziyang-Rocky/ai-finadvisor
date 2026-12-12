@@ -6,3 +6,6 @@
 .aside-container .ant-menu-item { font-size:12px; height:46px; padding-left:18px !important; }
 .aside-container .ant-menu-item-selected { background:#214957 !important; color:#d5fff2 !important; }
 .aside-container.ant-layout-sider-collapsed .ant-menu-item-group-title { display:none; }
+
+.aside-container .ant-menu-dark .ant-menu-item .ant-menu-title-content { color:#c3d5dd; }
+.aside-container .ant-menu-dark .ant-menu-item-selected .ant-menu-title-content { color:#e2fff9; font-weight:650; }

@@ -13,6 +13,14 @@ test('real HTTP demo isolation, ownership, reset, expiry and limits',async t=>{
  assert.equal((await send('/admin',a)).status,404);
  const result=await send('/predict',a,'POST',{features:profile});assert.equal(result.data.risk_tolerance,.25);assert.equal(calls,1);
  assert.equal((await send('/simulator',a,'POST',{num_simulations:100000,investment_years:10})).status,400);
+ const p={weights:{AAPL:100}},valid={num_simulations:500,investment_years:20,portfolios:[p,p]};
+ for(const invalid of [{investment_years:21},{num_simulations:501},{portfolios:[p,p,p]},{portfolios:[]},{portfolios:[{weights:{NFLX:100}}]}]){
+  assert.equal((await send('/simulator',a,'POST',{...valid,...invalid})).status,400);
+ }
+ assert.equal(calls,1);
+ assert.equal((await send('/simulator',a,'POST',valid)).status,200);
+ assert.equal(calls,2);
+ assert.equal((await send('/simulation',a)).data.example.precomputed,false);
  await send('/reset',b,'POST',{});assert.equal((await send('/overview',a)).data.profile.age,44);
  await send('/exit',a,'POST',{});assert.equal((await send('/overview',a)).status,401);
  const session=store.get(`Bearer ${b}`);session.touched=Date.now()-store.idle-1;assert.equal((await send('/overview',b)).status,401);

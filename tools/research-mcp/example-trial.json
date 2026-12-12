@@ -1,0 +1,145 @@
+{
+  "stock_tickers": [
+    "AAPL",
+    "MSFT",
+    "AMZN",
+    "GOOGL",
+    "META",
+    "NVDA",
+    "TSLA"
+  ],
+  "allocations": [
+    0.3499999999999999,
+    0.11651014347019249,
+    0.0,
+    0.2857604849254497,
+    0.13319779067901621,
+    0.11453158092534184,
+    0.0
+  ],
+  "data_context": {
+    "start": "2021-10-31",
+    "end": "2026-09-30",
+    "observations": 60,
+    "frequency": "monthly",
+    "price_adjustment": "total_return",
+    "provider": "Yahoo Finance + explicitly identified public archive recoveries",
+    "dataset_id": "694d4a65ce670bffc183fe0113e2c418466832e17b8233cfcec10c72767b1871"
+  },
+  "policy": {
+    "max_weight": 0.35
+  },
+  "diagnostics": {
+    "effective_holdings": 4.022642606497797,
+    "estimated_annual_volatility": 0.2340938296664149
+  },
+  "calculation": {
+    "calculation_id": "268eb071d0a899987f7bdcab0eb4ae3738ed472abca8a038b5312b25635eb089",
+    "engine_version": "2026-10-29-transparency-1",
+    "kind": "allocation",
+    "inputs": {
+      "stock_tickers": [
+        "AAPL",
+        "MSFT",
+        "AMZN",
+        "GOOGL",
+        "META",
+        "NVDA",
+        "TSLA"
+      ],
+      "risk_tolerance": 0.3339256046977719,
+      "method": "target_return",
+      "max_weight": 0.35,
+      "lookback_months": 60,
+      "cost_bps": 10,
+      "reference_weights": null
+    },
+    "selected_returns_sha256": "9a3238215feda0df0c436ec649f56d4103097a2dd1f09a4776e3fe52b3a24226"
+  },
+  "validation": {
+    "available": true,
+    "periods": [
+      {
+        "test_month": "2024-10-31"
+      },
+      {
+        "test_month": "2024-11-30"
+      },
+      {
+        "test_month": "2024-12-31"
+      },
+      {
+        "test_month": "2025-01-31"
+      },
+      {
+        "test_month": "2025-02-28"
+      },
+      {
+        "test_month": "2025-03-31"
+      },
+      {
+        "test_month": "2025-04-30"
+      },
+      {
+        "test_month": "2025-05-31"
+      },
+      {
+        "test_month": "2025-06-30"
+      },
+      {
+        "test_month": "2025-07-31"
+      },
+      {
+        "test_month": "2025-08-31"
+      },
+      {
+        "test_month": "2025-09-30"
+      },
+      {
+        "test_month": "2025-10-31"
+      },
+      {
+        "test_month": "2025-11-30"
+      },
+      {
+        "test_month": "2025-12-31"
+      },
+      {
+        "test_month": "2026-01-31"
+      },
+      {
+        "test_month": "2026-02-28"
+      },
+      {
+        "test_month": "2026-03-31"
+      },
+      {
+        "test_month": "2026-04-30"
+      },
+      {
+        "test_month": "2026-05-31"
+      },
+      {
+        "test_month": "2026-06-30"
+      },
+      {
+        "test_month": "2026-07-31"
+      },
+      {
+        "test_month": "2026-08-31"
+      },
+      {
+        "test_month": "2026-09-30"
+      }
+    ],
+    "metrics": {
+      "optimized": {
+        "cagr": 0.24691742630979596,
+        "annual_volatility": 0.21365346838701008,
+        "max_drawdown": -0.1526793529007746,
+        "total_return": 0.5548030680350455,
+        "average_monthly_turnover": 0.14642303191358028
+      }
+    }
+  }
+}

@@ -19,6 +19,7 @@ import {
 } from '@mui/material';
 import { AddCircle, RemoveCircle } from '@mui/icons-material';
 import api from '../../api';
+import { checkSnapshot, comparisonLabels, demoTickers, initialAmount, simulationLimits } from './simulationContext';
 
 const predefinedTickers = [
     { label: 'Apple (AAPL)', value: 'AAPL' },
@@ -77,18 +78,18 @@ const allocationLimits = {
     step: 'any',
 };
 
-/**
- * Helper to build portfolio composition strings.
- */
-function buildPortfolioCompositions(stocks) {
-    const compositions = [[], [], []];
-    stocks.forEach((stock) => {
-        const ticker = stock.isCustom ? stock.customValue : stock.ticker;
-        compositions[0].push(`${ticker} ${Number(stock.allocation1).toFixed(2)}%`);
-        compositions[1].push(`${ticker} ${Number(stock.allocation2).toFixed(2)}%`);
-        compositions[2].push(`${ticker} ${Number(stock.allocation3).toFixed(2)}%`);
-    });
-    return compositions.map((arr) => arr.join(', '));
+function portfolioRows(original, trial) {
+    const tickers = [...new Set([...original.tickers, ...(trial?.tickers || [])])];
+    function percentage(portfolio, ticker) {
+        const i = portfolio.tickers.indexOf(ticker);
+        return i === -1 ? 0 : portfolio.weights[i] * 100;
+    }
+    return tickers.map(ticker => ({
+        ticker, isCustom: false, customValue: '',
+        allocation1: percentage(original, ticker),
+        allocation2: trial ? percentage(trial, ticker) : 100 / tickers.length,
+        allocation3: trial ? 100 / tickers.length : percentage(original, ticker),
+    }));
 }
 
 function WeightField({value,onChange,...props}) {
@@ -98,10 +99,19 @@ function WeightField({value,onChange,...props}) {
         onBlur={()=>setEditing(false)} onChange={e=>{setDraft(e.target.value);onChange(e);}}/>;
 }
 
-export default function InvestorForm({ onPredictionComplete, initialPortfolio }) {
+export default function InvestorForm({ onPredictionComplete, initialPortfolio, comparePortfolio }) {
+    const limits = simulationLimits();
+    const [portfolioCount, setPortfolioCount] = useState(2);
+    const columns = Array.from({length: portfolioCount}, (_, i) => i + 1);
+    const choices = limits.demo ? predefinedTickers.filter(t => demoTickers.includes(t.value)) : predefinedTickers;
+    const originalRows = initialPortfolio ? portfolioRows(initialPortfolio, comparePortfolio) : [];
+    const availableTickers = [...choices, ...originalRows.filter(row => !limits.demo && !choices.some(t => t.value === row.ticker))
+        .map(row => ({label: row.ticker, value: row.ticker}))];
+    const labels = comparisonLabels(initialPortfolio, comparePortfolio);
+    if (!comparePortfolio) labels[1] = 'Equal weights';
     const [formData, setFormData] = useState({
-        initial_amount: initialPortfolio?.source === 'reviewed_import' ? Number(initialPortfolio.total.toFixed(2)) : 10000,
-        goal_amount: 10000,
+        initial_amount: initialAmount(initialPortfolio),
+        goal_amount: initialAmount(initialPortfolio),
         random_seed: 42,
         num_simulations: 500,
         lookback_months: initialPortfolio?.lookback_months || 60,
@@ -126,7 +136,7 @@ export default function InvestorForm({ onPredictionComplete, initialPortfolio })
         // New fields for Parameterized Returns: Expected Return and Volatility
         mu: 0.05,       // Default: 5%
         sigma: 0.10,    // Default: 10%
-        stocks: initialPortfolio ? initialPortfolio.tickers.map((ticker,i)=>({ticker,isCustom:false,customValue:'',allocation1:initialPortfolio.weights[i]*100,allocation2:100/initialPortfolio.tickers.length,allocation3:initialPortfolio.weights[i]*100})) : [
+        stocks: initialPortfolio ? originalRows : [
             { ticker: 'AAPL', isCustom: false, customValue: '', allocation1: 20, allocation2: 50, allocation3: 30 },
             { ticker: 'AMZN', isCustom: false, customValue: '', allocation1: 30, allocation2: 20, allocation3: 50 },
             { ticker: 'TSLA', isCustom: false, customValue: '', allocation1: 50, allocation2: 30, allocation3: 20 },
@@ -135,18 +145,14 @@ export default function InvestorForm({ onPredictionComplete, initialPortfolio })
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
 
-    const calculateTotals = () => {
-        const total1 = formData.stocks.reduce((sum, s) => sum + Number(s.allocation1 || 0), 0);
-        const total2 = formData.stocks.reduce((sum, s) => sum + Number(s.allocation2 || 0), 0);
-        const total3 = formData.stocks.reduce((sum, s) => sum + Number(s.allocation3 || 0), 0);
-        return { total1, total2, total3 };
+    const totals = columns.map(i=>formData.stocks.reduce((sum, stock) => sum + Number(stock[`allocation${i}`] || 0), 0));
+
+    const addStock = () => {
+        const nextTicker = limits.demo ? demoTickers.find(t=>!formData.stocks.some(row=>row.ticker===t)) : 'custom';
+        setFormData(prev => ({ ...prev, stocks: [...prev.stocks,
+            { ticker: nextTicker, isCustom: !limits.demo, customValue: '', allocation1: 0, allocation2: 0, allocation3: 0 }
+        ] }));
     };
-
-    const { total1, total2, total3 } = calculateTotals();
-
-    const addStock = () => setFormData(prev => ({ ...prev, stocks: [...prev.stocks,
-        { ticker: 'custom', isCustom: true, customValue: '', allocation1: 0, allocation2: 0, allocation3: 0 }
-    ] }));
 
     const handleStockChange = (index, field, value) => {
         setFormData((prev) => {
@@ -173,8 +179,15 @@ export default function InvestorForm({ onPredictionComplete, initialPortfolio })
         if (Number(formData.initial_amount) <= 0) {
             errors.push('Initial investment must be greater than 0.');
         }
-        if (Number(formData.investment_years) < 1 || Number(formData.investment_years) > 50) {
-            errors.push('Investment years must be between 1 and 50.');
+        const years = Number(formData.investment_years);
+        if (!Number.isInteger(years) || years < 1 || years > limits.years) {
+            errors.push(`Choose 1–${limits.years} whole years.`);
+        }
+        if (!Number.isInteger(formData.num_simulations) || formData.num_simulations < 10 || formData.num_simulations > limits.paths) {
+            errors.push(`Choose 10–${limits.paths} simulation paths.`);
+        }
+        if (formData.stocks.length > limits.stocks || (limits.demo && formData.stocks.some(s => !demoTickers.includes(s.ticker)))) {
+            errors.push(limits.demo ? 'Choose from the seven demo stocks.' : 'Use at most ten stocks.');
         }
         const customError = formData.stocks.some(
             (s) => s.isCustom && !/^[A-Z0-9][A-Z0-9.-]{0,9}$/.test(s.customValue)
@@ -182,11 +195,7 @@ export default function InvestorForm({ onPredictionComplete, initialPortfolio })
         if (customError) {
             errors.push('Custom ticker format is invalid (1-10 letters, digits, dots or hyphens).');
         }
-        if (
-            Math.abs(total1 - 100) > 1e-6 ||
-            Math.abs(total2 - 100) > 1e-6 ||
-            Math.abs(total3 - 100) > 1e-6
-        ) {
+        if (totals.some(total => Math.abs(total - 100) > 1e-6)) {
             errors.push('Each portfolio allocation must sum to 100%.');
         }
         const tickers = formData.stocks.map(s => s.isCustom ? s.customValue : s.ticker);
@@ -210,7 +219,7 @@ export default function InvestorForm({ onPredictionComplete, initialPortfolio })
         }
         setLoading(true);
         try {
-            const portfolios = [1, 2, 3].map((portIdx) => {
+            const portfolios = columns.map((portIdx) => {
                 const weights = {};
                 formData.stocks.forEach((stock) => {
                     const ticker = stock.isCustom ? stock.customValue : stock.ticker;
@@ -220,7 +229,13 @@ export default function InvestorForm({ onPredictionComplete, initialPortfolio })
                 return { weights };
             });
 
-            const portfolioCompositions = buildPortfolioCompositions(formData.stocks);
+            const portfolioCompositions = portfolios.map(p => Object.entries(p.weights)
+                .map(([ticker, weight]) => `${ticker} ${weight.toFixed(2)}%`).join(', '));
+            const portfolioLabels = portfolios.map(({weights}, i) => {
+                const matches = originalRows.length === Object.keys(weights).length &&
+                    originalRows.every(row => row[`allocation${i + 1}`] === weights[row.ticker]);
+                return matches && labels[i] ? labels[i] : `Portfolio ${i + 1}`;
+            });
 
             const payload = {
                 initial_amount: Number(formData.initial_amount),
@@ -267,13 +282,15 @@ export default function InvestorForm({ onPredictionComplete, initialPortfolio })
                 headers: { 'Content-Type': 'application/json' },
             });
 
+            if (payload.calibration === 'historical')
+                checkSnapshot(initialPortfolio, portfolioCount > 1 ? comparePortfolio : null, response.data);
             onPredictionComplete({
                 ...response.data,
+                portfolioLabels,
                 portfolioCompositions,
             });
         } catch (err) {
-            console.error('Prediction failed:', err);
-            setError(err.response?.data?.error || 'Simulation failed. Please check inputs or sign in again.');
+            setError(err.response?.data?.error || (err.message?.startsWith('Market history changed') ? err.message : 'Simulation failed. Please check inputs or sign in again.'));
         }
         setLoading(false);
     };
@@ -285,10 +302,16 @@ export default function InvestorForm({ onPredictionComplete, initialPortfolio })
                 <AccordionSummary expandIcon={<span>+</span>}>How the simulation models differ</AccordionSummary>
                 <AccordionDetails><Typography variant="body2">Historical resamples joint blocks of past monthly returns. Statistical estimates asset-specific means, volatilities and correlations; GARCH additionally models changing volatility. Parameterized uses your assumed mean and volatility with independent assets. Outcomes are conditional scenarios, not forecasts.</Typography></AccordionDetails>
             </Accordion>
-            {initialPortfolio && <Alert severity="info" sx={{mb:2}}>Imported allocation dated {initialPortfolio.as_of}. Portfolio 1 = {initialPortfolio.source==='reviewed_import'?'reviewed holdings':'optimized'}, Portfolio 2 = equal weight, Portfolio 3 = editable comparison. All use the same market paths. Editing these weights does not update the saved allocation.</Alert>}
-            <Typography variant="body2" color="text.secondary" sx={{mb:3}}>Compare up to three portfolios on identical market paths. Values are USD; the target is measured in today’s purchasing power.</Typography>
+            {initialPortfolio && <Alert severity="info" sx={{mb:2}}>
+                Starting weights for portfolio 1 come from {labels[0]}{initialPortfolio.as_of && ` dated ${initialPortfolio.as_of}`}.
+                {portfolioCount > 1 && ` Portfolio 2 starts with ${labels[1]}.`} Editing weights here leaves the saved allocation unchanged.
+            </Alert>}
+            <Typography variant="body2" color="text.secondary" sx={{mb:3}}>All portfolios use the same market paths. The target is measured in today’s USD.</Typography>
+            <TextField select label="Portfolios to simulate" sx={{minWidth:220,mb:3}} value={portfolioCount} onChange={event => setPortfolioCount(Number(event.target.value))}>
+                {Array.from({length: limits.portfolios}, (_, i) => <MenuItem key={i} value={i+1}>{i+1}</MenuItem>)}
+            </TextField>
             <Grid container spacing={2} sx={{mb:2}}>
-                {[['goal_amount','Target wealth (today dollars)',0,1e12],['lookback_months','History window (months)',36,120],['num_simulations','Simulation paths',10,1000],['random_seed','Random seed',0,4294967295]].map(([key,label,min,max])=><Grid item xs={12} sm={6} key={key}><TextField fullWidth type="number" label={label} value={formData[key]} inputProps={{min,max,step:1}} onChange={e=>setFormData({...formData,[key]:Number(e.target.value)})}/></Grid>)}
+                {[['goal_amount','Target wealth (today dollars)',0,1e12],['lookback_months','History window (months)',36,120],['num_simulations','Simulation paths',10,limits.paths],['random_seed','Random seed',0,4294967295]].map(([key,label,min,max])=><Grid item xs={12} sm={6} key={key}><TextField fullWidth type="number" label={label} value={formData[key]} inputProps={{min,max,step:key==='goal_amount'?'any':1}} required onChange={e=>setFormData({...formData,[key]:Number(e.target.value)})}/></Grid>)}
             </Grid>
             <Card sx={{ mb: 3 }} variant="outlined">
                 <Typography variant="h6" sx={{ mb: 2 }}>
@@ -302,7 +325,7 @@ export default function InvestorForm({ onPredictionComplete, initialPortfolio })
                             fullWidth
                             value={formData.initial_amount}
                             onChange={(e) => setFormData({ ...formData, initial_amount: e.target.value })}
-                            inputProps={{ min: 1000, step: 1000 }}
+                            inputProps={{ min: 1, max: 1e9, step: 'any' }} required
                         />
                     </Grid>
                     <Grid item xs={12} sm={6} md={4}>
@@ -312,7 +335,7 @@ export default function InvestorForm({ onPredictionComplete, initialPortfolio })
                             fullWidth
                             value={formData.investment_years}
                             onChange={(e) => setFormData({ ...formData, investment_years: e.target.value })}
-                            inputProps={{ min: 1, max: 50 }}
+                            inputProps={{ min: 1, max: limits.years, step: 1 }} required
                         />
                     </Grid>
                     <Grid item xs={12} sm={6} md={4}>
@@ -570,7 +593,11 @@ export default function InvestorForm({ onPredictionComplete, initialPortfolio })
                     Portfolio weights
                 </Typography>
                 {formData.stocks.map((stock, index) => (
-                    <Box key={index} className="asset-row">
+                    <Box key={index} className="asset-row" sx={{'&&':{
+                        gridTemplateColumns: {xs:'repeat(3,minmax(0,1fr))',md:`minmax(148px,1.5fr) repeat(${portfolioCount},minmax(96px,1fr)) 36px`},
+                        '& > :first-child': {gridColumn:{xs:'1 / -1',md:'auto'}},
+                        '& > button': {gridColumn:{xs:3,md:'auto'}}
+                    }}}>
                         <FormControl sx={{ minWidth:0 }}>
                             <InputLabel>Select Ticker</InputLabel>
                             <Select
@@ -578,7 +605,7 @@ export default function InvestorForm({ onPredictionComplete, initialPortfolio })
                                 label="Select Ticker"
                                 onChange={(e) => handleStockChange(index, 'ticker', e.target.value)}
                             >
-                                {[...predefinedTickers, ...(initialPortfolio?.tickers || []).filter(t=>!predefinedTickers.some(o=>o.value===t)).map(t=>({label:t,value:t}))].map(({ label, value }) => (
+                                {availableTickers.map(({ label, value }) => (
                                     <MenuItem key={value} value={value}>
                                         {label}
                                     </MenuItem>
@@ -594,30 +621,15 @@ export default function InvestorForm({ onPredictionComplete, initialPortfolio })
                                 inputProps={{ pattern: '^[A-Z0-9][A-Z0-9.\\-]{0,9}$' }}
                             />
                         )}
-                        <WeightField
-                            label="Portfolio 1 (%)"
+                        {columns.map(i => <WeightField
+                            key={i}
+                            label={`Portfolio ${i} (%)`}
                             type="number"
-                            value={stock.allocation1}
-                            onChange={(e) => handleStockChange(index, 'allocation1', e.target.value)}
+                            value={stock[`allocation${i}`]}
+                            onChange={(e) => handleStockChange(index, `allocation${i}`, e.target.value)}
                             sx={{ flex: 1 }}
                             inputProps={{ ...allocationLimits }}
-                        />
-                        <WeightField
-                            label="Portfolio 2 (%)"
-                            type="number"
-                            value={stock.allocation2}
-                            onChange={(e) => handleStockChange(index, 'allocation2', e.target.value)}
-                            sx={{ flex: 1 }}
-                            inputProps={{ ...allocationLimits }}
-                        />
-                        <WeightField
-                            label="Portfolio 3 (%)"
-                            type="number"
-                            value={stock.allocation3}
-                            onChange={(e) => handleStockChange(index, 'allocation3', e.target.value)}
-                            sx={{ flex: 1 }}
-                            inputProps={{ ...allocationLimits }}
-                        />
+                        />)}
                         <IconButton
                             onClick={() =>
                                 setFormData((prev) => ({
@@ -637,21 +649,15 @@ export default function InvestorForm({ onPredictionComplete, initialPortfolio })
                         variant="outlined"
                         startIcon={<AddCircle />}
                         onClick={addStock}
-                        disabled={formData.stocks.length >= 10}
+                        disabled={formData.stocks.length >= limits.stocks}
                     >
                         Add Asset
                     </Button>
                 </Box>
                 <Box className="totals" sx={{mt:3}}>
-                    <Typography variant="subtitle1">
-                        Portfolio 1 Total: {total1.toFixed(1)}%
-                    </Typography>
-                    <Typography variant="subtitle1">
-                        Portfolio 2 Total: {total2.toFixed(1)}%
-                    </Typography>
-                    <Typography variant="subtitle1">
-                        Portfolio 3 Total: {total3.toFixed(1)}%
-                    </Typography>
+                    {totals.map((total,i) => <Typography key={i} variant="subtitle1">
+                        Portfolio {i+1} Total: {total.toFixed(1)}%
+                    </Typography>)}
                 </Box>
             </Card>
 

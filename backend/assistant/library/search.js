@@ -3,7 +3,7 @@ const {eligiblePassages,fiscalYears} = require('./filing-scope');
 const {fail} = require('../service');
 const stop = new Set('a an the for and of is in on it are where do does why what how to my i can me from as or at has was be explain our your which when by with this about many did much its'.split(' '));
 const glossary = {
-  '通胀':'inflation', '通货膨胀':'inflation', '购买力':'purchasing power', '名义':'nominal',
+  '通胀':'inflation', '通货膨胀':'inflation', '购买力':'purchasing power', '名义':'nominal', '名义金额':'nominal wealth',
   '达标':'goal fraction', '换手':'turnover', '回撤':'drawdown', '等权':'equal weights',
   '持仓上限':'holding cap', '协方差':'covariance', '收缩':'shrinkage', '重采样':'resamples',
   '数据来源':'provider archive', '幸存者偏差':'survivorship bias', '风险画像':'household survey',
@@ -16,10 +16,20 @@ function terms(text) {
   return words.filter(w => !stop.has(w)).map(w => w.length > 4 ? w.replace(/s$/, '') : w);
 }
 const indexed = passages.map(p => terms(p.text));
-const averageLength = indexed.reduce((n, doc) => n + doc.length, 0) / indexed.length;
-function rankKeywords(question) {
+const keywords = new Map(passages.map((p,i)=>[p,new Set(indexed[i])]));
+// A single incidental overlap such as "period" or "into" cannot ground a
+// methodology answer. Keep concise finance queries and translated concepts.
+const specific = new Set(terms('drawdown turnover inflation diversification concentration correlation covariance volatility shrinkage holdings portfolio rebalancing bootstrap resampling survivorship simulation GARCH ExtraTrees Treasury SOMA'));
+function methodMatch(query, passage) {
+  const overlap=query.filter(t=>keywords.get(passage).has(t) && !/^\d+$/.test(t));
+  return overlap.length>=2 || (query.length<=3 && overlap.some(t=>specific.has(t)));
+}
+function queryTerms(question) {
   const translations = Object.entries(glossary).filter(([word]) => question.includes(word)).map(([,translation]) => translation);
-  const query = [...new Set(terms([question, ...translations].join(' ')))];
+  return [...new Set(terms([question, ...translations].join(' ')))];
+}
+const averageLength = indexed.reduce((n, doc) => n + doc.length, 0) / indexed.length;
+function rankKeywords(question,query=queryTerms(question)) {
   const scores = indexed.map(() => 0);
   for (const term of query) {
     const frequency = indexed.filter(doc => doc.includes(term)).length;
@@ -34,8 +44,9 @@ function rankKeywords(question) {
 }
 function retrieve(question) {
   const eligible = new Set(eligiblePassages(question, passages));
-  return rankKeywords(question)
-    .filter(({passage,score}) => eligible.has(passage) && (passage.issuer || score >= 2.2))
+  const query = queryTerms(question);
+  return rankKeywords(question,query)
+    .filter(({passage,score}) => eligible.has(passage) && (passage.issuer || (score >= 2.2 && methodMatch(query,passage))))
     .slice(0,3).map(hit => hit.passage);
 }
 function validateDocument(body) {

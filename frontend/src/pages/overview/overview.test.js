@@ -12,6 +12,7 @@ test('overview masks amounts and honestly marks outdated research data',async()=
  render(<Overview/>);
  expect(await screen.findByText('An ongoing data source is not configured yet.',{exact:false})).toBeInTheDocument();
  expect(screen.queryByText('$100,000')).not.toBeInTheDocument();
+ fireEvent.click(screen.getByText(/Household investment profile/));
  fireEvent.click(screen.getByRole('button',{name:'Show amounts'}));
  expect(screen.getByText('$100,000')).toBeInTheDocument();expect(screen.getByText('Not recorded')).toBeInTheDocument();
 });

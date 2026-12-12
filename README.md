@@ -1,31 +1,35 @@
-# Rocky Finance — Portfolio Research Application
+# Rocky Finance · FinAdvisor
 
-A full-stack research application combining survey-based risk profiling, constrained portfolio optimization, rolling evaluation and Monte Carlo scenarios.
+**[Try the portfolio health check](https://finance.imrocky.com/demo)** · [Product and model card](docs/PRODUCT-FINAL-PLAN.zh-CN.md) · [Interview walkthrough](docs/INTERVIEW-DEMO.zh-CN.md) · [AI roadmap](docs/AI-UPGRADE-ROADMAP.zh-CN.md)
 
-**[Live application](https://finance.imrocky.com)** · **[Author's portfolio](https://imrocky.com)** · [Data preparation](docs/DATA-SETUP.md)
+How much does a single stock matter to a portfolio? This React, Express and Flask application explains risk, compares a proposed change with the original allocation and links results to the calculations behind them.
 
-## Review the project in three minutes
+## Three-minute walkthrough
 
-1. Open the [public demo](https://finance.imrocky.com/demo) and select **Try Demo** to start with a fictional profile and saved results.
-2. Estimate the profile proxy, choose **Load Magnificent Seven**, then optimize and inspect the holding cap, equal-weight comparison and rolling historical evaluation.
-3. Open the simulator to compare the baseline and two return-sensitivity scenarios. In Research Assistant, explain the saved allocation or explicitly enable a holding-cap trial and inspect its calculation receipt.
+1. Choose **Try Demo**. Five of seven selected stocks have positive weights. Click **Explain my risk**, then **Stress test a stock**. See why an isolated 20% decline in Apple would cost this sample portfolio about 8.27%.
+2. Choose **Compare a 35% cap**. Compare growth, volatility, drawdown and turnover on the same historical months. The preview leaves the saved version untouched.
+3. Choose **Simulate both**. Compare goal attainment, downside paths and drawdowns under three assumptions. Download the calculation record or print the report.
+4. In **Research Assistant**, inspect an SEC source and open **Recorded demo** to compare the local workflow against historical DeepSeek runs. Guest sessions never use paid inference.
 
-The example selects AAPL, MSFT, AMZN, GOOGL, META, NVDA and TSLA. It includes one Alphabet share class and remains editable. Numerical constraints, dated data and model limitations are visible in the application.
+![Portfolio analysis](docs/demo-screenshots/health-check.png)
 
-For verification without raw research data, install the core/data dependencies and run `python scripts/test-python.py`, plus the JavaScript tests below. This entry uses in-memory unit-test fixtures only; normal application startup still requires real research inputs. GitHub Actions verifies Node 24, Python 3.12, tests, the production build and runtime dependency advisories without production credentials.
+The demo uses a frozen September 2026 sample. Signed-in research has a separate data cutoff displayed alongside results. Market access and refresh restrictions are documented in [data setup](docs/DATA-SETUP.md). The optional household model estimates observed risky-asset share. Reported metrics describe historical data, assumptions or test cases. No trades are submitted.
 
-See the [current feature review](docs/FEATURE-REVIEW-2026-11-26.zh-CN.md) for workflow checks and the [offline intent experiment](evals/intent/README.md) for the first phase-five results.
+## Run the guest workspace locally
 
-Read the [portfolio readiness review](docs/PORTFOLIO-READINESS-2026-10-29.zh-CN.md) for evidence and remaining limitations. The current build uses deprecated Create React App tooling, has known development-tool advisories and a roughly 693 kB gzip main bundle; runtime audit results do not mean a complete security assessment. The deployed market history and provenance are described in the [full CSV update report](docs/FULL-HISTORY-UPDATE-2026-10-29.zh-CN.md).
+Use Node 24 and Python 3.12. No database, account, provider credentials or external datasets are required for the walkthrough. The optional survey profile prediction requires a separately trained model. The local demo server only implements guest endpoints.
 
-## Main workflow
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-core.txt
+npm ci --prefix backend
+npm ci --prefix frontend
+npm run build --prefix frontend
+node scripts/local-demo.cjs python
+```
 
-1. Complete a financial profile and estimate a survey-based risky-asset-share proxy.
-2. Select eligible stocks and construct a portfolio subject to allocation constraints.
-3. Inspect the efficient frontier and compare rolling results with an equal-weight baseline.
-4. Import the allocation into Historical, GARCH(1,1) or Parametric Monte Carlo scenarios, with cash flows and inflation adjustments.
-
-The profile target is observed risky-asset share in survey data. It is a research proxy, not a validated psychological risk assessment or a prediction of future returns. Published model metrics describe their recorded dataset and split; they are not investment performance claims.
+Open [the local demo](http://127.0.0.1:5179/demo). In another terminal with Chrome installed, run `npm ci --prefix evals/product` followed by `npm test --prefix evals/product`. The [recording script](evals/product/record-demo.cjs) also needs Playwright’s FFmpeg component and a system FFmpeg encoder.
 
 ## Architecture
 
@@ -40,7 +44,7 @@ flowchart LR
 
 The browser handles forms and visualizations; Express owns authentication and account data; Flask performs inference and numerical calculations. The Python service is internal and should listen on loopback. Optional legacy news/chat integrations are disabled by default and require external modules and service credentials that are not included here.
 
-## Local setup
+## Full account setup
 
 Requires Node.js 24, Python 3.12 or 3.13, MySQL 8 and local HTTPS certificates.
 
@@ -125,16 +129,14 @@ The repository includes application source, dependency lockfiles, numerical and 
 
 - [2026-10-29 完整历史 CSV、免费来源、质量记录及每周更新](docs/FULL-HISTORY-UPDATE-2026-10-29.zh-CN.md)
 
-## One-click portfolio demo (2026-11-02)
+## Hosted workspace
 
 The guest demo is deployed at https://finance.imrocky.com/demo. The application entry is `/demo`; no shared credentials are required. Normal login remains available. See [demo setup, limits, tests and rollout](docs/ONE-CLICK-DEMO.md).
 
 Public registration is available through `/signup` and has a visible Register button.
 
-### Evidence-based research assistant (phase 1)
+### Evidence-based research assistant
 
-The authenticated and isolated demo UI includes `/tools/assistant`: review the saved allocation, trial a holding cap, or check a real-dollar goal. Every displayed number comes from a saved calculation or the numerical engine; comparisons and limitations cannot be removed by the model. Trials do not replace the saved allocation.
+The assistant supports saved reports, permission-scoped trials, clarification and cited research. A signed-in user can opt into a configured DeepSeek integration. The numerical services own the calculations. The [retrieval checks](evals/retrieval/PRODUCT-CHECKS.md) and [recorded agent evaluation](evals/intent/SIMULATION-RESULTS.zh-CN.md) distinguish authored regressions from independent user evidence. Run `node backend/assistant/evaluate.cjs` to verify local contracts.
 
-Local workflow mode makes **no LLM request**. An optional, disabled-by-default DeepSeek/OpenAI connector supports two bounded function-calling steps and validated evidence selection; it is not an open-ended planning agent. Anonymous demos cannot call paid models. Protocol tests use mock responses. A separate six-case DeepSeek live smoke evaluation passed on 2026-11-23; live mode is enabled for signed-in users with explicit consent, while anonymous demos stay offline. The broader real-model quality benchmark remains pending. See the [Chinese roadmap, acceptance criteria and API setup](docs/AI-UPGRADE-ROADMAP.zh-CN.md) and [configuration template](backend/assistant/.env.example).
-
-Run `node backend/assistant/evaluate.cjs` for the versioned offline fixture evaluation. These results measure deterministic contracts, not live model accuracy or financial performance.
+Developers can package [three Skills](tools/finadvisor-plugin/README.md) with a [four-tool, read-only MCP server](tools/research-mcp/README.md) for public examples. The [filing archive](evals/events/README.md) matches a dated SEC sample with holdings. It does not deliver real-time alerts.

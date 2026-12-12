@@ -6,6 +6,8 @@ import FlagOutlinedIcon from '@mui/icons-material/FlagOutlined';
 import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
 import EastIcon from '@mui/icons-material/East';
 import api from '../../api';
+import {demoToken} from '../../utils/demo';
+import ExampleReplay from './ExampleReplay';
 import ResearchAgent from './ResearchAgent';
 import SavedReportReader from './SavedReportReader';
 import DocumentSearch, {SourceResults} from './DocumentSearch';
@@ -23,7 +25,11 @@ const defaultInputs = {cap_pct:35, goal_amount:100000, years:10};
 const skillNames = {allocation_review:'Review portfolio risk',cap_comparison:'Compare a holding limit',goal_check:'Check a wealth goal'};
 
 export default function ResearchAssistant() {
-  const [attachment,setAttachment] = useState(null);
+  const [attachment,setAttachment] = useState(()=>{
+    const params=new URLSearchParams(window.location.search);
+    const receipt=params.get('receipt');
+    return receipt ? {receipt,metric:params.get('metric')||'mean'} : null;
+  });
   const [caps,setCaps] = useState(null);
   const [loadError,setLoadError] = useState('');
   const [loadAttempt,setLoadAttempt] = useState(0);
@@ -35,7 +41,24 @@ export default function ResearchAssistant() {
   const [years,setYears] = useState(String(defaultInputs.years));
   const [consent,setConsent] = useState(false);
   const [run,setRun] = useState(null);
-  const pending = useRef(false);
+  const pending = useRef(null);
+  function chooseReport(next) {
+    // A revision owns both its consent and any pending response.
+    pending.current=null;
+    setRun(null);
+    setAttachment(next);
+    setSkill('allocation_review');
+    setMode('workflow');
+    setConsent(false);
+    setQuestion('');
+    const url=new URL(window.location.href);
+    for (const param of ['receipt','metric']) {
+      if (next) url.searchParams.set(param,next[param]);
+      else url.searchParams.delete(param);
+    }
+    if (!next && url.hash==='#saved-report') url.hash='';
+    window.history.replaceState(window.history.state,'',url);
+  }
   const resultEnd = useRef(null);
   const advanced = useRef(null);
   const saved = useRef(null);
@@ -65,21 +88,30 @@ export default function ResearchAssistant() {
 
   async function request(action, inputs, useModel=false) {
     if (pending.current) return;
-    pending.current=true;
     const documents = action.id==='annual-report';
+    if (attachment && !documents && action.id!=='allocation_review') return;
+    const token = {};
+    pending.current=token;
+    setConsent(false);
     setRun({status:'pending',action});
     try {
       const {data}=await api.post(documents ? '/assistant/documents' : '/assistant/run', documents
         ? {question:annualReport,mode:'workflow',consent:false}
-        : {skill:action.id,...inputs,mode:useModel?'llm':'workflow',question:useModel?question:'',consent:useModel},
+        : {skill:action.id,...inputs,...(attachment?{saved_receipt:attachment.receipt}:{}),mode:useModel?'llm':'workflow',question:useModel?question:'',consent:useModel},
         {timeout:120000}
       );
+      if (pending.current!==token) return;
+      if (attachment && !documents && data.evidence?.baseline_calculation?.calculation_id!==attachment.receipt) {
+        setRun({status:'error',action,error:'The result did not match the selected report. Please choose the report again.'});
+        return;
+      }
       setRun({status:'complete',action,data,documents});
     } catch(error) {
+      if (pending.current!==token) return;
       setRun({status:'error',action,error:error.response?.data?.error||'The answer could not be loaded. Try again.',
         canOpenPortfolio:!documents && [409,422].includes(error.response?.status)});
     } finally {
-      pending.current=false;
+      if (pending.current===token) pending.current=null;
     }
   }
 
@@ -87,7 +119,6 @@ export default function ResearchAssistant() {
     event.preventDefault();
     const useModel = caps?.live_enabled && mode==='llm' && consent;
     if (!caps || (mode==='llm' && !useModel)) return;
-    if (useModel) setConsent(false);
     request({id:skill,title:skillNames[skill]},
       {cap_pct:skill==='cap_comparison'?Number(cap):defaultInputs.cap_pct,
        goal_amount:skill==='goal_check'?Number(goal):defaultInputs.goal_amount,
@@ -120,8 +151,19 @@ export default function ResearchAssistant() {
       <p>Check your portfolio, test an assumption, or look up a source.</p>
     </header>
 
+    <div className="assistant-report-bar">
+      <div>
+        <strong>{attachment?'Saved report · '+attachment.receipt.slice(0,12):'Latest saved allocation'}</strong>
+        <p>{attachment?'Read-only. Return to your latest allocation to run a new trial or goal check.':'These shortcuts use local calculations and public sources. Your saved weights stay unchanged.'}</p>
+      </div>
+      <div className="assistant-report-actions">
+        <Button onClick={openSavedReports}>{attachment?'Compare reports':'Choose report'}</Button>
+        {attachment && <Button variant="outlined" onClick={()=>chooseReport(null)}>Use latest allocation</Button>}
+      </div>
+    </div>
+
     <div id="assistant-questions" className="assistant-quick-grid" aria-label="Common research questions">
-      {quickActions.map(({Icon,...action})=><button type="button" className="assistant-quick"
+      {quickActions.filter(action=>!attachment || ['allocation_review','annual-report'].includes(action.id)).map(({Icon,...action})=><button type="button" className="assistant-quick"
         key={action.id} disabled={busy||!caps} onClick={()=>request(action,defaultInputs)} aria-controls="quick-result">
         <span className="assistant-quick-icon"><Icon aria-hidden="true" fontSize="small"/></span>
         <span className="assistant-quick-copy"><strong>{action.title}</strong><span>{action.detail}</span></span>
@@ -151,7 +193,7 @@ export default function ResearchAssistant() {
     <div className="assistant-followups">
       <details ref={saved} id="saved-report" className="assistant-disclosure">
         <summary>Open a saved report</summary>
-        <SavedReportReader onContext={setAttachment}/>
+        <SavedReportReader attachment={attachment} onContext={chooseReport}/>
       </details>
       <details className="assistant-disclosure" id="portfolio-study">
         <summary>Ask about my portfolio</summary>
@@ -162,11 +204,12 @@ export default function ResearchAssistant() {
         <summary>Search financial sources</summary>
         <DocumentSearch capabilities={caps}/>
       </details>
+      {demoToken() && <ExampleReplay/>}
       <details ref={advanced} className="assistant-disclosure">
-        <summary>Choose a task and change its settings</summary>
+        <summary>{attachment?'Review this saved report':'Choose a task and change its settings'}</summary>
         <Box component="form" className="assistant-disclosure-body" onSubmit={customStudy}>
           <div className="assistant-settings">
-            <TextField select label="Research task" value={caps?skill:''} disabled={busy||!caps} onChange={e=>setSkill(e.target.value)}>
+            <TextField select label="Research task" value={caps?skill:''} disabled={busy||!caps||Boolean(attachment)} onChange={e=>setSkill(e.target.value)}>
               {(caps?.skills||[]).map(s=><MenuItem key={s.id} value={s.id}>{s.title}</MenuItem>)}
             </TextField>
             {caps?.live_enabled && <TextField select label="Execution mode" value={mode} disabled={busy}

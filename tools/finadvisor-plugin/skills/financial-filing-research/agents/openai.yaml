@@ -1,0 +1,4 @@
+interface:
+  display_name: "Financial Filing Research"
+  short_description: "Check fiscal periods and cite source tables from SEC filings"
+  default_prompt: "Use $financial-filing-research to check Amazon FY2025 revenue in the public library."

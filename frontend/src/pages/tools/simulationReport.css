@@ -1,0 +1,58 @@
+.simulation-outcomes {
+    display: none;
+}
+@media print {
+    body:has([role="tabpanel"]:not([hidden]) .simulation-report) .research-shell :is(.ant-layout-sider, .app-chrome, .research-notice),
+    .simulation-page:has([role="tabpanel"]:not([hidden]) .simulation-report) > :not([role="tabpanel"]),
+    .simulation-report :is(button, .MuiTabs-root, details),
+    .simulation-report > .simulation-tabs ~ * {
+        display: none !important;
+    }
+    body:has([role="tabpanel"]:not([hidden]) .simulation-report) :is(.research-shell, .research-shell .ant-layout, .research-shell main, .simulation-page, .simulation-page [role="tabpanel"] > div, .simulation-report) {
+        display: block !important;
+        height: auto !important;
+        min-height: 0 !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+    .simulation-report .simulation-sources,
+    .simulation-report .research-card,
+    .simulation-report tr {
+        break-inside: avoid;
+    }
+    .simulation-outcomes {
+        display: block;
+    }
+    .simulation-report,
+    .simulation-report :is(.MuiTypography-root, .MuiAlert-message) {
+        font-size: 9pt;
+        line-height: 1.4;
+    }
+    .simulation-report :is(p, div, section) {
+        margin-block: 3px !important;
+    }
+    .simulation-report :is(.research-card, .MuiAlert-root) {
+        padding: 5px;
+    }
+    .simulation-report :is(.MuiTypography-h5, .MuiTypography-h6, h3) {
+        font-weight: bold;
+        font-size: 11pt;
+        color: #087f80;
+        margin-block: 6px !important;
+    }
+    .simulation-outcomes table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+    }
+    .simulation-outcomes :is(th, td) {
+        border-bottom: 1px solid #d7e3e4;
+    }
+    .simulation-report :is(table, th, td) {
+        font-size: 8.5pt;
+        line-height: 1.3;
+        padding: 3pt !important;
+    }
+}

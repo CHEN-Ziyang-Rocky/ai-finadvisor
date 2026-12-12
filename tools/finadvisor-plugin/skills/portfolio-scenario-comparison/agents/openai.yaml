@@ -1,0 +1,4 @@
+interface:
+  display_name: "Portfolio Scenario Comparison"
+  short_description: "Compare holding caps or test a single-stock price decline"
+  default_prompt: "Use $portfolio-scenario-comparison to compare 50% and 35% holding caps for the example."

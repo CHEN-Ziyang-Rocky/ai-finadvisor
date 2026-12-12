@@ -50,3 +50,13 @@
 .portrait-list {margin:20px 0;} .portrait-list>div {display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #edf1f3;} .portrait-list span {color:#637580;} .portrait-list strong {text-align:right;}
 @media(max-width:1050px){.overview-grid{grid-template-columns:1fr;}}
 @media(max-width:700px){.donut-layout{grid-template-columns:1fr;gap:0;}}
+
+.research-page>.research-card p,.research-page .overview-grid p { font-size:14px;line-height:1.65;margin:10px 0 16px;color:#465f70; }
+.research-page>.research-card h2,.overview-grid .research-card h2 { font-size:21px;line-height:1.35;font-weight:700; }
+.research-page .MuiInputLabel-shrink {background:white;padding-inline:4px;}
+.research-page .MuiInputLabel-shrink.MuiInputLabel-outlined {transform:translate(11px,-8px) scale(.83);}
+@media (max-width:540px) {
+    .research-page .research-hero .risk-actions {display:grid;grid-template-columns:1fr 1fr;width:100%;}
+    .research-page .research-hero .risk-actions .MuiButton-root {padding-inline:5px;font-size:12px;}
+    .research-page .research-hero {margin-bottom:16px;}
+}

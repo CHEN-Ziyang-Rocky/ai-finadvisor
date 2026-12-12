@@ -15,7 +15,7 @@ const decryptRequestMiddleware = require('./middleware/decryptRequestMiddleware'
 const userModel = require('./models/userModel');
 const helmet = require('helmet');
 const crypto = require('crypto');
-const { replaceAllocations } = require('./services/allocationService');
+const { createPortfolioRouter } = require('./services/portfolioRoutes');
 const { listSavedReports, findSavedReport, readResearch, saveProfile, validateProfile } = require('./services/researchService');
 const app = express();
 app.set('trust proxy', 'loopback');
@@ -79,7 +79,7 @@ app.use((req, res, next) => {
 
 if (process.env.CORE_DEMO !== 'false') {
     app.use('/api', (req, res, next) => {
-        const allowed = /^\/(assets|overview|profile|saved-portfolio|assistant\/(?:capabilities|run|documents|agent)|predict|allocate|efficient_frontier|simulator|performance\/[^/]+)\/?$/;
+        const allowed = /^\/(assets|overview|profile|saved-portfolio|assistant\/(?:capabilities|run|documents|agent|reports(?:\/[^/]+)?)|predict|allocate(?:\/preview)?|portfolio\/review|efficient_frontier|simulator|performance\/[^/]+)\/?$/;
         if (!allowed.test(req.path)) return res.status(404).json({ error: 'Not part of this demo' });
         next();
     });
@@ -219,30 +219,7 @@ app.post('/api/predict', async (req, res) => {
     }
 });
 
-app.post('/api/allocate', async (req, res) => {
-    const user_id = req.user.id;
-    const { risk_tolerance, stock_tickers } = req.body;
-    if (!Number.isFinite(risk_tolerance) || risk_tolerance < 0 || risk_tolerance > 1 ||
-        !Array.isArray(stock_tickers) || stock_tickers.length === 0 ||
-        stock_tickers.some(t => typeof t !== 'string' || !t) ||
-        new Set(stock_tickers).size !== stock_tickers.length) {
-        return res.status(400).json({ error: 'Missing required fields' });
-    }
-    try {
-        const response = await axios.post(`${PYTHON_SERVICE_URL}/allocate`, {
-            risk_tolerance, stock_tickers,
-            max_weight: req.body.max_weight, lookback_months: req.body.lookback_months, cost_bps: req.body.cost_bps, method: req.body.method, reference_weights: req.body.reference_weights
-        }, { timeout: 60000 });
-
-        const allocations = response.data.allocations;
-        await replaceAllocations(pool, user_id, stock_tickers, allocations, response.data);
-
-        return res.json(response.data);
-    } catch (error) {
-        console.error('Error in /api/allocate:', error.message);
-        return res.status(error.response?.status || 500).json({ error: 'Allocation failed', details: error.response?.data?.error || error.message });
-    }
-});
+app.use('/api', createPortfolioRouter({ pool, upstream: axios, serviceUrl: PYTHON_SERVICE_URL }));
 
 app.get('/api/performance/:userId', async (req, res) => {
     const user_id = req.user.id;

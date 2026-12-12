@@ -1,6 +1,6 @@
 ---
 name: review-portfolio-evidence
-description: Reviews FinAdvisor's public sample allocation and its methods. Use for questions about the example portfolio, historical metrics, concentration, turnover, calculations, and public sources in the FinAdvisor research library.
+description: Reviews FinAdvisor's public sample allocation and its methods. Use for questions about the example portfolio, historical metrics, concentration, turnover, and how FinAdvisor computes portfolio metrics.
 ---
 
 # Review public portfolio evidence

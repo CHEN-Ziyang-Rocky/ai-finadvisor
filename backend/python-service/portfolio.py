@@ -102,31 +102,21 @@ def metrics(net_returns, turnover):
             'average_monthly_turnover': float(np.mean(turnover))}
 
 
-def walk_forward(prices, tickers, score, cap, lookback=60, cost_bps=10, test_months=24, method='target_return', reference=None):
-    if method not in ('target_return', 'minimum_variance'):
-        raise ValueError('Unknown allocation method')
+def _check_cost(cost_bps):
     if isinstance(cost_bps, bool) or not isinstance(cost_bps,(int,float)) or not np.isfinite(cost_bps) or not 0 <= cost_bps <= 100:
         raise ValueError('cost_bps must be in [0, 100]')
-    # Only a fixed last-24-month evaluation; do not sweep and select the best period.
-    all_returns = consecutive_returns(prices, tickers)
-    if len(all_returns) < lookback + test_months:
-        return {'available': False, 'reason': f'Need {lookback + test_months} consecutive common months for {lookback}-month training + {test_months}-month evaluation'}
-    start = len(all_returns)-test_months
-    n = len(tickers)
-    drift = {name: np.zeros(n) for name in ['optimized', 'equal_weight', 'minimum_variance']}
-    if reference is not None: drift['reference'] = np.zeros(n)
+
+
+def _replay_targets(returns, monthly_targets, lookback, cost_bps):
+    """Price all strategies under identical drift, initial entry and gross-trade costs."""
+    test_months = len(returns)
+    drift = {name: np.zeros(returns.shape[1]) for name in monthly_targets[0]}
     histories = {k: [] for k in drift}
     turnover = {k: [] for k in drift}
-    rows, periods = [], []
+    rows = []
     gross_histories = {k: [] for k in drift}
-    for i in range(start, len(all_returns)):
-        train = all_returns.iloc[i-lookback:i]  # EXCLUDES the evaluated month.
-        mu, cov, _ = estimate(train)
-        minimum = optimize_weights(mu, cov, 0, cap)
-        targets = {'optimized': minimum if method == 'minimum_variance' else optimize_weights(mu,cov,score,cap),
-                   'equal_weight': np.full(n,1/n), 'minimum_variance': minimum}
-        if reference is not None: targets['reference'] = reference
-        realized = all_returns.iloc[i].to_numpy()
+    for i, targets in enumerate(monthly_targets):
+        realized = returns.iloc[i].to_numpy()
         for name, target in targets.items():
             traded = float(np.abs(target-drift[name]).sum())  # full notional bought + sold
             gross = float(target@realized)
@@ -135,44 +125,142 @@ def walk_forward(prices, tickers, score, cap, lookback=60, cost_bps=10, test_mon
             gross_histories[name].append(gross)
             turnover[name].append(traded)
             drift[name] = target*(1+realized)/(1+gross)
-        periods.append({'train_end': str(train.index[-1].date()), 'test_month': str(all_returns.index[i].date()),
-                        'weights': targets['optimized'].tolist()})
-        rows.append({'date': str(all_returns.index[i].date()), **{k: float(100*np.prod(1+np.array(v))) for k,v in histories.items()}})
+        rows.append({'date': str(returns.index[i].date()), **{k: float(100*np.prod(1+np.array(v))) for k,v in histories.items()}})
     return {'available': True, 'test_months':test_months, 'lookback_months':lookback, 'cost_bps':cost_bps,
             'cost_convention':'Basis points per gross dollar traded (buys + sells), including initial entry; no terminal liquidation',
             'cost_sensitivity': [{'cost_bps': cost, 'metrics': {name: metrics(
                 (1-np.array(turnover[name])*cost/10000)*(1+np.array(gross_histories[name]))-1, turnover[name])
                 for name in histories}} for cost in sorted({0,10,25,50,cost_bps})],
-            'series':rows, 'periods':periods, 'metrics':{k:metrics(histories[k],turnover[k]) for k in histories},
+            'series':rows, 'metrics':{k:metrics(histories[k],turnover[k]) for k in histories}}
+
+
+def walk_forward(prices, tickers, score, cap, lookback=60, cost_bps=10, test_months=24, method='target_return', reference=None):
+    if method not in ('target_return', 'minimum_variance'):
+        raise ValueError('Unknown allocation method')
+    _check_cost(cost_bps)
+    # Only a fixed last-24-month evaluation; do not sweep and select the best period.
+    all_returns = consecutive_returns(prices, tickers)
+    if len(all_returns) < lookback + test_months:
+        return {'available': False, 'reason': f'Need {lookback + test_months} consecutive common months for {lookback}-month training + {test_months}-month evaluation'}
+    start = len(all_returns)-test_months
+    n = len(tickers)
+    monthly_targets, periods = [], []
+    for i in range(start, len(all_returns)):
+        train = all_returns.iloc[i-lookback:i]  # EXCLUDES the evaluated month.
+        mu, cov, _ = estimate(train)
+        minimum = optimize_weights(mu, cov, 0, cap)
+        targets = {'optimized': minimum if method == 'minimum_variance' else optimize_weights(mu,cov,score,cap),
+                   'equal_weight': np.full(n,1/n), 'minimum_variance': minimum}
+        if reference is not None: targets['reference'] = reference
+        monthly_targets.append(targets)
+        periods.append({'train_end': str(train.index[-1].date()), 'test_month': str(all_returns.index[i].date()),
+                        'weights': targets['optimized'].tolist()})
+    return {**_replay_targets(all_returns.iloc[start:], monthly_targets, lookback, cost_bps),
+            'periods':periods,
             'limitations':['Fixed user-selected universe and fixed current risk score; not a point-in-time stock-selection backtest',
                            'Survivorship/selection bias and unverified price adjustment remain; no market-impact model']}
 
 
+def _reference_weights(tickers, supplied):
+    if not isinstance(supplied, dict) or set(supplied) != set(tickers):
+        raise ValueError('Reference portfolio must contain exactly the selected tickers')
+    values = list(supplied.values())
+    if (any(isinstance(x, bool) or not isinstance(x, (int, float)) or not 0 <= x <= 1 for x in values)
+            or abs(sum(values)-1) > 1e-6):
+        raise ValueError('Reference weights must be non-negative and sum to one')
+    return np.array([supplied[t] for t in tickers], dtype=float)
+
+
+def _describe(weights, mu, cov):
+    return {'estimated_annual_return': float(mu @ weights),
+            'estimated_annual_volatility': float(np.sqrt(max(weights @ cov @ weights, 0))),
+            'effective_holdings': float(1 / (weights @ weights)),
+            'largest_weight': float(weights.max())}
+
+
+def _diagnostics(weights, tickers, industries, mu, cov, months, requested):
+    exposure = {}
+    for ticker, weight in zip(tickers, weights):
+        sector = str(industries.get(ticker, '')).strip()
+        if sector.casefold() in {'', 'none', 'unknown', 'nan', 'n/a', 'unclassified'}:
+            sector = 'Unknown'
+        exposure[sector] = exposure.get(sector, 0) + float(weight)
+    sd = np.sqrt(np.maximum(np.diag(cov), 1e-16))
+    corr = cov / np.outer(sd, sd)
+    np.fill_diagonal(corr, 1.)
+    variance = float(weights @ cov @ weights)
+    contributions = (weights * (cov @ weights) / variance).tolist() if variance > 1e-16 else [None] * len(weights)
+    warnings = []
+    if months < requested:
+        warnings.append(f'Requested {requested} months; only {months} consecutive common months are available.')
+    # Only distinct invested names may trigger a pair alert. Zero-filled triangles
+    # accidentally select the diagonal when all pairwise correlations are negative.
+    held = np.flatnonzero(weights > 1e-8)
+    if len(held) > 1:
+        rows, cols = np.triu_indices(len(held), 1)
+        pairs = corr[held[rows], held[cols]]
+        best = int(np.argmax(pairs))
+        if pairs[best] > .8:
+            first, second = tickers[held[rows[best]]], tickers[held[cols[best]]]
+            warnings.append(f'{first}/{second} estimated correlation exceeds 0.8; more names alone may not diversify.')
+    else:
+        warnings.append('A single stock has no cross-asset diversification.')
+    if any(value > .6 for sector, value in exposure.items() if sector != 'Unknown'):
+        warnings.append('More than 60% in one recorded industry; holding caps do not ensure industry diversification.')
+    if exposure.get('Unknown', 0) > 1e-8:
+        warnings.append('Industry information is incomplete. Unknown holdings are excluded from industry alerts.')
+    return {**_describe(weights, mu, cov), 'risk_contributions': contributions,
+            'correlation_matrix': corr.tolist(), 'industry_weights': exposure, 'warnings': warnings}
+
+
+def portfolio_review(prices, industries, data):
+    """Review exactly the supplied weights without fitting a new allocation."""
+    if not isinstance(data, dict):
+        raise ValueError('Provide a portfolio object')
+    tickers = data.get('stock_tickers')
+    lookback, cost = data.get('lookback_months', 60), data.get('cost_bps', 10)
+    _check_cost(cost)
+    returns = monthly_panel(prices, tickers, lookback)
+    reference = _reference_weights(tickers, data.get('reference_weights'))
+    equal = np.full(len(reference), 1 / len(reference))
+    mu, cov, estimation = estimate(returns)
+    replay = returns.tail(24)
+    targets = {'reference': reference, 'equal_weight': equal}
+    validation = _replay_targets(replay, [targets] * len(replay), lookback, cost)
+    validation.update(kind='fixed_weight_replay', limitations=[
+        'These weights are reapplied each month in retrospect. This does not represent actual account performance.',
+        'The replay overlaps the estimation window and includes the selected stocks only.'])
+    inputs = {'stock_tickers': tickers, 'reference_weights': data['reference_weights'],
+              'lookback_months': lookback, 'cost_bps': cost, 'replay_months': len(replay)}
+    calibration = {'data_context': context(returns), 'annual_means': mu.tolist(),
+                   'annual_covariance': cov.tolist(), 'estimation': estimation, 'ticker_order': tickers}
+    return {'stock_tickers': tickers, 'allocations': reference.tolist(), 'data_context': context(returns),
+            'policy': {'method': 'fixed_weights', 'lookback_months': lookback, 'cost_bps': cost, **estimation},
+            'diagnostics': _diagnostics(reference, tickers, industries, mu, cov, len(returns), lookback),
+            'comparison': {k: _describe(w, mu, cov) for k, w in targets.items()},
+            'calculation': receipt('portfolio_review', inputs, calibration, returns), 'validation': validation}
+
+
 def allocation_report(prices, industries, data):
+    if not isinstance(data, dict):
+        raise ValueError('Provide an allocation object')
     tickers, score = data.get('stock_tickers'), data.get('risk_tolerance')
     method = data.get('method', 'target_return')
     if method not in ('target_return', 'minimum_variance'):
         raise ValueError('method must be target_return or minimum_variance')
-    # Validate the input score even when the minimum-variance method ignores it.
+    if method == 'minimum_variance' and score is None:
+        score = 0  # This objective does not use a return preference.
     if isinstance(score, bool) or not isinstance(score, (int, float)) or not np.isfinite(score) or not 0 <= score <= 1:
         raise ValueError('risk_tolerance must be between 0 and 1')
     lookback, cap = data.get('lookback_months',60), data.get('max_weight',.5)
     r = monthly_panel(prices,tickers,lookback)
     mu,cov,estimation = estimate(r)
     w = optimize_weights(mu,cov,0 if method == 'minimum_variance' else score,cap)
-    reference = None
     supplied = data.get('reference_weights')
-    if supplied is not None:
-        if not isinstance(supplied, dict) or set(supplied) != set(tickers):
-            raise ValueError('Reference portfolio must contain exactly the selected tickers')
-        values = list(supplied.values())
-        if any(isinstance(x,bool) or not isinstance(x,(int,float)) or not np.isfinite(x) or x<0 or x>1 for x in values) or abs(sum(values)-1)>1e-6:
-            raise ValueError('Reference weights must be non-negative and sum to one')
-        reference = np.array([supplied[t] for t in tickers])
+    reference = _reference_weights(tickers, supplied) if supplied is not None else None
     equal = np.full(len(w),1/len(w))
-    describe = lambda weights: {'estimated_annual_return':float(mu@weights),'estimated_annual_volatility':float(np.sqrt(max(weights@cov@weights,0))), 'effective_holdings':float(1/(weights@weights)), 'largest_weight':float(weights.max())}
-    comparisons = {'optimized':describe(w),'equal_weight':describe(equal)}
-    if reference is not None: comparisons['reference'] = describe(reference)
+    comparisons = {'optimized':_describe(w,mu,cov),'equal_weight':_describe(equal,mu,cov)}
+    if reference is not None: comparisons['reference'] = _describe(reference,mu,cov)
     minimum = optimize_weights(mu,cov,0,cap)
     minimum_return = float(mu@minimum)
     maximum = np.zeros(len(w)); remainder=1.
@@ -185,32 +273,17 @@ def allocation_report(prices, industries, data):
         'binding_cap_tickers':[t for t,v in zip(tickers,w) if abs(v-cap)<1e-5],
         'scope':'Numerical solution to a convex estimated-risk problem within your chosen stocks and constraints; not a guarantee of future superiority',
         'reference_note':'Reference weights selected today are reapplied monthly; not your actual account history. They may exceed the optimizer holding cap.' if reference is not None else None}
-    exposure = {}
-    for ticker, weight in zip(tickers,w):
-        industry = str(industries.get(ticker,'Unknown'))
-        exposure[industry] = exposure.get(industry,0)+float(weight)
-    sd = np.sqrt(np.maximum(np.diag(cov),1e-16))
-    corr = cov/np.outer(sd,sd)
-    np.fill_diagonal(corr,1.)
-    warnings=[]
-    if len(r) < lookback:
-        warnings.append(f'Requested {lookback} months; only {len(r)} consecutive common months are available.')
-    variance = float(w @ cov @ w)
-    contributions = (w * (cov @ w) / variance).tolist() if variance > 1e-16 else [None] * len(w)
-    if len(tickers)>1:
-        pair = np.unravel_index(np.argmax(np.triu(corr,1)),corr.shape)
-        if corr[pair]>.8: warnings.append(f'{tickers[pair[0]]}/{tickers[pair[1]]} estimated correlation exceeds 0.8; more names alone may not diversify.')
-    if max(exposure.values())>.6: warnings.append('More than 60% in one recorded industry; holding caps do not ensure industry diversification.')
-    if len(tickers) == 1: warnings.append('A single stock has no cross-asset diversification.')
-    elif np.isclose(len(tickers)*cap, 1, rtol=0, atol=1e-10):
-        warnings.append('The number of stocks and holding cap force equal weights; the return preference cannot change this allocation.')
+    diagnostics = _diagnostics(w, tickers, industries, mu, cov, len(r), lookback)
+    if len(tickers) > 1 and np.isclose(len(tickers)*cap, 1, rtol=0, atol=1e-10):
+        diagnostics['warnings'].append('The number of stocks and holding cap force equal weights; the return preference cannot change this allocation.')
     result = {'allocations':w.tolist(), 'stock_tickers':tickers, 'data_context':context(r),
             'policy':{'method':method,'max_weight':cap,'lookback_months':lookback,'cost_bps':data.get('cost_bps',10),'risk_score':score,**estimation},
-            'diagnostics':{'estimated_annual_return':float(mu@w),'estimated_annual_volatility':float(np.sqrt(max(w@cov@w,0))),
-                           'risk_contributions': contributions, 'effective_holdings':float(1/(w@w)), 'correlation_matrix':corr.tolist(), 'industry_weights':exposure,'warnings':warnings},
+            'diagnostics':diagnostics,
             'frontier':frontier(mu,cov,cap), 'comparison':comparisons, 'objective':objective_info,
             'validation':walk_forward(prices,tickers,score,cap,lookback,data.get('cost_bps',10),method=method,reference=reference)}
 
+    if reference is not None:
+        result['reference_diagnostics'] = _diagnostics(reference, tickers, industries, mu, cov, len(r), lookback)
     result['robustness'] = allocation_robustness(prices, tickers, r, w, score, cap, method, lookback)
     result['calculation'] = receipt('allocation', {
         'stock_tickers': tickers, 'risk_tolerance': score, 'method': method,
