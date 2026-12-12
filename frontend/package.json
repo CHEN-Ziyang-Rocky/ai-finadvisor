@@ -9,6 +9,8 @@
     "@mui/icons-material": "^6.4.9",
     "@mui/material": "^6.4.0",
     "@reduxjs/toolkit": "^2.2.1",
+    "@tesseract.js-data/chi_sim": "1.0.0",
+    "@tesseract.js-data/chi_tra": "1.0.0",
     "@tesseract.js-data/eng": "1.0.0",
     "antd": "^5.14.2",
     "axios": "^1.6.7",

@@ -39,3 +39,16 @@ node evals/holdings/multipage.cjs https://finance.imrocky.com /tmp/holdings-mult
 For a candidate build, pass `frontend/build` as the third argument to substitute the candidate frontend while using the public demo API. Both runs use the site's existing PDF reader. To include the public IBKR check, set `FINADVISOR_IBKR_SAMPLE_PAGES` to a two-page PDF extracted from pages 6–7 of the publisher sample. The full sample is 45 pages, outside the reader's 32-page limit. The source SHA-256 is `07ac60d23fa485d85216cb1dae4ea7f38df1c0f4905834e1f2dc8d570608fe1f`. The two-page section contains extra columns for cost and base-currency value, alongside holdings in AUD and USD. It requires manual review. [IBKR sample statement](https://www.interactivebrokers.com/images/common/Statements/sample_consolidated_detailed.pdf#page=7) · [IBKR reporting guide](https://ibkrguides.com/reportingreference/reportguide/openpositionsummary.htm)
 
 [Browser observations with the public demo API](../../docs/evals/phase4-multipage.json).
+
+## Chinese and broker column variants
+
+The importer recognizes selected Simplified and Traditional Chinese headers, stock subtotals and dates. The image and scanned PDF path uses English with the selected Chinese Tesseract model. Additional supported layouts have separate ticker and labelled native market-value columns. Cost basis, unrealized gain and base-currency value remain separate. A printout showing only the base currency cannot confirm the unit of the native value.
+
+The browser suite creates fictitious statements, tests every extracted holding field against fixed expected values and uses a confirmed result in the simulator. The Schwab, Fidelity and IBKR variants reproduce selected column labels in controlled layouts. Fidelity's published page 7 contains names with embedded symbols, short shares and multiple asset sections. The IBKR published pages have separate native and converted values and mixed currency. Both are verified as requiring review. Schwab's official guide was available in the search index, while its direct sample download returned an authorization page. [Fidelity sample](https://www.fidelity.com/bin-public/060_www_fidelity_com/documents/sample-new-fidelity-acnt-stmt.pdf#page=7) · [IBKR sample](https://www.interactivebrokers.com/images/common/Statements/sample_consolidated_detailed.pdf#page=6) · [IBKR Chinese examples](https://www.interactivebrokers.com/download/OmniBrokersGetStarted_CN.pdf#page=39) · [Schwab guide](https://www.schwab.com/public/file/p-869932/#page=8)
+
+```sh
+FINADVISOR_FIDELITY_SAMPLE=/tmp/fidelity.pdf FINADVISOR_IBKR_SAMPLE_PAGES=/tmp/ibkr-pages-6-7.pdf \
+  node evals/holdings/chinese-broker.cjs https://finance.imrocky.com /tmp/holdings-chinese-broker.json
+```
+
+The two publisher files are optional. Extract physical pages 6–7 of the 45-page IBKR report before testing the second input. A third positional argument, `frontend/build`, runs the candidate frontend against the public demo API. [Browser results](../../docs/evals/phase4-chinese-broker.json).

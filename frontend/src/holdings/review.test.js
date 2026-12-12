@@ -239,3 +239,67 @@ test("limits the complete source range to 50 rows without silently truncating it
   expect(parsePages([first, last(25)]).rows).toHaveLength(50);
   expect(() => parsePages([first, last(26)])).toThrow(/50 combined/);
 });
+
+test.each([
+  ["结单日期 ２０２５年３月３１日 美元", "股票代码 持仓数量 收盘价 持仓市值", "持仓市值合计：４００．００"],
+  ["結單日期 2025年03月31日 美元", "股 票 代 碼 持 倉 數 量 收 盤 價 市 值", "股票市值小計 400.00"],
+])("reads USD Chinese holdings and normalizes source dates and numbers", (date, labels, total) => {
+  const draft = parse([date, labels, "ＡＡＰＬ ２ １５０ ３００", "MSFT 1 100 100", total]);
+  expect(draft).toMatchObject({ currency: "USD", date: "2025-03-31", total: "400.00" });
+  expect(reviewHoldings(draft, eligible).weights).toEqual([0.75, 0.25]);
+});
+
+test("maps physical broker columns and never uses cost or base-currency value for market value", () => {
+  const header = positioned("Symbol Description Quantity Close Price Value Total Cost Basis Base Value", [
+    ["Symbol", .03], ["Description", .14], ["Quantity", .40], ["Close Price", .51],
+    ["Value", .63], ["Total Cost Basis", .76], ["Base Value", .89],
+  ]);
+  const row = positioned("AAPL Apple Inc 2 150 300 500 7,000", [
+    ["AAPL", .03], ["Apple", .14], ["Inc", .19], ["2", .40], ["150", .51],
+    ["300", .63], ["500", .76], ["7,000", .89],
+  ]);
+  const draft = parsePage([{ text: "As of March 31, 2025 USD" }, header, row, { text: "Total Stocks 300" }]);
+  expect(draft.rows[0]).toMatchObject({ ticker: "AAPL", qty: "2", price: "150", value: "300" });
+  expect(reviewHoldings(draft, eligible).total).toBe(300);
+});
+
+test.each([
+  ["股票代碼 數量 市值", "AAPL 2 300", "港元"],
+  ["股票代码 数量 市值", "AAPL 2 300", "美元（万元）"],
+  ["Symbol | Currency | Quantity | Value", "AAPL | ZMW | 2 | 300", "USD"],
+  ["Symbol | Currency | Quantity | Value", "AAPL | | 2 | 300", "USD"],
+])("blocks mixed, unscaled or missing row currencies", (header, row, currency) => {
+  expect(() => check(["2025-03-31 " + currency, header, row, "Total Stocks 300"])).toThrow();
+});
+
+test("requires native market value when a broker provides only base value and cost", () => {
+  const draft = parse(["USD 2025-03-31", "Symbol Quantity Cost Price Base Value", "AAPL 2 150 300", "Total Stocks 300"]);
+  expect(draft).toMatchObject({ rows: [], manualLayout: true });
+});
+
+test("keeps Chinese source rows and explicit stock subtotal across pages", () => {
+  const draft = parsePages([
+    page(1, ["日期 2025年03月31日 美元", "股票代码 持仓数量 市价 市值", "AAPL 2 150 300"]),
+    page(2, ["股票代碼 持倉數量 市價 市值", "MSFT 1 100 100", "股票市值合計 400"]),
+  ]);
+  expect(draft.rows.map(row => row.pageNumber)).toEqual([1, 2]);
+  expect(reviewHoldings(draft, eligible).weights).toEqual([0.75, 0.25]);
+});
+
+test("base currency alone cannot establish the original holding currency", () => {
+  const draft = parse([
+    "Statement date 2025-03-31. Base Currency USD",
+    "Symbol | Quantity | Close Price | Value | Base Value",
+    "AAPL | 2 | 150 | 300 | 38.46",
+    "Total Stocks 300",
+  ]);
+  expect(draft).toMatchObject({ currency: "", blocked: true });
+  expect(() => reviewHoldings(draft, eligible)).toThrow();
+});
+
+test("a supported symbol in a typed bonds row cannot be treated as an equity", () => {
+  expect(() => check([
+    "USD 2025-03-31", "Security Type | Symbol | Quantity | Market Value",
+    "Bonds | AAPL | 2 | 300", "Total Stocks 300",
+  ])).toThrow();
+});

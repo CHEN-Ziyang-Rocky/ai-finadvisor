@@ -19,12 +19,12 @@ const emptyRow = () => ({
   line: null,
   needsReview: true,
 });
-async function readPage(file, number, signal) {
-  const runtime = "/static/holdings-v1/reader.js?layout=2";
+async function readPage(file, number, signal, language) {
+  const runtime = "/static/holdings-v1/reader.js?layout=3";
   const { readHoldingsPage } = await import(
     /* webpackIgnore: true */ runtime
   );
-  return readHoldingsPage(file, number, signal);
+  return readHoldingsPage(file, number, signal, language);
 }
 function sourceOnly(page) {
   return {
@@ -46,7 +46,8 @@ export default function HoldingsImport({ onUse }) {
   const [sources, setSources] = useState([]),
     [combined, setCombined] = useState(false),
     [range, setRange] = useState({ first: "1", last: "2" }),
-    [progress, setProgress] = useState("");
+    [progress, setProgress] = useState(""),
+    [language, setLanguage] = useState("eng");
   const job = useRef(null),
     picker = useRef(null);
   useEffect(() => () => job.current?.abort(), []);
@@ -81,7 +82,7 @@ export default function HoldingsImport({ onUse }) {
     setFocus(null);
     try {
       const [data, catalog] = await Promise.all([
-        readPage(selected, number, controller.signal),
+        readPage(selected, number, controller.signal, language),
         fetchAvailableAssets(),
       ]);
       if (controller.signal.aborted) return;
@@ -129,7 +130,7 @@ export default function HoldingsImport({ onUse }) {
       let firstPreview;
       for (let number = first; number <= last; number++) {
         setProgress(`Reading page ${number} of selected range ${first}–${last} locally…`);
-        const data = await readPage(file, number, controller.signal);
+        const data = await readPage(file, number, controller.signal, language);
         if (controller.signal.aborted) return;
         if (!firstPreview) firstPreview = data;
         selected.push(sourceOnly(data));
@@ -160,7 +161,7 @@ export default function HoldingsImport({ onUse }) {
     setProgress(`Reading source page ${number} locally…`);
     setError("");
     try {
-      const data = await readPage(file, number, controller.signal);
+      const data = await readPage(file, number, controller.signal, language);
       if (controller.signal.aborted) return;
       // Preserve the text and coordinates used for the draft, including OCR output.
       const captured = sources.find((source) => source.pageNumber === number);
@@ -206,15 +207,28 @@ export default function HoldingsImport({ onUse }) {
     <Paper component="section" className="research-card" sx={{ my: 2 }}>
       <h2>Import holdings</h2>
       <p>
-        Choose a USD stock table with English headers such as Ticker, Quantity,
-        Price or Market Value. You can review consecutive PDF pages together.
-        The file is processed in this tab.
+        Choose a USD stock table with English or Chinese headers, such as Ticker,
+        Quantity, Price, Market Value, 证券代码、数量、单价或市值. You can review
+        consecutive PDF pages together. The file is processed in this tab.
       </p>
       <p>
         <a href="/examples/holdings-sample.png" download>
           Download a fictional sample statement (PNG)
         </a>
       </p>
+      <label style={{ display: "block", marginBottom: 12 }}>
+        Recognition language{" "}
+        <select
+          value={language}
+          disabled={busy || Boolean(file)}
+          onChange={(e) => setLanguage(e.target.value)}
+        >
+          <option value="eng">English</option>
+          <option value="chi_sim">简体中文</option>
+          <option value="chi_tra">繁體中文</option>
+        </select>
+      </label>
+      <p>Choose the language before opening a screenshot or scanned PDF. Discard the file to change it.</p>
       <input
         ref={picker}
         type="file"

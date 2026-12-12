@@ -30,7 +30,7 @@ function jpegDimensions(bytes) {
   }
   throw Error("The JPEG header could not be read.");
 }
-async function recognize(canvas, signal) {
+async function recognize(canvas, signal, languages) {
   const { default: ocr } = await import("./ocr.js");
   signal?.throwIfAborted();
   let worker,
@@ -50,7 +50,7 @@ async function recognize(canvas, signal) {
   });
   try {
     const ready = ocr
-      .createWorker("eng", 1, {
+      .createWorker(languages, 1, {
         workerPath: base + "ocr-worker.js",
         corePath: base + "core.js",
         langPath: base,
@@ -138,7 +138,10 @@ function pdfLines(items, viewport) {
       ],
     }));
 }
-export async function readHoldingsPage(file, pageNumber = 1, signal) {
+export async function readHoldingsPage(file, pageNumber = 1, signal, language = "eng") {
+  const languages = { eng: "eng", chi_sim: "chi_sim+eng", chi_tra: "chi_tra+eng" };
+  if (!Object.hasOwn(languages, language))
+    throw Error("Choose English, Simplified Chinese or Traditional Chinese for recognition.");
   if (!file?.size || file.size > 8 * 1024 * 1024)
     throw Error("Choose a PDF, PNG or JPEG up to 8 MB.");
   const bytes = new Uint8Array(await file.arrayBuffer());
@@ -173,24 +176,26 @@ export async function readHoldingsPage(file, pageNumber = 1, signal) {
         throw Error("Choose one valid page from a PDF of at most 32 pages.");
       const page = await doc.getPage(pageNumber);
       const size = page.getViewport({ scale: 1 });
-      const viewport = page.getViewport({
+      let viewport = page.getViewport({
         scale: Math.min(2, 2000 / Math.max(size.width, size.height)),
       });
-      canvas.width = Math.ceil(viewport.width);
-      canvas.height = Math.ceil(viewport.height);
-      await page.render({ canvasContext: ctx, canvas, viewport }).promise;
       const content = await page.getTextContent();
       if (content.items.length > 4000)
         throw Error("This page is too dense. Crop the table as an image.");
       lines = pdfLines(content.items, viewport);
-      method = "PDF text";
-      if (
-        lines.length < 3 ||
-        !lines.some((l) => /ticker|symbol|\d[\d,]*\.\d{2}/i.test(l.text))
-      ) {
-        method = "Scanned page OCR";
-        lines = await recognize(canvas, signal);
+      const needsOcr = lines.length < 3 ||
+        !lines.some((l) =>
+          /ticker|symbol|security|description|quantity|shares|market\s+value|代\s*[码碼]|[证證]\s*券|股\s*票|[数數]\s*量|市\s*值|\b[A-Z][A-Z0-9.-]{0,9}\b\s+\d[\d,]*(?:\.\d+)?\b/i.test(l.text),
+        );
+      if (needsOcr && language !== "eng") {
+        viewport = page.getViewport({ scale: Math.min(3, 2800 / Math.max(size.width, size.height)) });
       }
+      signal?.throwIfAborted();
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+      await page.render({ canvasContext: ctx, canvas, viewport }).promise;
+      method = needsOcr ? "Scanned page OCR" : "PDF text";
+      if (needsOcr) lines = await recognize(canvas, signal, languages[language]);
     } finally {
       await loading.destroy();
     }
@@ -215,7 +220,7 @@ export async function readHoldingsPage(file, pageNumber = 1, signal) {
     } finally {
       bitmap.close();
     }
-    lines = await recognize(canvas, signal);
+    lines = await recognize(canvas, signal, languages[language]);
   }
   signal?.throwIfAborted();
   return {

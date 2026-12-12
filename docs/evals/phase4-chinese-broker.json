@@ -1,0 +1,721 @@
+{
+  "at": "2026-12-12T02:54:14.960Z",
+  "scope": "normal public demo UI with original synthetic language and broker-column fixtures",
+  "sources": [
+    {
+      "id": "ibkr-columns",
+      "url": "https://ibkrguides.com/reportingreference/reportguide/openpositionsummary.htm",
+      "use": "Open positions separate quantity, close price, market value, cost basis and unrealized profit/loss; asset and base currency can differ."
+    },
+    {
+      "id": "ibkr-chinese-semantics",
+      "url": "https://www.interactivebrokers.com/cn/general/statements-notes-2016.php",
+      "use": "Chinese statement notes describe position quantity, closing value, cost basis and unrealized gains. Synthetic labels here are controlled examples."
+    },
+    {
+      "id": "fidelity-columns",
+      "url": "https://www.fidelity.com/bin-public/060_www_fidelity_com/documents/sample-new-fidelity-acnt-stmt.pdf#page=7",
+      "use": "Published teaching sample includes descriptions, quantity, price, ending market value and additional cost columns. It also contains unsupported layout features."
+    },
+    {
+      "id": "schwab-columns",
+      "url": "https://www.schwab.com/public/file/p-869932/",
+      "use": "Official statement guide supports the distinction between quantity, market price and market value. Direct PDF download was unavailable in this run. The fixture is a controlled synthetic column variant."
+    }
+  ],
+  "limitations": [
+    "Synthetic tables test supported labels and positions; they do not establish general compatibility with the named broker.",
+    "All amounts and holdings are fictional. Published examples are optional inputs and their observations are recorded separately."
+  ],
+  "passed": 16,
+  "total": 16,
+  "applied_to_simulator": true,
+  "no_file_upload_requests": true,
+  "outgoing_writes": [],
+  "chinese_ocr_assets_requested": [
+    "/static/holdings-v1/chi_sim.traineddata.gz",
+    "/static/holdings-v1/chi_tra.traineddata.gz"
+  ],
+  "observations": [
+    {
+      "id": "simplified_pdf",
+      "source_kind": "synthetic",
+      "language": "chi_sim",
+      "expected": "reviewable",
+      "mime": "application/pdf",
+      "sha256": "0164c6d46c9d60cd8244fe9890da0ffaeae31172bbe22edb93b89a5b7940bd13",
+      "source_page": 1,
+      "method": "PDF text · Page 1 of 1",
+      "observed_page": 1,
+      "rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150.00",
+          "value": "300.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "date": "2026-11-30",
+      "currency": "USD",
+      "subtotal": "400.00",
+      "requires_confirmation": true,
+      "actual": "reviewable",
+      "alerts": [
+        "Restored saved demo result. Initial results were precomputed with the existing engine; use Configure to run a new calculation."
+      ],
+      "passed": true,
+      "expected_rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150.00",
+          "value": "300.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "csv_verified": true,
+      "simulator_applied": true,
+      "elapsed_ms": 384
+    },
+    {
+      "id": "traditional_pdf",
+      "source_kind": "synthetic",
+      "language": "chi_tra",
+      "expected": "reviewable",
+      "mime": "application/pdf",
+      "sha256": "9a4a4495ce9779242b08c47127a10be0aa3dba9f82630a8ce5f1d85f0b40114b",
+      "source_page": 1,
+      "method": "PDF text · Page 1 of 1",
+      "observed_page": 1,
+      "rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150.00",
+          "value": "300.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "date": "2026-11-30",
+      "currency": "USD",
+      "subtotal": "400.00",
+      "requires_confirmation": true,
+      "actual": "reviewable",
+      "alerts": [
+        "Using reviewed holdings dated 2026-11-30 for this simulation. Clear imported holdings"
+      ],
+      "passed": true,
+      "expected_rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150.00",
+          "value": "300.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "elapsed_ms": 304
+    },
+    {
+      "id": "simplified_png_ocr",
+      "source_kind": "synthetic",
+      "language": "chi_sim",
+      "expected": "reviewable",
+      "mime": "image/png",
+      "sha256": "3af477bb85c27b7b468a0c47f8d3332f5b24bc1606c002f077b22162e01bbbbb",
+      "source_page": 1,
+      "method": "Image OCR · Page 1 of 1",
+      "observed_page": 1,
+      "rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150.00",
+          "value": "300.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "date": "2026-11-30",
+      "currency": "USD",
+      "subtotal": "400.00",
+      "requires_confirmation": true,
+      "actual": "reviewable",
+      "alerts": [
+        "Using reviewed holdings dated 2026-11-30 for this simulation. Clear imported holdings"
+      ],
+      "passed": true,
+      "expected_rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150.00",
+          "value": "300.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "elapsed_ms": 1895
+    },
+    {
+      "id": "traditional_png_ocr",
+      "source_kind": "synthetic",
+      "language": "chi_tra",
+      "expected": "reviewable",
+      "mime": "image/png",
+      "sha256": "1703775d50f2fe1e24187486872a0662255f34e31e15212083b0ad60a547e2cf",
+      "source_page": 1,
+      "method": "Image OCR · Page 1 of 1",
+      "observed_page": 1,
+      "rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150.00",
+          "value": "300.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "date": "2026-11-30",
+      "currency": "USD",
+      "subtotal": "400.00",
+      "requires_confirmation": true,
+      "actual": "reviewable",
+      "alerts": [
+        "Using reviewed holdings dated 2026-11-30 for this simulation. Clear imported holdings"
+      ],
+      "passed": true,
+      "expected_rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150.00",
+          "value": "300.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "elapsed_ms": 1971
+    },
+    {
+      "id": "simplified_scanned_pdf",
+      "source_kind": "synthetic",
+      "language": "chi_sim",
+      "expected": "reviewable",
+      "mime": "application/pdf",
+      "sha256": "f6eac935c49e88098bfe7cf7b680ead6400e74de563b533b49d7b0fe6e1249df",
+      "source_page": 1,
+      "method": "Scanned page OCR · Page 1 of 1",
+      "observed_page": 1,
+      "rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150.00",
+          "value": "300.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "date": "2026-11-30",
+      "currency": "USD",
+      "subtotal": "400.00",
+      "requires_confirmation": true,
+      "actual": "reviewable",
+      "alerts": [
+        "Using reviewed holdings dated 2026-11-30 for this simulation. Clear imported holdings"
+      ],
+      "passed": true,
+      "expected_rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150.00",
+          "value": "300.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "elapsed_ms": 1418
+    },
+    {
+      "id": "schwab_columns",
+      "source_kind": "synthetic",
+      "language": "eng",
+      "expected": "reviewable",
+      "mime": "application/pdf",
+      "sha256": "ef198bd00d34d2b6c617a638470983933a77c3d907db2f6f8c3139c958f9513d",
+      "source_page": 1,
+      "method": "PDF text · Page 1 of 1",
+      "observed_page": 1,
+      "rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150.00",
+          "value": "300.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "date": "2026-11-30",
+      "currency": "USD",
+      "subtotal": "400.00",
+      "requires_confirmation": true,
+      "actual": "reviewable",
+      "alerts": [
+        "Using reviewed holdings dated 2026-11-30 for this simulation. Clear imported holdings"
+      ],
+      "passed": true,
+      "expected_rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150.00",
+          "value": "300.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "elapsed_ms": 287
+    },
+    {
+      "id": "fidelity_distinct_symbol",
+      "source_kind": "synthetic",
+      "language": "eng",
+      "expected": "reviewable",
+      "mime": "application/pdf",
+      "sha256": "85cf7aff36be5f9209d27446d9988fe52c1b1661869fdebd63ae6f9cc7925f21",
+      "source_page": 1,
+      "method": "PDF text · Page 1 of 1",
+      "observed_page": 1,
+      "rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150.00",
+          "value": "300.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "date": "2026-11-30",
+      "currency": "USD",
+      "subtotal": "400.00",
+      "requires_confirmation": true,
+      "actual": "reviewable",
+      "alerts": [
+        "Using reviewed holdings dated 2026-11-30 for this simulation. Clear imported holdings"
+      ],
+      "passed": true,
+      "expected_rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150.00",
+          "value": "300.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "elapsed_ms": 307
+    },
+    {
+      "id": "ibkr_asset_value",
+      "source_kind": "synthetic",
+      "language": "eng",
+      "expected": "reviewable",
+      "mime": "application/pdf",
+      "sha256": "a2edfd40cfd208173698e427ca659fcc576fb2ce6e19322afa7b424de4448725",
+      "source_page": 1,
+      "method": "PDF text · Page 1 of 1",
+      "observed_page": 1,
+      "rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150.00",
+          "value": "300.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "date": "2026-11-30",
+      "currency": "USD",
+      "subtotal": "400.00",
+      "requires_confirmation": true,
+      "actual": "reviewable",
+      "alerts": [
+        "Using reviewed holdings dated 2026-11-30 for this simulation. Clear imported holdings"
+      ],
+      "passed": true,
+      "expected_rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150.00",
+          "value": "300.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "elapsed_ms": 277
+    },
+    {
+      "id": "simplified_hkd",
+      "source_kind": "synthetic",
+      "language": "chi_sim",
+      "expected": "blocked",
+      "mime": "application/pdf",
+      "sha256": "eacb392c9240533561116fa9bb534c6161f31fc14a7700a30c2480e572d423d5",
+      "source_page": 1,
+      "method": "PDF text · Page 1 of 1",
+      "observed_page": 1,
+      "rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150.00",
+          "value": "300.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "date": "2026-11-30",
+      "currency": "",
+      "subtotal": "400.00",
+      "requires_confirmation": true,
+      "actual": "blocked",
+      "alerts": [
+        "Use a table in unscaled USD with a single currency and at most 50 source rows.",
+        "Using reviewed holdings dated 2026-11-30 for this simulation. Clear imported holdings"
+      ],
+      "passed": true,
+      "elapsed_ms": 263
+    },
+    {
+      "id": "traditional_wrong_subtotal",
+      "source_kind": "synthetic",
+      "language": "chi_tra",
+      "expected": "blocked",
+      "mime": "application/pdf",
+      "sha256": "093b42637f72a658c2317bf1a240a0cbefe4b64aa8fd69f1166a1a7de747da12",
+      "source_page": 1,
+      "method": "PDF text · Page 1 of 1",
+      "observed_page": 1,
+      "rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150.00",
+          "value": "300.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "date": "2026-11-30",
+      "currency": "USD",
+      "subtotal": "401.00",
+      "requires_confirmation": true,
+      "actual": "blocked",
+      "alerts": [
+        "Enter the independent holdings subtotal from the source. Row values must reconcile within one cent.",
+        "Using reviewed holdings dated 2026-11-30 for this simulation. Clear imported holdings"
+      ],
+      "passed": true,
+      "elapsed_ms": 235
+    },
+    {
+      "id": "original_and_base_value",
+      "source_kind": "synthetic",
+      "language": "eng",
+      "expected": "blocked",
+      "mime": "application/pdf",
+      "sha256": "63c98bedae70828abf068095940ab1d1dcd2b2155d4e787e31160b82eb6aa30e",
+      "source_page": 1,
+      "method": "PDF text · Page 1 of 1",
+      "observed_page": 1,
+      "rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150.00",
+          "value": "300.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "date": "2026-11-30",
+      "currency": "USD",
+      "subtotal": "51.28",
+      "requires_confirmation": true,
+      "actual": "blocked",
+      "alerts": [
+        "Use a table in unscaled USD with a single currency and at most 50 source rows.",
+        "Using reviewed holdings dated 2026-11-30 for this simulation. Clear imported holdings"
+      ],
+      "passed": true,
+      "elapsed_ms": 236
+    },
+    {
+      "id": "base_currency_only",
+      "source_kind": "synthetic",
+      "language": "eng",
+      "expected": "blocked",
+      "mime": "application/pdf",
+      "sha256": "0765b160a6e372c8af3c130a2949b3528507d3f7979acf93d427c9ce41bc9cbc",
+      "source_page": 1,
+      "method": "PDF text · Page 1 of 1",
+      "observed_page": 1,
+      "rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150.00",
+          "value": "300.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "date": "2026-11-30",
+      "currency": "",
+      "subtotal": "400.00",
+      "requires_confirmation": true,
+      "actual": "blocked",
+      "alerts": [
+        "Use a table in unscaled USD with a single currency and at most 50 source rows.",
+        "Using reviewed holdings dated 2026-11-30 for this simulation. Clear imported holdings"
+      ],
+      "passed": true,
+      "elapsed_ms": 253
+    },
+    {
+      "id": "value_and_cost_ambiguity",
+      "source_kind": "synthetic",
+      "language": "eng",
+      "expected": "blocked",
+      "mime": "application/pdf",
+      "sha256": "1aedd7a783541eed32d9f9475c6fdc22716f925e0f674dce718cc2550771db1e",
+      "source_page": 1,
+      "method": "PDF text · Page 1 of 1",
+      "observed_page": 1,
+      "rows": [],
+      "date": "",
+      "currency": "",
+      "subtotal": "",
+      "requires_confirmation": true,
+      "actual": "blocked",
+      "alerts": [
+        "This page needs manual column review. Select a source line below to add a holding. Enter the statement date, currency and the printed market-value subtotal for the same stock holdings. Pages with short positions cannot be simulated as a long-only portfolio.",
+        "Verify the table currency is USD.",
+        "Using reviewed holdings dated 2026-11-30 for this simulation. Clear imported holdings"
+      ],
+      "passed": true,
+      "elapsed_ms": 828
+    },
+    {
+      "id": "combined_symbol_description",
+      "source_kind": "synthetic",
+      "language": "eng",
+      "expected": "blocked",
+      "mime": "application/pdf",
+      "sha256": "5fb4c8271910552cef0015d8ab1b316ecee7c2b25064940e7e1799964be85dc0",
+      "source_page": 1,
+      "method": "PDF text · Page 1 of 1",
+      "observed_page": 1,
+      "rows": [],
+      "date": "",
+      "currency": "",
+      "subtotal": "",
+      "requires_confirmation": true,
+      "actual": "blocked",
+      "alerts": [
+        "This page needs manual column review. Select a source line below to add a holding. Enter the statement date, currency and the printed market-value subtotal for the same stock holdings. Pages with short positions cannot be simulated as a long-only portfolio.",
+        "Verify the table currency is USD.",
+        "Using reviewed holdings dated 2026-11-30 for this simulation. Clear imported holdings"
+      ],
+      "passed": true,
+      "elapsed_ms": 239
+    },
+    {
+      "id": "fidelity_published_page_7",
+      "source_kind": "publisher_sample",
+      "language": "eng",
+      "expected": "blocked",
+      "mime": "application/pdf",
+      "sha256": "36a166a5a13e6d6d86b391233023f83f6f7b4d268a4a23fbae01cb81290e3b96",
+      "source_page": 7,
+      "method": "PDF text · Page 7 of 28",
+      "observed_page": 7,
+      "date": "",
+      "currency": "",
+      "subtotal": "",
+      "requires_confirmation": true,
+      "actual": "blocked",
+      "alerts": [
+        "This page needs manual column review. Select a source line below to add a holding. Enter the statement date, currency and the printed market-value subtotal for the same stock holdings. Pages with short positions cannot be simulated as a long-only portfolio.",
+        "Verify the table currency is USD.",
+        "Using reviewed holdings dated 2026-11-30 for this simulation. Clear imported holdings"
+      ],
+      "passed": true,
+      "elapsed_ms": 469,
+      "prefilled_row_count": 0
+    },
+    {
+      "id": "ibkr_published_original_page_6",
+      "source_kind": "publisher_sample",
+      "language": "eng",
+      "expected": "blocked",
+      "mime": "application/pdf",
+      "sha256": "c8c4c0fd02e52bff220f00e04d2811904db558a8b9e54c05025e97fe284352ae",
+      "source_page": 1,
+      "method": "PDF text · Page 1 of 2",
+      "observed_page": 1,
+      "date": "",
+      "currency": "USD",
+      "subtotal": "",
+      "requires_confirmation": true,
+      "actual": "blocked",
+      "alerts": [
+        "Use a table in unscaled USD with a single currency and at most 50 source rows.",
+        "Using reviewed holdings dated 2026-11-30 for this simulation. Clear imported holdings"
+      ],
+      "passed": true,
+      "elapsed_ms": 331,
+      "prefilled_row_count": 8
+    }
+  ],
+  "frontend": "Candidate production assets with public demonstration API",
+  "multipage_regression": [
+    {
+      "id": "combined",
+      "result": "confirmed",
+      "values_usd": [
+        300,
+        100
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "pages": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "early_total",
+      "result": "blocked"
+    },
+    {
+      "id": "wrong_total",
+      "result": "blocked"
+    },
+    {
+      "id": "duplicate",
+      "result": "blocked"
+    },
+    {
+      "id": "different_date",
+      "result": "blocked"
+    },
+    {
+      "id": "different_currency",
+      "result": "blocked"
+    },
+    {
+      "id": "single_page",
+      "result": "verified"
+    },
+    {
+      "id": "ibkr_public_sample_pages_6_and_7",
+      "result": "blocked"
+    }
+  ]
+}
