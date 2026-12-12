@@ -1,0 +1,144 @@
+{
+  "application_revision": "6b984833f2729d906d3f306a2092b6dbad7f3440",
+  "journey": {
+    "origin": "https://finance.imrocky.com",
+    "passed": 11,
+    "checks": [
+      "Precomputed seven-stock report",
+      "Dated filing archive with SEC links",
+      "Explain and shock before any new calculation",
+      "Cap preview leaves baseline intact",
+      "Two portfolios, three scenarios and aligned report",
+      "Explicit save confirms preview identity",
+      "New save does not restore stale simulation",
+      "Read-only pinned receipt and verified filing link",
+      "Historical replay makes no extra POST",
+      "Manual holdings and isolated assistant review",
+      "Mobile analysis fits viewport"
+    ],
+    "errors": [],
+    "post_paths": [
+      "/api/demo/session",
+      "/api/demo/allocate/preview",
+      "/api/demo/simulator",
+      "/api/demo/allocate/preview",
+      "/api/demo/allocate",
+      "/api/demo/assistant/run",
+      "/api/demo/assistant/documents",
+      "/api/demo/portfolio/review",
+      "/api/demo/portfolio/review"
+    ]
+  },
+  "holdings": {
+    "at": "2026-12-12T15:35:34.014Z",
+    "scope": "simulator demo review of native currencies and position sides in one stock section",
+    "source_urls": [
+      "https://www.ibkrguides.com/reportingreference/reportguide/open%20positionsfq.htm",
+      "https://www.interactivebrokers.com/images/common/Statements/sample_consolidated_detailed.pdf#page=6",
+      "https://www.fidelity.com/bin-public/060_www_fidelity_com/documents/sample-new-fidelity-acnt-stmt.pdf#page=7"
+    ],
+    "passed": 10,
+    "total": 10,
+    "no_file_upload_requests": true,
+    "outgoing_writes": [],
+    "observations": [
+      {
+        "id": "mixed_currencies_and_sides",
+        "source_page": 1,
+        "sha256": "54fa9dee9e793c16cfef7ca8d0ccb2348953b6907d091ba049e4f1eb6497f527",
+        "source": "Source for NVDA · page 1, line 7",
+        "filters_change_import": false,
+        "csv_verified": true,
+        "simulator_applied": true,
+        "passed": true
+      },
+      {
+        "id": "signed_usd_net_subtotal",
+        "source_page": 1,
+        "sha256": "dd075bf6601c10dd64a98c6371406c21c621046c10063836a468f51742fcff90",
+        "reconciled_usd_long": 400,
+        "passed": true
+      },
+      {
+        "id": "currency_group_headings_and_signed_rows",
+        "source_page": 1,
+        "sha256": "83202f44d32c201d630bfdcfa91f4dec3f4e3da458fb3a8473bdf97130d45a21",
+        "reconciled_usd_long": 400,
+        "passed": true
+      },
+      {
+        "id": "unqualified_stock_subtotal",
+        "source_page": 1,
+        "sha256": "53d5d63c64a2138163159c39b05dd39f9c9d8627e2d05eff25e055f140f95691",
+        "result": "blocked",
+        "passed": true
+      },
+      {
+        "id": "wrong_usd_long_subtotal",
+        "source_page": 1,
+        "sha256": "fbaab15307820c8a525cdab43a8082eece0a6891bc8a61ac9897665f649cd228",
+        "result": "blocked",
+        "passed": true
+      },
+      {
+        "id": "contradictory_position_side",
+        "source_page": 1,
+        "sha256": "5a0bba476c3b530ea402fff098b5b9301535f6abb2363cd1be662599fdbc967e",
+        "result": "blocked",
+        "passed": true
+      },
+      {
+        "id": "converted_value_only",
+        "source_page": 1,
+        "sha256": "3e644cdb5f327a34e52ddf098c8cdcf5836a9b89062d9bb2d0428c6702a324c2",
+        "result": "blocked",
+        "passed": true
+      },
+      {
+        "id": "unsupported_usd_long_in_subtotal",
+        "source_page": 1,
+        "sha256": "076358479ddb01d9bcde8a3e7c1d4feba3b562232e81242579a1e4984e775fb7",
+        "result": "blocked",
+        "passed": true
+      },
+      {
+        "id": "fidelity_original_short_without_explicit_usd_subtotal",
+        "source_page": 7,
+        "sha256": "36a166a5a13e6d6d86b391233023f83f6f7b4d268a4a23fbae01cb81290e3b96",
+        "result": "blocked",
+        "passed": true
+      },
+      {
+        "id": "ibkr_original_pages_6_and_7_without_usd_stock_subtotal",
+        "source_page": 6,
+        "sha256": "c8c4c0fd02e52bff220f00e04d2811904db558a8b9e54c05025e97fe284352ae",
+        "result": "blocked",
+        "stock_scope_detected": false,
+        "passed": true
+      }
+    ]
+  },
+  "offline_2022_refit": {
+    "dataset_sha256": "8f9ce0479b3b328066dee2c61e38a9b7091fd1872e1cc7ddfadcb9ee1d49697a",
+    "sklearn_version": "1.6.1",
+    "seed": 42,
+    "split": "GroupShuffleSplit by YY1, test_size=0.2",
+    "train_rows": 17960,
+    "test_rows": 4500,
+    "train_households": 3596,
+    "test_households": 900,
+    "household_overlap": 0,
+    "r2": 0.31640235360529967,
+    "mae": 0.19371897707254193,
+    "rmse": 0.2879676218471518,
+    "mean_baseline_mae": 0.2991304235968752,
+    "limitations": "Unweighted household holdout; proxy target is observed risky-asset share, not future returns or validated psychological risk tolerance.",
+    "source_zip": {
+      "sha256": "5f73e38bc9260cb0a4aa132fb62db460644c357a4f2a4ea3a6ba81e89c0115f4",
+      "url": "https://www.federalreserve.gov/econres/files/scfp2022excel.zip",
+      "rows": 22460,
+      "households": 4496
+    },
+    "preparation": "Read the 16 columns named in train_risk_model.py from the zipped CSV with pandas. Write XLSX without the index. Workbook hash includes file metadata. Compare the original archive digest for source identity."
+  }
+}

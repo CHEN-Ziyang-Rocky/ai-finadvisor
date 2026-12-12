@@ -24,7 +24,7 @@
 
 **简历里的家庭模型预测什么？** 用美联储 SCF 中选定风险资产占所选金融资产的比例做行为代理，无法直接测量心理承受力。它与助手的提问意图分类是两个独立任务。
 
-- [现用 Extra Trees](../backend/python-service/risk_pipeline.metrics.json) 在 2022 年按家庭分组，避免同一家庭的多份插补记录跨集合。留出 900 户，MAE 为 0.1927，即平均绝对误差约 19.27 个百分点，训练均值基线为 0.2991。
+- [现用 Extra Trees](../backend/python-service/risk_pipeline.metrics.json) 在 2022 年按家庭分组，避免同一家庭的多份插补记录跨集合。留出 900 户，MAE 为 0.1927，即平均绝对误差约 19.27 个百分点，训练均值基线为 0.2991。[重新下载公开数据重训](PRODUCT-FINAL-PLAN.zh-CN.md)得到 0.1937，两个版本都约为 19 个百分点。请注明版本。
 - [独立跨年实验](evals/scf-time-validation.json) 用 2019 年数据按家庭做五折选型，选出直方图梯度提升模型。冻结后在 2022 年评估，MAE 为 0.1805，有 1,088 条原始预测超出 0–1。两次评估均未加调查权重，切分方式不同，不能直接宣称提升。线上仍用 Extra Trees。
 
 ## 英文简历备选
@@ -37,6 +37,6 @@
 **AI Engineer**
 
 - Integrated DeepSeek function calling with permission checks and evidence validation. Benchmarked local and model-assisted workflows on 24 synthetic prompts over three runs, tracking unintended actions, latency and API usage.
-- Trained an Extra Trees regressor on Federal Reserve SCF data to estimate observed risky-asset share, achieving 0.1927 MAE versus a 0.2991 mean baseline on 900 held-out households.
+- Trained an Extra Trees regressor on Federal Reserve SCF data to estimate observed risky-asset share, achieving approximately 0.19 MAE versus a 0.30 mean baseline on 900 held-out households.
 
 **现场备查**　[浏览器验收脚本](../evals/product/journey.cjs) · [检索测试命令](../evals/retrieval/PRODUCT-CHECKS.md) · [四个只读 MCP 工具](../tools/research-mcp/README.md) · [三个 Skills 的本地插件](../tools/finadvisor-plugin/README.md)
