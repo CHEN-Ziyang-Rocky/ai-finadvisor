@@ -5,7 +5,7 @@ const passages = require('../library/passages.json');
 
 const topics = {turnover:'m21', concentration:'m17', evaluation:'m20'};
 const actions = ['compare_cap','review_current','clarify'];
-const VERSION = 'research-agent-5';
+const VERSION = 'research-agent-6';
 
 function validateAgent(body) {
   const keys = ['question','cap_pct','mode','consent','allow_trial','saved_receipt','metric'];
@@ -100,11 +100,20 @@ async function runAgent({body,readReport,calculate,provider,assertActive=()=>{}}
     if(/(?:^|[.;!?]\s*|\band\s+|\bplease\s+|\b(?:can|could|would|will) you\s+|\byou to\s+)(?:buy|sell)\b|\b(?:place an order|forecast|guarantee|news|headlines|real[- ]time|live price|tomorrow)\b|下单|买入|卖出|卖掉|保证收益|预测|新闻|实时|明天/iu.test(affirmative)) {
       return finish('clarify','This assistant can review saved portfolio figures or test one holding cap. Choose a research task for the current calculation.');
     }
+    // A quoted instruction may be an example or a note. Require an unquoted
+    // request before either planner can treat it as authority to calculate.
+    const quoted=/“[^”]*”|「[^」]*」|『[^』]*』|"[^"]*"|‘[^’]*’|(?<!\p{L})'[^']*'(?!\p{L})|\x60[^\x60]*\x60/u;
+    if (requestsCapTrial(p.question) && quoted.test(p.question)) {
+      return finish('clarify','Is this a quotation or a new trial? To run a comparison, ask again without quotes and confirm one holding cap.');
+    }
     // A displayed percentage cannot identify the actual parameters or data of an earlier run.
     const currentRequest=activeRequest(p.question);
     const previousRun=/上周|上次|上回|之前(?:试|测|的方案)|last (?:week|time)|previous (?:(?:single[- ]stock|holding|position) )?(?:limit|cap|trial)|earlier (?:trial|run)/iu.test(currentRequest);
     const newTarget=/(?:now|instead)[, ]+(?:test|try|simulate) (?:the displayed|the entered|a \d)|(?:现在|这次)(?:请)?(?:按|用)(?:框里|输入的|\d+[%％]).{0,10}(?:试算|重算)/iu.test(p.question);
-    if (previousRun && !newTarget) {
+    // Accept an explicit fresh instruction in its own sentence. The common
+    // permission, negation and percentage checks below still apply.
+    const freshComparison=/(?:^|[.!?;]\s*)(?:now[,\s]+)?(?:please\s+)?(?:run|start)\s+a\s+(?:new|fresh)\s+(?:comparison|trial)(?:\s+now)?\s+(?:with|using)\s+(?:a\s+)?\d+(?:\.\d+)?\s*%\s+(?:(?:single[- ]stock|holding|position)\s+)?(?:cap|limit)\b/iu.test(currentRequest);
+    if (previousRun && !newTarget && !freshComparison) {
       if (p.saved_receipt) return finish('clarify','The attached figure comes from the selected receipt. Confirm any second report or new trial inputs before comparing.');
       return finish('clarify','Open the earlier record in Saved report reader to check its cap, dates and results. For a new trial, confirm the intended cap and data window.',{needs_saved_report:true});
     }

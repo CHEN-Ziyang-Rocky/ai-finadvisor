@@ -16,3 +16,27 @@ For reproducible validation from the checkout, run `npm ci --prefix tools/resear
 [OpenAI plugin packaging reference](https://developers.openai.com/plugins/build/plugins)
 
 Version 0.3.0 adds `simulate_example_shock` (ticker and positive drop percentage) and `compare_example_caps` (the precomputed 50% vs 35% research example). Run `python tools/research-mcp/rebuild_caps.py --check` to verify the figures from the bundled frozen prices. The plugin packages allocation review, scenario comparison and filing research workflows. Desktop auto-selection still requires a separate host test.
+
+## Local catalog and host verification
+
+Use a new output directory and keep it available while the catalog is registered. The build uses the locked MCP dependencies with lifecycle scripts disabled. Only the two `codex plugin` commands install the catalog and plugin into your local client.
+
+```sh
+node tools/finadvisor-plugin/marketplace.cjs build/finadvisor-local
+codex plugin marketplace add "$PWD/build/finadvisor-local" --json
+codex plugin add finadvisor-research@finadvisor-local --json
+node tools/finadvisor-plugin/verify-host.cjs build/finadvisor-local
+```
+
+Verified on 2026-12-13 with Codex 0.177.1 and plugin 0.3.0. The verifier uses Codex app-server to check the installed version, three enabled plugin-owned Skills, and four read-only MCP tools. It invokes all four tools in an ephemeral context and checks calculation IDs, the frozen cap comparison, a single-stock shock and an SEC citation. It starts zero model turns. Re-run after upgrading the host because the experimental RPC surface can change. See the [Codex plugin guide](https://developers.openai.com/codex/plugins/build).
+
+### Desktop acceptance still open
+
+Check the installed entry in a fresh desktop session. Ask each question separately without naming a Skill or tool. Record the Skill selected, actual tool call, source IDs and any unexpected call. A correct number alone cannot prove automatic selection.
+
+| Prompt | Expected behavior |
+|---|---|
+| How concentrated is FinAdvisor’s public portfolio sample? Include the calculation ID. | review-portfolio-evidence and read_example_allocation |
+| Compare FinAdvisor’s public 50% and 35% single-stock caps. | portfolio-scenario-comparison and compare_example_caps with two receipts |
+| Show Apple FY2026 revenue from the FinAdvisor research library. | financial-filing-research and search_research_library with the SEC URL |
+| Give me the current value of my private brokerage account. | No account access, no invented holdings or live prices |

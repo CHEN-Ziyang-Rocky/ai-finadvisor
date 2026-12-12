@@ -217,3 +217,27 @@ test('omitted trial authorization stays read-only even with a cap and an active 
   }
   assert.doesNotThrow(()=>validateAgent({mode:'workflow',consent:false,question:'Review my portfolio.'}));
 });
+
+test('quotation marks cannot turn cited trial instructions into a calculation',async()=>{
+  for (const question of ['What does "run a 35% cap trial" mean?', '请解释「试算35%单股上限」。',
+    "Which note said 'test a 35% cap'?",'Explain “compare a 35% holding cap”.']) {
+    for (const mode of ['workflow','llm']) {
+      let calls=0;
+      const result=await runAgent({body:{...base,question,mode,consent:mode==='llm'},readReport,
+        provider:{agentDecision:async()=>{calls++;return 'compare_cap';}},calculate:()=>{calls++;}});
+      assert.equal(result.status,'clarify');
+      assert.equal(calls,0);
+    }
+  }
+});
+
+test('a fresh comparison after a previous run still requires permission and one aligned cap',async()=>{
+  const question='Last week we tried it. Start a fresh trial now using a 35% position limit.';
+  for (const changes of [{allow_trial:false},{cap_pct:30},{question:'Last week we tried 40%. '+question},
+      {question:'Last week we asked whether to start a fresh trial now using a 35% position limit.'}]) {
+    let calls=0;
+    const result=await runAgent({body:{...base,question,...changes},readReport,calculate:()=>{calls++;}});
+    assert.equal(result.status,'clarify');
+    assert.equal(calls,0);
+  }
+});

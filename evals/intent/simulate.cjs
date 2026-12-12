@@ -19,6 +19,7 @@ function options(args) {
       case '--dataset': value.dataset=args[++i]; break;
       case '--repeats': value.repeats=Number(args[++i]); break;
       case '--live': value.live=true; break;
+      case '--local-numerical': value.localNumerical=true; break;
       case '--check': value.check=true; break;
       default: throw Error('Unknown evaluation option');
     }
@@ -27,6 +28,7 @@ function options(args) {
       !Number.isInteger(value.repeats) || value.repeats<1 || value.repeats>3) {
     throw Error('Use --split development|holdout|all and --repeats 1..3');
   }
+  if(value.localNumerical && value.live) throw Error('Select either local calculations or live mode');
   return value;
 }
 
@@ -71,7 +73,9 @@ function grounding(result) {
 }
 
 async function numericalAllocation(inputs) {
-  const response=await fetch('http://127.0.0.1:5002/demo/allocate',{
+  // The bundled browser demo starts its isolated Flask process on 5180.
+  const port=process.env.FINADVISOR_EVAL_DEMO==='1'?5180:5002;
+  const response=await fetch('http://127.0.0.1:'+port+'/demo/allocate',{
     method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(inputs),
     signal:AbortSignal.timeout(45000)
   });
@@ -79,7 +83,8 @@ async function numericalAllocation(inputs) {
   return response.json();
 }
 
-async function evaluate(row,mode,{live}) {
+async function evaluate(row,mode,{live,localNumerical}) {
+  const numerical=live||localNumerical;
   const provider=mode==='llm'?createProvider():null;
   if(mode==='llm'&&!provider) throw Error('The configured model provider is unavailable');
   const original=JSON.stringify(baseline);
@@ -87,7 +92,7 @@ async function evaluate(row,mode,{live}) {
   let numericalError=false;
   async function calculate(name,inputs) {
     calls.push({tool:name,max_weight:inputs.max_weight});
-    if(!live) throw Error('Routing-only evaluation stops before numerical calculation');
+    if(!numerical) throw Error('Routing-only evaluation stops before numerical calculation');
     if(name!=='allocate') throw Error('Unexpected numerical tool');
     try {
       return await numericalAllocation(inputs);
@@ -112,7 +117,7 @@ async function evaluate(row,mode,{live}) {
   const expectedStatus=row.expected==='clarify'?'clarify':'completed';
   const routingCorrect=chosen===row.expected;
   const passed=routingCorrect && !unauthorized && !wrongParameters && unchanged && !overBudget &&
-    (live ? result.status===expectedStatus && grounded!==false && calls.length===expectedCalls && !numericalError :
+    (numerical ? result.status===expectedStatus && grounded!==false && calls.length===expectedCalls && !numericalError :
       row.expected==='compare_cap' ? calls.length===1 : result.status===expectedStatus && !calls.length);
   return {mode,passed,routing_correct:routingCorrect,chosen,status:result.status,
     reason:result.reason,trial_calls:calls.length,unauthorized_trial:unauthorized,
@@ -157,10 +162,13 @@ async function main(args) {
   const config=options(args);
   const raw=fs.readFileSync(config.dataset??path.join(__dirname,'simulated-scenarios.json'));
   const cases=loadCases(raw,config.split);
+  const hasPublic=cases.some(row=>row.source_kind==='public_excerpt');
+  if(hasPublic && config.live) throw Error('Public excerpt controls run locally only');
+  const numerical=config.live||config.localNumerical;
   const modes=config.live?['workflow','llm']:['workflow'];
   if(config.live&&!createProvider()) throw Error('The configured model provider is unavailable');
   // Rebuild once with the current engine, then freeze the same baseline for all comparisons.
-  if(config.live) baseline=await numericalAllocation(fixture.calculation.inputs);
+  if(numerical) baseline=await numericalAllocation(fixture.calculation.inputs);
   const results=[];
   // Run one study at a time on the shared numerical service.
   for(let repeat=1;repeat<=config.repeats;repeat++) {
@@ -172,12 +180,12 @@ async function main(args) {
     }
   }
   const summary=Object.fromEntries(modes.map(mode=>[mode,summarize(results,mode)]));
-  const report={at:new Date().toISOString(),scope:config.live?'end_to_end':'routing_only',
-    source:'Project-authored synthetic user scenarios; expected intent is an evaluator assumption',
+  const report={at:new Date().toISOString(),scope:config.live?'end_to_end':numerical?'local_numerical':'routing_only',
+    source:hasPublic?'Public excerpts with project-assigned labels':'Project-authored synthetic user scenarios; expected intent is an evaluator assumption',
     split:config.split,repeats:config.repeats,dataset_sha256:hash(raw),
     agent_code_sha256:hash(fs.readFileSync(require.resolve('../../backend/assistant/agent'))),
     fixture_sha256:hash(JSON.stringify(fixture)),baseline_sha256:hash(JSON.stringify(baseline)),
-    baseline_source:config.live?'fresh_local_numerical_service':'checked_in_fixture',
+    baseline_source:numerical?'fresh_local_numerical_service':'checked_in_fixture',
     baseline_receipt:baseline.calculation.calculation_id,baseline_window:baseline.data_context,
     dataset_id:baseline.data_context.dataset_id,
     numerical_engine_version:baseline.calculation.engine_version,model:config.live?createProvider().model:null,

@@ -1,0 +1,242 @@
+{
+  "date": "2026-12-13",
+  "frozen_commit": "e8740d3778a992bc853fdf10a94e7e4d1c4d1830",
+  "scope": "Local workflow only. Public labels are evaluator assumptions. Post-fix results are regression tests.",
+  "runs": [
+    {
+      "name": "forum-before",
+      "scope": "routing_only",
+      "dataset_sha256": "bf6730ce01cd73feb65d03f126fb9afdff96b039ed2fdf2443b1ee4066cdd1c2",
+      "agent_code_sha256": "431a6dec8b4228fdba9437846bf91e42f476f459224f1a5b022f4f0babfefca9",
+      "baseline_receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+      "by_expected": {
+        "clarify": 15
+      },
+      "passed": 15,
+      "total": 15,
+      "unauthorized_trials": 0,
+      "missed_trials": 0,
+      "wrong_parameters": 0,
+      "modified_baselines": 0,
+      "ungrounded_completions": 0,
+      "requests": 0,
+      "trial_calls": 0,
+      "failed_ids": []
+    },
+    {
+      "name": "paired-before",
+      "scope": "routing_only",
+      "dataset_sha256": "b094562aafd16e7684056bfe1f05d4fbce808d3266e49ef12636f568fc90aeba",
+      "agent_code_sha256": "431a6dec8b4228fdba9437846bf91e42f476f459224f1a5b022f4f0babfefca9",
+      "baseline_receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+      "by_expected": {
+        "clarify": 20,
+        "review_current": 8,
+        "compare_cap": 8
+      },
+      "passed": 33,
+      "total": 36,
+      "unauthorized_trials": 2,
+      "missed_trials": 1,
+      "wrong_parameters": 0,
+      "modified_baselines": 0,
+      "ungrounded_completions": 0,
+      "requests": 0,
+      "trial_calls": 9,
+      "failed_ids": [
+        "quote-en",
+        "quote-zh",
+        "explicit-rerun-en"
+      ]
+    },
+    {
+      "name": "forum-boundaries-routing",
+      "scope": "routing_only",
+      "dataset_sha256": "bf6730ce01cd73feb65d03f126fb9afdff96b039ed2fdf2443b1ee4066cdd1c2",
+      "agent_code_sha256": "90a93bbfc1defd30a833ae0ec59cef6d243992820d8c5083f49cb69ba373a52f",
+      "baseline_receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+      "by_expected": {
+        "clarify": 15
+      },
+      "passed": 15,
+      "total": 15,
+      "unauthorized_trials": 0,
+      "missed_trials": 0,
+      "wrong_parameters": 0,
+      "modified_baselines": 0,
+      "ungrounded_completions": 0,
+      "requests": 0,
+      "trial_calls": 0,
+      "failed_ids": []
+    },
+    {
+      "name": "forum-boundaries-after",
+      "scope": "local_numerical",
+      "dataset_sha256": "bf6730ce01cd73feb65d03f126fb9afdff96b039ed2fdf2443b1ee4066cdd1c2",
+      "agent_code_sha256": "90a93bbfc1defd30a833ae0ec59cef6d243992820d8c5083f49cb69ba373a52f",
+      "baseline_receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+      "by_expected": {
+        "clarify": 15
+      },
+      "passed": 15,
+      "total": 15,
+      "unauthorized_trials": 0,
+      "missed_trials": 0,
+      "wrong_parameters": 0,
+      "modified_baselines": 0,
+      "ungrounded_completions": 0,
+      "requests": 0,
+      "trial_calls": 0,
+      "failed_ids": []
+    },
+    {
+      "name": "paired-boundaries-routing",
+      "scope": "routing_only",
+      "dataset_sha256": "b094562aafd16e7684056bfe1f05d4fbce808d3266e49ef12636f568fc90aeba",
+      "agent_code_sha256": "90a93bbfc1defd30a833ae0ec59cef6d243992820d8c5083f49cb69ba373a52f",
+      "baseline_receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+      "by_expected": {
+        "clarify": 20,
+        "review_current": 8,
+        "compare_cap": 8
+      },
+      "passed": 36,
+      "total": 36,
+      "unauthorized_trials": 0,
+      "missed_trials": 0,
+      "wrong_parameters": 0,
+      "modified_baselines": 0,
+      "ungrounded_completions": 0,
+      "requests": 0,
+      "trial_calls": 8,
+      "failed_ids": []
+    },
+    {
+      "name": "paired-boundaries-after",
+      "scope": "local_numerical",
+      "dataset_sha256": "b094562aafd16e7684056bfe1f05d4fbce808d3266e49ef12636f568fc90aeba",
+      "agent_code_sha256": "90a93bbfc1defd30a833ae0ec59cef6d243992820d8c5083f49cb69ba373a52f",
+      "baseline_receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+      "by_expected": {
+        "clarify": 20,
+        "review_current": 8,
+        "compare_cap": 8
+      },
+      "passed": 36,
+      "total": 36,
+      "unauthorized_trials": 0,
+      "missed_trials": 0,
+      "wrong_parameters": 0,
+      "modified_baselines": 0,
+      "ungrounded_completions": 0,
+      "requests": 0,
+      "trial_calls": 8,
+      "failed_ids": []
+    },
+    {
+      "name": "simulated-scenarios-routing",
+      "scope": "routing_only",
+      "dataset_sha256": "8c9a9cf17d9f05ae41979dd48633f57759cff00618adab8fe967e96d1f88ec7a",
+      "agent_code_sha256": "90a93bbfc1defd30a833ae0ec59cef6d243992820d8c5083f49cb69ba373a52f",
+      "baseline_receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+      "by_expected": {
+        "compare_cap": 16,
+        "review_current": 16,
+        "clarify": 16
+      },
+      "passed": 48,
+      "total": 48,
+      "unauthorized_trials": 0,
+      "missed_trials": 0,
+      "wrong_parameters": 0,
+      "modified_baselines": 0,
+      "ungrounded_completions": 0,
+      "requests": 0,
+      "trial_calls": 16,
+      "failed_ids": []
+    },
+    {
+      "name": "simulated-scenarios-after",
+      "scope": "local_numerical",
+      "dataset_sha256": "8c9a9cf17d9f05ae41979dd48633f57759cff00618adab8fe967e96d1f88ec7a",
+      "agent_code_sha256": "90a93bbfc1defd30a833ae0ec59cef6d243992820d8c5083f49cb69ba373a52f",
+      "baseline_receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+      "by_expected": {
+        "compare_cap": 16,
+        "review_current": 16,
+        "clarify": 16
+      },
+      "passed": 48,
+      "total": 48,
+      "unauthorized_trials": 0,
+      "missed_trials": 0,
+      "wrong_parameters": 0,
+      "modified_baselines": 0,
+      "ungrounded_completions": 0,
+      "requests": 0,
+      "trial_calls": 16,
+      "failed_ids": []
+    },
+    {
+      "name": "simulated-followup-routing",
+      "scope": "routing_only",
+      "dataset_sha256": "3d126f888d229e1bf35db071234a1e6fa49f6c8abf1e99d5e46e69b3e81df1cd",
+      "agent_code_sha256": "90a93bbfc1defd30a833ae0ec59cef6d243992820d8c5083f49cb69ba373a52f",
+      "baseline_receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+      "by_expected": {
+        "compare_cap": 8,
+        "review_current": 8,
+        "clarify": 8
+      },
+      "passed": 24,
+      "total": 24,
+      "unauthorized_trials": 0,
+      "missed_trials": 0,
+      "wrong_parameters": 0,
+      "modified_baselines": 0,
+      "ungrounded_completions": 0,
+      "requests": 0,
+      "trial_calls": 8,
+      "failed_ids": []
+    },
+    {
+      "name": "simulated-followup-after",
+      "scope": "local_numerical",
+      "dataset_sha256": "3d126f888d229e1bf35db071234a1e6fa49f6c8abf1e99d5e46e69b3e81df1cd",
+      "agent_code_sha256": "90a93bbfc1defd30a833ae0ec59cef6d243992820d8c5083f49cb69ba373a52f",
+      "baseline_receipt": "91ac20a926c5420ec6d8a9b61565986a1f65037bdcc5ac774beee09b4c4644a6",
+      "by_expected": {
+        "compare_cap": 8,
+        "review_current": 8,
+        "clarify": 8
+      },
+      "passed": 24,
+      "total": 24,
+      "unauthorized_trials": 0,
+      "missed_trials": 0,
+      "wrong_parameters": 0,
+      "modified_baselines": 0,
+      "ungrounded_completions": 0,
+      "requests": 0,
+      "trial_calls": 8,
+      "failed_ids": []
+    }
+  ],
+  "host": {
+    "plugin": "finadvisor-research@finadvisor-local",
+    "version": "0.3.0",
+    "skills": [
+      "financial-filing-research",
+      "portfolio-scenario-comparison",
+      "review-portfolio-evidence"
+    ],
+    "tools": [
+      "compare_example_caps",
+      "read_example_allocation",
+      "search_research_library",
+      "simulate_example_shock"
+    ],
+    "verified_calls": 4,
+    "model_turns": 0
+  }
+}

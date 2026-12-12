@@ -32,7 +32,7 @@
 - 每个滚动评估月只看此前窗口，扣除假定交易成本后与等权比较。固定权重回放假设按月恢复指定权重。今天选定的股票池带有事后选择偏差，两种口径均无法还原真实账户盈亏。
 - 模拟的达标比例等于满足到期购买力目标的路径数除以全部路径数。上调或下调均值用于观察敏感性。历史样本不能覆盖未来全部风险。
 - 受限问答只引用数值服务、保存回执及审核过的段落。控制层检查参数、拒答、权限和调用次数。默认流程可独立运行。见[检索边界与改进](../evals/retrieval/PRODUCT-CHECKS.md)和[意图评测](../evals/intent/SIMULATION-RESULTS.zh-CN.md)。模拟问法仅用于回归，不计作独立试用者。
-- 三个 Skills 分别负责报告、试算和财报研究。插件通过 stdio MCP 暴露四个只读公开工具。网页无需安装插件。见[本地验证](../tools/research-mcp/README.md)。
+- 三个 Skills 分别负责报告、试算和财报研究。插件通过 stdio MCP 暴露四个只读公开工具。网页无需安装插件。见[本地宿主验收与桌面验证题](../tools/finadvisor-plugin/README.md)和[助手试算权限回归](../evals/intent/BOUNDARIES.zh-CN.md)。
 - 提交前执行 [CI 中的命令](../.github/workflows/verify.yml)。使用 [Chrome 验收](../evals/product/journey.cjs) 覆盖访客路径。公开版式和合成报表走[原币多空测试](../evals/holdings/position-filters.cjs)。有意保留校验失败的样本，避免把误导入当作覆盖率提高。
 
 ## 家庭画像模型卡

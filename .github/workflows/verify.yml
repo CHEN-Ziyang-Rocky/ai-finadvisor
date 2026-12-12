@@ -30,6 +30,8 @@ jobs:
       - run: node backend/assistant/evaluate.cjs
       - run: node evals/intent/simulate.cjs --split all --check
       - run: node evals/intent/simulate.cjs --dataset evals/intent/simulated-followup.json --split holdout --check
+      - run: node evals/intent/simulate.cjs --dataset evals/intent/forum-boundaries.json --split all --check
+      - run: node evals/intent/simulate.cjs --dataset evals/intent/paired-boundaries.json --split all --check
       - run: npm test --prefix backend
       - run: npm test --prefix frontend -- --watchAll=false --runInBand
         env:
@@ -51,6 +53,7 @@ jobs:
           trap 'kill "$server" || true' EXIT
           curl --retry 15 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:5179/demo -o /dev/null
           npm test --prefix evals/product
+          FINADVISOR_EVAL_DEMO=1 node evals/intent/simulate.cjs --dataset evals/intent/paired-boundaries.json --split all --local-numerical --check > "$RUNNER_TEMP/agent-numerical.json"
       - run: npm audit --prefix backend --omit=dev --audit-level=high
       - run: npm audit --prefix frontend --omit=dev --audit-level=high
   python:
