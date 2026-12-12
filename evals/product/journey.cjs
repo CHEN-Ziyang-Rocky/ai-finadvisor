@@ -48,7 +48,18 @@ async function test(){
     assert.equal(simulation.calculation.inputs.portfolios.length,2);
     assert.equal(Object.keys(simulation.scenarios).length,3);
     await page.getByRole('region',{name:'Portfolio research summary'}).waitFor();
-    await shot('simulation');checks.push('Two portfolios, three scenarios and aligned report');
+    await shot('simulation');
+    await page.emulateMedia({media:'print'});
+    await page.evaluate(()=>document.fonts.ready);
+    const printRows=await page.locator('.simulation-outcomes tbody tr').allInnerTexts();
+    assert.equal(printRows.length,6);
+    assert.notEqual(printRows[0].split('\t')[2],printRows[1].split('\t')[2]);
+    assert((await page.locator('.simulation-report').innerText()).includes(simulation.calculation.calculation_id));
+    const pdf=await page.pdf({format:'A4',printBackground:true,displayHeaderFooter:false});
+    // Chrome emits one /Type /Page object per physical page in these PDFs.
+    assert.equal(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length,1);
+    await page.emulateMedia({media:'screen'});
+    checks.push('Two portfolios, three scenarios and a single A4 report');
     await page.goto(origin+'/user');
     await by('Compare a 35% cap').click();await by('Save as new version').waitFor();
     const save=waitFor('allocate');await by('Save as new version').click();

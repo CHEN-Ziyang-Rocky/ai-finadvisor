@@ -2,6 +2,11 @@
     display: none;
 }
 @media print {
+    /* The sidebar layout normally uses width: 0 and flex growth. Restore the
+       paper width when print switches this container to block layout. */
+    body:has([role="tabpanel"]:not([hidden]) .simulation-report) .research-shell > .ant-layout {
+        width: auto !important;
+    }
     body:has([role="tabpanel"]:not([hidden]) .simulation-report) .research-shell :is(.ant-layout-sider, .app-chrome, .research-notice),
     .simulation-page:has([role="tabpanel"]:not([hidden]) .simulation-report) > :not([role="tabpanel"]),
     .simulation-report :is(button, .MuiTabs-root, details),
