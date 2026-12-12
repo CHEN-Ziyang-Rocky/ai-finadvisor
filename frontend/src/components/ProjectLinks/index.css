@@ -29,7 +29,16 @@
 .App .auth-page {
   height: auto;
   min-height: calc(100vh - 64px);
-  padding-block: 24px;
+  padding: 24px 16px;
+}
+.App .auth-page > .ant-spin-nested-loading,
+.App .auth-page .auth-container {
+  width: 100%;
+  max-width: 400px;
+  min-width: 0;
+}
+.App .auth-page .auth-container {
+  padding: clamp(20px, 6vw, 40px);
 }
 .app-chrome, .public-project-header {
   position: sticky;
@@ -42,6 +51,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
   min-height: 64px;
   padding: 0 24px;
   border-bottom: 1px solid #e1e8ec;

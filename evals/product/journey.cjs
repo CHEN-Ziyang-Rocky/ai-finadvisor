@@ -89,7 +89,13 @@ async function test(){
     await page.goto(origin+'/user');await by('Explain my risk').waitFor();
     await shot('mobile');
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
-    checks.push('Mobile analysis fits viewport');
+    for(const route of ['/login','/signup']){
+       await page.setViewportSize({width:320,height:640});
+       await page.goto(origin+route);
+       await page.locator('.auth-container').waitFor();
+       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),route);
+    }
+    checks.push('Mobile analysis and narrow account forms fit viewport');
     assert.equal(calls.filter(p=>p==='/api/demo/allocate').length,1);
     assert(calls.every(p=>p.startsWith('/api/demo/')));
     assert.deepEqual(errors,[]);
