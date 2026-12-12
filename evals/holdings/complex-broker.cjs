@@ -78,6 +78,17 @@ async function main() {
           await selector.selectOption(String(sourcePage));
           await page.getByRole("status").waitFor({ state: "hidden" });
         }
+        const account = page.getByRole("combobox", { name: "Statement account", exact: true });
+        if (fixture.public && await account.count()) {
+          const label = (await account.locator("option").allTextContents()).find(text => /1111/.test(text));
+          assert(label, "The p7 stock section needs its original account.");
+          await account.selectOption({ label });
+          const section = page.getByRole("combobox", { name: "Stock section", exact: true });
+          const stockLabel = (await section.locator("option").allTextContents())
+            .map(text => text.trim()).find(text => /page 7$/i.test(text));
+          assert(stockLabel, "The p7 common stock section is missing.");
+          await section.selectOption({ label: stockLabel });
+        }
         const method = page.locator("p").filter({ hasText: /PDF text · Page/ }).last();
         item.method = await method.count() ? await method.textContent() : null;
         item.observed_page = Number(item.method?.match(/ · Page (\d+) of/)?.[1]) || null;

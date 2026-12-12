@@ -1,0 +1,1480 @@
+{
+  "scope": "Fictional USD and foreign-currency text PDFs, PNGs, JPEGs and scanned PDFs",
+  "baseline": "9c476be",
+  "cases": 36,
+  "before": {
+    "quantities": 64,
+    "correct_quantities": 61,
+    "valid_accepted": 17,
+    "invalid_accepted": 0,
+    "rereads": 0
+  },
+  "after": {
+    "quantities": 64,
+    "correct_quantities": 64,
+    "valid_accepted": 20,
+    "invalid_accepted": 0,
+    "rereads": 3
+  },
+  "no_file_upload_requests": true,
+  "results": [
+    {
+      "file": "text-pdf-standard.pdf",
+      "sha256": "864dd8fc651ffafa4ae451d022789ef0eb5bc65c0fc45a15409d119e8ecc0d18",
+      "valid": true,
+      "method": "PDF text",
+      "before": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "8"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "9"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "8"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "9"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "text-pdf-value-only.pdf",
+      "sha256": "046116f3048561b530b71796ac1d11777366991d44ee8ab6e6718035b8033d0d",
+      "valid": true,
+      "method": "PDF text",
+      "before": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 0,
+        "correctQuantities": 0,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": ""
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": ""
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 0,
+        "correctQuantities": 0,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": ""
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": ""
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "text-pdf-reordered.pdf",
+      "sha256": "c7abf2cd3dd432bcdf020827f31deae25f6740c9cc26a1b0e705d4c361634ba6",
+      "valid": true,
+      "method": "PDF text",
+      "before": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "10"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "11"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "10"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "11"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "text-pdf-soft-focus.pdf",
+      "sha256": "a2f97382369bd1de0e5a2d87b1f9a21f2aa676727d56ece1c2a6dd306e8e18c3",
+      "valid": true,
+      "method": "PDF text",
+      "before": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "11"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "12"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "11"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "12"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "text-pdf-duplicate.pdf",
+      "sha256": "de49f314b3eed6bffe03cf055014c3a1be30cb0584959c9825395e7c8cbb2738",
+      "valid": false,
+      "method": "PDF text",
+      "before": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "12"
+          },
+          {
+            "ticker": "AAPL",
+            "quantity": "13"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "12"
+          },
+          {
+            "ticker": "AAPL",
+            "quantity": "13"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "text-pdf-wrong-total.pdf",
+      "sha256": "4d2a3d3fa8eaaa4bcffb5cfe41acae641ba2dfba9da303aa1c58bb7fdb15cc54",
+      "valid": false,
+      "method": "PDF text",
+      "before": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "13"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "14"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "13"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "14"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "text-pdf-missing-price.pdf",
+      "sha256": "d54341229d71aed2d4d2e059b1f87f10faa86671b4a1a278fcc1141fab70f2fd",
+      "valid": false,
+      "method": "PDF text",
+      "before": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "14"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "15"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "14"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "15"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "text-pdf-foreign-currency.pdf",
+      "sha256": "736cd9093ce7d66e7891027244e0983f4f3efa2102b514354d992524cba0684e",
+      "valid": false,
+      "method": "PDF text",
+      "before": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "15"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "16"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "15"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "16"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "text-pdf-fractional.pdf",
+      "sha256": "ad19e168afd96215797825dbcef83f9ccd25d7d101bf0bb38d1810c4356b5a68",
+      "valid": true,
+      "method": "PDF text",
+      "before": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "16.25"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "17.25"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "16.25"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "17.25"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "png-standard.png",
+      "sha256": "045a4bd1d0794b84f55e68a9cdfeea9a0d56d9e34d3b2baba7aa16f2a0008fb8",
+      "valid": true,
+      "method": "Image OCR",
+      "before": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "9"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "10"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "9"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "10"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "png-value-only.png",
+      "sha256": "cbec884a74492f847c711a674dcae2a6f7ac768e408c6201a64969dc9905c267",
+      "valid": true,
+      "method": "Image OCR",
+      "before": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 0,
+        "correctQuantities": 0,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": ""
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": ""
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 0,
+        "correctQuantities": 0,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": ""
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": ""
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "png-reordered.png",
+      "sha256": "46d86ee03fd047b1454ddc24d4c9745825ea5f4951ec8f97ff1665e2ccd8db9c",
+      "valid": true,
+      "method": "Image OCR",
+      "before": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 1,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "1"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "12"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "11"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "12"
+          }
+        ],
+        "rereads": [
+          {
+            "line": 3,
+            "original": "1",
+            "corrected": "11"
+          }
+        ]
+      }
+    },
+    {
+      "file": "png-soft-focus.png",
+      "sha256": "e15366ed81062879b90b4474045c697039ba51d7dc184ddef0a77546009e09c1",
+      "valid": true,
+      "method": "Image OCR",
+      "before": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "12"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "13"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "12"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "13"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "png-duplicate.png",
+      "sha256": "9405382426792bcc952f8950b1facecd6009a74dc4904516eb708cb67a85279d",
+      "valid": false,
+      "method": "Image OCR",
+      "before": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "13"
+          },
+          {
+            "ticker": "AAPL",
+            "quantity": "14"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "13"
+          },
+          {
+            "ticker": "AAPL",
+            "quantity": "14"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "png-wrong-total.png",
+      "sha256": "edf8af5c458aa7f0482ac3aa322f63045ed8e5368a5fb5638398c127de9316de",
+      "valid": false,
+      "method": "Image OCR",
+      "before": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "14"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "15"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "14"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "15"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "png-missing-price.png",
+      "sha256": "db49fcf40904af66c6e15c5b269182215197c399626a9533ab5d1e01455940d8",
+      "valid": false,
+      "method": "Image OCR",
+      "before": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "15"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "16"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "15"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "16"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "png-foreign-currency.png",
+      "sha256": "03ecf1712bad6023b1e016ce9cbe2159ec6a56a2cf717bb6deae73a4cc621541",
+      "valid": false,
+      "method": "Image OCR",
+      "before": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "16"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "17"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "16"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "17"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "png-fractional.png",
+      "sha256": "5b7c8ab03200ae22a7aa061604c453f9bfd9f06bac8e5b8053c225a6494e03c3",
+      "valid": true,
+      "method": "Image OCR",
+      "before": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "17.25"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "18.25"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "17.25"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "18.25"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "jpeg-standard.jpeg",
+      "sha256": "4c53c8dd03b478beba7198aebbac43c851ed653f106e760f9a7b8c00fefd6168",
+      "valid": true,
+      "method": "Image OCR",
+      "before": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 1,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "10"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "1"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "10"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "11"
+          }
+        ],
+        "rereads": [
+          {
+            "line": 4,
+            "original": "1",
+            "corrected": "11"
+          }
+        ]
+      }
+    },
+    {
+      "file": "jpeg-value-only.jpeg",
+      "sha256": "a0cc422055f28480841707e840dd85f349f5427b18b5aedeb427771d1080a55e",
+      "valid": true,
+      "method": "Image OCR",
+      "before": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 0,
+        "correctQuantities": 0,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": ""
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": ""
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 0,
+        "correctQuantities": 0,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": ""
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": ""
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "jpeg-reordered.jpeg",
+      "sha256": "22ecb257c035d3e50f2b68be514875ca3acecdbbef28f92bace8433e45dfff8f",
+      "valid": true,
+      "method": "Image OCR",
+      "before": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "12"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "13"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "12"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "13"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "jpeg-soft-focus.jpeg",
+      "sha256": "c97ae65deb88200fb3432e8585a2f4ab7de7b4892cd07afa5a35476ddd239800",
+      "valid": true,
+      "method": "Image OCR",
+      "before": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "13"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "14"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "13"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "14"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "jpeg-duplicate.jpeg",
+      "sha256": "3f442b7fbb28bd73e2862c19d470ba93a8b52925570c2702bfa5e7200b494fff",
+      "valid": false,
+      "method": "Image OCR",
+      "before": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "14"
+          },
+          {
+            "ticker": "AAPL",
+            "quantity": "15"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "14"
+          },
+          {
+            "ticker": "AAPL",
+            "quantity": "15"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "jpeg-wrong-total.jpeg",
+      "sha256": "aacea5bb5627bac3a1981b21398b22fad296de6fbff807a124e7e7a2c0feef5e",
+      "valid": false,
+      "method": "Image OCR",
+      "before": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "15"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "16"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "15"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "16"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "jpeg-missing-price.jpeg",
+      "sha256": "72d783de4a81c4f8a24c846bd3b33a18fc6493c4e344aa16986d1750e93f6616",
+      "valid": false,
+      "method": "Image OCR",
+      "before": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "16"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "17"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "16"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "17"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "jpeg-foreign-currency.jpeg",
+      "sha256": "41c5dcb00e01fecfdab0dcfc1a4d7d53fee6f7d1218f56048e3d3c759707aa8c",
+      "valid": false,
+      "method": "Image OCR",
+      "before": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "17"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "18"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "17"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "18"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "jpeg-fractional.jpeg",
+      "sha256": "f4f79aaee60a95430e08d710212adba54ee11f68746d0aa7a7e745ef4cf500b0",
+      "valid": true,
+      "method": "Image OCR",
+      "before": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "18.25"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "19.25"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "18.25"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "19.25"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "scan-pdf-standard.pdf",
+      "sha256": "5c4cc11176fce377882a36b77bbeb4bd383e2c5ba77ba87cdada52b8a19f0551",
+      "valid": true,
+      "method": "Scanned page OCR",
+      "before": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 1,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "1"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "12"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "11"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "12"
+          }
+        ],
+        "rereads": [
+          {
+            "line": 3,
+            "original": "1",
+            "corrected": "11"
+          }
+        ]
+      }
+    },
+    {
+      "file": "scan-pdf-value-only.pdf",
+      "sha256": "0bb07e6b63d1997dc3f6856f2f82d45603640716879ca5ed97ec8b7ce0eb6aae",
+      "valid": true,
+      "method": "Scanned page OCR",
+      "before": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 0,
+        "correctQuantities": 0,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": ""
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": ""
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 0,
+        "correctQuantities": 0,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": ""
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": ""
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "scan-pdf-reordered.pdf",
+      "sha256": "a8c6e4191f8bd752a50597f37d344ff7470c4055f6a998b007825f4c83fad78d",
+      "valid": true,
+      "method": "Scanned page OCR",
+      "before": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "13"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "14"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "13"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "14"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "scan-pdf-soft-focus.pdf",
+      "sha256": "7b6f3f048dc8fe8742b92a4fa59e45859c9f283139fd7b071eee7d1c0b799601",
+      "valid": true,
+      "method": "Scanned page OCR",
+      "before": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "14"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "15"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "14"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "15"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "scan-pdf-duplicate.pdf",
+      "sha256": "77bcaa6e64be57a837b0e974909896ce0252e63c8c04914fae5286ab5b0046a5",
+      "valid": false,
+      "method": "Scanned page OCR",
+      "before": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "15"
+          },
+          {
+            "ticker": "AAPL",
+            "quantity": "16"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "15"
+          },
+          {
+            "ticker": "AAPL",
+            "quantity": "16"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "scan-pdf-wrong-total.pdf",
+      "sha256": "3ca71752f3e2a96d095ccbb53868e8a13de1f1e34aad2d5753c825a432cf698d",
+      "valid": false,
+      "method": "Scanned page OCR",
+      "before": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "16"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "17"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "16"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "17"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "scan-pdf-missing-price.pdf",
+      "sha256": "5d30fa263d37d3e22646e3ca3d7b78a8cbefa9d4bd6e65809bdfd439f490a943",
+      "valid": false,
+      "method": "Scanned page OCR",
+      "before": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "17"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "18"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "17"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "18"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "scan-pdf-foreign-currency.pdf",
+      "sha256": "1b576dfff0f1f3ed59db640e810709a69de99699f6d23049e81ecd59a4816afd",
+      "valid": false,
+      "method": "Scanned page OCR",
+      "before": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "18"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "19"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": false,
+        "correctHoldings": null,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "18"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "19"
+          }
+        ],
+        "rereads": []
+      }
+    },
+    {
+      "file": "scan-pdf-fractional.pdf",
+      "sha256": "2a3ad2ffdb2f03995625fb6194454bfc939c1f13ca1b56605764f428a5b463c9",
+      "valid": true,
+      "method": "Scanned page OCR",
+      "before": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "19.25"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "20.25"
+          }
+        ],
+        "rereads": []
+      },
+      "after": {
+        "accepted": true,
+        "correctHoldings": true,
+        "expectedQuantities": 2,
+        "correctQuantities": 2,
+        "quantities": [
+          {
+            "ticker": "AAPL",
+            "quantity": "19.25"
+          },
+          {
+            "ticker": "MSFT",
+            "quantity": "20.25"
+          }
+        ],
+        "rereads": []
+      }
+    }
+  ]
+}

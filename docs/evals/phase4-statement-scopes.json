@@ -1,0 +1,69 @@
+{
+  "at": "2026-12-12T05:09:07.709Z",
+  "scope": "public demo import with masked accounts and section-specific subtotals",
+  "publisher_reference": "https://www.fidelity.com/bin-public/060_www_fidelity_com/documents/sample-new-fidelity-acnt-stmt.pdf#page=7",
+  "passed": 6,
+  "total": 6,
+  "no_file_upload_requests": true,
+  "outgoing_writes": [],
+  "observations": [
+    {
+      "id": "two_accounts_mixed_assets",
+      "sha256": "7d9dbe2c4b5b5f457770acecbed8f42571da23fd946a36e4a9cbc7d1ec3b3b03",
+      "accounts": [
+        "Account 1 · ending 0001",
+        "Account 2 · ending 0002"
+      ],
+      "sections": [
+        "Stocks · page 1",
+        "Equities · page 1"
+      ],
+      "confirmation_reset": true,
+      "source": "Source · page 2, line 5",
+      "csv_verified": true,
+      "value_usd": 450,
+      "simulator_applied": true,
+      "passed": true
+    },
+    {
+      "id": "two_accounts_same_page",
+      "sha256": "cc8143cdae5b66dfc9a815817773b8d1285bf273ca0a522b5a32a266c457532b",
+      "rows": [
+        "AAPL"
+      ],
+      "value_usd": 450,
+      "passed": true
+    },
+    {
+      "id": "wrong_section_subtotal",
+      "sha256": "fca26311eb2aec814498a0c83ddfddc9b85716eb5fe80b9c2f8e856c93d1103e",
+      "result": "blocked",
+      "passed": true
+    },
+    {
+      "id": "account_total_not_stock_subtotal",
+      "sha256": "e8e99a07a27fadba96b482e61175886f68ffd9a1509b76ca46ac344ed8f33412",
+      "result": "blocked",
+      "passed": true
+    },
+    {
+      "id": "fidelity_public_accounts_short_preserved",
+      "sha256": "36a166a5a13e6d6d86b391233023f83f6f7b4d268a4a23fbae01cb81290e3b96",
+      "accounts": [
+        "Account 1 · ending 1111",
+        "Account 2 · ending 2222"
+      ],
+      "second_stock_options": [
+        "Common stocks · page 21"
+      ],
+      "result": "short blocked",
+      "passed": true
+    },
+    {
+      "id": "ocr_quantity_reread",
+      "sha256": "46d86ee03fd047b1454ddc24d4c9745825ea5f4951ec8f97ff1665e2ccd8db9c",
+      "visible_correction": "Quantity reread from the image: 1 → 11. Check the original.",
+      "passed": true
+    }
+  ]
+}

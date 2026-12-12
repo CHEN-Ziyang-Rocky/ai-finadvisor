@@ -374,3 +374,12 @@ test("keeps valid decimal precision when adding fractional-share lots", () => {
   expect(result.checked.map(row => row.quantity)).toEqual([0.3, 0.00000001]);
   expect(result.total).toBeCloseTo(30.0000001, 8);
 });
+
+test("requires source review for a reconciled quantity reread", () => {
+  const draft = parsePage(lines.map((text, index) => ({
+    text,
+    ...(index === 2 ? { confidence: 99, quantityCorrection: { original: "1", corrected: "2" } } : {}),
+  })));
+  expect(draft.rows[0]).toMatchObject({ ticker: "AAPL", qty: "2", needsReview: true });
+  expect(reviewHoldings(draft, eligible).total).toBe(400);
+});

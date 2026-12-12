@@ -30,6 +30,132 @@ function jpegDimensions(bytes) {
   }
   throw Error("The JPEG header could not be read.");
 }
+
+// Only an explicit table header can select the quantity and the two market fields.
+// In particular, an average cost or converted value is not a market-price check.
+const quantityColumns = [
+  ["symbol", /^(?:ticker|symbol|stock symbol|股票代[码碼]|[证證]券代[码碼])$/iu],
+  ["quantity", /^(?:qty|quantity|shares|持[仓倉][数數]量|持有[数數]量|股[数數]|[数數]量)$/iu],
+  ["price", /^(?:price(?: per unit)?|unit price|last price|clos(?:e|ing) price|market price|收[盘盤]价|收[盘盤]價|市[价價]|单价|單價|[现現][价價])$/iu],
+  ["value", /^(?:value|(?:ending )?market value|position value|持[仓倉]市值|股票市值|[证證]券市值|市值)$/iu],
+  ["other", /^(?:description|company name|security name|security description|sector|industry|asset class|currency|cost basis|total cost basis|average cost|cost price|base currency value|base value|unrealized (?:gain\/loss|p&l)|level of detail|lot id|lot number|date acquired|[证證]券名称|股票名称|[币幣][种種]|成本|[仓倉]位|未[实實][现現]盈[亏虧])$/iu],
+];
+const quantityRoles = ["symbol", "quantity", "price", "value"];
+function quantityHeader(words) {
+  const positions = [];
+  let cursor = 0;
+  while (cursor < words.length) {
+    let length = Math.min(4, words.length - cursor);
+    let field;
+    for (; length > 0 && !field; length--) {
+      const label = words.slice(cursor, cursor + length).map(word => word.text).join(" ").normalize("NFKC")
+        .replace(/\(\s*(?:USD|\$)\s*\)/giu, "").trim().replace(/\s+/g, " ");
+      field = quantityColumns.find(([, pattern]) => pattern.test(label) || pattern.test(label.replace(/\s+/g, "")))?.[0];
+    }
+    if (!field) return null;
+    positions.push({ field, x: words[cursor].x });
+    cursor += length + 1;
+  }
+  if (!quantityRoles.every(field => positions.filter(column => column.field === field).length === 1))
+    return null;
+  if (positions.some(({ x }, index) => !Number.isFinite(x) || (index && x <= positions[index - 1].x)))
+    return null;
+  return positions;
+}
+
+function numericToken(text, dollar = false) {
+  let value = text.normalize("NFKC").trim();
+  if (dollar) value = value.replace(/^\$\s*/, "");
+  if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,8})?$/u.test(value)) return NaN;
+  const number = Number(value.replace(/,/g, ""));
+  return number > 0 && number <= 1e12 ? number : NaN;
+}
+
+function quantityCheck(words, columns) {
+  const cells = {};
+  for (const [index, { field, x }] of columns.entries()) {
+    if (!quantityRoles.includes(field)) continue;
+    const width = Math.min(x - (columns[index - 1]?.x ?? -Infinity), (columns[index + 1]?.x ?? Infinity) - x);
+    const matches = words.filter(word => Math.abs(word.x - x) < width * 0.42);
+    if (matches.length !== 1) return null;
+    cells[field] = matches[0];
+  }
+  if (!/^[A-Z][A-Z0-9.-]{0,9}$/.test(cells.symbol.text) || /^(?:CASH|USD|TOTAL)$/u.test(cells.symbol.text))
+    return null;
+  const qty = numericToken(cells.quantity.text);
+  const price = numericToken(cells.price.text, true);
+  const value = numericToken(cells.value.text, true);
+  if (![qty, price, value].every(Number.isFinite) || Math.abs(qty * price - value) <= 0.0100001)
+    return null;
+  return { word: cells.quantity, price, value };
+}
+
+function quantityCrop(canvas, lines, index, word, scale) {
+  const { box, words } = lines[index];
+  const position = words.indexOf(word);
+  const height = (box[3] - box[1]) * canvas.height;
+  const left = Math.floor(Math.max(0, (words[position - 1]?.endX ?? 0) * canvas.width + 1, word.x * canvas.width - height * 0.5));
+  const right = Math.ceil(Math.min(canvas.width, (words[position + 1]?.x ?? 1) * canvas.width - 1, word.endX * canvas.width + height * 0.85));
+  const top = Math.floor(Math.max(0, (lines[index - 1]?.box[3] ?? 0) * canvas.height, box[1] * canvas.height - height * 0.23));
+  const bottom = Math.ceil(Math.min(canvas.height, (lines[index + 1]?.box[1] ?? 1) * canvas.height, box[3] * canvas.height + height * 0.23));
+  const width = right - left, depth = bottom - top;
+  if (width < 3 || depth < 3 || width * depth * scale ** 2 > 500_000) return null;
+  const border = 16;
+  const crop = document.createElement("canvas");
+  crop.width = width * scale + 2 * border;
+  crop.height = depth * scale + 2 * border;
+  const ctx = crop.getContext("2d", { alpha: false });
+  ctx.fillStyle = "white";
+  ctx.fillRect(0, 0, crop.width, crop.height);
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(canvas, left, top, width, depth, border, border, width * scale, depth * scale);
+  return crop;
+}
+
+async function recheckQuantities(canvas, lines, worker, deadline) {
+  const checks = [];
+  let columns = null;
+  for (const [index, line] of lines.entries()) {
+    const heading = quantityHeader(line.words);
+    if (heading) columns = heading;
+    else if (/^\s*(?:(?:stocks?\s+)?(?:sub)?total\b|cash\b|bonds?\b|(?:stock|cash|option|bond) positions\b)/iu.test(line.text)) columns = null;
+    else if (columns) {
+      const check = quantityCheck(line.words, columns);
+      if (check) checks.push({ index, ...check });
+      if (checks.length === 8) break;
+    }
+  }
+  if (!checks.length) return;
+  await Promise.race([worker.setParameters({
+    tessedit_pageseg_mode: "7",
+    // Preserve visible signs and parentheses so a non-positive crop is rejected, never stripped.
+    tessedit_char_whitelist: "0123456789,.()-−+$",
+    user_defined_dpi: "300",
+  }), deadline]);
+  for (const { index, word, price, value } of checks) {
+    let corrected = "";
+    for (const scale of [2, 4]) {
+      const crop = quantityCrop(canvas, lines, index, word, scale);
+      if (!crop) { corrected = ""; break; }
+      const { data } = await Promise.race([worker.recognize(crop, {}, { text: true }), deadline]);
+      const read = data.text.trim();
+      if (data.confidence < 75 || !Number.isFinite(numericToken(read)) ||
+        Math.abs(numericToken(read) * price - value) > 0.0100001 ||
+        (corrected && numericToken(corrected) !== numericToken(read))) {
+        corrected = "";
+        break;
+      }
+      corrected = read;
+    }
+    if (!corrected) continue;
+    const original = word.text;
+    const line = lines[index];
+    word.text = corrected;
+    line.text = line.words.map(({ text }) => text).join(" ");
+    line.quantityCorrection = { original, corrected };
+  }
+}
+
 async function recognize(canvas, signal, languages) {
   const { default: ocr } = await import("./ocr.js");
   signal?.throwIfAborted();
@@ -77,7 +203,7 @@ async function recognize(canvas, signal, languages) {
       worker.recognize(canvas, {}, { blocks: true, text: true }),
       deadline,
     ]);
-    return (data.blocks || []).flatMap((b) =>
+    const lines = (data.blocks || []).flatMap((b) =>
       b.paragraphs.flatMap((p) =>
         p.lines.map((line) => ({
           text: line.text.trim(),
@@ -96,6 +222,13 @@ async function recognize(canvas, signal, languages) {
         })),
       ),
     );
+    try {
+      await recheckQuantities(canvas, lines, worker, deadline);
+    } catch {
+      // A slow or unavailable crop pass can leave the original cells for manual review.
+      signal?.throwIfAborted();
+    }
+    return lines;
   } finally {
     expired = true;
     clearTimeout(timer);
@@ -143,7 +276,7 @@ function pdfLines(items, viewport) {
       ],
     }));
 }
-export async function readHoldingsPage(file, pageNumber = 1, signal, language = "eng") {
+export async function readHoldingsPage(file, pageNumber = 1, signal, language = "eng", { includePreview = true } = {}) {
   const languages = { eng: "eng", chi_sim: "chi_sim+eng", chi_tra: "chi_tra+eng" };
   if (!Object.hasOwn(languages, language))
     throw Error("Choose English, Simplified Chinese or Traditional Chinese for recognition.");
@@ -196,9 +329,11 @@ export async function readHoldingsPage(file, pageNumber = 1, signal, language = 
         viewport = page.getViewport({ scale: Math.min(3, 2800 / Math.max(size.width, size.height)) });
       }
       signal?.throwIfAborted();
-      canvas.width = Math.ceil(viewport.width);
-      canvas.height = Math.ceil(viewport.height);
-      await page.render({ canvasContext: ctx, canvas, viewport }).promise;
+      if (needsOcr || includePreview) {
+        canvas.width = Math.ceil(viewport.width);
+        canvas.height = Math.ceil(viewport.height);
+        await page.render({ canvasContext: ctx, canvas, viewport }).promise;
+      }
       method = needsOcr ? "Scanned page OCR" : "PDF text";
       if (needsOcr) lines = await recognize(canvas, signal, languages[language]);
     } finally {
@@ -233,6 +368,6 @@ export async function readHoldingsPage(file, pageNumber = 1, signal, language = 
     pages,
     pageNumber,
     lines,
-    preview: canvas.toDataURL("image/png"),
+    preview: includePreview ? canvas.toDataURL("image/png") : null,
   };
 }

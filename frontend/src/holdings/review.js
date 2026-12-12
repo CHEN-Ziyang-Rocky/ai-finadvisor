@@ -256,7 +256,7 @@ function readPage(lines) {
       value: fields.value || "",
       line,
       ...(kind ? { kind, lotRef } : {}),
-      needsReview: (source.confidence != null && source.confidence < 85) ||
+      needsReview: Boolean(source.quantityCorrection) || (source.confidence != null && source.confidence < 85) ||
         [fields.qty, fields.price, fields.value].some(cell => cell && !Number.isFinite(amount(cell))) ||
         (!exact && columns.some(field => holdingFields.has(field) && !fields[field])),
     });
@@ -437,4 +437,4 @@ function exportCsv(portfolio) {
     ),
   ].join("\r\n");
 }
-module.exports = { parsePage, parsePages, reviewHoldings, exportCsv };
+module.exports = { parsePage, parsePages, reviewHoldings, exportCsv, tableHeader };

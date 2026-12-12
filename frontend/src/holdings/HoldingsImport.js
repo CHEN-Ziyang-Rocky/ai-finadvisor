@@ -9,7 +9,8 @@ import {
 } from "@mui/material";
 import { fetchAvailableAssets } from "../api";
 import { demoToken } from "../utils/demo";
-import { parsePage, parsePages, reviewHoldings, exportCsv } from "./review";
+import { parsePage, parsePages, reviewHoldings, exportCsv, tableHeader } from "./review";
+import { discoverStatementScopes, parseStatementScope } from "./statementScopes";
 
 const emptyRow = () => ({
   ticker: "",
@@ -19,12 +20,12 @@ const emptyRow = () => ({
   line: null,
   needsReview: true,
 });
-async function readPage(file, number, signal, language) {
-  const runtime = "/static/holdings-v1/reader.js?layout=4";
+async function readPage(file, number, signal, language, includePreview = true) {
+  const runtime = "/static/holdings-v1/reader.js?layout=5";
   const { readHoldingsPage } = await import(
     /* webpackIgnore: true */ runtime
   );
-  return readHoldingsPage(file, number, signal, language);
+  return readHoldingsPage(file, number, signal, language, { includePreview });
 }
 function sourceOnly(page) {
   return {
@@ -33,6 +34,13 @@ function sourceOnly(page) {
     pageNumber: page.pageNumber,
     lines: page.lines,
   };
+}
+function QuantityReread({ correction }) {
+  return correction ? (
+    <small style={{ display: "block", flexBasis: "100%" }}>
+      Quantity reread from the image: {correction.original} → {correction.corrected}. Check the original.
+    </small>
+  ) : null;
 }
 export default function HoldingsImport({ onUse }) {
   const [file, setFile] = useState(null),
@@ -48,9 +56,20 @@ export default function HoldingsImport({ onUse }) {
     [range, setRange] = useState({ first: "1", last: "2" }),
     [progress, setProgress] = useState(""),
     [language, setLanguage] = useState("eng");
+  const [scopeIndex, setScopeIndex] = useState(null);
+  const [accountId, setAccountId] = useState("");
+  const [sectionId, setSectionId] = useState("");
+  const account = scopeIndex?.accounts.find((item) => item.id === accountId);
+  const section = account?.sections.find((item) => item.id === sectionId);
   const job = useRef(null),
     picker = useRef(null);
   useEffect(() => () => job.current?.abort(), []);
+  function clearScopeSelection(nextAccount = "") {
+    setAccountId(nextAccount);
+    setSectionId("");
+    setFocus(null);
+    setConfirmed(false);
+  }
   function clear() {
     job.current?.abort();
     job.current = null;
@@ -59,8 +78,8 @@ export default function HoldingsImport({ onUse }) {
     setDraft(null);
     setSources([]);
     setCombined(false);
-    setFocus(null);
-    setConfirmed(false);
+    setScopeIndex(null);
+    clearScopeSelection();
     setBusy(false);
     setProgress("");
     setError("");
@@ -77,9 +96,9 @@ export default function HoldingsImport({ onUse }) {
     setDraft(null);
     setSources([]);
     setCombined(false);
+    setScopeIndex(null);
+    clearScopeSelection();
     setError("");
-    setConfirmed(false);
-    setFocus(null);
     try {
       const [data, catalog] = await Promise.all([
         readPage(selected, number, controller.signal, language),
@@ -93,9 +112,12 @@ export default function HoldingsImport({ onUse }) {
         throw Error("Eligible stock list is unavailable. Please try again.");
       setEligible(approved);
       setPage(data);
-      setSources([sourceOnly(data)]);
+      const captured = [sourceOnly(data)];
+      setSources(captured);
       setRange({ first: String(number), last: String(Math.min(number + 1, data.pages)) });
-      setDraft(parsePage(data.lines));
+      const found = discoverStatementScopes(captured, tableHeader);
+      if (found.requiresSelection) setScopeIndex(found);
+      else setDraft(parsePage(data.lines));
     } catch (e) {
       if (!controller.signal.aborted)
         setError(e.message || "Could not read this file.");
@@ -130,22 +152,75 @@ export default function HoldingsImport({ onUse }) {
       let firstPreview;
       for (let number = first; number <= last; number++) {
         setProgress(`Reading page ${number} of selected range ${first}–${last} locally…`);
-        const data = await readPage(file, number, controller.signal, language);
+        const data = await readPage(file, number, controller.signal, language, number === first);
         if (controller.signal.aborted) return;
         if (!firstPreview) firstPreview = data;
         selected.push(sourceOnly(data));
       }
-      const result = parsePages(selected);
-      if (controller.signal.aborted) return;
+      const found = discoverStatementScopes(selected, tableHeader);
+      const result = found.requiresSelection ? null : parsePages(selected);
       setSources(selected);
       setPage(firstPreview);
-      setDraft(result);
-      setCombined(true);
+      if (result) {
+        setDraft(result);
+        setCombined(true);
+      } else {
+        setScopeIndex(found);
+        clearScopeSelection();
+      }
     } catch (e) {
       if (!controller.signal.aborted)
         setError(e.message || "Could not review the selected pages.");
     } finally {
       if (!controller.signal.aborted) setBusy(false);
+    }
+  }
+  async function findSections() {
+    if (busy || !page) return;
+    job.current?.abort();
+    const controller = new AbortController();
+    job.current = controller;
+    setBusy(true);
+    setError("");
+    setDraft(null);
+    clearScopeSelection();
+    try {
+      const captured = [];
+      for (let number = 1; number <= page.pages; number++) {
+        setProgress(`Finding stock sections · page ${number} of ${page.pages}…`);
+        const data = sources.find((source) => source.pageNumber === number) ||
+          await readPage(file, number, controller.signal, language, false);
+        if (controller.signal.aborted) return;
+        captured.push(sourceOnly(data));
+      }
+      const found = discoverStatementScopes(captured, tableHeader);
+      setSources(captured);
+      setScopeIndex(found);
+      setCombined(false);
+    } catch (e) {
+      if (!controller.signal.aborted) setError(e.message || "Could not find stock sections in the report.");
+    } finally {
+      if (!controller.signal.aborted) setBusy(false);
+    }
+  }
+  function chooseAccount(id) {
+    clearScopeSelection(id);
+    setDraft(null);
+    setError("");
+  }
+  function chooseSection(id) {
+    setSectionId(id);
+    setConfirmed(false);
+    setFocus(null);
+    setDraft(null);
+    setError("");
+    const chosen = account?.sections.find((item) => item.id === id);
+    if (!chosen) return;
+    try {
+      setDraft(parseStatementScope(chosen, parsePage, parsePages));
+      showSource(chosen.pages[0].pageNumber);
+    } catch (e) {
+      setError(e.message || "Could not review this stock section.");
     }
   }
   async function showSource(number, line = null) {
@@ -203,14 +278,20 @@ export default function HoldingsImport({ onUse }) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   const box = page?.lines[focus]?.box;
+  const sectionPage = section?.pages.find((source) => source.pageNumber === page?.pageNumber);
+  const previewOnly = combined || Boolean(section) || Boolean(scopeIndex && sources.length === page?.pages);
+  const scopedPageNumbers = (section?.pages || sources).map((source) => source.pageNumber);
+  const previewNumbers = previewOnly ? scopedPageNumbers : Array.from({ length: page?.pages || 0 }, (_, i) => i + 1);
+  const showPageNumber = combined || Boolean(section);
+  const foundSections = scopeIndex?.accounts.some((item) => item.sections.length);
+  const readyToConfirm = verified && !busy && !rangeChanged && (!section || sectionPage);
   return (
     <Paper component="section" className="research-card" sx={{ my: 2 }}>
       <h2>Import holdings</h2>
       <p>
-        Choose a USD stock table with English or Chinese headers, such as Ticker,
-        Quantity, Price, Market Value, 证券代码、数量、单价或市值. Statements can
-        have a combined name and ticker, two header lines or labelled tax lots.
-        You can review consecutive PDF pages together. The file is processed in this tab.
+        Open a USD stock statement or screenshot with English or Chinese headers.
+        The file is processed in this tab. For reports with several accounts or assets,
+        choose the account and stock section to review.
       </p>
       <p>
         <a href="/examples/holdings-sample.png" download>
@@ -247,23 +328,69 @@ export default function HoldingsImport({ onUse }) {
           <p>
             {page.method} · Page {page.pageNumber} of {page.pages}
           </p>
+          {(!scopeIndex || sources.length < page.pages) && (
+            <Button variant="outlined" disabled={busy} onClick={findSections}>
+              Find accounts and stock sections
+            </Button>
+          )}
+          {scopeIndex && (
+            <>
+              <div style={{ display: "flex", gap: 16, flexWrap: "wrap", margin: "16px 0" }}>
+                <label>
+                  Statement account{" "}
+                  <select disabled={busy || !scopeIndex.accounts.length} value={accountId}
+                    onChange={(e) => chooseAccount(e.target.value)}>
+                    <option value="">Choose an account</option>
+                    {scopeIndex.accounts.map((item) => (
+                      <option key={item.id} value={item.id}>{item.label}</option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Stock section{" "}
+                  <select disabled={busy || !account?.sections.length} value={sectionId}
+                    onChange={(e) => chooseSection(e.target.value)}>
+                    <option value="">Choose a stock section</option>
+                    {account?.sections.map((item) => {
+                      const start = item.pages[0].pageNumber;
+                      const end = item.pages.at(-1).pageNumber;
+                      return (
+                        <option key={item.id} value={item.id}>
+                          {item.label} · {start === end ? `page ${start}` : `pages ${start}–${end}`}
+                        </option>
+                      );
+                    })}
+                  </select>
+                </label>
+              </div>
+              {!foundSections && (
+                <Alert severity="info">No stock section with its own subtotal was found on the pages read.</Alert>
+              )}
+              {foundSections && account && !account.sections.length && (
+                <Alert severity="info">This account has no stock section with its own subtotal on the pages read.</Alert>
+              )}
+              {!scopeIndex.requiresSelection && (
+                <Button disabled={busy} onClick={() => read(file, page.pageNumber)}>Review this page separately</Button>
+              )}
+            </>
+          )}
           {page.pages > 1 && (
             <>
               <label>
-                {combined ? "Preview page" : "Statement page"}{" "}
+                {previewOnly ? "Preview page" : "Statement page"}{" "}
                 <select
                   disabled={busy}
                   value={page.pageNumber}
-                  onChange={(e) => combined
+                  onChange={(e) => previewOnly
                     ? showSource(Number(e.target.value))
                     : read(file, Number(e.target.value))}
                 >
-                  {(combined ? sources.map((source) => source.pageNumber)
-                    : Array.from({ length: page.pages }, (_, i) => i + 1)).map((number) => (
+                  {previewNumbers.map((number) => (
                     <option key={number} value={number}>{number}</option>
                   ))}
                 </select>
               </label>
+              {!scopeIndex && <>
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap", margin: "16px 0" }}>
                 <TextField
                   label="First holdings page"
@@ -294,8 +421,10 @@ export default function HoldingsImport({ onUse }) {
                 Select the stock-table pages in order, ending with one stock-only subtotal.
                 Check that the range includes every holding covered by that subtotal.
               </p>
+              </>}
             </>
           )}
+          {section && <p>Reviewing {account.label} · {section.label}. Compare with the subtotal printed for this section.</p>}
           {combined && <p>{draft?.rows.length || 0} stock rows from pages {sources[0]?.pageNumber}–{sources.at(-1)?.pageNumber}.</p>}
           {rangeChanged && <Alert severity="info">Review the selected range before using these holdings.</Alert>}
           <div style={{ position: "relative", maxWidth: 800 }}>
@@ -306,6 +435,8 @@ export default function HoldingsImport({ onUse }) {
             />
             {box && (
               <div
+                data-testid="holding-source-highlight"
+                aria-hidden="true"
                 style={{
                   position: "absolute",
                   left: box[0] * 100 + "%",
@@ -336,7 +467,8 @@ export default function HoldingsImport({ onUse }) {
               {page.lines.map((l, i) => (
                 <li key={i} style={{ overflowWrap: "anywhere" }}>
                   {l.text}{" "}
-                  <Button
+                  <QuantityReread correction={l.quantityCorrection} />
+                  {(!section || sectionPage?.rowLines.includes(i)) && <Button
                     size="small"
                     disabled={
                       busy || draft.rows.length >= 50 ||
@@ -350,7 +482,7 @@ export default function HoldingsImport({ onUse }) {
                     aria-label={"Add holding from line " + (i + 1)}
                   >
                     Use line {i + 1}
-                  </Button>
+                  </Button>}
                 </li>
               ))}
             </ol>
@@ -380,6 +512,7 @@ export default function HoldingsImport({ onUse }) {
                 disabled={busy}
                 type={key === "date" ? "date" : "text"}
                 InputLabelProps={{ shrink: true }}
+                InputProps={{ readOnly: Boolean(section && key === "total") }}
                 value={draft[key]}
                 onChange={(e) => edit({ [key]: e.target.value })}
               />
@@ -412,12 +545,13 @@ export default function HoldingsImport({ onUse }) {
                 ))}
                 {r.line !== null && r.needsReview && (
                   <small style={{ flexBasis: "100%" }}>
-                    {combined && `Page ${sourceNumber} · `}Source line {r.line + 1} · {source?.lines[r.line]?.text}
+                    {showPageNumber && `Page ${sourceNumber} · `}Source line {r.line + 1} · {source?.lines[r.line]?.text}
                   </small>
                 )}
+                <QuantityReread correction={source?.lines[r.line]?.quantityCorrection} />
                 {r.line !== null && !r.sources && (
                   <Button disabled={busy} onClick={() => showSource(sourceNumber, r.line)}>
-                    {r.needsReview ? "Check source" : "Source"} · {combined && `page ${sourceNumber}, `}line {r.line + 1}
+                    {r.needsReview ? "Check source" : "Source"} · {showPageNumber && `page ${sourceNumber}, `}line {r.line + 1}
                   </Button>
                 )}
                 {r.lotCount > 0 && (
@@ -429,7 +563,7 @@ export default function HoldingsImport({ onUse }) {
                         : `Tax lot ${r.sources.filter(ref => ref.kind !== "summary").indexOf(item) + 1}`;
                       return (
                         <Button key={number + ":" + item.line} disabled={busy} onClick={() => showSource(number, item.line)}>
-                          {label} · {combined && `page ${number}, `}line {item.line + 1}
+                          {label} · {showPageNumber && `page ${number}, `}line {item.line + 1}
                         </Button>
                       );
                     })}
@@ -444,12 +578,12 @@ export default function HoldingsImport({ onUse }) {
               </div>
             );
           })}
-          <Button
+          {!section && <Button
             disabled={busy || draft.rows.length >= 50}
             onClick={() => edit({ rows: [...draft.rows, { ...emptyRow(), pageNumber: page.pageNumber }] })}
           >
             Add missing row
-          </Button>
+          </Button>}
           {issue && <Alert severity="warning">{issue}</Alert>}
           {verified && (
             <p>
@@ -462,7 +596,7 @@ export default function HoldingsImport({ onUse }) {
             control={
               <Checkbox
                 checked={confirmed}
-                disabled={busy || rangeChanged || !verified}
+                disabled={!readyToConfirm}
                 onChange={(e) => setConfirmed(e.target.checked)}
               />
             }
@@ -470,7 +604,7 @@ export default function HoldingsImport({ onUse }) {
           />
           <div>
             <Button
-              disabled={busy || rangeChanged || !confirmed || !verified}
+              disabled={!readyToConfirm || !confirmed}
               variant="contained"
               onClick={() => {
                 onUse(verified);
@@ -479,7 +613,7 @@ export default function HoldingsImport({ onUse }) {
             >
               Use reviewed holdings
             </Button>
-            <Button disabled={busy || rangeChanged || !confirmed || !verified} onClick={download}>
+            <Button disabled={!readyToConfirm || !confirmed} onClick={download}>
               Export reviewed CSV
             </Button>
           </div>
