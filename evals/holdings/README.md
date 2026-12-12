@@ -15,7 +15,7 @@ The browser reads each file through the production PDF/OCR code. The evaluator c
 
 ## Published brokerage layouts
 
-Two Fidelity educational sample PDFs exercise manual review on actual published layouts. The 2015 sample informed the change. The 2011 sample is a second layout from the same publisher. Both pages have additional financial columns or multiple holdings sections. The expected outcome is a manual draft with no automatic subtotal or currency. These samples measure handling of unsupported layouts. They do not measure automatic field accuracy on live brokerage accounts.
+Two Fidelity educational sample PDFs exercise review on actual published layouts. The 2015 sample validates AAPL's market-value cell and blocks the mixed page. The 2011 sample still requires a manual draft. Both have additional financial columns or multiple holdings sections. The saved historical evaluation records the original manual-review behavior for both pages.
 
 Download the public PDFs into the evaluation directory under the indicated filenames. The evaluator checks their SHA-256 digests and keeps the original documents out of the repository.
 
@@ -52,3 +52,16 @@ FINADVISOR_FIDELITY_SAMPLE=/tmp/fidelity.pdf FINADVISOR_IBKR_SAMPLE_PAGES=/tmp/i
 ```
 
 The two publisher files are optional. Extract physical pages 6–7 of the 45-page IBKR report before testing the second input. A third positional argument, `frontend/build`, runs the candidate frontend against the public demo API. [Browser results](../../docs/evals/phase4-chinese-broker.json).
+
+## Complex broker statements
+
+The browser suite generates original fictional PDFs for a combined name and symbol, a two-line header, published-style position summaries with lot rows, and lot rows alone. It checks stocks, quantities, market prices, values, row-source controls, normalized CSV weights and transfer to the simulator. The negative fixtures cover a missing explicit symbol, a lot and summary mismatch, duplicate and missing lot references, and an incorrect stock subtotal. All confirmations are deliberate. The suite records any write requests from the browser during file inspection and export.
+
+The optional Fidelity PDF check uses physical page 7 and requires a correct AAPL prefill and an explicit block on confirmation for the page with short positions and multiple asset sections. IBKR documentation defines the summary and lot distinction used in the fictional fixtures. Broker templates outside the tested cases require separate verification. [Fidelity sample](https://www.fidelity.com/bin-public/060_www_fidelity_com/documents/sample-new-fidelity-acnt-stmt.pdf#page=7) · [IBKR reporting guide](https://www.ibkrguides.com/reportingreference/reportguide/open%20positionsfq.htm)
+
+```sh
+FINADVISOR_FIDELITY_SAMPLE=/tmp/fidelity.pdf \
+  node evals/holdings/complex-broker.cjs https://finance.imrocky.com /tmp/holdings-complex.json
+```
+
+A third argument, `frontend/build`, substitutes a candidate build. [Recorded browser results](../../docs/evals/phase4-complex-broker.json).

@@ -44,17 +44,15 @@ const cases = [
         { data: bytes.toString("base64"), pageNumber },
       );
       const draft = parsePage(result.lines);
-      if (
-        !process.env.HOLDINGS_PARSER &&
-        (!draft.manualLayout ||
-          draft.rows.length ||
-          draft.currency ||
-          draft.total ||
-          !result.lines.length)
-      ) {
-        throw Error(
-          "Expected source text and an empty manual draft for " + file,
-        );
+      if (!process.env.HOLDINGS_PARSER) {
+        if (!result.lines.length) throw Error("Expected source text for " + file);
+        if (pageNumber === 7) {
+          const apple = draft.rows.find(row => row.ticker === "AAPL");
+          if (!draft.blocked || apple?.value !== "$13,132.75")
+            throw Error("Expected AAPL market value and a blocked mixed page for " + file);
+        } else if (!draft.manualLayout || draft.rows.length || draft.currency || draft.total) {
+          throw Error("Expected an empty manual draft for " + file);
+        }
       }
       observations.push({
         file,
@@ -66,6 +64,7 @@ const cases = [
         subtotalPrefilled: draft.total !== "",
         currencyPrefilled: draft.currency !== "",
         manualLayout: draft.manualLayout === true,
+        blocked: draft.blocked === true,
       });
     }
     console.log(JSON.stringify(observations, null, 2));

@@ -1,0 +1,416 @@
+{
+  "at": "2026-12-12T03:07:07.108Z",
+  "scope": "normal demo UI, explicit fictional combined headings and tax-lot rows",
+  "source_urls": [
+    "https://www.fidelity.com/bin-public/060_www_fidelity_com/documents/sample-new-fidelity-acnt-stmt.pdf#page=7",
+    "https://www.ibkrguides.com/reportingreference/reportguide/open%20positionsfq.htm"
+  ],
+  "passed": 10,
+  "total": 10,
+  "no_file_upload_requests": true,
+  "outgoing_writes": [],
+  "observations": [
+    {
+      "id": "combined_identity",
+      "expected": "reviewable",
+      "source_kind": "synthetic",
+      "source_page": 1,
+      "sha256": "254d86049a28b8900e77032e88e4cbb67ad1dec7981155f26a4b28054ca2b4a4",
+      "method": "PDF text · Page 1 of 1",
+      "observed_page": 1,
+      "rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150.00",
+          "value": "300.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "requires_confirmation": true,
+      "actual": "reviewable",
+      "alerts": [
+        "Restored saved demo result. Initial results were precomputed with the existing engine; use Configure to run a new calculation."
+      ],
+      "source_links": [
+        "Source · line 4",
+        "Source · line 5"
+      ],
+      "passed": true
+    },
+    {
+      "id": "stacked_headers",
+      "expected": "reviewable",
+      "source_kind": "synthetic",
+      "source_page": 1,
+      "sha256": "d8cf6f0b02219c502554dff29fa7c5f152c489e4718700f40accffba9812772e",
+      "method": "PDF text · Page 1 of 1",
+      "observed_page": 1,
+      "rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150.00",
+          "value": "300.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "requires_confirmation": true,
+      "actual": "reviewable",
+      "alerts": [
+        "Restored saved demo result. Initial results were precomputed with the existing engine; use Configure to run a new calculation."
+      ],
+      "source_links": [
+        "Source · line 5",
+        "Source · line 6"
+      ],
+      "passed": true
+    },
+    {
+      "id": "summary_and_lots",
+      "expected": "reviewable",
+      "source_kind": "synthetic",
+      "source_page": 1,
+      "sha256": "0c628fde13b5e1dfa1bf3760b2b4b49be6a1d1b4fff09c4a819995b35732b2d0",
+      "method": "PDF text · Page 1 of 1",
+      "observed_page": 1,
+      "rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150",
+          "value": "300"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100",
+          "value": "100"
+        }
+      ],
+      "requires_confirmation": true,
+      "actual": "reviewable",
+      "alerts": [
+        "Restored saved demo result. Initial results were precomputed with the existing engine; use Configure to run a new calculation."
+      ],
+      "source_links": [
+        "Position summary · line 4",
+        "Tax lot 1 · line 5",
+        "Tax lot 2 · line 6",
+        "Position summary · line 7",
+        "Tax lot 1 · line 8"
+      ],
+      "passed": true,
+      "lot_source_buttons": [
+        "Tax lot 1 · line 5",
+        "Tax lot 2 · line 6",
+        "Tax lot 1 · line 8"
+      ],
+      "position_source_buttons": [
+        "Position summary · line 4",
+        "Position summary · line 7"
+      ],
+      "source_preview_preserved_amount": true,
+      "csv_verified": true,
+      "simulator_applied": true
+    },
+    {
+      "id": "lots_only",
+      "expected": "reviewable",
+      "source_kind": "synthetic",
+      "source_page": 1,
+      "sha256": "df48dee8be1c975991996cda2263a9a2699b55d4fc3e42c0f051139879a24013",
+      "method": "PDF text · Page 1 of 1",
+      "observed_page": 1,
+      "rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150",
+          "value": "300"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100",
+          "value": "100"
+        }
+      ],
+      "requires_confirmation": true,
+      "actual": "reviewable",
+      "alerts": [
+        "Using reviewed holdings dated 2026-11-30 for this simulation. Clear imported holdings"
+      ],
+      "source_links": [
+        "Tax lot 1 · line 4",
+        "Tax lot 2 · line 5",
+        "Tax lot 1 · line 6"
+      ],
+      "passed": true,
+      "lot_source_buttons": [
+        "Tax lot 1 · line 4",
+        "Tax lot 2 · line 5",
+        "Tax lot 1 · line 6"
+      ],
+      "position_source_buttons": [],
+      "source_preview_preserved_amount": true
+    },
+    {
+      "id": "ambiguous_identity",
+      "expected": "blocked",
+      "source_kind": "synthetic",
+      "source_page": 1,
+      "sha256": "2780c5adba923f3844a3128b9c3c8d74afab766a1f44f83e5dfdb1c1587916cb",
+      "method": "PDF text · Page 1 of 1",
+      "observed_page": 1,
+      "rows": [
+        {
+          "ticker": "",
+          "qty": "2",
+          "price": "150.00",
+          "value": "300.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "requires_confirmation": true,
+      "actual": "blocked",
+      "alerts": [
+        "Row 1: select an eligible stock ticker.",
+        "Using reviewed holdings dated 2026-11-30 for this simulation. Clear imported holdings"
+      ],
+      "source_links": [
+        "Source · line 4",
+        "Source · line 5"
+      ],
+      "passed": true
+    },
+    {
+      "id": "summary_lot_mismatch",
+      "expected": "blocked",
+      "source_kind": "synthetic",
+      "source_page": 1,
+      "sha256": "1280973b15360e9cc3935142920ad5ad52cdb27c58da28966f6038d5b843ac12",
+      "method": "PDF text · Page 1 of 1",
+      "observed_page": 1,
+      "rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150.00",
+          "value": "300.00"
+        },
+        {
+          "ticker": "AAPL",
+          "qty": "1",
+          "price": "150.00",
+          "value": "150.00"
+        },
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150.00",
+          "value": "300.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "requires_confirmation": true,
+      "actual": "blocked",
+      "alerts": [
+        "Tax lots for AAPL: lot quantities do not reconcile to the position summary.",
+        "Using reviewed holdings dated 2026-11-30 for this simulation. Clear imported holdings"
+      ],
+      "source_links": [
+        "Source · line 4",
+        "Source · line 5",
+        "Source · line 6",
+        "Source · line 7",
+        "Source · line 8"
+      ],
+      "passed": true
+    },
+    {
+      "id": "duplicate_lot_id",
+      "expected": "blocked",
+      "source_kind": "synthetic",
+      "source_page": 1,
+      "sha256": "55e176e94ddac23037178228cae2dfc5cf888923dd8d7ec975c0a252233e5c83",
+      "method": "PDF text · Page 1 of 1",
+      "observed_page": 1,
+      "rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "1",
+          "price": "150.00",
+          "value": "150.00"
+        },
+        {
+          "ticker": "AAPL",
+          "qty": "1",
+          "price": "150.00",
+          "value": "150.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "requires_confirmation": true,
+      "actual": "blocked",
+      "alerts": [
+        "Tax lots for AAPL: duplicate or mirrored lot identity needs reconciliation.",
+        "Using reviewed holdings dated 2026-11-30 for this simulation. Clear imported holdings"
+      ],
+      "source_links": [
+        "Source · line 4",
+        "Source · line 5",
+        "Source · line 6"
+      ],
+      "passed": true
+    },
+    {
+      "id": "missing_lot_id",
+      "expected": "blocked",
+      "source_kind": "synthetic",
+      "source_page": 1,
+      "sha256": "e7439646eefa5d187cc55473cebe708bad1beefde5529e913be6e0f44e9cc9fe",
+      "method": "PDF text · Page 1 of 1",
+      "observed_page": 1,
+      "rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "1",
+          "price": "150.00",
+          "value": "150.00"
+        },
+        {
+          "ticker": "AAPL",
+          "qty": "1",
+          "price": "150.00",
+          "value": "150.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "requires_confirmation": true,
+      "actual": "blocked",
+      "alerts": [
+        "Tax lots for AAPL: each lot needs a source ID or acquisition date.",
+        "Using reviewed holdings dated 2026-11-30 for this simulation. Clear imported holdings"
+      ],
+      "source_links": [
+        "Source · line 4",
+        "Source · line 5",
+        "Source · line 6"
+      ],
+      "passed": true
+    },
+    {
+      "id": "wrong_subtotal",
+      "expected": "blocked",
+      "source_kind": "synthetic",
+      "source_page": 1,
+      "sha256": "156df4ca23c0e358acf1af3451aa2729cb671078b6e54fbb7d5a98dfcbbfa94f",
+      "method": "PDF text · Page 1 of 1",
+      "observed_page": 1,
+      "rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "2",
+          "price": "150.00",
+          "value": "300.00"
+        },
+        {
+          "ticker": "MSFT",
+          "qty": "1",
+          "price": "100.00",
+          "value": "100.00"
+        }
+      ],
+      "requires_confirmation": true,
+      "actual": "blocked",
+      "alerts": [
+        "Enter the independent holdings subtotal from the source. Row values must reconcile within one cent.",
+        "Using reviewed holdings dated 2026-11-30 for this simulation. Clear imported holdings"
+      ],
+      "source_links": [
+        "Source · line 4",
+        "Source · line 5"
+      ],
+      "passed": true
+    },
+    {
+      "id": "fidelity_original_page7_short",
+      "expected": "blocked",
+      "source_kind": "publisher_sample",
+      "source_page": 7,
+      "sha256": "36a166a5a13e6d6d86b391233023f83f6f7b4d268a4a23fbae01cb81290e3b96",
+      "method": "PDF text · Page 7 of 28",
+      "observed_page": 7,
+      "rows": [
+        {
+          "ticker": "AAPL",
+          "qty": "25.00",
+          "price": "525.31",
+          "value": "$13,132.75"
+        },
+        {
+          "ticker": "UHAL",
+          "qty": "30.00",
+          "price": "203.15A",
+          "value": "6,094.50"
+        },
+        {
+          "ticker": "",
+          "qty": "-100.00",
+          "price": "137.10",
+          "value": "-13,710.00"
+        }
+      ],
+      "requires_confirmation": true,
+      "actual": "blocked",
+      "alerts": [
+        "This table includes mixed rows or short positions. Choose a separate USD long-only stock table.",
+        "Using reviewed holdings dated 2026-11-30 for this simulation. Clear imported holdings"
+      ],
+      "source_links": [
+        "Source · line 12",
+        "Check source · line 14",
+        "Check source · line 16"
+      ],
+      "passed": true,
+      "apple_prefill_verified": true
+    }
+  ]
+}

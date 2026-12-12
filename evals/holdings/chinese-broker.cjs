@@ -84,7 +84,7 @@ const fixtures = [
     subtotal: "Total Stocks 400.00",
   },
   {
-    id: "combined_symbol_description", language: "eng", mime: "application/pdf", expected: "blocked",
+    id: "combined_symbol_description", language: "eng", mime: "application/pdf", expected: "reviewable",
     heading: "Fictional combined description column", metadata: "Statement date 2026-11-30 USD",
     columns: ["Symbol/Description", "Quantity", "Price", "Ending Market Value", "Cost Basis"],
     rows: [["APPLE INC (AAPL)", "2", "150.00", "300.00", "270.00"], ["MICROSOFT CORP (MSFT)", "1", "100.00", "100.00", "90.00"]],

@@ -1,8 +1,13 @@
+const { stackedHeader } = require("./statementLayout");
+const { resolveTaxLots } = require("./taxLots");
+
 // Recognize only table labels that identify the amount or an explicitly ignored column.
 const tickerPattern = /^[A-Z][A-Z0-9.-]{0,9}$/;
 const holdingFields = new Set(["ticker", "qty", "price", "value"]);
+const textFields = new Set(["identity", "description", "currency", "type", "level", "lot", "acquired"]);
 const aliases = {
   ticker: ["ticker", "symbol", "stock symbol", "股票代码", "股票代碼", "证券代码", "證券代碼", "股票编号", "股票編號"],
+  identity: ["symbol/description", "symbol / description", "description/symbol", "description / symbol", "symbol and description", "symbol and name", "security name and symbol", "security description and symbol", "ticker and name", "股票代码及名称", "股票代碼及名稱", "证券代码及名称", "證券代碼及名稱", "代码及名称", "代碼及名稱", "代码/名称", "代碼/名稱"],
   qty: ["qty", "quantity", "shares", "持仓数量", "持倉數量", "持有数量", "持有數量", "头寸", "頭寸", "股份数量", "股份數量", "股数", "股數", "数量", "數量"],
   price: ["price", "unit price", "price per unit", "last price", "close price", "closing price", "market price", "收盘价", "收盤價", "收市价", "收市價", "现价", "現價", "市价", "市價", "单价", "單價"],
   value: ["value", "market value", "position value", "ending market value", "持仓市值", "持倉市值", "股票市值", "证券市值", "證券市值", "市值"],
@@ -14,10 +19,13 @@ const aliases = {
   // The extra P&L column may contain this observed Chinese OCR variant.
   unrealized: ["unrealized p&l", "unrealized g/l", "unrealized gain/loss", "unrealized gain or loss", "unrealized gain/(loss)", "unrealized gain / loss", "未实现盈亏", "未实现盈乞", "未實現盈虧", "浮动盈亏", "浮動盈虧"],
   baseValue: ["base value", "base currency value", "market value in base currency", "折算市值", "本币市值", "本幣市值", "基础货币市值", "基礎貨幣市值"],
-  income: ["estimated annual income", "est annual income", "est. annual income", "eai"],
-  yield: ["yield", "estimated yield", "est. yield", "ey"],
+  income: ["estimated annual income", "est annual income", "est. annual income", "est. annual income (eai)", "income (eai)", "eai"],
+  yield: ["yield", "estimated yield", "est. yield", "est. yield (ey)", "estimated yield (ey)", "(ey)", "ey"],
   weight: ["% of account assets", "% of account", "% of nav", "weight", "持仓占比", "持倉佔比", "占比", "佔比"],
   currency: ["currency", "币种", "幣種", "货币", "貨幣"],
+  level: ["level of detail", "row type", "行类型", "列類型"],
+  lot: ["lot id", "tax lot id", "tax lot", "lot number", "批次编号", "批次編號", "税务批次", "稅務批次"],
+  acquired: ["date acquired", "acquisition date", "open date", "acquired", "买入日期", "買入日期", "取得日期"],
 };
 
 const columnLabels = Object.entries(aliases).flatMap(([field, values]) =>
@@ -56,11 +64,26 @@ function readLabels(text) {
   return parts;
 }
 
-function header(line) {
-  const columns = readLabels(undecoratedHeader(line)).map(part => part.field);
-  return columns.includes("ticker") && new Set(columns).size === columns.length &&
-    (columns.includes("value") || (columns.includes("qty") && columns.includes("price") && !columns.includes("baseValue")))
-    ? columns
+function supportedHeader(columns) {
+  return columns.some(field => ["ticker", "identity", "description"].includes(field)) &&
+    new Set(columns).size === columns.length &&
+    (columns.includes("value") || (columns.includes("qty") && columns.includes("price") && !columns.includes("baseValue")));
+}
+
+function classify(label) {
+  const fields = readLabels(undecoratedHeader(label));
+  return fields.length === 1 ? fields[0].field : null;
+}
+
+function tableHeader(line, next) {
+  const columns = readLabels(undecoratedHeader(line.text)).map(part => part.field);
+  if (supportedHeader(columns))
+    return { columns, anchors: columnAnchors(line.words, columns), length: 1 };
+  const stacked = next && stackedHeader(line, next, classify);
+  if (!stacked) return null;
+  const stackedColumns = stacked.map(({ field }) => field);
+  return supportedHeader(stackedColumns)
+    ? { columns: stackedColumns, anchors: stacked.map(({ x }) => x), length: 2 }
     : null;
 }
 
@@ -93,6 +116,10 @@ function recoverAlignedCells(words, columns, anchors, extraColumns) {
       const width = extraColumns
         ? Math.min(start - (anchors[index - 1] ?? -Infinity), (anchors[index + 1] ?? Infinity) - start)
         : gap;
+      if (columns[index] === "description" || columns[index] === "identity") {
+        const end = anchors[index + 1];
+        return x >= start - width * 0.25 && x < (end == null ? 1 : end - width * 0.45);
+      }
       return Math.abs(x - start) < width * (extraColumns ? 0.46 : 0.22);
     });
     if (i < 0) {
@@ -100,14 +127,25 @@ function recoverAlignedCells(words, columns, anchors, extraColumns) {
       continue;
     }
     const field = columns[i];
-    if (!holdingFields.has(field) && field !== "currency" && field !== "type") continue;
+    if (!holdingFields.has(field) && !textFields.has(field)) continue;
     const cell = normalizedText(text).trim().replace(/^\$\s+(?=\d)/, "$");
     if (cell === "$") continue;
-    if (field in fields || (field !== "type" && /\s/.test(cell))) ambiguous.add(field);
-    fields[field] = cell;
+    if (textFields.has(field)) fields[field] = [fields[field], cell].filter(Boolean).join(" ");
+    else {
+      if (field in fields || /\s/.test(cell)) ambiguous.add(field);
+      fields[field] = cell;
+    }
   }
   for (const field of ambiguous) delete fields[field];
   return fields;
+}
+
+function tickerFromIdentity(cell, labelled) {
+  const text = normalizedText(cell).trim();
+  if (labelled && tickerPattern.test(text)) return text;
+  // Use explicit notations only. A company name can begin with an unrelated acronym.
+  return text.match(/^.+\(([A-Z][A-Z0-9.-]{0,9})\)$/u)?.[1] ||
+    (labelled ? text.match(/^([A-Z][A-Z0-9.-]{0,9})\s+(?:[-–—]|\|)\s+\S/u)?.[1] : "") || "";
 }
 
 const usdLabel = /\bUSD\b|\bUS dollars?\b|US\s*\$|美元|美金/iu;
@@ -128,33 +166,59 @@ function statementDates(text) {
 const stockTotal = /^(?:total\s+(?:stocks?|stock\s+holdings|equities)|(?:stocks?|stock\s+holdings|equities)\s+(?:sub[\s-]?total|total)|sub[\s-]?total\s+(?:stocks?|stock\s+holdings|equities)|(?:股票|持仓|持倉|证券|證券)\s*(?:市\s*值\s*)?(?:合\s*[计計]|小\s*[计計]|总\s*[计計]|總\s*計))\s*:?\s*((?:\$\s*)?[\d,.]+)(?:\s*(?:USD|美元))?$/iu;
 const simpleTotal = /^(?:(?:portfolio|holdings|grand)\s+)?total\s*:?\s+((?:\$\s*)?[\d,.]+)$/iu;
 const totalLine = /(?:^|\s)(?:sub[\s-]?total|total)(?=\s|:|$)|\b(?:carried|brought)\s+forward\b|合\s*[计計]|小\s*[计計]|[总總]\s*[计計]|结转|結轉/iu;
-const mixedSection = /^\s*(?:cash(?:\s+(?:and cash equivalents|balance|holdings|and money market))?|bonds?|fixed income|mutual funds?|options?|futures?|other assets|short\s+(?:open\s+)?positions|现金|現金|债券|債券|期权|期權|期货|期貨|空头持仓|空頭持倉)\s*:?\s*$/iu;
+const mixedSection = /^\s*(?:cash(?:\s+(?:and cash equivalents|balance|holdings|and money market))?|bonds?|fixed income|preferred stocks?|mutual funds?|options?|futures?|other assets|short\s+(?:open\s+)?positions|现金|現金|债券|債券|优先股|優先股|期权|期權|期货|期貨|空头持仓|空頭持倉)\s*:?\s*$/iu;
 
-function parsePage(lines) {
-  const combined = lines.map(l => normalizedText(l.text)).join("\n");
-  let currency = usdLabel.test(combined.replace(baseUnit, "")) ? "USD" : "";
-  const dates = statementDates(combined);
-  let blocked = foreignUnit.test(combined) || lines.some(line => mixedSection.test(normalizedText(line.text)) && /short|空头|空頭/iu.test(line.text));
+const summaryLevel = /^(?:summary|position|汇总|彙總|合计|合計)$/iu;
+const lotLevel = /^(?:lot|tax lot|税务批次|稅務批次|批次)$/iu;
+const blankLotField = /^(?:[-—]?|--|n\/?a|various|multiple|不适用|不適用)$/iu;
+const stockSection = /^(?:stocks?|common\s+stocks?|commonstock|equities|股票|普通股)$/iu;
+const labelledStockTotal = /^total\s+stocks?\s*(?:\(\s*\d+(?:\.\d+)?%\s+of\s+account\s+holdings\s*\))?\s*[:|]?\s+(?=\$?\s*\d)/iu;
+
+function readPage(lines) {
+  const preamble = [];
+  let currency = "";
+  let blocked = false, mixed = false, excluded = false;
   let columns = null, anchors = null, tables = 0, extraColumns = false;
+  let summaryTicker = "";
+  let active = false;
   const subtotals = [];
   const rows = [];
-  for (const [line, source] of lines.entries()) {
+  for (let line = 0; line < lines.length; line++) {
+    const source = lines[line];
     const text = normalizedText(source.text).trim();
-    const schema = header(text);
-    if (schema) {
+    const heading = tableHeader(source, lines[line + 1]);
+    if (heading) {
       tables++;
-      columns = schema;
-      anchors = columnAnchors(source.words, columns);
+      ({ columns, anchors } = heading);
       extraColumns = columns.some(field => !holdingFields.has(field));
+      const label = lines.slice(line, line + heading.length).map(item => normalizedText(item.text)).join(" ");
+      if (usdLabel.test(label.replace(baseUnit, ""))) currency = "USD";
+      line += heading.length - 1;
+      summaryTicker = "";
+      active = true;
+      excluded = false;
       continue;
     }
+    if (!columns) preamble.push(text);
+    if (mixedSection.test(text)) {
+      if (columns || /short|空头|空頭/iu.test(text)) mixed = true;
+      summaryTicker = "";
+      excluded = true;
+    }
+    if (stockSection.test(text)) summaryTicker = "";
     if (totalLine.test(text)) {
-      // A statement may show cash totals as well as a subtotal with several numeric columns.
+      // The value cell must be independently printed on a stock-only subtotal.
       const single = text.match(stockTotal) || (!extraColumns && text.match(simpleTotal));
-      if (columns) subtotals.push(single ? single[1].replace(/\s/g, "") : "");
+      const aligned = labelledStockTotal.test(text) && recoverAlignedCells(source.words, columns || [], anchors, extraColumns).value;
+      if (columns) {
+        subtotals.push({ value: single ? single[1].replace(/\s/g, "") : aligned || "", line });
+        if (stockTotal.test(text) || aligned) active = false;
+        if (single && usdLabel.test(text)) currency = "USD";
+      }
+      summaryTicker = "";
       continue;
     }
-    if (!columns || !/\d/.test(text)) continue;
+    if (!columns || excluded || !/\d/.test(text)) continue;
     const tokens = text.replace(/\$\s+(?=\d)/g, "$").split(/[\s|]+/u);
     const separated = text.includes("|") && text.split("|").map(cell => cell.trim());
     // Extra description and cost columns need positions or explicit cell separators.
@@ -163,31 +227,67 @@ function parsePage(lines) {
     const fields = exact
       ? Object.fromEntries(columns.map((field, i) => [field, exact[i]]))
       : recoverAlignedCells(source.words, columns, anchors, extraColumns);
-    const symbol = tokens[0];
+    const sourceIdentity = fields.identity || (!columns.includes("ticker") ? fields.description : "");
+    const explicitTicker = fields.ticker || tickerFromIdentity(sourceIdentity, columns.includes("identity")) ||
+      (!extraColumns && columns[0] === "ticker" && tickerPattern.test(tokens[0]) ? tokens[0] : "");
+    const lotId = blankLotField.test(fields.lot || "") ? "" : fields.lot;
+    const acquired = blankLotField.test(fields.acquired || "") ? "" : fields.acquired;
+    const lotRef = lotId || (acquired && statementDates(acquired)[0]) || "";
+    const kind = lotLevel.test(fields.level || "") || lotRef ? "lot"
+      : summaryLevel.test(fields.level || "") ? "summary" : "";
+    if ((fields.level && !lotLevel.test(fields.level) && !summaryLevel.test(fields.level)) ||
+        (summaryLevel.test(fields.level || "") && lotRef) || (acquired && !lotRef)) blocked = true;
+    // Blank symbols can inherit from the immediately preceding typed position only.
+    const ticker = explicitTicker || (kind === "lot" && !fields.ticker && !sourceIdentity ? summaryTicker : "");
+    if (kind === "summary") summaryTicker = tickerPattern.test(ticker) ? ticker : "";
+    else if (kind !== "lot" || (explicitTicker && explicitTicker !== summaryTicker)) summaryTicker = "";
     if (columns.includes("currency")) {
       if (usdCell.test(fields.currency || "")) currency = "USD";
-      else if (fields.currency) blocked = true;
-      else if (tickerPattern.test(fields.ticker || "")) blocked = true;
+      else if (fields.currency || tickerPattern.test(ticker)) blocked = true;
     }
+    if (foreignUnit.test(fields.value || "") || foreignUnit.test(fields.price || "")) blocked = true;
     if (columns.includes("type") && !stockType.test(fields.type || "")) blocked = true;
+    if (!active && !tickerPattern.test(ticker) && !fields.qty && !fields.price && !fields.value && !kind) continue;
+    if ([fields.qty, fields.price, fields.value].some(cell => /^\$?\s*[-−(]\s*\$?\s*\d/u.test(cell || ""))) mixed = true;
     rows.push({
-      ticker: fields.ticker || (columns[0] === "ticker" && tickerPattern.test(symbol) ? symbol : ""),
+      ticker,
       qty: (fields.qty || "").replace(/\s*股$/u, ""),
       price: fields.price || "",
       value: fields.value || "",
       line,
+      ...(kind ? { kind, lotRef } : {}),
       needsReview: (source.confidence != null && source.confidence < 85) ||
+        [fields.qty, fields.price, fields.value].some(cell => cell && !Number.isFinite(amount(cell))) ||
         (!exact && columns.some(field => holdingFields.has(field) && !fields[field])),
     });
   }
+  const metadata = preamble.join("\n");
+  if (usdLabel.test(metadata.replace(baseUnit, ""))) currency = "USD";
+  const dates = statementDates(metadata);
+  const supported = tables === 1 && (columns.includes("ticker") || rows.some(row => tickerPattern.test(row.ticker)));
   return {
-    rows: tables === 1 ? rows.slice(0, 50) : [],
-    manualLayout: tables !== 1,
-    total: tables === 1 && subtotals.length === 1 && Number.isFinite(amount(subtotals[0])) ? subtotals[0] : "",
-    date: tables === 1 && dates.length === 1 ? dates[0] : "",
-    currency: tables === 1 ? currency : "",
-    blocked: blocked || rows.length > 50 || Boolean(!currency && columns?.includes("baseValue")),
+    rows: supported ? rows.slice(0, 50) : [],
+    manualLayout: !supported,
+    total: supported && subtotals.length === 1 && Number.isFinite(amount(subtotals[0].value)) ? subtotals[0].value : "",
+    date: supported && dates.length === 1 ? dates[0] : "",
+    currency: supported ? currency : "",
+    blocked: blocked || mixed || foreignUnit.test(metadata) || rows.length > 50 || Boolean(!currency && columns?.includes("baseValue")),
+    ...(mixed ? { layoutIssue: "This table includes mixed rows or short positions. Choose a separate USD long-only stock table." } : {}),
+    columns, tables, dates, subtotals,
   };
+}
+
+function consolidate(draft) {
+  try {
+    return { ...draft, rows: resolveTaxLots(draft.rows, amount) };
+  } catch (error) {
+    return { ...draft, layoutIssue: error.message };
+  }
+}
+
+function parsePage(lines) {
+  const { columns, tables, dates, subtotals, ...draft } = readPage(lines);
+  return consolidate(draft);
 }
 // Combine only a deliberately selected, complete sequence of the same stock table.
 function parsePages(pages) {
@@ -208,21 +308,15 @@ function parsePages(pages) {
       page.lines.some((line) => !line || typeof line.text !== "string")
     )
       throw Error(`Page ${page.pageNumber}: the extracted page text is unavailable.`);
-    const headings = page.lines.map(line => header(line.text)).filter(Boolean);
-    if (headings.length !== 1)
+    const draft = readPage(page.lines);
+    if (draft.tables !== 1 || draft.manualLayout)
       throw Error(`Page ${page.pageNumber}: use exactly one supported stock-table header.`);
-    const schema = headings[0];
+    const schema = draft.columns;
     if (columns && schema.join("|") !== columns.join("|"))
       throw Error(`Page ${page.pageNumber}: the repeated stock-table columns do not match.`);
     columns = schema;
-    const totals = page.lines.flatMap((line, lineNumber) =>
-      totalLine.test(normalizedText(line.text)) && !header(line.text)
-        ? [{ text: normalizedText(line.text).trim(), lineNumber }]
-        : [],
-    );
-    const draft = parsePage(page.lines);
-    const totalLines = new Set(totals.map((entry) => entry.lineNumber));
-    draft.rows = draft.rows.filter((row) => !totalLines.has(row.line));
+    const totals = draft.subtotals;
+    if (draft.layoutIssue) throw Error(`Page ${page.pageNumber}: ${draft.layoutIssue}`);
     if (draft.blocked)
       throw Error(`Page ${page.pageNumber}: use unscaled USD and at most 50 source rows.`);
     if (!draft.rows.length)
@@ -232,7 +326,7 @@ function parsePages(pages) {
       page.lines.some((line) => mixedSection.test(normalizedText(line.text)))
     )
       throw Error(`Page ${page.pageNumber}: unsupported or mixed rows need a separate page review.`);
-    const dates = statementDates(page.lines.map((line) => normalizedText(line.text)).join("\n"));
+    const dates = draft.dates;
     if (dates.length > 1 || (dates.length && statementDate && dates[0] !== statementDate))
       throw Error(`Page ${page.pageNumber}: the statement dates do not match.`);
     if (index === 0) {
@@ -250,20 +344,22 @@ function parsePages(pages) {
     if (index === pages.length - 1) {
       if (totals.length !== 1)
         throw Error("The final selected page must have exactly one stock-only subtotal.");
-      const match = totals[0].text.match(stockTotal);
-      if (!match || !Number.isFinite(amount(match[1])))
+      const subtotal = totals[0];
+      const text = normalizedText(page.lines[subtotal.line].text).trim();
+      if ((!stockTotal.test(text) && !labelledStockTotal.test(text)) || !Number.isFinite(amount(subtotal.value)))
         throw Error("The final subtotal must label only stocks and contain one unscaled USD amount.");
-      if (draft.rows.some((row) => row.line >= totals[0].lineNumber))
+      if (draft.rows.some((row) => row.line >= subtotal.line))
         throw Error("The final stock-only subtotal must follow all selected holdings rows.");
-      total = match[1].replace(/\s/g, "");
+      total = subtotal.value;
     }
     rows.push(...draft.rows.map((row) => ({ ...row, pageNumber: page.pageNumber })));
     if (rows.length > 50)
       throw Error("Use at most 50 combined source rows across the selected pages.");
   }
-  return { rows, manualLayout: false, total, date: statementDate, currency: "USD", blocked: false };
+  return consolidate({ rows, manualLayout: false, total, date: statementDate, currency: "USD", blocked: false });
 }
 function reviewHoldings(draft, eligible, limit = 10) {
+  if (draft.layoutIssue) throw Error(draft.layoutIssue);
   if (draft.blocked)
     throw Error(
       "Use a table in unscaled USD with a single currency and at most 50 source rows.",

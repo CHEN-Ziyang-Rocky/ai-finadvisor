@@ -85,6 +85,7 @@ async function recognize(canvas, signal, languages) {
           words: line.words.map((w) => ({
             text: w.text.trim(),
             x: w.bbox.x0 / canvas.width,
+            endX: w.bbox.x1 / canvas.width,
           })),
           box: [
             line.bbox.x0 / canvas.width,
@@ -128,7 +129,11 @@ function pdfLines(items, viewport) {
         .sort((a, b) => a.x0 - b.x0)
         .map((w) => w.text)
         .join(" "),
-      words: words.map((w) => ({ text: w.text, x: w.x0 / viewport.width })),
+      words: words.map((w) => ({
+        text: w.text,
+        x: w.x0 / viewport.width,
+        endX: w.right / viewport.width,
+      })),
       confidence: null,
       box: [
         Math.min(...words.map((w) => w.x0)) / viewport.width,

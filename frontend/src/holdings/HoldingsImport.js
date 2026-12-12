@@ -20,7 +20,7 @@ const emptyRow = () => ({
   needsReview: true,
 });
 async function readPage(file, number, signal, language) {
-  const runtime = "/static/holdings-v1/reader.js?layout=3";
+  const runtime = "/static/holdings-v1/reader.js?layout=4";
   const { readHoldingsPage } = await import(
     /* webpackIgnore: true */ runtime
   );
@@ -208,8 +208,9 @@ export default function HoldingsImport({ onUse }) {
       <h2>Import holdings</h2>
       <p>
         Choose a USD stock table with English or Chinese headers, such as Ticker,
-        Quantity, Price, Market Value, 证券代码、数量、单价或市值. You can review
-        consecutive PDF pages together. The file is processed in this tab.
+        Quantity, Price, Market Value, 证券代码、数量、单价或市值. Statements can
+        have a combined name and ticker, two header lines or labelled tax lots.
+        You can review consecutive PDF pages together. The file is processed in this tab.
       </p>
       <p>
         <a href="/examples/holdings-sample.png" download>
@@ -339,7 +340,8 @@ export default function HoldingsImport({ onUse }) {
                     size="small"
                     disabled={
                       busy || draft.rows.length >= 50 ||
-                      draft.rows.some((r) => r.line === i && (r.pageNumber ?? page.pageNumber) === page.pageNumber)
+                      draft.rows.some((r) => (r.sources || [r]).some((source) =>
+                        source.line === i && (source.pageNumber ?? sources[0]?.pageNumber) === page.pageNumber))
                     }
                     onClick={() => {
                       edit({ rows: [...draft.rows, { ...emptyRow(), line: i, pageNumber: page.pageNumber }] });
@@ -384,7 +386,7 @@ export default function HoldingsImport({ onUse }) {
             ))}
           </div>
           {draft.rows.map((r, i) => {
-            const sourceNumber = r.pageNumber ?? page.pageNumber;
+            const sourceNumber = r.pageNumber ?? sources[0]?.pageNumber;
             const source = sources.find((item) => item.pageNumber === sourceNumber);
             return (
               <div
@@ -413,10 +415,25 @@ export default function HoldingsImport({ onUse }) {
                     {combined && `Page ${sourceNumber} · `}Source line {r.line + 1} · {source?.lines[r.line]?.text}
                   </small>
                 )}
-                {r.line !== null && (
+                {r.line !== null && !r.sources && (
                   <Button disabled={busy} onClick={() => showSource(sourceNumber, r.line)}>
                     {r.needsReview ? "Check source" : "Source"} · {combined && `page ${sourceNumber}, `}line {r.line + 1}
                   </Button>
+                )}
+                {r.lotCount > 0 && (
+                  <details style={{ flexBasis: "100%" }}>
+                    <summary>{r.lotCount} tax {r.lotCount === 1 ? "lot" : "lots"} consolidated</summary>
+                    {r.sources.map((item) => {
+                      const number = item.pageNumber ?? sourceNumber;
+                      const label = item.kind === "summary" ? "Position summary"
+                        : `Tax lot ${r.sources.filter(ref => ref.kind !== "summary").indexOf(item) + 1}`;
+                      return (
+                        <Button key={number + ":" + item.line} disabled={busy} onClick={() => showSource(number, item.line)}>
+                          {label} · {combined && `page ${number}, `}line {item.line + 1}
+                        </Button>
+                      );
+                    })}
+                  </details>
                 )}
                 <Button
                   disabled={busy}

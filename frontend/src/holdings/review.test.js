@@ -303,3 +303,74 @@ test("a supported symbol in a typed bonds row cannot be treated as an equity", (
     "Bonds | AAPL | 2 | 300", "Total Stocks 300",
   ])).toThrow();
 });
+
+test("requires an explicit ticker in a combined identity column", () => {
+  const source = [
+    "USD 2025-03-31", "股票代码及名称 | 数量 | 市价 | 市值 | 成本",
+    "苹果 (AAPL) | 2 | 150 | 300 | 250", "MSFT — Microsoft | 1 | 100 | 100 | 90",
+    "股票市值小計 400",
+  ];
+  expect(check(source).tickers).toEqual(["AAPL", "MSFT"]);
+  expect(() => check(source.map(line => line.replace("MSFT — Microsoft", "MSFT RESEARCH")))).toThrow(/eligible stock ticker/);
+});
+
+test("a security description containing USD par value cannot establish the table currency", () => {
+  const draft = parse([
+    "Statement 2025-03-31", "Description | Quantity | Market Price | Market Value",
+    "APPLE INC USD 0.01 (AAPL) | 2 | 150 | 300", "Total Stocks 300",
+  ]);
+  expect(draft.rows[0].ticker).toBe("AAPL");
+  expect(draft.currency).toBe("");
+  expect(() => reviewHoldings(draft, eligible)).toThrow(/Verify the table currency/);
+});
+
+test("aligns a multi-column stock subtotal with market value, not cost basis", () => {
+  const columns = positioned("Symbol Description Quantity Price Market Value Cost Basis", [
+    ["Symbol", .03], ["Description", .14], ["Quantity", .40], ["Price", .51],
+    ["Market Value", .63], ["Cost Basis", .76],
+  ]);
+  const source = (subtotal) => [
+    { text: "USD 2025-03-31" }, columns,
+    { text: "AAPL | APPLE | 2 | 150 | 300 | 217" }, subtotal,
+  ];
+  const matched = positioned("Total Stocks (15% of account holdings) 300 217", [
+    ["Total Stocks (15% of account holdings)", .03], ["300", .63], ["217", .76],
+  ]);
+  expect(reviewHoldings(parsePage(source(matched)), eligible).total).toBe(300);
+  expect(parsePage(source({ text: matched.text })).total).toBe("");
+});
+
+test("carries batch acquisition dates separately from the statement date", () => {
+  const source = [
+    "USD 2025-03-31", "Symbol | Level of Detail | Date Acquired | Quantity | Market Price | Market Value",
+    "AAPL | Summary | Various | 2 | 150 | 300",
+    " | Lot | 2023-03-01 | 1 | 150 | 150", " | Lot | March 1, 2024 | 1 | 150 | 150",
+    "Total Stocks 300",
+  ];
+  const draft = parse(source);
+  expect(draft.date).toBe("2025-03-31");
+  expect(draft.rows).toMatchObject([{ ticker: "AAPL", qty: "2", lotCount: 2, sources: [
+    { kind: "summary", line: 2 }, { kind: "lot", line: 3 }, { kind: "lot", line: 4 },
+  ] }]);
+  expect(reviewHoldings(draft, eligible).total).toBe(300);
+});
+
+test("reconciles typed lots across consecutive pages before calculating weights", () => {
+  const header = "Symbol | Level of Detail | Lot ID | Quantity | Price | Market Value";
+  const draft = parsePages([
+    page(4, ["USD 2025-03-31", header, "AAPL | Summary | | 2 | 150 | 300", "AAPL | Lot | A1 | 1 | 150 | 150"]),
+    page(5, [header, "AAPL | Lot | A2 | 1 | 150 | 150", "MSFT | Summary | | 1 | 100 | 100", "Total Stocks 400"]),
+  ]);
+  expect(draft.rows[0].sources.map(source => source.pageNumber)).toEqual([4, 4, 5]);
+  expect(reviewHoldings(draft, eligible).weights).toEqual([0.75, 0.25]);
+});
+
+test("keeps valid decimal precision when adding fractional-share lots", () => {
+  const result = check([
+    "USD 2025-03-31", "Symbol | Lot ID | Quantity | Price | Market Value",
+    "AAPL | A1 | 0.1 | 100 | 10", "AAPL | A2 | 0.2 | 100 | 20",
+    "MSFT | M1 | 0.00000001 | 10 | 0.0000001", "Total Stocks 30.0000001",
+  ]);
+  expect(result.checked.map(row => row.quantity)).toEqual([0.3, 0.00000001]);
+  expect(result.total).toBeCloseTo(30.0000001, 8);
+});
