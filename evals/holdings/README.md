@@ -87,3 +87,14 @@ node evals/holdings/ocr-quantity.cjs /tmp/holdings-ocr https://finance.imrocky.c
 ```
 
 The default baseline is `9c476be`. The reported counts apply to these fixtures. [Recorded comparison](../../docs/evals/phase4-ocr-quantity.json).
+
+## Native currencies and position sides
+
+The browser suite combines USD and foreign-currency long and short rows in one fictional stock section. It checks both display filters, row provenance, the printed USD long subtotal, and a signed USD net subtotal with the verified USD short amount added back. It also verifies the amounts in the reviewed CSV and the simulator handoff. Missing or incorrect subtotals, conflicting position sides, missing native values and unsupported USD longs must block confirmation.
+
+```sh
+FINADVISOR_FIDELITY_SAMPLE=/tmp/fidelity.pdf FINADVISOR_IBKR_SAMPLE_PAGES=/tmp/ibkr-pages-6-7.pdf \
+  node evals/holdings/position-filters.cjs https://finance.imrocky.com /tmp/position-filters.json
+```
+
+Both public sample inputs are optional. The IBKR input consists of physical pages 6–7 of the official PDF. Append `frontend/build` as the third argument for the candidate site. [IBKR field definitions](https://www.ibkrguides.com/reportingreference/reportguide/open%20positionsfq.htm) · [Recorded browser results](../../docs/evals/phase4-position-filters.json).

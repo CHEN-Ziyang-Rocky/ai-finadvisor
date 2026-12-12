@@ -1,4 +1,5 @@
-const { parsePage, parsePages, reviewHoldings, exportCsv } = require("./review");
+const { parsePage, parsePages, reviewHoldings, exportCsv, positionSource } = require("./review");
+const { inspectPositionRows } = require("./positionFilters");
 const eligible = new Set(["AAPL", "MSFT"]);
 const lines = [
   "USD 2025-03-31",
@@ -382,4 +383,33 @@ test("requires source review for a reconciled quantity reread", () => {
   })));
   expect(draft.rows[0]).toMatchObject({ ticker: "AAPL", qty: "2", needsReview: true });
   expect(reviewHoldings(draft, eligible).total).toBe(400);
+});
+
+test("scoped native currency headings and net amounts do not mix currencies", () => {
+  const source = positionSource([page(4, ["2025-03-31", "Ticker Quantity Price Market Value",
+    "USD", "AAPL 2 150 300", "MSFT -1 100 (100)", "Total USD 200",
+    "HKD", "0700 3 260 780", "Total HKD 780"])]);
+  const result = inspectPositionRows(source, eligible);
+  expect(result.rows.map(row => [row.ticker, row.currency, row.side])).toEqual([
+    ["AAPL", "USD", "long"], ["MSFT", "USD", "short"], ["0700", "HKD", "long"],
+  ]);
+  expect(result.reconciliation).toMatchObject({ kind: "net", printedTotal: 200, shortValue: 100, longValue: 300, pageNumber: 4, line: 5 });
+  expect(reviewHoldings(result.draft, eligible).tickers).toEqual(["AAPL"]);
+});
+
+test("does not use an unqualified base total or a scaled group to certify mixed positions", () => {
+  const source = (scope, total) => positionSource([page(3, ["2025-03-31",
+    "Ticker | Currency | Side | Quantity | Price | Market Value",
+    "AAPL | USD | Long | 2 | 150 | 300", scope,
+    "MSFT | HKD | Short | -1 | 100 | -100", total])]);
+  expect(inspectPositionRows(source("HKD", "Total Stocks USD 300"), eligible).draft).toBeNull();
+  expect(inspectPositionRows(source("HKD in thousands", "Total Stocks USD Long 300"), eligible).draft).toBeNull();
+});
+
+test("reads a qualified Chinese stock subtotal with the native currency and side", () => {
+  const source = positionSource([page(1, ["结单日期 2025年3月31日",
+    "股票代码 | 币种 | 多空 | 股数 | 市价 | 市值",
+    "AAPL | 美元 | 多头 | 2 | 150 | 300", "0700 | 港元 | 多头 | 1 | 260 | 260",
+    "股票市值合計 美元 多頭：300"])]);
+  expect(inspectPositionRows(source, eligible).reconciliation).toMatchObject({ kind: "long", printedTotal: 300 });
 });

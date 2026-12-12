@@ -1,4 +1,5 @@
 // Select only explicitly delimited stock sections with their own printed subtotal.
+const { currencyHeading, directionHeading, positionSubtotal } = require("./review");
 const stockNames = new Map([
   ["stocks", "stocks"], ["stock holdings", "stocks"], ["equities", "equities"],
   ["common stock", "common"], ["common stocks", "common"], ["commonstock", "common"], ["c ommon stocks", "common"],
@@ -52,25 +53,29 @@ function openSection(heading, account, pageNumber, sourceLine, previous) {
   };
 }
 
-function addHeader(section, pageNumber, entries, metadata) {
+function addHeader(section, pageNumber, entries, metadata, filtered) {
   if (section.parts.at(-1)?.pageNumber === pageNumber) {
     // Multiple competing headers cannot establish a single monetary column.
     section.ambiguous = true;
     return;
   }
   section.parts.push({
-    pageNumber, lines: [...metadata, ...entries], rowLines: [],
+    pageNumber, lines: [...metadata, ...entries], rowLines: [], filtered,
     startLine: entries[0].sourceLine, endLine: entries.at(-1).sourceLine,
   });
 }
 
 function finishSection(section, subtotal) {
+  if (!section) return;
   const parts = section.parts;
   if (section.ambiguous || !parts.length || parts.some((part, i) => !part.rowLines.length ||
-    (i > 0 && part.pageNumber !== parts[i - 1].pageNumber + 1))) return;
+    (i > 0 && part.pageNumber !== parts[i - 1].pageNumber + 1)) ||
+    (!subtotal && !parts.some(part => part.filtered))) return;
   const end = parts.at(-1);
-  end.lines.push(subtotal);
-  end.endLine = subtotal.sourceLine;
+  if (subtotal) {
+    end.lines.push(subtotal);
+    end.endLine = subtotal.sourceLine;
+  }
   const sections = section.account.sections;
   sections.push({ id: `${section.account.id}-section-${sections.length + 1}`, label: section.label, pages: parts });
 }
@@ -104,6 +109,7 @@ function discoverStatementScopes(pages, tableHeader) {
         if (!seenAccount) commonMetadata = metadata;
         seenAccount = true;
         if (!same) {
+          finishSection(active);
           active = null;
           otherAsset = false;
           shorts = false;
@@ -135,9 +141,17 @@ function discoverStatementScopes(pages, tableHeader) {
         const nested = active && ["stocks", "equities"].includes(active.type) &&
           !["stocks", "equities"].includes(heading.type) && active.startPage === pageNumber &&
           active.parts.every((part) => !part.rowLines.length);
+        if (!nested) finishSection(active);
         active = openSection(heading, account(seenAccount ? accountKey : null), pageNumber, sourceLine, nested ? active : null);
-        if (!active.parts.length && lastHeader) addHeader(active, pageNumber, lastHeader, metadata);
+        if (!active.parts.length && lastHeader) addHeader(active, pageNumber, lastHeader.entries, metadata, lastHeader.filtered);
         lastHeader = null;
+        continue;
+      }
+      const positionPart = active?.parts.at(-1);
+      if (positionPart?.pageNumber === pageNumber && (currencyHeading(text) || directionHeading(text))) {
+        positionPart.lines.push(located);
+        positionPart.filtered = true;
+        positionPart.endLine = sourceLine;
         continue;
       }
       if (nonStock.test(text) || longHeading.test(text)) {
@@ -145,6 +159,7 @@ function discoverStatementScopes(pages, tableHeader) {
         if (shortHeading.test(text)) shorts = true;
         if (longHeading.test(text)) shorts = false;
         otherAsset = !longHeading.test(text);
+        finishSection(active);
         active = null;
         lastHeader = null;
         continue;
@@ -158,24 +173,35 @@ function discoverStatementScopes(pages, tableHeader) {
         hasTable = true;
         const entries = lines.slice(sourceLine, sourceLine + header.length).map((line, offset) =>
           ({ ...line, sourceLine: sourceLine + offset }));
+        const filtered = header.columns.includes("currency") || header.columns.includes("side");
         if (active && (active.startPage === pageNumber || continuedPage)) {
-          addHeader(active, pageNumber, entries, metadata);
+          addHeader(active, pageNumber, entries, metadata, filtered);
         } else if (!active && seenAccount && !otherAsset && !shorts) {
           active = openSection({ type: "stocks", label: "Stocks" }, account(accountKey), pageNumber, sourceLine);
-          addHeader(active, pageNumber, entries, metadata);
+          addHeader(active, pageNumber, entries, metadata, filtered);
         } else {
+          finishSection(active);
           active = null;
-          lastHeader = otherAsset || shorts ? null : entries;
+          lastHeader = otherAsset || shorts ? null : { entries, filtered };
         }
         sourceLine += header.length - 1;
         continue;
       }
       const part = active?.parts.at(-1);
+      const qualified = positionSubtotal(text);
+      if (part?.pageNumber === pageNumber && qualified &&
+          (!qualified.scoped || stockNames.get(qualified.scope) === active.type)) {
+        part.lines.push(located);
+        part.filtered = true;
+        part.endLine = sourceLine;
+        continue;
+      }
       const subtotal = stockSubtotal(text);
       if (subtotal || totalLooking.test(text)) {
         if (part?.pageNumber === pageNumber && subtotal &&
           (subtotal.type === active.type || subtotal.type === active.parentType))
           finishSection(active, { ...located, text: subtotal.text });
+        else finishSection(active);
         active = null;
         lastHeader = null;
         continue;
@@ -195,6 +221,7 @@ function discoverStatementScopes(pages, tableHeader) {
       }
     }
   }
+  finishSection(active);
   const options = [...accounts.values()];
   const sectionCount = options.reduce((count, entry) => count + entry.sections.length, 0);
   return { requiresSelection: options.length > 1 || sectionCount > 1 || (hasNonStock && hasTable), accounts: options };

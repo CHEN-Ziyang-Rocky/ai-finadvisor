@@ -1,0 +1,89 @@
+{
+  "at": "2026-12-12T05:46:24.505Z",
+  "scope": "simulator demo review of native currencies and position sides in one stock section",
+  "source_urls": [
+    "https://www.ibkrguides.com/reportingreference/reportguide/open%20positionsfq.htm",
+    "https://www.interactivebrokers.com/images/common/Statements/sample_consolidated_detailed.pdf#page=6",
+    "https://www.fidelity.com/bin-public/060_www_fidelity_com/documents/sample-new-fidelity-acnt-stmt.pdf#page=7"
+  ],
+  "passed": 10,
+  "total": 10,
+  "no_file_upload_requests": true,
+  "outgoing_writes": [],
+  "observations": [
+    {
+      "id": "mixed_currencies_and_sides",
+      "source_page": 1,
+      "sha256": "0f1d93a3f15c37b92a1df156c96d80a58c6f673e6e48c9a02f410f8db71c3dcf",
+      "source": "Source for NVDA · page 1, line 7",
+      "filters_change_import": false,
+      "csv_verified": true,
+      "simulator_applied": true,
+      "passed": true
+    },
+    {
+      "id": "signed_usd_net_subtotal",
+      "source_page": 1,
+      "sha256": "a960aab1b3098c3cd8e4c6d50370c998fd64f49be529a3d39cd23590813478c6",
+      "reconciled_usd_long": 400,
+      "passed": true
+    },
+    {
+      "id": "currency_group_headings_and_signed_rows",
+      "source_page": 1,
+      "sha256": "db1cd672f85293bf53b08638ddaeddf6a7232ff5ae2c213e915113327beb7d0b",
+      "reconciled_usd_long": 400,
+      "passed": true
+    },
+    {
+      "id": "unqualified_stock_subtotal",
+      "source_page": 1,
+      "sha256": "20775d56be4ed9af2f45616137bf99253edbc9d3687b514c8e437c1cac16ce5a",
+      "result": "blocked",
+      "passed": true
+    },
+    {
+      "id": "wrong_usd_long_subtotal",
+      "source_page": 1,
+      "sha256": "827e89f489b8c3c6773ed586e93d46b03c6eeda01e21dd76cd11e56500c9c4af",
+      "result": "blocked",
+      "passed": true
+    },
+    {
+      "id": "contradictory_position_side",
+      "source_page": 1,
+      "sha256": "ec88f94d4be9bab8ac89f8830e485d01eabe2f450fbef317acfe14fc9a2ae8c9",
+      "result": "blocked",
+      "passed": true
+    },
+    {
+      "id": "converted_value_only",
+      "source_page": 1,
+      "sha256": "edfab921d26aeebb9003a0eb78073421ec39bff4e48f55558e8d720c423e60c3",
+      "result": "blocked",
+      "passed": true
+    },
+    {
+      "id": "unsupported_usd_long_in_subtotal",
+      "source_page": 1,
+      "sha256": "cbb41ef5f74c8f1084bf6aa04cc3e792ccf1ce66fc8f955b6b162f78988c3410",
+      "result": "blocked",
+      "passed": true
+    },
+    {
+      "id": "fidelity_original_short_without_explicit_usd_subtotal",
+      "source_page": 7,
+      "sha256": "36a166a5a13e6d6d86b391233023f83f6f7b4d268a4a23fbae01cb81290e3b96",
+      "result": "blocked",
+      "passed": true
+    },
+    {
+      "id": "ibkr_original_pages_6_and_7_without_usd_stock_subtotal",
+      "source_page": 6,
+      "sha256": "c8c4c0fd02e52bff220f00e04d2811904db558a8b9e54c05025e97fe284352ae",
+      "result": "blocked",
+      "stock_scope_detected": false,
+      "passed": true
+    }
+  ]
+}

@@ -9,8 +9,10 @@ import {
 } from "@mui/material";
 import { fetchAvailableAssets } from "../api";
 import { demoToken } from "../utils/demo";
-import { parsePage, parsePages, reviewHoldings, exportCsv, tableHeader } from "./review";
+import { parsePage, parsePages, reviewHoldings, exportCsv, tableHeader, positionSource } from "./review";
 import { discoverStatementScopes, parseStatementScope } from "./statementScopes";
+import { inspectPositionRows } from "./positionFilters";
+import PositionFilterPanel from "./PositionFilterPanel";
 
 const emptyRow = () => ({
   ticker: "",
@@ -57,6 +59,7 @@ export default function HoldingsImport({ onUse }) {
     [progress, setProgress] = useState(""),
     [language, setLanguage] = useState("eng");
   const [scopeIndex, setScopeIndex] = useState(null);
+  const [inventory, setInventory] = useState(null);
   const [accountId, setAccountId] = useState("");
   const [sectionId, setSectionId] = useState("");
   const account = scopeIndex?.accounts.find((item) => item.id === accountId);
@@ -64,11 +67,27 @@ export default function HoldingsImport({ onUse }) {
   const job = useRef(null),
     picker = useRef(null);
   useEffect(() => () => job.current?.abort(), []);
+  const holdingLimit = demoToken() ? 7 : 10;
   function clearScopeSelection(nextAccount = "") {
     setAccountId(nextAccount);
     setSectionId("");
     setFocus(null);
     setConfirmed(false);
+    setInventory(null);
+  }
+  function reviewSourcePages(pages, approved, parseOriginal) {
+    const positions = positionSource(pages);
+    if (!positions) return parseOriginal();
+    const scanned = inspectPositionRows(positions, approved, holdingLimit);
+    setInventory(scanned);
+    if (scanned.draft) return scanned.draft;
+    try {
+      const original = parseOriginal();
+      // A blocked original draft can still show its source rows for inspection.
+      return original.blocked || original.layoutIssue ? original : null;
+    } catch {
+      return null;
+    }
   }
   function clear() {
     job.current?.abort();
@@ -117,7 +136,7 @@ export default function HoldingsImport({ onUse }) {
       setRange({ first: String(number), last: String(Math.min(number + 1, data.pages)) });
       const found = discoverStatementScopes(captured, tableHeader);
       if (found.requiresSelection) setScopeIndex(found);
-      else setDraft(parsePage(data.lines));
+      else setDraft(reviewSourcePages(captured, approved, () => parsePage(data.lines)));
     } catch (e) {
       if (!controller.signal.aborted)
         setError(e.message || "Could not read this file.");
@@ -144,6 +163,7 @@ export default function HoldingsImport({ onUse }) {
     setError("");
     setDraft(null);
     setCombined(false);
+    setInventory(null);
     setSources([sourceOnly(page)]);
     setConfirmed(false);
     setFocus(null);
@@ -158,10 +178,11 @@ export default function HoldingsImport({ onUse }) {
         selected.push(sourceOnly(data));
       }
       const found = discoverStatementScopes(selected, tableHeader);
-      const result = found.requiresSelection ? null : parsePages(selected);
+      const result = found.requiresSelection ? null
+        : reviewSourcePages(selected, eligible, () => parsePages(selected));
       setSources(selected);
       setPage(firstPreview);
-      if (result) {
+      if (!found.requiresSelection) {
         setDraft(result);
         setCombined(true);
       } else {
@@ -214,10 +235,11 @@ export default function HoldingsImport({ onUse }) {
     setFocus(null);
     setDraft(null);
     setError("");
+    setInventory(null);
     const chosen = account?.sections.find((item) => item.id === id);
     if (!chosen) return;
     try {
-      setDraft(parseStatementScope(chosen, parsePage, parsePages));
+      setDraft(reviewSourcePages(chosen.pages, eligible, () => parseStatementScope(chosen, parsePage, parsePages)));
       showSource(chosen.pages[0].pageNumber);
     } catch (e) {
       setError(e.message || "Could not review this stock section.");
@@ -263,7 +285,7 @@ export default function HoldingsImport({ onUse }) {
     issue = "";
   if (draft)
     try {
-      verified = reviewHoldings(draft, eligible, demoToken() ? 7 : 10);
+      verified = reviewHoldings(draft, eligible, holdingLimit);
     } catch (e) {
       issue = e.message;
     }
@@ -289,7 +311,7 @@ export default function HoldingsImport({ onUse }) {
     <Paper component="section" className="research-card" sx={{ my: 2 }}>
       <h2>Import holdings</h2>
       <p>
-        Open a USD stock statement or screenshot with English or Chinese headers.
+        Open a stock statement or screenshot with English or Chinese headers.
         The file is processed in this tab. For reports with several accounts or assets,
         choose the account and stock section to review.
       </p>
@@ -451,6 +473,10 @@ export default function HoldingsImport({ onUse }) {
           </div>
         </>
       )}
+      {inventory && page && (
+        <PositionFilterPanel key={sectionId || "statement"} inventory={inventory} busy={busy}
+          onSource={(number, line) => showSource(number ?? sources[0]?.pageNumber, line)} />
+      )}
       {draft && page && (
         <>
           {draft.manualLayout && (
@@ -468,7 +494,7 @@ export default function HoldingsImport({ onUse }) {
                 <li key={i} style={{ overflowWrap: "anywhere" }}>
                   {l.text}{" "}
                   <QuantityReread correction={l.quantityCorrection} />
-                  {(!section || sectionPage?.rowLines.includes(i)) && <Button
+                  {!inventory && (!section || sectionPage?.rowLines.includes(i)) && <Button
                     size="small"
                     disabled={
                       busy || draft.rows.length >= 50 ||
@@ -488,9 +514,10 @@ export default function HoldingsImport({ onUse }) {
             </ol>
           </details>
           <p>
-            Check every stock row against its source page. Exclude cash from the
-            holdings subtotal. Blank market values are calculated from quantity
-            × price.
+            {inventory
+              ? (inventory.draft ? "Check the USD long positions and the reconciliation against the report before confirming."
+                : "These extracted fields are unverified. See the eligibility table for the import status of each position.")
+              : "Check every stock row against its source page. Exclude cash from the holdings subtotal. Blank market values are calculated from quantity × price."}
           </p>
           <div
             style={{
@@ -512,7 +539,7 @@ export default function HoldingsImport({ onUse }) {
                 disabled={busy}
                 type={key === "date" ? "date" : "text"}
                 InputLabelProps={{ shrink: true }}
-                InputProps={{ readOnly: Boolean(section && key === "total") }}
+                InputProps={{ readOnly: Boolean(inventory || (section && key === "total")) }}
                 value={draft[key]}
                 onChange={(e) => edit({ [key]: e.target.value })}
               />
@@ -540,6 +567,7 @@ export default function HoldingsImport({ onUse }) {
                     label={label + " · " + (i + 1)}
                     value={r[key]}
                     disabled={busy}
+                    InputProps={{ readOnly: Boolean(inventory) }}
                     onChange={(e) => editRow(i, key, e.target.value)}
                   />
                 ))}
@@ -569,16 +597,16 @@ export default function HoldingsImport({ onUse }) {
                     })}
                   </details>
                 )}
-                <Button
+                {!inventory && <Button
                   disabled={busy}
                   onClick={() => edit({ rows: draft.rows.filter((_, j) => j !== i) })}
                 >
                   Remove row {i + 1}
-                </Button>
+                </Button>}
               </div>
             );
           })}
-          {!section && <Button
+          {!section && !inventory && <Button
             disabled={busy || draft.rows.length >= 50}
             onClick={() => edit({ rows: [...draft.rows, { ...emptyRow(), pageNumber: page.pageNumber }] })}
           >
