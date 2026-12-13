@@ -2,12 +2,36 @@ import React, {useState} from 'react';
 import {Alert, Button, Checkbox, FormControlLabel, TextField} from '@mui/material';
 import api from '../../api';
 
+function FilingLabel({row}) {
+  const metric={'net-sales':'净销售额',membership:'会员费收入',operating:'营业利润',revenue:'营收'}[row.metric];
+  const period=row.quarter ? '第'+row.quarter+'季度'+(row.period_kind==='ytd'?'累计':'单季')+'（'+row.weeks+' 周）' : '全年';
+  // Copy only an unambiguous literal amount from the verified excerpt. No FX or scaling.
+  const amounts=[...row.text.matchAll(/\bUSD ([\d,]+(?:\.\d+)?) million\b/g)];
+  return <strong lang="zh-CN">{row.issuer.toUpperCase()} · {row.year} 财年 · {metric} · {period}
+    {amounts.length===1 && <span className="filing-amount">{amounts[0][1]} 百万美元</span>}
+  </strong>;
+}
+
 export function SourceResults({result,hideQuestion=false}) {
   return <div className="assistant-sources" aria-live="polite">
     {!hideQuestion && <h3>{result.question}</h3>}
-    {result.status==='insufficient' && <Alert severity="info">Insufficient evidence in the indexed documents.</Alert>}
+    {result.review && <div lang="zh-CN" className="filing-review">
+      {result.status==='insufficient' ?
+        <Alert severity="info">未找到足以完整回答的证据。请核对公司、财年和指标，或分开提问。季报目前仅收录苹果和好市多 2025、2026 财年的第三季度及同期累计数据。</Alert>
+        : <strong>{result.review.requested==='quarter_and_ytd'
+          ? '已核对同一份财报中的单季和累计数据。累计金额已包含本季度，请勿相加。'
+          : '已找到对应财报记录。金额单位为百万美元。'}</strong>}
+      <details>
+        <summary>查看检索过程 · {result.review.attempts} 次检索</summary>
+        <p>初次找到 {result.review.initial_count} 条候选记录。
+          {result.review.rewritten && '系统按原问题统一了财务用语或期间表达，再次检索。'}
+          {result.evidence.length ? '下方保留原始英文摘录与 SEC 出处。' : '本次未提供不完整的结果。'}</p>
+      </details>
+    </div>}
+    {!result.review && result.status==='insufficient' && <Alert severity="info">Insufficient evidence in the indexed documents.</Alert>}
     {result.mode==='llm' && result.evidence.length>0 && <p>Supporting passages selected by {result.model}</p>}
     {result.evidence.map(p=><div className="assistant-source" key={p.id}>
+      {result.review && <FilingLabel row={p}/>}
       <blockquote>{p.text}</blockquote>
       <a href={p.url} target="_blank" rel="noreferrer">{p.title} · {p.version} · {p.locator}</a>
     </div>)}
@@ -15,6 +39,8 @@ export function SourceResults({result,hideQuestion=false}) {
 }
 
 const quickQuestions = [
+  ['苹果 · 单季与累计营收', '苹果2026财年第三季度的收入和前三季度累计收入各是多少？'],
+  ['好市多 · 单季与累计会员费', '好市多2026财年第三季度单季与累计会员费收入分别是多少？'],
   ['Tesla, NVIDIA and Meta', 'Compare Tesla, NVIDIA and Meta consolidated revenue for FY2025 in USD millions.'],
   ['Amazon vs. Alphabet', 'Compare Amazon and Alphabet operating income for FY2025 in USD millions.'],
   ['Apple Q3 vs. year to date', 'Show Apple FY2026 Q3 total net sales for the three-month quarter and the nine-month year-to-date period.'],

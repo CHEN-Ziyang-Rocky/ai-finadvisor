@@ -56,8 +56,18 @@ function validateDocument(body) {
       (body.mode === 'llm' && !body.consent)) throw fail('Enter a question up to 500 characters and confirm live mode if selected.');
   return {...body, question:body.question.trim()};
 }
-async function answerDocuments(body, provider) {
-  const candidates = retrieve(body.question);
+const {buildReviewer}=require('./reflect');
+// Each distribution supplies its own locked LangGraph runtime.
+function createSearch(runtime) {
+  const review=buildReviewer(runtime,retrieve);
+  return async (body,provider)=>selectEvidence(body,provider,await review(body.question));
+}
+let search;
+async function answerDocuments(body,provider) {
+  search ??= createSearch(require('@langchain/langgraph'));
+  return search(body,provider);
+}
+async function selectEvidence(body,provider,{candidates,review}) {
   let evidence = candidates;
   if (provider && candidates.length) {
     const ids = await provider.documentEvidence(body.question, candidates);
@@ -68,7 +78,9 @@ async function answerDocuments(body, provider) {
     evidence = isFilingComparison && ids.length!==candidates.length
       ? [] : ids.map(id => candidates.find(p => p.id === id));
   }
-  return {question:body.question, mode:body.mode, model:provider?.model || null, usage:provider?.usage || null,
+  if(review && !evidence.length) review.outcome='insufficient';
+  if(review?.requested==='quarter_and_ytd') evidence.sort((a,b)=>a.period_kind.localeCompare(b.period_kind));
+  return {question:body.question, ...(review?{review}:{}), mode:body.mode, model:provider?.model || null, usage:provider?.usage || null,
     status:evidence.length ? (provider ? 'supported' : 'matches') : 'insufficient', evidence};
 }
-module.exports = {retrieve, rankKeywords, validateDocument, answerDocuments};
+module.exports = {retrieve, rankKeywords, validateDocument, answerDocuments, createSearch};

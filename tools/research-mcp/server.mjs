@@ -2,11 +2,13 @@ import {McpServer} from '@modelcontextprotocol/sdk/server/mcp.js';
 import {StdioServerTransport} from '@modelcontextprotocol/sdk/server/stdio.js';
 import {z} from 'zod';
 import engine from '../../backend/assistant/service.js';
+import * as runtime from '@langchain/langgraph';
 import library from '../../backend/assistant/library/search.js';
 import example from '../../backend/demo/example.json' with {type:'json'};
 
 import trial from './example-trial.json' with {type:'json'};
 
+const search=library.createSearch(runtime);
 const base=example.latest_run.report;
 const server=new McpServer({name:'finadvisor-public-research',version:'1.1.0'});
 const annotations={readOnlyHint:true,destructiveHint:false,openWorldHint:false};
@@ -20,7 +22,7 @@ server.registerTool('read_example_allocation',{
 server.registerTool('search_research_library',{
   description:'Find public methodology and filing passages with verifiable citations.',
   inputSchema:{question:z.string().trim().min(1).max(500)},annotations
-},async({question})=>output(await library.answerDocuments({question,mode:'workflow'},null)));
+},async({question})=>output(await search({question,mode:'workflow'},null)));
 server.registerTool('simulate_example_shock',{
   description:'Estimate the immediate impact of one price decline in the frozen sample. All other prices stay fixed.',
   inputSchema:{ticker:z.enum(base.stock_tickers),drop_pct:z.number().finite().min(0).max(100)},annotations

@@ -1,0 +1,336 @@
+{
+  "baseline_commit": "d7c829d50d97af027bca50078733c8b49cf4b242",
+  "dataset_sha256": "f089ef390507f245a3a404b67264d79b066fce73ac35593870813a37fa972d38",
+  "mode": "local workflow, same 36 authored examples, exact citation sets and status, no live provider",
+  "baseline": {
+    "two_periods": [
+      0,
+      10
+    ],
+    "other_supported": [
+      5,
+      10
+    ],
+    "abstain": [
+      14,
+      16
+    ]
+  },
+  "revised": {
+    "two_periods": [
+      10,
+      10
+    ],
+    "other_supported": [
+      10,
+      10
+    ],
+    "abstain": [
+      16,
+      16
+    ]
+  },
+  "rewritten": 23,
+  "results": [
+    {
+      "id": "a1",
+      "before": [],
+      "after": [
+        "aapl-revenue-2026-q3",
+        "aapl-revenue-2026-q3-ytd"
+      ],
+      "retried": true
+    },
+    {
+      "id": "a2",
+      "before": [
+        "aapl-revenue-2026-q3-ytd"
+      ],
+      "after": [
+        "aapl-revenue-2026-q3",
+        "aapl-revenue-2026-q3-ytd"
+      ],
+      "retried": true
+    },
+    {
+      "id": "a3",
+      "before": [
+        "aapl-revenue-2025-q3-ytd"
+      ],
+      "after": [
+        "aapl-revenue-2025-q3",
+        "aapl-revenue-2025-q3-ytd"
+      ],
+      "retried": true
+    },
+    {
+      "id": "a4",
+      "before": [
+        "aapl-operating-2026-q3-ytd"
+      ],
+      "after": [
+        "aapl-operating-2026-q3",
+        "aapl-operating-2026-q3-ytd"
+      ],
+      "retried": true
+    },
+    {
+      "id": "a5",
+      "before": [
+        "aapl-operating-2025-q3-ytd"
+      ],
+      "after": [
+        "aapl-operating-2025-q3",
+        "aapl-operating-2025-q3-ytd"
+      ],
+      "retried": true
+    },
+    {
+      "id": "a6",
+      "before": [
+        "aapl-revenue-2026-q3"
+      ],
+      "after": [
+        "aapl-revenue-2026-q3",
+        "aapl-revenue-2026-q3-ytd"
+      ],
+      "retried": true
+    },
+    {
+      "id": "c1",
+      "before": [],
+      "after": [
+        "cost-revenue-2026-q3",
+        "cost-revenue-2026-q3-ytd"
+      ],
+      "retried": true
+    },
+    {
+      "id": "c2",
+      "before": [
+        "cost-membership-2025-q3-ytd"
+      ],
+      "after": [
+        "cost-membership-2025-q3",
+        "cost-membership-2025-q3-ytd"
+      ],
+      "retried": true
+    },
+    {
+      "id": "c3",
+      "before": [
+        "cost-net-sales-2026-q3-ytd"
+      ],
+      "after": [
+        "cost-net-sales-2026-q3",
+        "cost-net-sales-2026-q3-ytd"
+      ],
+      "retried": true
+    },
+    {
+      "id": "c4",
+      "before": [
+        "cost-operating-2025-q3-ytd"
+      ],
+      "after": [
+        "cost-operating-2025-q3",
+        "cost-operating-2025-q3-ytd"
+      ],
+      "retried": true
+    },
+    {
+      "id": "s1",
+      "before": [],
+      "after": [
+        "aapl-revenue-2026-q3"
+      ],
+      "retried": true
+    },
+    {
+      "id": "s2",
+      "before": [],
+      "after": [
+        "aapl-revenue-2026-q3-ytd"
+      ],
+      "retried": true
+    },
+    {
+      "id": "s3",
+      "before": [
+        "aapl-revenue-2025-q3-ytd"
+      ],
+      "after": [
+        "aapl-revenue-2025-q3-ytd"
+      ],
+      "retried": false
+    },
+    {
+      "id": "s4",
+      "before": [
+        "cost-revenue-2026-q3-ytd"
+      ],
+      "after": [
+        "cost-revenue-2026-q3-ytd"
+      ],
+      "retried": false
+    },
+    {
+      "id": "s5",
+      "before": [
+        "cost-membership-2026-q3"
+      ],
+      "after": [
+        "cost-membership-2026-q3"
+      ],
+      "retried": false
+    },
+    {
+      "id": "s6",
+      "before": [
+        "aapl-operating-2025-q3"
+      ],
+      "after": [
+        "aapl-operating-2025-q3"
+      ],
+      "retried": false
+    },
+    {
+      "id": "s7",
+      "before": [],
+      "after": [
+        "msft-revenue-2025"
+      ],
+      "retried": true
+    },
+    {
+      "id": "s8",
+      "before": [],
+      "after": [
+        "msft-revenue-2026",
+        "aapl-revenue-2026"
+      ],
+      "retried": true
+    },
+    {
+      "id": "s9",
+      "before": [
+        "cost-net-sales-2026-q3",
+        "cost-membership-2026-q3"
+      ],
+      "after": [
+        "cost-net-sales-2026-q3",
+        "cost-membership-2026-q3"
+      ],
+      "retried": false
+    },
+    {
+      "id": "s10",
+      "before": [],
+      "after": [
+        "aapl-revenue-2026-q3-ytd"
+      ],
+      "retried": true
+    },
+    {
+      "id": "n1",
+      "before": [],
+      "after": [],
+      "retried": false
+    },
+    {
+      "id": "n2",
+      "before": [],
+      "after": [],
+      "retried": false
+    },
+    {
+      "id": "n3",
+      "before": [],
+      "after": [],
+      "retried": false
+    },
+    {
+      "id": "n4",
+      "before": [],
+      "after": [],
+      "retried": true
+    },
+    {
+      "id": "n5",
+      "before": [],
+      "after": [],
+      "retried": false
+    },
+    {
+      "id": "n6",
+      "before": [],
+      "after": [],
+      "retried": true
+    },
+    {
+      "id": "n7",
+      "before": [],
+      "after": [],
+      "retried": true
+    },
+    {
+      "id": "n8",
+      "before": [],
+      "after": [],
+      "retried": true
+    },
+    {
+      "id": "n9",
+      "before": [
+        "aapl-revenue-2026-q3-ytd"
+      ],
+      "after": [],
+      "retried": false
+    },
+    {
+      "id": "n10",
+      "before": [],
+      "after": [],
+      "retried": false
+    },
+    {
+      "id": "n11",
+      "before": [],
+      "after": [],
+      "retried": false
+    },
+    {
+      "id": "n12",
+      "before": [
+        "aapl-operating-2026-q3-ytd",
+        "aapl-revenue-2026-q3-ytd"
+      ],
+      "after": [],
+      "retried": true
+    },
+    {
+      "id": "n13",
+      "before": [],
+      "after": [],
+      "retried": false
+    },
+    {
+      "id": "n14",
+      "before": [],
+      "after": [],
+      "retried": true
+    },
+    {
+      "id": "n15",
+      "before": [],
+      "after": [],
+      "retried": true
+    },
+    {
+      "id": "n16",
+      "before": [],
+      "after": [],
+      "retried": true
+    }
+  ]
+}

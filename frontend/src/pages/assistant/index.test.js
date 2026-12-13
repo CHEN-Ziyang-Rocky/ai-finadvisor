@@ -318,3 +318,23 @@ test('recorded DeepSeek replay is optional, guest only and never submits a promp
  expect(api.post).not.toHaveBeenCalled();
  expect(api.get).toHaveBeenCalledTimes(existingReads);
 });
+
+test('Chinese filing shortcut runs locally and separates single-quarter and cumulative evidence',async()=>{
+ api.post.mockResolvedValue({data:{question:'苹果第三季度',mode:'workflow',status:'matches',
+   review:{requested:'quarter_and_ytd',attempts:2,initial_count:1,rewritten:true},
+   evidence:['quarter','ytd'].map((period_kind,i)=>({id:period_kind,period_kind,metric:'revenue',
+     issuer:'aapl',year:2026,quarter:3,weeks:i?39:13,locator:period_kind,title:'Apple',version:'Q3',
+     text:'Example USD '+(i?'4,567':'1,234')+' million '+period_kind,url:'https://www.sec.gov/Archives/example'}))}});
+ render(<Assistant/>);
+ openPanel('Search financial sources');
+ const button=screen.getByRole('button',{name:'苹果 · 单季与累计营收'});
+ await waitFor(()=>expect(button).not.toBeDisabled());
+ fireEvent.click(button);
+ expect(await screen.findByText(/累计金额已包含本季度/)).toBeVisible();
+ expect(screen.getByText('1,234 百万美元')).toBeVisible();
+ expect(screen.getByText(/季度单季（13 周）/)).toBeVisible();
+ expect(screen.getByText(/季度累计（39 周）/)).toBeVisible();
+ fireEvent.click(screen.getByText(/查看检索过程/));
+ expect(screen.getByText(/初次找到 1 条/)).toBeVisible();
+ expect(api.post).toHaveBeenCalledWith('/assistant/documents',expect.objectContaining({mode:'workflow',consent:false}));
+});

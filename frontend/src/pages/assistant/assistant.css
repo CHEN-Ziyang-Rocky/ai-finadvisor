@@ -216,6 +216,28 @@
 .assistant-sources {
   margin-top:13px;
 }
+.filing-review {
+  background:#eef8f6;
+  border-radius:10px;
+  padding:14px 16px;
+  margin:0 0 16px;
+  line-height:1.65;
+}
+.filing-review summary {
+  cursor:pointer;
+  margin-top:6px;
+  color:var(--assistant-teal);
+}
+.filing-amount {
+  color:var(--assistant-teal);
+  display:inline-block;
+  font-variant-numeric:tabular-nums;
+  margin-left:10px;
+}
+.assistant-source strong[lang] {
+  display:block;
+  margin-bottom:5px;
+}
 .assistant-source {
   border-left:3px solid #b9d6db;
   padding:2px 0 2px 12px;

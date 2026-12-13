@@ -121,4 +121,7 @@ function eligiblePassages(question, passages) {
   if(requestedMeasures(normalized).size && years.length) return [];
   return passages.filter(p=>!p.issuer && years.every(year=>p.text.includes(String(year))));
 }
-module.exports={eligiblePassages,fiscalYears};
+function hasIssuer(q) {
+  return Object.values(issuers).some(pattern=>pattern.test(q)) || /\bCOST\b/u.test(q);
+}
+module.exports={eligiblePassages,fiscalYears,hasIssuer};
