@@ -1,0 +1,66 @@
+{
+  "development": {
+    "aapl-20260926": [
+      ["1A","Which uncertainty factors may adversely affect the business?"],
+      ["1C","How does the company manage cybersecurity threats?"],
+      ["7","Where does management explain changes in net sales?"],
+      ["8","Where are the audited consolidated financial statements and notes?"]
+    ],
+    "cost-20260510": [
+      ["I-1","Where are the unaudited condensed financial statements?"],
+      ["I-2","Where does management discuss the quarter's operating results?"],
+      ["II-1","Where are legal proceedings reported in part two?"],
+      ["I-4","Which part evaluates disclosure controls and procedures?"]
+    ]
+  },
+  "holdout": {
+    "aapl-20260627": [
+      ["I-1","Where can I inspect the interim statement of cash flows?"],
+      ["I-2","Which section contains management commentary on performance?"],
+      ["I-3","Where is the quarterly disclosure about exposure to market risk?"],
+      ["II-1A","Where are the company's risk factor updates?"]
+    ],
+    "msft-20260630": [
+      ["1C","Which section describes oversight of cybersecurity incidents?"],
+      ["7","Where is the management discussion of liquidity and capital resources?"],
+      ["1","What does the company say about its main products and services in the business overview?"],
+      ["9A","Where does management assess the effectiveness of internal control over financial reporting?"]
+    ],
+    "cost-20260830": [
+      ["1","Where does the business overview explain the membership model?"],
+      ["2","Which section lists company properties and warehouse locations?"],
+      ["1A","What threats to operations appear in the risk factors?"],
+      ["7A","Where does the annual report quantify market exposure?"]
+    ],
+    "amzn-20251231": [
+      ["8","Where do I find the consolidated balance sheets?"],
+      ["5","Where is the market for the registrant’s common equity described?"],
+      ["1C","Where is the company's information security governance discussed?"],
+      ["7","Where can I find management’s analysis of operating expenses?"]
+    ],
+    "goog-20251231": [
+      ["7A","Where are sensitivity disclosures for foreign exchange and market risk?"],
+      ["1C","Who oversees the cybersecurity program?"],
+      ["1A","Where does the company identify risks that could harm its financial condition?"],
+      ["9A","Where can I read the annual evaluation of disclosure controls?"]
+    ],
+    "meta-20251231": [
+      ["3","Where can I find the section devoted to litigation and legal proceedings?"],
+      ["1","Where is the description of the Family of Apps in the business overview?"],
+      ["1A","Where are the risk factors affecting advertising revenue?"],
+      ["8","Which item contains the notes to the financial statements?"]
+    ],
+    "nvda-20250126": [
+      ["1","Where is an overview of the business and products?"],
+      ["7","Where is management’s discussion of results of operations?"],
+      ["1C","Which section discusses oversight of cyber threats?"],
+      ["2","Where do I find details of properties and facilities?"]
+    ],
+    "tsla-20251231": [
+      ["1A","What risks could impair the company's operations?"],
+      ["7","Where does management discuss results and financial condition?"],
+      ["1C","Where does the company disclose its cyber risk management process?"],
+      ["8","Where can I review the consolidated statements of operations?"]
+    ]
+  }
+}
