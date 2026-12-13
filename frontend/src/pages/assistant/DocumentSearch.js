@@ -71,6 +71,7 @@ export default function DocumentSearch({capabilities}) {
     }
   }
   return <div className="assistant-disclosure-body">
+    <p><a href="/filings">Explore full SEC filings →</a> Search chapters and open the original reports.</p>
     <p>Look up portfolio methods, selected Federal Reserve holdings, or company filings. Financial figures are in USD millions. Annual revenue and operating income cover all Magnificent Seven stocks for FY2025. Apple, Microsoft and Costco cover FY2024–2026. Fiscal year ends vary by company. Apple and Costco also include Q3 and year-to-date figures for FY2025–2026. Quarterly comparisons across companies require the same period length and end date.</p>
     <div className="assistant-actions" style={{marginBottom:12}}>
       {quickQuestions.map(([label,text])=><Button key={label} variant="outlined" disabled={busy||!capabilities}

@@ -1,12 +1,14 @@
 # Rocky Finance · FinAdvisor
 
-**[Try the portfolio health check](https://finance.imrocky.com/demo)** · [Product and model card](docs/PRODUCT-FINAL-PLAN.zh-CN.md) · [Interview walkthrough](docs/INTERVIEW-DEMO.zh-CN.md) · [AI roadmap](docs/AI-UPGRADE-ROADMAP.zh-CN.md)
+**[Try the portfolio health check](https://finance.imrocky.com/)** · [Product and model card](docs/PRODUCT-FINAL-PLAN.zh-CN.md) · [Interview walkthrough](docs/INTERVIEW-DEMO.zh-CN.md) · [AI roadmap](docs/AI-UPGRADE-ROADMAP.zh-CN.md)
 
 How much does a single stock matter to a portfolio? This React, Express and Flask application explains risk, compares a proposed change with the original allocation and links results to the calculations behind them.
 
+Edit seven stock weights on the home page and choose **Check portfolio risk** for a temporary review. Sign in for persistent saves and a wider universe. [Explore SEC filings](https://finance.imrocky.com/filings) without signing in. Five topics use precomputed hybrid retrieval and reranking. Free text uses browser BM25. See the [section retrieval benchmark](evals/retrieval/sec/README.md).
+
 ## Three-minute walkthrough
 
-1. Choose **Try Demo**. Five of seven selected stocks have positive weights. Click **Explain my risk**, then **Stress test a stock**. See why an isolated 20% decline in Apple would cost this sample portfolio about 8.27%.
+1. In a new guest tab, choose **View sample report**. Five of seven selected stocks have positive weights. Click **Explain my risk**, then **Stress test a stock**. See why an isolated 20% decline in Apple would cost this sample portfolio about 8.27%.
 2. Choose **Compare a 35% cap**. Compare growth, volatility, drawdown and turnover on the same historical months. The preview leaves the saved version untouched.
 3. Choose **Simulate both**. Compare goal attainment, downside paths and drawdowns under three assumptions. Download the calculation record or print the report.
 4. In **Research Assistant**, inspect an SEC source and open **Recorded demo** to compare the local workflow against historical DeepSeek runs. Guest sessions never use paid inference.
@@ -131,7 +133,7 @@ The repository includes application source, dependency lockfiles, numerical and 
 
 ## Hosted workspace
 
-The guest demo is deployed at https://finance.imrocky.com/demo. The application entry is `/demo`; no shared credentials are required. Normal login remains available. See [demo setup, limits, tests and rollout](docs/ONE-CLICK-DEMO.md).
+The application opens at [Rocky Finance](https://finance.imrocky.com/). Older `/demo` links redirect to the home page. Normal login remains available. See [demo setup, limits, tests and rollout](docs/ONE-CLICK-DEMO.md).
 
 Public registration is available through `/signup` and has a visible Register button.
 

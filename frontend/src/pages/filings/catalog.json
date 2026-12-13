@@ -1,0 +1,1395 @@
+[
+  {
+    "id": "aapl-20260926",
+    "issuer": "AAPL",
+    "version": "FY2026",
+    "form": "10-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+    "sha256": "3fd58b89594b9680b4ef0b8bee4dc7b69f0eb08e34bdee903534409470411fb4",
+    "tables": 68,
+    "rows": 750,
+    "sections": [
+      {
+        "item": "1",
+        "title": "Business",
+        "anchor": "ie59c230427654e04baa2d272b23a8a12_13"
+      },
+      {
+        "item": "1A",
+        "title": "Risk Factors",
+        "anchor": "ie59c230427654e04baa2d272b23a8a12_52"
+      },
+      {
+        "item": "1B",
+        "title": "Unresolved Staff Comments",
+        "anchor": "ie59c230427654e04baa2d272b23a8a12_70"
+      },
+      {
+        "item": "1C",
+        "title": "Cybersecurity",
+        "anchor": "ie59c230427654e04baa2d272b23a8a12_73"
+      },
+      {
+        "item": "2",
+        "title": "Properties",
+        "anchor": "ie59c230427654e04baa2d272b23a8a12_76"
+      },
+      {
+        "item": "3",
+        "title": "Legal Proceedings",
+        "anchor": "ie59c230427654e04baa2d272b23a8a12_79"
+      },
+      {
+        "item": "4",
+        "title": "Mine Safety Disclosures",
+        "anchor": "ie59c230427654e04baa2d272b23a8a12_82"
+      },
+      {
+        "item": "5",
+        "title": "Market for Registrant’s Common Equity, Related Stockholder Matters and Issuer Purchases of Equity Securities",
+        "anchor": "ie59c230427654e04baa2d272b23a8a12_88"
+      },
+      {
+        "item": "6",
+        "title": "[Reserved]",
+        "anchor": "ie59c230427654e04baa2d272b23a8a12_91"
+      },
+      {
+        "item": "7",
+        "title": "Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+        "anchor": "ie59c230427654e04baa2d272b23a8a12_94"
+      },
+      {
+        "item": "7A",
+        "title": "Quantitative and Qualitative Disclosures About Market Risk",
+        "anchor": "ie59c230427654e04baa2d272b23a8a12_175"
+      },
+      {
+        "item": "8",
+        "title": "Financial Statements and Supplementary Data",
+        "anchor": "ie59c230427654e04baa2d272b23a8a12_178"
+      },
+      {
+        "item": "9",
+        "title": "Changes in and Disagreements with Accountants on Accounting and Financial Disclosure",
+        "anchor": "ie59c230427654e04baa2d272b23a8a12_247"
+      },
+      {
+        "item": "9A",
+        "title": "Controls and Procedures",
+        "anchor": "ie59c230427654e04baa2d272b23a8a12_250"
+      },
+      {
+        "item": "9B",
+        "title": "Other Information",
+        "anchor": "ie59c230427654e04baa2d272b23a8a12_253"
+      },
+      {
+        "item": "9C",
+        "title": "Disclosure Regarding Foreign Jurisdictions that Prevent Inspections",
+        "anchor": "ie59c230427654e04baa2d272b23a8a12_262"
+      },
+      {
+        "item": "10",
+        "title": "Directors, Executive Officers and Corporate Governance",
+        "anchor": "ie59c230427654e04baa2d272b23a8a12_268"
+      },
+      {
+        "item": "11",
+        "title": "Executive Compensation",
+        "anchor": "ie59c230427654e04baa2d272b23a8a12_271"
+      },
+      {
+        "item": "12",
+        "title": "Security Ownership of Certain Beneficial Owners and Management and Related Stockholder Matters",
+        "anchor": "ie59c230427654e04baa2d272b23a8a12_274"
+      },
+      {
+        "item": "13",
+        "title": "Certain Relationships and Related Transactions, and Director Independence",
+        "anchor": "ie59c230427654e04baa2d272b23a8a12_277"
+      },
+      {
+        "item": "14",
+        "title": "Principal Accountant Fees and Services",
+        "anchor": "ie59c230427654e04baa2d272b23a8a12_280"
+      },
+      {
+        "item": "15",
+        "title": "Exhibit and Financial Statement Schedules",
+        "anchor": "ie59c230427654e04baa2d272b23a8a12_286"
+      },
+      {
+        "item": "16",
+        "title": "Form 10-K Summary",
+        "anchor": "ie59c230427654e04baa2d272b23a8a12_289"
+      }
+    ],
+    "topics": {
+      "Risk factors": [
+        "1A"
+      ],
+      "Financial statements": [
+        "8",
+        "15",
+        "7"
+      ],
+      "Management discussion": [
+        "7"
+      ],
+      "Market risk": [
+        "7A",
+        "1A"
+      ],
+      "Controls": [
+        "9A",
+        "8",
+        "9"
+      ]
+    },
+    "index": "aapl-20260926-123d42c0b4bd.json",
+    "chunks": 469
+  },
+  {
+    "id": "msft-20260630",
+    "issuer": "MSFT",
+    "version": "FY2026",
+    "form": "10-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+    "sha256": "c1eed7262c67727b70d026915fd026924286ae3cf2176aabbb2d3d892db0ee89",
+    "tables": 88,
+    "rows": 1749,
+    "sections": [
+      {
+        "item": "1",
+        "title": "Business",
+        "anchor": "item_1_business"
+      },
+      {
+        "item": "1A",
+        "title": "Risk Factors",
+        "anchor": "item_1a_risk_factors"
+      },
+      {
+        "item": "1B",
+        "title": "Unresolved Staff Comments",
+        "anchor": "item_1b_unresolved_staff_comments"
+      },
+      {
+        "item": "1C",
+        "title": "Cybersecurity",
+        "anchor": "item_1c_cybersecurity"
+      },
+      {
+        "item": "2",
+        "title": "Properties",
+        "anchor": "item_2_properties"
+      },
+      {
+        "item": "3",
+        "title": "Legal Proceedings",
+        "anchor": "item_3_legal_proceedings"
+      },
+      {
+        "item": "4",
+        "title": "Mine Safety Disclosures",
+        "anchor": "item_4_mine_safety_disclosures"
+      },
+      {
+        "item": "5",
+        "title": "Market for Registrant’s Common Equity, Related Stockholder Matters, and Issuer Purchases of Equity Securities",
+        "anchor": "item5_market_for_registrants"
+      },
+      {
+        "item": "6",
+        "title": "[Reserved]",
+        "anchor": "item_6_reserved"
+      },
+      {
+        "item": "7",
+        "title": "Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+        "anchor": "item_7_managements_discussion_analysis_f"
+      },
+      {
+        "item": "7A",
+        "title": "Quantitative and Qualitative Disclosures About Market Risk",
+        "anchor": "item_7a_quantitative_qualitative_disclos"
+      },
+      {
+        "item": "8",
+        "title": "Financial Statements and Supplementary Data",
+        "anchor": "item_8_financial_statements_and_supplem"
+      },
+      {
+        "item": "9",
+        "title": "Changes in and Disagreements with Accountants on Accounting and Financial Disclosure",
+        "anchor": "item_9_changes_in_disagreements_with_acc"
+      },
+      {
+        "item": "9A",
+        "title": "Controls and Procedures",
+        "anchor": "item_9a_controls_procedures"
+      },
+      {
+        "item": "9B",
+        "title": "Other Information",
+        "anchor": "item_9b_or_information"
+      },
+      {
+        "item": "9C",
+        "title": "Disclosure Regarding Foreign Jurisdictions that Prevent Inspections",
+        "anchor": "item_9c_disclosure_regarding_foreign_jur"
+      },
+      {
+        "item": "10",
+        "title": "Directors, Executive Officers, and Corporate Governance",
+        "anchor": "item_10_directors_executive_ficers_corpo"
+      },
+      {
+        "item": "11",
+        "title": "Executive Compensation",
+        "anchor": "item_11_executive_compensation"
+      },
+      {
+        "item": "12",
+        "title": "Security Ownership of Certain Beneficial Owners and Management and Related Stockholder Matters",
+        "anchor": "item_12_security_ownership_certain_benef"
+      },
+      {
+        "item": "13",
+        "title": "Certain Relationships and Related Transactions, and Director Independence",
+        "anchor": "item_13_certain_relationships_related_tr"
+      },
+      {
+        "item": "14",
+        "title": "Principal Accountant Fees and Services",
+        "anchor": "item_14_principal_accounting_fees_servic"
+      },
+      {
+        "item": "15",
+        "title": "Exhibit and Financial Statement Schedules",
+        "anchor": "item_15_exhibits_financial_statement_sch"
+      },
+      {
+        "item": "16",
+        "title": "Form 10-K Summary",
+        "anchor": "item_16_form_10k_summary"
+      }
+    ],
+    "topics": {
+      "Risk factors": [
+        "1A"
+      ],
+      "Financial statements": [
+        "8",
+        "7",
+        "9A"
+      ],
+      "Management discussion": [
+        "7"
+      ],
+      "Market risk": [
+        "7A",
+        "7",
+        "8"
+      ],
+      "Controls": [
+        "9A"
+      ]
+    },
+    "index": "msft-20260630-a63f8ddd35a8.json",
+    "chunks": 747
+  },
+  {
+    "id": "cost-20260830",
+    "issuer": "COST",
+    "version": "FY2026",
+    "form": "10-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+    "sha256": "0e81129f78cd557a94f6d2d9b412fca796130fa122ade810d7db1a495c9f2128",
+    "tables": 63,
+    "rows": 733,
+    "sections": [
+      {
+        "item": "1",
+        "title": "Business",
+        "anchor": "iae87f9b9600946fdb18e1436ed6ec90c_16"
+      },
+      {
+        "item": "1A",
+        "title": "Risk Factors",
+        "anchor": "iae87f9b9600946fdb18e1436ed6ec90c_19"
+      },
+      {
+        "item": "1B",
+        "title": "Unresolved Staff Comments",
+        "anchor": "iae87f9b9600946fdb18e1436ed6ec90c_22"
+      },
+      {
+        "item": "1C",
+        "title": "Cybersecurity",
+        "anchor": "iae87f9b9600946fdb18e1436ed6ec90c_25"
+      },
+      {
+        "item": "2",
+        "title": "Properties",
+        "anchor": "iae87f9b9600946fdb18e1436ed6ec90c_28"
+      },
+      {
+        "item": "3",
+        "title": "Legal Proceedings",
+        "anchor": "iae87f9b9600946fdb18e1436ed6ec90c_31"
+      },
+      {
+        "item": "4",
+        "title": "Mine Safety Disclosures",
+        "anchor": "iae87f9b9600946fdb18e1436ed6ec90c_34"
+      },
+      {
+        "item": "5",
+        "title": "Market for Registrant’s Common Equity, Related Stockholder Matters and Issuer Purchases of Equity Securities",
+        "anchor": "iae87f9b9600946fdb18e1436ed6ec90c_40"
+      },
+      {
+        "item": "6",
+        "title": "Reserved",
+        "anchor": "iae87f9b9600946fdb18e1436ed6ec90c_46"
+      },
+      {
+        "item": "7",
+        "title": "Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+        "anchor": "iae87f9b9600946fdb18e1436ed6ec90c_49"
+      },
+      {
+        "item": "7A",
+        "title": "Quantitative and Qualitative Disclosures About Market Risk",
+        "anchor": "iae87f9b9600946fdb18e1436ed6ec90c_76"
+      },
+      {
+        "item": "8",
+        "title": "Financial Statements and Supplementary Data",
+        "anchor": "iae87f9b9600946fdb18e1436ed6ec90c_79"
+      },
+      {
+        "item": "9",
+        "title": "Changes in and Disagreements with Accountants on Accounting and Financial Disclosure",
+        "anchor": "iae87f9b9600946fdb18e1436ed6ec90c_145"
+      },
+      {
+        "item": "9A",
+        "title": "Controls and Procedures",
+        "anchor": "iae87f9b9600946fdb18e1436ed6ec90c_148"
+      },
+      {
+        "item": "9B",
+        "title": "Other Information",
+        "anchor": "iae87f9b9600946fdb18e1436ed6ec90c_151"
+      },
+      {
+        "item": "9C",
+        "title": "Disclosure Regarding Foreign Jurisdictions that Prevent Inspections",
+        "anchor": "iae87f9b9600946fdb18e1436ed6ec90c_154"
+      },
+      {
+        "item": "10",
+        "title": "Directors, Executive Officers and Corporate Governance",
+        "anchor": "iae87f9b9600946fdb18e1436ed6ec90c_160"
+      },
+      {
+        "item": "11",
+        "title": "Executive Compensation",
+        "anchor": "iae87f9b9600946fdb18e1436ed6ec90c_163"
+      },
+      {
+        "item": "12",
+        "title": "Security Ownership of Certain Beneficial Owners and Management and Related Stockholder Matters",
+        "anchor": "iae87f9b9600946fdb18e1436ed6ec90c_166"
+      },
+      {
+        "item": "13",
+        "title": "Certain Relationships and Related Transactions, and Director Independence",
+        "anchor": "iae87f9b9600946fdb18e1436ed6ec90c_169"
+      },
+      {
+        "item": "14",
+        "title": "Principal Accounting Fees and Services",
+        "anchor": "iae87f9b9600946fdb18e1436ed6ec90c_172"
+      },
+      {
+        "item": "15",
+        "title": "Exhibits, Financial Statement Schedules",
+        "anchor": "iae87f9b9600946fdb18e1436ed6ec90c_178"
+      },
+      {
+        "item": "16",
+        "title": "Form 10-K Summary",
+        "anchor": "iae87f9b9600946fdb18e1436ed6ec90c_181"
+      }
+    ],
+    "topics": {
+      "Risk factors": [
+        "1A"
+      ],
+      "Financial statements": [
+        "8",
+        "15",
+        "7"
+      ],
+      "Management discussion": [
+        "7"
+      ],
+      "Market risk": [
+        "7A",
+        "8",
+        "1A"
+      ],
+      "Controls": [
+        "9A",
+        "1A",
+        "8"
+      ]
+    },
+    "index": "cost-20260830-145f59701514.json",
+    "chunks": 422
+  },
+  {
+    "id": "cost-20260510",
+    "issuer": "COST",
+    "version": "FY2026 Q3",
+    "form": "10-Q",
+    "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000051/cost-20260510.htm",
+    "sha256": "ca3b62bc6740483ce41d4b2a66326fa3be7cc262b0c89dea4de9bffbf4a2d3a0",
+    "tables": 36,
+    "rows": 437,
+    "sections": [
+      {
+        "item": "I-1",
+        "title": "Financial Statements",
+        "anchor": "i0b7e97e1084e4fdfbac9d1b65bca5a26_13"
+      },
+      {
+        "item": "I-2",
+        "title": "Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+        "anchor": "i0b7e97e1084e4fdfbac9d1b65bca5a26_70"
+      },
+      {
+        "item": "I-3",
+        "title": "Quantitative and Qualitative Disclosures About Market Risk",
+        "anchor": "i0b7e97e1084e4fdfbac9d1b65bca5a26_106"
+      },
+      {
+        "item": "I-4",
+        "title": "Controls and Procedures",
+        "anchor": "i0b7e97e1084e4fdfbac9d1b65bca5a26_109"
+      },
+      {
+        "item": "II-1",
+        "title": "Legal Proceedings",
+        "anchor": "i0b7e97e1084e4fdfbac9d1b65bca5a26_115"
+      },
+      {
+        "item": "II-1A",
+        "title": "Risk Factors",
+        "anchor": "i0b7e97e1084e4fdfbac9d1b65bca5a26_118"
+      },
+      {
+        "item": "II-2",
+        "title": "Unregistered Sales of Equity Securities and Use of Proceeds",
+        "anchor": "i0b7e97e1084e4fdfbac9d1b65bca5a26_121"
+      },
+      {
+        "item": "II-3",
+        "title": "Defaults Upon Senior Securities",
+        "anchor": "i0b7e97e1084e4fdfbac9d1b65bca5a26_124"
+      },
+      {
+        "item": "II-4",
+        "title": "Mine Safety Disclosures",
+        "anchor": "i0b7e97e1084e4fdfbac9d1b65bca5a26_127"
+      },
+      {
+        "item": "II-5",
+        "title": "Other Information",
+        "anchor": "i0b7e97e1084e4fdfbac9d1b65bca5a26_130"
+      },
+      {
+        "item": "II-6",
+        "title": "Exhibits",
+        "anchor": "i0b7e97e1084e4fdfbac9d1b65bca5a26_133"
+      }
+    ],
+    "topics": {
+      "Risk factors": [
+        "I-2",
+        "I-1",
+        "II-1A"
+      ],
+      "Financial statements": [
+        "I-1",
+        "I-2",
+        "II-1"
+      ],
+      "Management discussion": [
+        "I-2"
+      ],
+      "Market risk": [
+        "I-3",
+        "I-1",
+        "II-1A"
+      ],
+      "Controls": [
+        "I-4",
+        "I-3",
+        "I-1"
+      ]
+    },
+    "index": "cost-20260510-b55c1519c6f6.json",
+    "chunks": 175
+  },
+  {
+    "id": "aapl-20260627",
+    "issuer": "AAPL",
+    "version": "FY2026 Q3",
+    "form": "10-Q",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm",
+    "sha256": "c95e8afd889c5419a54439e2b4b2761b9dc82c63fc642206fe36557fa3458207",
+    "tables": 40,
+    "rows": 444,
+    "sections": [
+      {
+        "item": "I-1",
+        "title": "Financial Statements",
+        "anchor": "ib65f44d2415e4f40854b44fa987f6c2a_13"
+      },
+      {
+        "item": "I-2",
+        "title": "Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+        "anchor": "ib65f44d2415e4f40854b44fa987f6c2a_67"
+      },
+      {
+        "item": "I-3",
+        "title": "Quantitative and Qualitative Disclosures About Market Risk",
+        "anchor": "ib65f44d2415e4f40854b44fa987f6c2a_148"
+      },
+      {
+        "item": "I-4",
+        "title": "Controls and Procedures",
+        "anchor": "ib65f44d2415e4f40854b44fa987f6c2a_151"
+      },
+      {
+        "item": "II-1",
+        "title": "Legal Proceedings",
+        "anchor": "ib65f44d2415e4f40854b44fa987f6c2a_157"
+      },
+      {
+        "item": "II-1A",
+        "title": "Risk Factors",
+        "anchor": "ib65f44d2415e4f40854b44fa987f6c2a_160"
+      },
+      {
+        "item": "II-2",
+        "title": "Unregistered Sales of Equity Securities and Use of Proceeds",
+        "anchor": "ib65f44d2415e4f40854b44fa987f6c2a_163"
+      },
+      {
+        "item": "II-3",
+        "title": "Defaults Upon Senior Securities",
+        "anchor": "ib65f44d2415e4f40854b44fa987f6c2a_166"
+      },
+      {
+        "item": "II-4",
+        "title": "Mine Safety Disclosures",
+        "anchor": "ib65f44d2415e4f40854b44fa987f6c2a_169"
+      },
+      {
+        "item": "II-5",
+        "title": "Other Information",
+        "anchor": "ib65f44d2415e4f40854b44fa987f6c2a_172"
+      },
+      {
+        "item": "II-6",
+        "title": "Exhibits",
+        "anchor": "ib65f44d2415e4f40854b44fa987f6c2a_181"
+      }
+    ],
+    "topics": {
+      "Risk factors": [
+        "II-1A"
+      ],
+      "Financial statements": [
+        "I-1",
+        "II-6",
+        "I-2"
+      ],
+      "Management discussion": [
+        "I-2"
+      ],
+      "Market risk": [
+        "I-3",
+        "II-1A",
+        "I-2"
+      ],
+      "Controls": [
+        "I-4",
+        "I-2",
+        "II-1A"
+      ]
+    },
+    "index": "aapl-20260627-562b7260ef99.json",
+    "chunks": 197
+  },
+  {
+    "id": "amzn-20251231",
+    "issuer": "AMZN",
+    "version": "FY2025",
+    "form": "10-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+    "sha256": "e0a42f634929ca64ad2d70ae77f275f878279719e3684151f6cc6a203599ca1a",
+    "tables": 92,
+    "rows": 930,
+    "sections": [
+      {
+        "item": "1",
+        "title": "Business",
+        "anchor": "i9e7c0f1183ed47abbb1f061fe4864e14_13"
+      },
+      {
+        "item": "1A",
+        "title": "Risk Factors",
+        "anchor": "i9e7c0f1183ed47abbb1f061fe4864e14_16"
+      },
+      {
+        "item": "1B",
+        "title": "Unresolved Staff Comments",
+        "anchor": "i9e7c0f1183ed47abbb1f061fe4864e14_19"
+      },
+      {
+        "item": "1C",
+        "title": "Cybersecurity",
+        "anchor": "i9e7c0f1183ed47abbb1f061fe4864e14_22"
+      },
+      {
+        "item": "2",
+        "title": "Properties",
+        "anchor": "i9e7c0f1183ed47abbb1f061fe4864e14_25"
+      },
+      {
+        "item": "3",
+        "title": "Legal Proceedings",
+        "anchor": "i9e7c0f1183ed47abbb1f061fe4864e14_28"
+      },
+      {
+        "item": "4",
+        "title": "Mine Safety Disclosures",
+        "anchor": "i9e7c0f1183ed47abbb1f061fe4864e14_31"
+      },
+      {
+        "item": "5",
+        "title": "Market for the Registrant’s Common Stock, Related Shareholder Matters, and Issuer Purchases of Equity Securities",
+        "anchor": "i9e7c0f1183ed47abbb1f061fe4864e14_37"
+      },
+      {
+        "item": "6",
+        "title": "Reserved",
+        "anchor": "i9e7c0f1183ed47abbb1f061fe4864e14_43"
+      },
+      {
+        "item": "7",
+        "title": "Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+        "anchor": "i9e7c0f1183ed47abbb1f061fe4864e14_49"
+      },
+      {
+        "item": "7A",
+        "title": "Quantitative and Qualitative Disclosures About Market Risk",
+        "anchor": "i9e7c0f1183ed47abbb1f061fe4864e14_100"
+      },
+      {
+        "item": "8",
+        "title": "Financial Statements and Supplementary Data",
+        "anchor": "i9e7c0f1183ed47abbb1f061fe4864e14_112"
+      },
+      {
+        "item": "9",
+        "title": "Changes in and Disagreements with Accountants on Accounting and Financial Disclosure",
+        "anchor": "i9e7c0f1183ed47abbb1f061fe4864e14_352"
+      },
+      {
+        "item": "9A",
+        "title": "Controls and Procedures",
+        "anchor": "i9e7c0f1183ed47abbb1f061fe4864e14_355"
+      },
+      {
+        "item": "9B",
+        "title": "Other Information",
+        "anchor": "i9e7c0f1183ed47abbb1f061fe4864e14_361"
+      },
+      {
+        "item": "9C",
+        "title": "Disclosure Regarding Foreign Jurisdictions that Prevent Inspections",
+        "anchor": "i9e7c0f1183ed47abbb1f061fe4864e14_370"
+      },
+      {
+        "item": "10",
+        "title": "Directors, Executive Officers, and Corporate Governance",
+        "anchor": "i9e7c0f1183ed47abbb1f061fe4864e14_376"
+      },
+      {
+        "item": "11",
+        "title": "Executive Compensation",
+        "anchor": "i9e7c0f1183ed47abbb1f061fe4864e14_379"
+      },
+      {
+        "item": "12",
+        "title": "Security Ownership of Certain Beneficial Owners and Management and Related Shareholder Matters",
+        "anchor": "i9e7c0f1183ed47abbb1f061fe4864e14_382"
+      },
+      {
+        "item": "13",
+        "title": "Certain Relationships and Related Transactions, and Director Independence",
+        "anchor": "i9e7c0f1183ed47abbb1f061fe4864e14_385"
+      },
+      {
+        "item": "14",
+        "title": "Principal Accountant Fees and Services",
+        "anchor": "i9e7c0f1183ed47abbb1f061fe4864e14_388"
+      },
+      {
+        "item": "15",
+        "title": "Exhibits, Financial Statement Schedules",
+        "anchor": "i9e7c0f1183ed47abbb1f061fe4864e14_394"
+      },
+      {
+        "item": "16",
+        "title": "Form 10-K Summary",
+        "anchor": "i9e7c0f1183ed47abbb1f061fe4864e14_397"
+      }
+    ],
+    "topics": {
+      "Risk factors": [
+        "1A",
+        "7"
+      ],
+      "Financial statements": [
+        "8",
+        "15"
+      ],
+      "Management discussion": [
+        "7"
+      ],
+      "Market risk": [
+        "7A"
+      ],
+      "Controls": [
+        "9A",
+        "8"
+      ]
+    },
+    "index": "amzn-20251231-2f2e17b1e8cb.json",
+    "chunks": 553
+  },
+  {
+    "id": "goog-20251231",
+    "issuer": "GOOGL",
+    "version": "FY2025",
+    "form": "10-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+    "sha256": "e8c3bd7912149d7b8d26b56ae049a279203a95d81e5bfcb57ca8aad1dcff2b3b",
+    "tables": 185,
+    "rows": 1328,
+    "sections": [
+      {
+        "item": "1",
+        "title": "Business",
+        "anchor": "i6be430fe3ebf411481dcec8b0abe9149_16"
+      },
+      {
+        "item": "1A",
+        "title": "Risk Factors",
+        "anchor": "i6be430fe3ebf411481dcec8b0abe9149_43"
+      },
+      {
+        "item": "1B",
+        "title": "Unresolved Staff Comments",
+        "anchor": "i6be430fe3ebf411481dcec8b0abe9149_46"
+      },
+      {
+        "item": "1C",
+        "title": "Cybersecurity",
+        "anchor": "i6be430fe3ebf411481dcec8b0abe9149_49"
+      },
+      {
+        "item": "2",
+        "title": "Properties",
+        "anchor": "i6be430fe3ebf411481dcec8b0abe9149_52"
+      },
+      {
+        "item": "3",
+        "title": "Legal Proceedings",
+        "anchor": "i6be430fe3ebf411481dcec8b0abe9149_55"
+      },
+      {
+        "item": "4",
+        "title": "Mine Safety Disclosures",
+        "anchor": "i6be430fe3ebf411481dcec8b0abe9149_58"
+      },
+      {
+        "item": "5",
+        "title": "Market for Registrant’s Common Equity, Related Stockholder Matters, and Issuer Purchases of Equity Securities",
+        "anchor": "i6be430fe3ebf411481dcec8b0abe9149_64"
+      },
+      {
+        "item": "6",
+        "title": "[Reserved]",
+        "anchor": "i6be430fe3ebf411481dcec8b0abe9149_67"
+      },
+      {
+        "item": "7",
+        "title": "Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+        "anchor": "i6be430fe3ebf411481dcec8b0abe9149_70"
+      },
+      {
+        "item": "7A",
+        "title": "Quantitative and Qualitative Disclosures About Market Risk",
+        "anchor": "i6be430fe3ebf411481dcec8b0abe9149_184"
+      },
+      {
+        "item": "8",
+        "title": "Financial Statements and Supplementary Data",
+        "anchor": "i6be430fe3ebf411481dcec8b0abe9149_187"
+      },
+      {
+        "item": "9",
+        "title": "Changes in and Disagreements With Accountants on Accounting and Financial Disclosure",
+        "anchor": "i6be430fe3ebf411481dcec8b0abe9149_304"
+      },
+      {
+        "item": "9A",
+        "title": "Controls and Procedures",
+        "anchor": "i6be430fe3ebf411481dcec8b0abe9149_307"
+      },
+      {
+        "item": "9B",
+        "title": "Other Information",
+        "anchor": "i6be430fe3ebf411481dcec8b0abe9149_310"
+      },
+      {
+        "item": "9C",
+        "title": "Disclosure Regarding Foreign Jurisdictions that Prevent Inspections",
+        "anchor": "i6be430fe3ebf411481dcec8b0abe9149_316"
+      },
+      {
+        "item": "10",
+        "title": "Directors, Executive Officers, and Corporate Governance",
+        "anchor": "i6be430fe3ebf411481dcec8b0abe9149_322"
+      },
+      {
+        "item": "11",
+        "title": "Executive Compensation",
+        "anchor": "i6be430fe3ebf411481dcec8b0abe9149_325"
+      },
+      {
+        "item": "12",
+        "title": "Security Ownership of Certain Beneficial Owners and Management and Related Stockholder Matters",
+        "anchor": "i6be430fe3ebf411481dcec8b0abe9149_328"
+      },
+      {
+        "item": "13",
+        "title": "Certain Relationships and Related Transactions, and Director Independence",
+        "anchor": "i6be430fe3ebf411481dcec8b0abe9149_331"
+      },
+      {
+        "item": "14",
+        "title": "Principal Accountant Fees and Services",
+        "anchor": "i6be430fe3ebf411481dcec8b0abe9149_334"
+      },
+      {
+        "item": "15",
+        "title": "Exhibits, Financial Statement Schedules",
+        "anchor": "i6be430fe3ebf411481dcec8b0abe9149_340"
+      },
+      {
+        "item": "16",
+        "title": "Form 10-K Summary",
+        "anchor": "i6be430fe3ebf411481dcec8b0abe9149_343"
+      }
+    ],
+    "topics": {
+      "Risk factors": [
+        "1A",
+        "1C"
+      ],
+      "Financial statements": [
+        "8",
+        "7",
+        "7A"
+      ],
+      "Management discussion": [
+        "7"
+      ],
+      "Market risk": [
+        "7A"
+      ],
+      "Controls": [
+        "9A",
+        "8",
+        "1C"
+      ]
+    },
+    "index": "goog-20251231-ad1d3a56a86c.json",
+    "chunks": 679
+  },
+  {
+    "id": "meta-20251231",
+    "issuer": "META",
+    "version": "FY2025",
+    "form": "10-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+    "sha256": "ab2cc1a4532a033515fd1c022bba3278ac1b0d1edfd1e5b733a713ae40b81160",
+    "tables": 73,
+    "rows": 863,
+    "sections": [
+      {
+        "item": "1",
+        "title": "Business",
+        "anchor": "icc066a9e83ae4c46b57ee4d9dc9d7021_19"
+      },
+      {
+        "item": "1A",
+        "title": "Risk Factors",
+        "anchor": "icc066a9e83ae4c46b57ee4d9dc9d7021_22"
+      },
+      {
+        "item": "1B",
+        "title": "Unresolved Staff Comments",
+        "anchor": "icc066a9e83ae4c46b57ee4d9dc9d7021_25"
+      },
+      {
+        "item": "1C",
+        "title": "Cybersecurity",
+        "anchor": "icc066a9e83ae4c46b57ee4d9dc9d7021_28"
+      },
+      {
+        "item": "2",
+        "title": "Properties",
+        "anchor": "icc066a9e83ae4c46b57ee4d9dc9d7021_31"
+      },
+      {
+        "item": "3",
+        "title": "Legal Proceedings",
+        "anchor": "icc066a9e83ae4c46b57ee4d9dc9d7021_34"
+      },
+      {
+        "item": "4",
+        "title": "Mine Safety Disclosures",
+        "anchor": "icc066a9e83ae4c46b57ee4d9dc9d7021_37"
+      },
+      {
+        "item": "5",
+        "title": "Market for Registrant's Common Equity, Related Stockholder Matters and Issuer Purchases of Equity Securities",
+        "anchor": "icc066a9e83ae4c46b57ee4d9dc9d7021_43"
+      },
+      {
+        "item": "6",
+        "title": "[Reserved]",
+        "anchor": "icc066a9e83ae4c46b57ee4d9dc9d7021_46"
+      },
+      {
+        "item": "7",
+        "title": "Management's Discussion and Analysis of Financial Condition and Results of Operations",
+        "anchor": "icc066a9e83ae4c46b57ee4d9dc9d7021_49"
+      },
+      {
+        "item": "7A",
+        "title": "Quantitative and Qualitative Disclosures About Market Risk",
+        "anchor": "icc066a9e83ae4c46b57ee4d9dc9d7021_76"
+      },
+      {
+        "item": "8",
+        "title": "Financial Statements and Supplementary Data",
+        "anchor": "icc066a9e83ae4c46b57ee4d9dc9d7021_79"
+      },
+      {
+        "item": "9",
+        "title": "Changes in and Disagreements with Accountants on Accounting and Financial Disclosure",
+        "anchor": "icc066a9e83ae4c46b57ee4d9dc9d7021_154"
+      },
+      {
+        "item": "9A",
+        "title": "Controls and Procedures",
+        "anchor": "icc066a9e83ae4c46b57ee4d9dc9d7021_157"
+      },
+      {
+        "item": "9B",
+        "title": "Other Information",
+        "anchor": "icc066a9e83ae4c46b57ee4d9dc9d7021_160"
+      },
+      {
+        "item": "9C",
+        "title": "Disclosure Regarding Foreign Jurisdictions that Prevent Inspections",
+        "anchor": "icc066a9e83ae4c46b57ee4d9dc9d7021_166"
+      },
+      {
+        "item": "10",
+        "title": "Directors, Executive Officers and Corporate Governance",
+        "anchor": "icc066a9e83ae4c46b57ee4d9dc9d7021_172"
+      },
+      {
+        "item": "11",
+        "title": "Executive Compensation",
+        "anchor": "icc066a9e83ae4c46b57ee4d9dc9d7021_175"
+      },
+      {
+        "item": "12",
+        "title": "Security Ownership of Certain Beneficial Owners and Management and Related Stockholder Matters",
+        "anchor": "icc066a9e83ae4c46b57ee4d9dc9d7021_178"
+      },
+      {
+        "item": "13",
+        "title": "Certain Relationships and Related Transactions, and Director Independence",
+        "anchor": "icc066a9e83ae4c46b57ee4d9dc9d7021_181"
+      },
+      {
+        "item": "14",
+        "title": "Principal Accountant Fees and Services",
+        "anchor": "icc066a9e83ae4c46b57ee4d9dc9d7021_184"
+      },
+      {
+        "item": "15",
+        "title": "Exhibit and Financial Statement Schedules",
+        "anchor": "icc066a9e83ae4c46b57ee4d9dc9d7021_190"
+      },
+      {
+        "item": "16",
+        "title": "Form 10-K Summary",
+        "anchor": "icc066a9e83ae4c46b57ee4d9dc9d7021_193"
+      }
+    ],
+    "topics": {
+      "Risk factors": [
+        "1A"
+      ],
+      "Financial statements": [
+        "8",
+        "7",
+        "15"
+      ],
+      "Management discussion": [
+        "7"
+      ],
+      "Market risk": [
+        "7A"
+      ],
+      "Controls": [
+        "9A",
+        "8"
+      ]
+    },
+    "index": "meta-20251231-35e7f22f0cb4.json",
+    "chunks": 952
+  },
+  {
+    "id": "nvda-20250126",
+    "issuer": "NVDA",
+    "version": "FY2025",
+    "form": "10-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm",
+    "sha256": "c61bc89fc37220c63c36bae2aa811021045e81b3c379559bdc09bde7126c70eb",
+    "tables": 68,
+    "rows": 904,
+    "sections": [
+      {
+        "item": "1",
+        "title": "Business",
+        "anchor": "if3830601512b46079053ec0daaf407ac_13"
+      },
+      {
+        "item": "1A",
+        "title": "Risk Factors",
+        "anchor": "if3830601512b46079053ec0daaf407ac_16"
+      },
+      {
+        "item": "1B",
+        "title": "Unresolved Staff Comments",
+        "anchor": "if3830601512b46079053ec0daaf407ac_19"
+      },
+      {
+        "item": "1C",
+        "title": "Cybersecurity",
+        "anchor": "if3830601512b46079053ec0daaf407ac_22"
+      },
+      {
+        "item": "2",
+        "title": "Properties",
+        "anchor": "if3830601512b46079053ec0daaf407ac_25"
+      },
+      {
+        "item": "3",
+        "title": "Legal Proceedings",
+        "anchor": "if3830601512b46079053ec0daaf407ac_28"
+      },
+      {
+        "item": "4",
+        "title": "Mine Safety Disclosures",
+        "anchor": "if3830601512b46079053ec0daaf407ac_31"
+      },
+      {
+        "item": "5",
+        "title": "Market for Registrant’s Common Equity, Related Stockholder Matters and Issuer Purchases of Equity Securities",
+        "anchor": "if3830601512b46079053ec0daaf407ac_37"
+      },
+      {
+        "item": "6",
+        "title": "[Reserved]",
+        "anchor": "if3830601512b46079053ec0daaf407ac_40"
+      },
+      {
+        "item": "7",
+        "title": "Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+        "anchor": "if3830601512b46079053ec0daaf407ac_43"
+      },
+      {
+        "item": "7A",
+        "title": "Quantitative and Qualitative Disclosures About Market Risk",
+        "anchor": "if3830601512b46079053ec0daaf407ac_55"
+      },
+      {
+        "item": "8",
+        "title": "Financial Statements and Supplementary Data",
+        "anchor": "if3830601512b46079053ec0daaf407ac_58"
+      },
+      {
+        "item": "9",
+        "title": "Changes in and Disagreements with Accountants on Accounting and Financial Disclosure",
+        "anchor": "if3830601512b46079053ec0daaf407ac_61"
+      },
+      {
+        "item": "9A",
+        "title": "Controls and Procedures",
+        "anchor": "if3830601512b46079053ec0daaf407ac_64"
+      },
+      {
+        "item": "9B",
+        "title": "Other Information",
+        "anchor": "if3830601512b46079053ec0daaf407ac_67"
+      },
+      {
+        "item": "9C",
+        "title": "Disclosure Regarding Foreign Jurisdictions that Prevent Inspections",
+        "anchor": "if3830601512b46079053ec0daaf407ac_73"
+      },
+      {
+        "item": "10",
+        "title": "Directors, Executive Officers and Corporate Governance",
+        "anchor": "if3830601512b46079053ec0daaf407ac_79"
+      },
+      {
+        "item": "11",
+        "title": "Executive Compensation",
+        "anchor": "if3830601512b46079053ec0daaf407ac_82"
+      },
+      {
+        "item": "12",
+        "title": "Security Ownership of Certain Beneficial Owners and Management and Related Stockholder Matters",
+        "anchor": "if3830601512b46079053ec0daaf407ac_85"
+      },
+      {
+        "item": "13",
+        "title": "Certain Relationships and Related Transactions, and Director Independence",
+        "anchor": "if3830601512b46079053ec0daaf407ac_88"
+      },
+      {
+        "item": "14",
+        "title": "Principal Accountant Fees and Services",
+        "anchor": "if3830601512b46079053ec0daaf407ac_91"
+      },
+      {
+        "item": "15",
+        "title": "Exhibits and Financial Statement Schedules",
+        "anchor": "if3830601512b46079053ec0daaf407ac_97"
+      },
+      {
+        "item": "16",
+        "title": "Form 10-K Summary",
+        "anchor": "if3830601512b46079053ec0daaf407ac_187"
+      }
+    ],
+    "topics": {
+      "Risk factors": [
+        "1A",
+        "1",
+        "7"
+      ],
+      "Financial statements": [
+        "15",
+        "2",
+        "7"
+      ],
+      "Management discussion": [
+        "7"
+      ],
+      "Market risk": [
+        "7A",
+        "1A",
+        "15"
+      ],
+      "Controls": [
+        "9A",
+        "15",
+        "1A"
+      ]
+    },
+    "index": "nvda-20250126-705cbd22422a.json",
+    "chunks": 660
+  },
+  {
+    "id": "tsla-20251231",
+    "issuer": "TSLA",
+    "version": "FY2025",
+    "form": "10-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
+    "sha256": "d6623a76990a63edbfa3de6972230440d77e3381ab1597860fd4d558e7ddc12d",
+    "tables": 79,
+    "rows": 977,
+    "sections": [
+      {
+        "item": "1",
+        "title": "Business",
+        "anchor": "i39f9a11fdbe840828cbaefa2e098ffa8_151"
+      },
+      {
+        "item": "1A",
+        "title": "Risk Factors",
+        "anchor": "i39f9a11fdbe840828cbaefa2e098ffa8_154"
+      },
+      {
+        "item": "1B",
+        "title": "Unresolved Staff Comments",
+        "anchor": "i39f9a11fdbe840828cbaefa2e098ffa8_157"
+      },
+      {
+        "item": "1C",
+        "title": "Cybersecurity",
+        "anchor": "i39f9a11fdbe840828cbaefa2e098ffa8_160"
+      },
+      {
+        "item": "2",
+        "title": "Properties",
+        "anchor": "i39f9a11fdbe840828cbaefa2e098ffa8_163"
+      },
+      {
+        "item": "3",
+        "title": "Legal Proceedings",
+        "anchor": "i39f9a11fdbe840828cbaefa2e098ffa8_166"
+      },
+      {
+        "item": "4",
+        "title": "Mine Safety Disclosures",
+        "anchor": "i39f9a11fdbe840828cbaefa2e098ffa8_133"
+      },
+      {
+        "item": "5",
+        "title": "Market for Registrant's Common Equity, Related Stockholder Matters and Issuer Purchases of Equity Securities",
+        "anchor": "i39f9a11fdbe840828cbaefa2e098ffa8_172"
+      },
+      {
+        "item": "6",
+        "title": "[Reserved]",
+        "anchor": "i39f9a11fdbe840828cbaefa2e098ffa8_175"
+      },
+      {
+        "item": "7",
+        "title": "Management's Discussion and Analysis of Financial Condition and Results of Operations",
+        "anchor": "i39f9a11fdbe840828cbaefa2e098ffa8_178"
+      },
+      {
+        "item": "7A",
+        "title": "Quantitative and Qualitative Disclosures about Market Risk",
+        "anchor": "i39f9a11fdbe840828cbaefa2e098ffa8_112"
+      },
+      {
+        "item": "8",
+        "title": "Financial Statements and Supplementary Data",
+        "anchor": "i39f9a11fdbe840828cbaefa2e098ffa8_199"
+      },
+      {
+        "item": "9",
+        "title": "Changes in and Disagreements with Accountants on Accounting and Financial Disclosure",
+        "anchor": "i39f9a11fdbe840828cbaefa2e098ffa8_268"
+      },
+      {
+        "item": "9A",
+        "title": "Controls and Procedures",
+        "anchor": "i39f9a11fdbe840828cbaefa2e098ffa8_271"
+      },
+      {
+        "item": "9B",
+        "title": "Other Information",
+        "anchor": "i39f9a11fdbe840828cbaefa2e098ffa8_136"
+      },
+      {
+        "item": "9C",
+        "title": "Disclosure Regarding Foreign Jurisdictions that Prevent Inspections",
+        "anchor": "i39f9a11fdbe840828cbaefa2e098ffa8_274"
+      },
+      {
+        "item": "10",
+        "title": "Directors, Executive Officers and Corporate Governance",
+        "anchor": "i39f9a11fdbe840828cbaefa2e098ffa8_280"
+      },
+      {
+        "item": "11",
+        "title": "Executive Compensation",
+        "anchor": "i39f9a11fdbe840828cbaefa2e098ffa8_283"
+      },
+      {
+        "item": "12",
+        "title": "Security Ownership of Certain Beneficial Owners and Management and Related Stockholder Matters",
+        "anchor": "i39f9a11fdbe840828cbaefa2e098ffa8_286"
+      },
+      {
+        "item": "13",
+        "title": "Certain Relationships and Related Transactions, and Director Independence",
+        "anchor": "i39f9a11fdbe840828cbaefa2e098ffa8_289"
+      },
+      {
+        "item": "14",
+        "title": "Principal Accountant Fees and Services",
+        "anchor": "i39f9a11fdbe840828cbaefa2e098ffa8_292"
+      },
+      {
+        "item": "15",
+        "title": "Exhibits and Financial Statement Schedules",
+        "anchor": "i39f9a11fdbe840828cbaefa2e098ffa8_298"
+      },
+      {
+        "item": "16",
+        "title": "Form 10-K Summary",
+        "anchor": "i39f9a11fdbe840828cbaefa2e098ffa8_301"
+      }
+    ],
+    "topics": {
+      "Risk factors": [
+        "1A"
+      ],
+      "Financial statements": [
+        "8",
+        "15"
+      ],
+      "Management discussion": [
+        "7"
+      ],
+      "Market risk": [
+        "7A",
+        "1A",
+        "7"
+      ],
+      "Controls": [
+        "9A",
+        "8",
+        "9C"
+      ]
+    },
+    "index": "tsla-20251231-2861d6bcfcd8.json",
+    "chunks": 795
+  }
+]

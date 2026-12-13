@@ -148,7 +148,7 @@ api.interceptors.response.use(
         return response;
     },
     async (error) => {
-        if(error.config?.baseURL==='/api/demo') { if(error.response?.status===401){sessionStorage.removeItem('portfolio_demo_token');sessionStorage.removeItem('portfolio_demo_key');window.location.assign('/demo');} return Promise.reject(error); }
+        if(error.config?.baseURL==='/api/demo') { if(error.response?.status===401){sessionStorage.removeItem('portfolio_demo_token');sessionStorage.removeItem('portfolio_demo_key');window.location.assign('/?expired=1');} return Promise.reject(error); }
         // Validation errors may also use the authenticated encrypted envelope.
         const data = error.response?.data;
         if (data?.encryptedMessage) {

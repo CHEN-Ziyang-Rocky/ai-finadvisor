@@ -1,9 +1,8 @@
 import React, {lazy,Suspense} from 'react';
-import {demoToken} from '../utils/demo';
-import {getValidClaims} from '../utils/auth';
+import {signedIn} from '../utils/demo';
 import Demo from '../pages/demo';
 import { createBrowserRouter, Navigate, Outlet, useLocation } from 'react-router-dom';
-import ProjectLinks from '../components/ProjectLinks';
+import '../components/ProjectLinks/index.css';
 // Keep research libraries, charts and account forms out of the public landing page.
 function page(load){
     const View=lazy(load);
@@ -12,6 +11,7 @@ function page(load){
     };
 }
 const Main=page(()=>import('../pages/main'));
+const Filings=page(()=>import('../pages/filings'));
 const Dashboard=page(()=>import('../pages/user'));
 const Overview=page(()=>import('../pages/overview'));
 const Profile=page(()=>import('../pages/overview/Profile'));
@@ -24,22 +24,21 @@ function AssistantPage(){
     const {state,key}=useLocation();
     return state?.reviewInputs?<DraftAssistant key={key} inputs={state.reviewInputs}/>:<ResearchAssistant key={key}/>;
 }
-function Home(){
-    return <Navigate to={demoToken()||getValidClaims(localStorage.getItem('token'))?'/overview':'/demo'} replace/>;
-}
-
 function PublicLayout() {
     return <>
         <header className="public-project-header">
-            <a className="public-project-brand" href="/demo"><img src="/brand-icon.svg" width="28" height="28" alt="" />Rocky Finance</a>
-            <ProjectLinks />
+            <a className="public-project-brand" href="/"><img src="/brand-icon.svg" width="28" height="28" alt="" />Rocky Finance</a>
+            <div className="home-nav">
+              <a href="/filings">SEC filings</a><a href="/tools/assistant">Research assistant</a>
+              {signedIn()?<a className="home-auth" href="/overview">My workspace</a>:<a className="home-auth" href="/login">Sign in</a>}
+            </div>
         </header>
         <Outlet />
     </>;
 }
 
 export default createBrowserRouter([
-    { path:'/', Component:Home },
+
     { Component: Main, children: [
         { path: 'overview', Component: Overview },
         { path: 'profile', Component: Profile },
@@ -48,9 +47,11 @@ export default createBrowserRouter([
         { path: 'tools/assistant', Component: AssistantPage },
     ] },
     { Component: PublicLayout, children: [
-        { path: '/demo', Component: Demo },
+        { path: '/', Component: Demo },
+        { path: '/demo', Component: ()=> <Navigate replace to={'/'+window.location.hash}/> },
+        { path: '/filings', Component: Filings },
         { path: '/login', Component: Login },
         { path: '/signup', Component: SignUp },
     ] },
-    { path: '*', element: <Navigate to="/overview" replace /> },
+    { path: '*', element: <Navigate to="/" replace /> },
 ]);

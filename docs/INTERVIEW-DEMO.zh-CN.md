@@ -4,11 +4,11 @@
 
 ## 现场操作
 
-用新访客会话打开 [公开演示](https://finance.imrocky.com/demo)。全程使用[固定样例](../backend/demo/example.json)，无需账户、上传文件或调用付费模型。
+用新访客会话打开 [公开演示](https://finance.imrocky.com/)。全程使用[固定样例](../backend/demo/example.json)，无需账户、上传文件或调用付费模型。
 
 | 时间 | 点击 | 讲解要点 |
 |---|---|---|
-| 0:00–0:35 | **Try Demo → Explain my risk → Stress test a stock** | 七只候选股中有五只实际持仓。AAPL 占约 41.3%。假设其余价格不变，AAPL 下跌 20% 对组合的直接影响约为 −8.27%。这一步可以手算核对。 |
+| 0:00–0:35 | **View sample report → Explain my risk → Stress test a stock** | 七只候选股中有五只实际持仓。AAPL 占约 41.3%。假设其余价格不变，AAPL 下跌 20% 对组合的直接影响约为 −8.27%。这一步可以手算核对。 |
 | 0:35–1:15 | **Compare a 35% cap**，看 **Saved strategy** 与 **Trial** | 上限从 50% 降至 35%。同一段 24 个月滚动回测中，月末最大回撤从 −16.14% 缩小到 −15.27%，年化增长也从 25.21% 降到 24.69%。预览保留原报告，只有点 **Save as new version** 才更新当前配置。演示时跳过保存。 |
 | 1:15–1:50 | **Simulate both → Simulate both portfolios** | 保留默认十年期，比较两组权重在三种情景下的表现。展示今天购买力口径的目标、达标路径占比和中途回撤。默认按三个月一段重抽历史收益，模拟 500 条路径。换目标或假设，结果就可能变化。 |
 | 1:50–2:25 | 侧栏 **Research Assistant → Search financial sources → Amazon vs. Alphabet** | 请面试官在 SEC 年报核对 FY2025 营业利润。单位为百万美元，Amazon 为 79,975，Alphabet 为 129,039。再问 `Tesla FY2030 revenue in USD millions?`，展示资料不足时如何处理。 |

@@ -2,6 +2,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import {useLocation,useNavigate} from 'react-router-dom';
 import {Alert, Autocomplete, Box, Button, Chip, LinearProgress, MenuItem, Paper, Slider, TextField, Typography} from '@mui/material';
 import api, {fetchRiskTolerance, fetchAvailableAssets} from '../../api';
+import {readDraft} from '../../utils/draft';
 import {demoToken} from '../../utils/demo';
 import RiskCheck,{asPortfolio,holdingsSummary} from '../../components/research/RiskCheck';
 import ModelGuide from '../../components/research/ModelGuide';
@@ -48,6 +49,16 @@ export default function User() {
                 setPolicy({max_weight,lookback_months,cost_bps,method});
                 if(Number.isFinite(risk_score))setPreference(risk_score);
             }
+            const draft=readDraft(state?.draftId);
+            if(draft){
+                const positions=asPortfolio(draft,'manual');
+                setSelected(stockOptions(positions.tickers,assets.catalog||[]));
+                setReview(draft);setBase(positions);
+                setPolicy({...defaultPolicy,lookback_months:draft.policy.lookback_months,cost_bps:draft.policy.cost_bps});
+                setNotice('Your weight check is temporary. It has not changed the saved allocation.');
+                return;
+            }
+            if(state?.draftId)setNotice('The temporary check expired. Showing the workspace portfolio.');
             const imported=state?.reviewedPortfolio;
             if(imported&&(!holdingsSummary(imported.tickers,imported.weights)||imported.tickers.length>limit)){
                 setError('The imported group cannot be reviewed in this workspace. Check its size and weights.');return;
@@ -132,8 +143,8 @@ export default function User() {
                 const {data}=await api.post('/allocate',{...trial.payload,expected_calculation_id:receipt(trial.report),expected_base_id:trial.baseId});
                 if(receipt(data)!==receipt(trial.report))throw Error('Mismatched receipt');
                 setSaved(data);setBase(asPortfolio(data,'saved'));setExample(false);setEdited(false);setReview(null);
-                setTrial(null);setManual(false);setNotice('Saved this allocation. Its calculation is available in report history.');
-                if(state?.reviewedPortfolio)navigate('/user',{replace:true,state:null});
+                setTrial(null);setManual(false);setNotice(demoToken()?'Saved for this guest session only. Sign in to save future reports to an account.':'Saved this allocation. Its calculation is available in report history.');
+                if(state?.reviewedPortfolio||state?.draftId)navigate('/user',{replace:true,state:null});
             }
         }catch(e){
             setError(describeError(e));
@@ -160,7 +171,7 @@ export default function User() {
                 <Button variant="outlined" onClick={()=>navigate('/tools/simulator?import=1')}>Import holdings</Button></div>
         </div>
         {market.weekly&&<p>Latest weekly close · {market.weekly.through} · Monthly calculations through {asOf}.
-            {' '}<a href="/demo#weekly">View weekly changes</a>. Split and dividend adjustments are unconfirmed.</p>}
+            {' '}<a href="/#weekly">View weekly changes</a>. Split and dividend adjustments are unconfirmed.</p>}
         {market.weekly&&(market.weekly.through<freshness?.expected_week||freshness?.update_status==='failed')&&<Alert severity="warning">Weekly refresh delayed. The last verified release remains in use.</Alert>}
         {freshness?.stale&&<Alert severity="warning" sx={{mb:2}}>The last complete month is {freshness.expected_through}. The latest refresh is unavailable. Research uses history through {asOf}.</Alert>}
         {error&&<Alert severity="error" sx={{mb:2}}>{error}</Alert>}

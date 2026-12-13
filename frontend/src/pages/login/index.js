@@ -1,5 +1,6 @@
 import React from "react";
 import { Form, Input, Button, message } from "antd";
+import {clearGuest} from "../../utils/demo";
 import { loginUser } from "../../api";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
@@ -40,6 +41,7 @@ const Login = () => {
             localStorage.setItem("token", token);
 
             // Update our AuthContext so we have currentUser with ID
+            clearGuest();
             login(token);
 
             message.success("Login successful!");
@@ -70,7 +72,7 @@ const Login = () => {
                 >
                     <Input.Password placeholder="Password" />
                 </Form.Item>
-                <p><a href="/demo">Try Demo</a> · No registration required. Explore with sample data.</p>
+                <p><a href="/">Continue without signing in</a>. Guest results stay separate from your account.</p>
                 <Form.Item className="auth-form-item">
                     <Button type="primary" htmlType="submit" className="auth-button">
                         Log In

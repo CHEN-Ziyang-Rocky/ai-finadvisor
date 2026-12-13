@@ -32,12 +32,14 @@ function fillCredentials() {
 }
 
 test('login submits only username and password with the matching signed payload', async () => {
+    sessionStorage.setItem('portfolio_demo_token','guest');
     loginUser.mockResolvedValue({ data: { token: 'fixture-token' } });
     render(<Login />);
     expect(screen.queryByPlaceholderText('TOTP Code')).not.toBeInTheDocument();
     fillCredentials();
     fireEvent.click(screen.getByRole('button', { name: 'Log In' }));
     await waitFor(() => expect(mockLogin).toHaveBeenCalledWith('fixture-token'));
+    expect(sessionStorage.getItem('portfolio_demo_token')).toBeNull();
     expect(loginUser).toHaveBeenCalledWith({ message: { username: 'fixture-user', password: 'FixturePassword123!' },
         publicKey: 'fixture-public-key', signedMessage: { signature: 'fixture-signature' } });
     expect(signMessage).toHaveBeenCalledWith(CryptoJS.SHA256('fixture-userFixturePassword123!fixture-public-key').toString());

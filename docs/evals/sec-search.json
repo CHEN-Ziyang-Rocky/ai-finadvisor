@@ -1,0 +1,1191 @@
+{
+  "questions_sha256": "9fbb21d6c34ff88d79e6358b0eab04cf7050206b1d85c7e7b90a3476043ffd4c",
+  "models": {
+    "e5/model_quantized.onnx": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+    "e5/tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+    "rank/model_quantized.onnx": "e9d8ebf845c413e981c175bfe49a3bfa9b3dcce2a3ba54875ee5df5a58639fbe",
+    "rank/tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+  },
+  "development": {
+    "size": 8,
+    "scores": {
+      "title": {
+        "hit1": 6,
+        "hit3": 8,
+        "mrr3": 0.875
+      },
+      "bm25": {
+        "hit1": 7,
+        "hit3": 8,
+        "mrr3": 0.9375
+      },
+      "e5": {
+        "hit1": 7,
+        "hit3": 8,
+        "mrr3": 0.9375
+      },
+      "hybrid": {
+        "hit1": 8,
+        "hit3": 8,
+        "mrr3": 1.0
+      },
+      "rerank": {
+        "hit1": 8,
+        "hit3": 8,
+        "mrr3": 1.0
+      }
+    },
+    "results": [
+      {
+        "document": "aapl-20260926",
+        "target": "1A",
+        "query": "Which uncertainty factors may adversely affect the business?",
+        "title": [
+          "1",
+          "1A"
+        ],
+        "bm25": [
+          "1A",
+          "7",
+          "1"
+        ],
+        "e5": [
+          "1A",
+          "1",
+          "8"
+        ],
+        "hybrid": [
+          "1A",
+          "1",
+          "7"
+        ],
+        "rerank": [
+          "1A"
+        ]
+      },
+      {
+        "document": "aapl-20260926",
+        "target": "1C",
+        "query": "How does the company manage cybersecurity threats?",
+        "title": [
+          "1C"
+        ],
+        "bm25": [
+          "1C",
+          "1A",
+          "8"
+        ],
+        "e5": [
+          "1C",
+          "1A",
+          "1"
+        ],
+        "hybrid": [
+          "1C",
+          "1A",
+          "1"
+        ],
+        "rerank": [
+          "1C",
+          "1A"
+        ]
+      },
+      {
+        "document": "aapl-20260926",
+        "target": "7",
+        "query": "Where does management explain changes in net sales?",
+        "title": [
+          "9",
+          "7",
+          "12"
+        ],
+        "bm25": [
+          "7",
+          "8",
+          "1"
+        ],
+        "e5": [
+          "1",
+          "7",
+          "8"
+        ],
+        "hybrid": [
+          "7",
+          "1",
+          "8"
+        ],
+        "rerank": [
+          "7",
+          "8",
+          "1"
+        ]
+      },
+      {
+        "document": "aapl-20260926",
+        "target": "8",
+        "query": "Where are the audited consolidated financial statements and notes?",
+        "title": [
+          "8",
+          "15",
+          "9"
+        ],
+        "bm25": [
+          "8",
+          "15",
+          "7"
+        ],
+        "e5": [
+          "8",
+          "7",
+          "15"
+        ],
+        "hybrid": [
+          "8",
+          "15",
+          "7"
+        ],
+        "rerank": [
+          "8",
+          "7",
+          "15"
+        ]
+      },
+      {
+        "document": "cost-20260510",
+        "target": "I-1",
+        "query": "Where are the unaudited condensed financial statements?",
+        "title": [
+          "I-1",
+          "I-2"
+        ],
+        "bm25": [
+          "I-1",
+          "II-1",
+          "I-2"
+        ],
+        "e5": [
+          "I-1",
+          "I-2",
+          "II-1"
+        ],
+        "hybrid": [
+          "I-1",
+          "I-2",
+          "II-1"
+        ],
+        "rerank": [
+          "I-1",
+          "I-2",
+          "II-1"
+        ]
+      },
+      {
+        "document": "cost-20260510",
+        "target": "I-2",
+        "query": "Where does management discuss the quarter's operating results?",
+        "title": [
+          "I-2"
+        ],
+        "bm25": [
+          "I-1",
+          "I-2",
+          "II-2"
+        ],
+        "e5": [
+          "I-2",
+          "I-1",
+          "II-6"
+        ],
+        "hybrid": [
+          "I-2",
+          "I-1",
+          "II-2"
+        ],
+        "rerank": [
+          "I-2",
+          "I-1"
+        ]
+      },
+      {
+        "document": "cost-20260510",
+        "target": "II-1",
+        "query": "Where are legal proceedings reported in part two?",
+        "title": [
+          "II-1"
+        ],
+        "bm25": [
+          "II-1",
+          "I-1",
+          "I-2"
+        ],
+        "e5": [
+          "II-1",
+          "I-1",
+          "II-6"
+        ],
+        "hybrid": [
+          "II-1",
+          "I-1",
+          "II-6"
+        ],
+        "rerank": [
+          "II-1",
+          "I-1",
+          "I-4"
+        ]
+      },
+      {
+        "document": "cost-20260510",
+        "target": "I-4",
+        "query": "Which part evaluates disclosure controls and procedures?",
+        "title": [
+          "I-4"
+        ],
+        "bm25": [
+          "I-4",
+          "I-1",
+          "II-1"
+        ],
+        "e5": [
+          "I-4",
+          "I-2",
+          "I-1"
+        ],
+        "hybrid": [
+          "I-4",
+          "I-1",
+          "I-2"
+        ],
+        "rerank": [
+          "I-4",
+          "I-1",
+          "I-2"
+        ]
+      }
+    ]
+  },
+  "holdout": {
+    "size": 32,
+    "scores": {
+      "title": {
+        "hit1": 24,
+        "hit3": 24,
+        "mrr3": 0.75
+      },
+      "bm25": {
+        "hit1": 26,
+        "hit3": 30,
+        "mrr3": 0.8698
+      },
+      "e5": {
+        "hit1": 27,
+        "hit3": 32,
+        "mrr3": 0.9115
+      },
+      "hybrid": {
+        "hit1": 27,
+        "hit3": 31,
+        "mrr3": 0.9062
+      },
+      "rerank": {
+        "hit1": 28,
+        "hit3": 31,
+        "mrr3": 0.9219
+      }
+    },
+    "results": [
+      {
+        "document": "aapl-20260627",
+        "target": "I-1",
+        "query": "Where can I inspect the interim statement of cash flows?",
+        "title": [],
+        "bm25": [
+          "I-1",
+          "I-2"
+        ],
+        "e5": [
+          "I-1",
+          "II-6",
+          "I-2"
+        ],
+        "hybrid": [
+          "I-1",
+          "I-2",
+          "II-6"
+        ],
+        "rerank": [
+          "I-1",
+          "I-2"
+        ]
+      },
+      {
+        "document": "aapl-20260627",
+        "target": "I-2",
+        "query": "Which section contains management commentary on performance?",
+        "title": [
+          "I-2"
+        ],
+        "bm25": [
+          "I-2",
+          "II-6",
+          "II-1"
+        ],
+        "e5": [
+          "I-2",
+          "I-1",
+          "II-1A"
+        ],
+        "hybrid": [
+          "I-2",
+          "II-6",
+          "II-1A"
+        ],
+        "rerank": [
+          "I-2"
+        ]
+      },
+      {
+        "document": "aapl-20260627",
+        "target": "I-3",
+        "query": "Where is the quarterly disclosure about exposure to market risk?",
+        "title": [
+          "I-3",
+          "II-1A"
+        ],
+        "bm25": [
+          "I-3",
+          "II-6",
+          "I-1"
+        ],
+        "e5": [
+          "I-3",
+          "II-1A",
+          "I-2"
+        ],
+        "hybrid": [
+          "I-3",
+          "I-1",
+          "II-1A"
+        ],
+        "rerank": [
+          "I-3",
+          "II-1A",
+          "I-1"
+        ]
+      },
+      {
+        "document": "aapl-20260627",
+        "target": "II-1A",
+        "query": "Where are the company's risk factor updates?",
+        "title": [
+          "II-1A",
+          "I-3"
+        ],
+        "bm25": [
+          "I-3",
+          "II-1A",
+          "I-1"
+        ],
+        "e5": [
+          "II-1A",
+          "I-2",
+          "I-3"
+        ],
+        "hybrid": [
+          "II-1A",
+          "I-3",
+          "I-1"
+        ],
+        "rerank": [
+          "II-1A"
+        ]
+      },
+      {
+        "document": "msft-20260630",
+        "target": "1C",
+        "query": "Which section describes oversight of cybersecurity incidents?",
+        "title": [
+          "1C"
+        ],
+        "bm25": [
+          "1C",
+          "15",
+          "1A"
+        ],
+        "e5": [
+          "1C",
+          "1A",
+          "1"
+        ],
+        "hybrid": [
+          "1C",
+          "1A",
+          "15"
+        ],
+        "rerank": [
+          "1C",
+          "1A"
+        ]
+      },
+      {
+        "document": "msft-20260630",
+        "target": "7",
+        "query": "Where is the management discussion of liquidity and capital resources?",
+        "title": [
+          "7",
+          "12"
+        ],
+        "bm25": [
+          "7",
+          "1A",
+          "1"
+        ],
+        "e5": [
+          "7",
+          "7A",
+          "8"
+        ],
+        "hybrid": [
+          "7",
+          "1A",
+          "1"
+        ],
+        "rerank": [
+          "7"
+        ]
+      },
+      {
+        "document": "msft-20260630",
+        "target": "1",
+        "query": "What does the company say about its main products and services in the business overview?",
+        "title": [
+          "1",
+          "14"
+        ],
+        "bm25": [
+          "8",
+          "7",
+          "1"
+        ],
+        "e5": [
+          "1",
+          "1A",
+          "7"
+        ],
+        "hybrid": [
+          "1",
+          "7",
+          "1A"
+        ],
+        "rerank": [
+          "1",
+          "7"
+        ]
+      },
+      {
+        "document": "msft-20260630",
+        "target": "9A",
+        "query": "Where does management assess the effectiveness of internal control over financial reporting?",
+        "title": [
+          "7",
+          "8",
+          "15"
+        ],
+        "bm25": [
+          "9A",
+          "8",
+          "7"
+        ],
+        "e5": [
+          "9A",
+          "8",
+          "7"
+        ],
+        "hybrid": [
+          "9A",
+          "8",
+          "7"
+        ],
+        "rerank": [
+          "9A",
+          "7",
+          "8"
+        ]
+      },
+      {
+        "document": "cost-20260830",
+        "target": "1",
+        "query": "Where does the business overview explain the membership model?",
+        "title": [
+          "1"
+        ],
+        "bm25": [
+          "7",
+          "1",
+          "1A"
+        ],
+        "e5": [
+          "7",
+          "1A",
+          "1"
+        ],
+        "hybrid": [
+          "7",
+          "1",
+          "1A"
+        ],
+        "rerank": [
+          "7",
+          "1",
+          "1A"
+        ]
+      },
+      {
+        "document": "cost-20260830",
+        "target": "2",
+        "query": "Which section lists company properties and warehouse locations?",
+        "title": [
+          "2"
+        ],
+        "bm25": [
+          "2",
+          "1A",
+          "15"
+        ],
+        "e5": [
+          "2",
+          "1A",
+          "8"
+        ],
+        "hybrid": [
+          "2",
+          "1A",
+          "8"
+        ],
+        "rerank": [
+          "2",
+          "8",
+          "1A"
+        ]
+      },
+      {
+        "document": "cost-20260830",
+        "target": "1A",
+        "query": "What threats to operations appear in the risk factors?",
+        "title": [
+          "1A",
+          "7",
+          "7A"
+        ],
+        "bm25": [
+          "1A",
+          "1C",
+          "10"
+        ],
+        "e5": [
+          "1A",
+          "1C",
+          "7"
+        ],
+        "hybrid": [
+          "1A",
+          "1C",
+          "10"
+        ],
+        "rerank": [
+          "1A"
+        ]
+      },
+      {
+        "document": "cost-20260830",
+        "target": "7A",
+        "query": "Where does the annual report quantify market exposure?",
+        "title": [
+          "7A",
+          "5"
+        ],
+        "bm25": [
+          "7A",
+          "9A",
+          "1"
+        ],
+        "e5": [
+          "7A",
+          "1A",
+          "1"
+        ],
+        "hybrid": [
+          "7A",
+          "1",
+          "1A"
+        ],
+        "rerank": [
+          "7A",
+          "8",
+          "1"
+        ]
+      },
+      {
+        "document": "amzn-20251231",
+        "target": "8",
+        "query": "Where do I find the consolidated balance sheets?",
+        "title": [],
+        "bm25": [
+          "8",
+          "15",
+          "9A"
+        ],
+        "e5": [
+          "8",
+          "15",
+          "7A"
+        ],
+        "hybrid": [
+          "8",
+          "15",
+          "9A"
+        ],
+        "rerank": [
+          "8",
+          "9A",
+          "15"
+        ]
+      },
+      {
+        "document": "amzn-20251231",
+        "target": "5",
+        "query": "Where is the market for the registrant’s common equity described?",
+        "title": [
+          "5",
+          "7A"
+        ],
+        "bm25": [
+          "5",
+          "1A",
+          "8"
+        ],
+        "e5": [
+          "5",
+          "7A",
+          "8"
+        ],
+        "hybrid": [
+          "5",
+          "7A",
+          "8"
+        ],
+        "rerank": [
+          "5",
+          "16",
+          "8"
+        ]
+      },
+      {
+        "document": "amzn-20251231",
+        "target": "1C",
+        "query": "Where is the company's information security governance discussed?",
+        "title": [
+          "9B",
+          "10",
+          "12"
+        ],
+        "bm25": [
+          "1C",
+          "10",
+          "8"
+        ],
+        "e5": [
+          "10",
+          "1C",
+          "1A"
+        ],
+        "hybrid": [
+          "10",
+          "1C",
+          "1"
+        ],
+        "rerank": [
+          "10",
+          "1C",
+          "12"
+        ]
+      },
+      {
+        "document": "amzn-20251231",
+        "target": "7",
+        "query": "Where can I find management’s analysis of operating expenses?",
+        "title": [
+          "7",
+          "12"
+        ],
+        "bm25": [
+          "7",
+          "8",
+          "1A"
+        ],
+        "e5": [
+          "7",
+          "8",
+          "9A"
+        ],
+        "hybrid": [
+          "7",
+          "8",
+          "1A"
+        ],
+        "rerank": [
+          "7"
+        ]
+      },
+      {
+        "document": "goog-20251231",
+        "target": "7A",
+        "query": "Where are sensitivity disclosures for foreign exchange and market risk?",
+        "title": [
+          "7A",
+          "1A",
+          "4"
+        ],
+        "bm25": [
+          "7A",
+          "7",
+          "8"
+        ],
+        "e5": [
+          "7A",
+          "1A",
+          "8"
+        ],
+        "hybrid": [
+          "7A",
+          "8",
+          "1A"
+        ],
+        "rerank": [
+          "7A",
+          "8",
+          "1A"
+        ]
+      },
+      {
+        "document": "goog-20251231",
+        "target": "1C",
+        "query": "Who oversees the cybersecurity program?",
+        "title": [
+          "1C"
+        ],
+        "bm25": [
+          "1C",
+          "7",
+          "1"
+        ],
+        "e5": [
+          "1C",
+          "1",
+          "1A"
+        ],
+        "hybrid": [
+          "1C",
+          "1",
+          "1A"
+        ],
+        "rerank": [
+          "1C",
+          "1",
+          "1A"
+        ]
+      },
+      {
+        "document": "goog-20251231",
+        "target": "1A",
+        "query": "Where does the company identify risks that could harm its financial condition?",
+        "title": [
+          "7",
+          "8",
+          "15"
+        ],
+        "bm25": [
+          "1A",
+          "1C",
+          "8"
+        ],
+        "e5": [
+          "1A",
+          "8",
+          "7"
+        ],
+        "hybrid": [
+          "1A",
+          "8",
+          "1C"
+        ],
+        "rerank": [
+          "1A"
+        ]
+      },
+      {
+        "document": "goog-20251231",
+        "target": "9A",
+        "query": "Where can I read the annual evaluation of disclosure controls?",
+        "title": [
+          "9A",
+          "9",
+          "9C"
+        ],
+        "bm25": [
+          "9A",
+          "7",
+          "8"
+        ],
+        "e5": [
+          "9A",
+          "8",
+          "7"
+        ],
+        "hybrid": [
+          "9A",
+          "8",
+          "7"
+        ],
+        "rerank": [
+          "9A",
+          "8",
+          "7A"
+        ]
+      },
+      {
+        "document": "meta-20251231",
+        "target": "3",
+        "query": "Where can I find the section devoted to litigation and legal proceedings?",
+        "title": [
+          "3"
+        ],
+        "bm25": [
+          "3",
+          "1A",
+          "8"
+        ],
+        "e5": [
+          "3",
+          "1A",
+          "15"
+        ],
+        "hybrid": [
+          "3",
+          "1A",
+          "8"
+        ],
+        "rerank": [
+          "3"
+        ]
+      },
+      {
+        "document": "meta-20251231",
+        "target": "1",
+        "query": "Where is the description of the Family of Apps in the business overview?",
+        "title": [
+          "1"
+        ],
+        "bm25": [
+          "1",
+          "7",
+          "8"
+        ],
+        "e5": [
+          "7",
+          "1",
+          "8"
+        ],
+        "hybrid": [
+          "7",
+          "1",
+          "8"
+        ],
+        "rerank": [
+          "1",
+          "7",
+          "8"
+        ]
+      },
+      {
+        "document": "meta-20251231",
+        "target": "1A",
+        "query": "Where are the risk factors affecting advertising revenue?",
+        "title": [
+          "1A",
+          "7A"
+        ],
+        "bm25": [
+          "1A",
+          "7",
+          "8"
+        ],
+        "e5": [
+          "1A",
+          "8",
+          "7"
+        ],
+        "hybrid": [
+          "1A",
+          "8",
+          "7"
+        ],
+        "rerank": [
+          "1A",
+          "8"
+        ]
+      },
+      {
+        "document": "meta-20251231",
+        "target": "8",
+        "query": "Which item contains the notes to the financial statements?",
+        "title": [
+          "8",
+          "15",
+          "9"
+        ],
+        "bm25": [
+          "7",
+          "7A",
+          "15"
+        ],
+        "e5": [
+          "7",
+          "7A",
+          "8"
+        ],
+        "hybrid": [
+          "7",
+          "7A",
+          "15"
+        ],
+        "rerank": [
+          "7A",
+          "7",
+          "15"
+        ]
+      },
+      {
+        "document": "nvda-20250126",
+        "target": "1",
+        "query": "Where is an overview of the business and products?",
+        "title": [
+          "1"
+        ],
+        "bm25": [
+          "1",
+          "7",
+          "1A"
+        ],
+        "e5": [
+          "1",
+          "7",
+          "9A"
+        ],
+        "hybrid": [
+          "1",
+          "1A",
+          "7"
+        ],
+        "rerank": [
+          "1",
+          "1A"
+        ]
+      },
+      {
+        "document": "nvda-20250126",
+        "target": "7",
+        "query": "Where is management’s discussion of results of operations?",
+        "title": [
+          "7",
+          "12"
+        ],
+        "bm25": [
+          "7",
+          "1",
+          "1A"
+        ],
+        "e5": [
+          "7",
+          "9A",
+          "1A"
+        ],
+        "hybrid": [
+          "7",
+          "9A",
+          "1A"
+        ],
+        "rerank": [
+          "7"
+        ]
+      },
+      {
+        "document": "nvda-20250126",
+        "target": "1C",
+        "query": "Which section discusses oversight of cyber threats?",
+        "title": [],
+        "bm25": [
+          "1A",
+          "1C",
+          "1"
+        ],
+        "e5": [
+          "1C",
+          "1A",
+          "1"
+        ],
+        "hybrid": [
+          "1C",
+          "1A",
+          "1"
+        ],
+        "rerank": [
+          "1C",
+          "1A",
+          "1"
+        ]
+      },
+      {
+        "document": "nvda-20250126",
+        "target": "2",
+        "query": "Where do I find details of properties and facilities?",
+        "title": [
+          "2"
+        ],
+        "bm25": [
+          "2",
+          "5",
+          "1A"
+        ],
+        "e5": [
+          "2",
+          "15",
+          "9A"
+        ],
+        "hybrid": [
+          "2",
+          "1A",
+          "15"
+        ],
+        "rerank": [
+          "2",
+          "15",
+          "1A"
+        ]
+      },
+      {
+        "document": "tsla-20251231",
+        "target": "1A",
+        "query": "What risks could impair the company's operations?",
+        "title": [
+          "7"
+        ],
+        "bm25": [
+          "1A",
+          "1C",
+          "7"
+        ],
+        "e5": [
+          "1A",
+          "7",
+          "1"
+        ],
+        "hybrid": [
+          "1A",
+          "7",
+          "1C"
+        ],
+        "rerank": [
+          "1A",
+          "7"
+        ]
+      },
+      {
+        "document": "tsla-20251231",
+        "target": "7",
+        "query": "Where does management discuss results and financial condition?",
+        "title": [
+          "7",
+          "8",
+          "15"
+        ],
+        "bm25": [
+          "7",
+          "1C",
+          "1A"
+        ],
+        "e5": [
+          "7",
+          "9A",
+          "8"
+        ],
+        "hybrid": [
+          "7",
+          "1C",
+          "9A"
+        ],
+        "rerank": [
+          "7"
+        ]
+      },
+      {
+        "document": "tsla-20251231",
+        "target": "1C",
+        "query": "Where does the company disclose its cyber risk management process?",
+        "title": [
+          "1A",
+          "7A",
+          "7"
+        ],
+        "bm25": [
+          "8",
+          "1A",
+          "9A"
+        ],
+        "e5": [
+          "1C",
+          "1A",
+          "1"
+        ],
+        "hybrid": [
+          "1A",
+          "1C",
+          "9A"
+        ],
+        "rerank": [
+          "1C",
+          "1A",
+          "9A"
+        ]
+      },
+      {
+        "document": "tsla-20251231",
+        "target": "8",
+        "query": "Where can I review the consolidated statements of operations?",
+        "title": [
+          "8",
+          "7"
+        ],
+        "bm25": [
+          "8",
+          "7",
+          "1A"
+        ],
+        "e5": [
+          "7",
+          "8",
+          "15"
+        ],
+        "hybrid": [
+          "8",
+          "7",
+          "15"
+        ],
+        "rerank": [
+          "7",
+          "8"
+        ]
+      }
+    ]
+  }
+}

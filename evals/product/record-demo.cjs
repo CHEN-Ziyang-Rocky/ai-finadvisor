@@ -80,10 +80,10 @@ async function record(){
     console.log(dir);
     try{
         await page.goto(origin+'/demo');
-        await button('Try Demo').waitFor();
+        await page.getByRole('link',{name:/View sample report/}).waitFor();
         await notes(1,'Portfolio research','How much risk is hiding in a seven-stock portfolio?');
         await pause(3700);
-        await click(button('Try Demo'));
+        await click(page.getByRole('link',{name:/View sample report/}));
         await button('Compare a 35% cap').waitFor();
         await notes(2,'Risk check','Apple and Alphabet account for more than two thirds of the sample portfolio.');
         await pause(4500);

@@ -72,6 +72,10 @@ export default function ResearchAssistant() {
   }, [loadAttempt]);
 
   useEffect(() => {
+    if (window.location.hash==='#financial-sources') {
+      const panel=document.getElementById('financial-sources');
+      if(panel){panel.open=true;panel.scrollIntoView?.({block:'start'});}
+    }
     if (new URLSearchParams(window.location.search).has('receipt') || window.location.hash==='#saved-report') {
       saved.current.open = true;
       saved.current.scrollIntoView?.({block:'start'});
@@ -200,7 +204,7 @@ export default function ResearchAssistant() {
         <ResearchAgent key={attachment?`${attachment.receipt}-${attachment.metric}`:'current'} capabilities={caps}
           attachment={attachment} onOpenSavedReports={openSavedReports}/>
       </details>
-      <details className="assistant-disclosure">
+      <details id="financial-sources" className="assistant-disclosure">
         <summary>Search financial sources</summary>
         <DocumentSearch capabilities={caps}/>
       </details>

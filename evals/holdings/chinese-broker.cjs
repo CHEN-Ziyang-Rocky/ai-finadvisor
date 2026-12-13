@@ -135,7 +135,7 @@ async function main() {
       });
     }
     await page.goto(origin + "/demo");
-    await page.getByRole("button", { name: "Try Demo", exact: true }).click();
+    await page.getByRole("link", { name: /View sample report/ }).click();
     await page.waitForURL("**/user");
     await page.goto(origin + "/tools/simulator");
     await page.getByText("Restored saved demo result.", { exact: false }).waitFor();

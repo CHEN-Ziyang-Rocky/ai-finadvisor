@@ -13,7 +13,7 @@ const app=express();
 app.use(express.json({limit:'64kb'}));
 app.use('/api/demo',require('../backend/demo/router').createDemoRouter());
 app.get('/api/assets',(_req,res)=>res.json({weekly:null}));
-app.use('/api',(_req,res)=>res.status(404).json({error:'Use Try Demo. This offline server has no login or account API.'}));
+app.use('/api',(_req,res)=>res.status(404).json({error:'Open the guest workspace. This offline server has no login or account API.'}));
 app.get('/server_PK/publicKey.pem',(_req,res)=>res.status(204).end());
 app.use(express.static(web));
 app.get('*',(_req,res)=>res.sendFile(path.join(web,'index.html')));

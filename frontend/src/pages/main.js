@@ -13,14 +13,14 @@ import { RouterAuth } from '../router/routerAuth'
 
 const { Content } = Layout
 
-const Main = () => {
+const Workspace = () => {
   const menuCollapsed = useSelector(state => state.tab.isCollapse)
   const screens = Grid.useBreakpoint()
-  const notice = <p className="research-notice">{demoToken() ? DEMO_DESCRIPTION : 'Research demo · Use fictional personal inputs; results are historical or simulated and are not investment advice.'}</p>
+  const notice = <p className="research-notice">{demoToken() ? DEMO_DESCRIPTION : 'Research only · Historical and simulated results are not investment advice.'}</p>
   const collapsed = menuCollapsed || !screens.md
 
   return (
-    <RouterAuth>
+
       <ThemeProvider theme={researchTheme}><Layout className="main-container research-shell">
         <CommonAside collapsed={collapsed} />
         <Layout style={{ minWidth: 0 }}>
@@ -42,8 +42,8 @@ const Main = () => {
 
         </Layout>
       </Layout></ThemeProvider>
-    </RouterAuth>
+
   )
 }
 
-export default Main
+export default function Main(){return <RouterAuth><Workspace/></RouterAuth>;}
