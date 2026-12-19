@@ -78,9 +78,14 @@ async function evaluate(){
     }
   }
   assert.equal(baseline.size,0);
+  const probes=[],first=new Map(require('./english-probes-first.json'));
+  for(const [question,expected] of require('./english-probes.json')){
+    const result=await answerDocuments({question,mode:'workflow',consent:false},null);
+    probes.push({key:'probe-'+probes.length,question,expected,before:first.get(question),actual:result.evidence.map(x=>x.id),check:result.grounding});
+  }
   durations.sort((a,b)=>a-b);
   const percentile=q=>durations[Math.ceil(q*durations.length)-1];
-  return {before:score(cases,'before'),current:score(cases,'actual'),checks:mutations(single),
+  return {first:score(probes,'before'),followup:score(probes,'actual'),probes,before:score(cases,'before'),current:score(cases,'actual'),checks:mutations(single),
     archive:{from:dates.sort()[0],to:dates.at(-1),...score(cases.filter(c=>c.archive),'archive'),
       p50:percentile(.5),p95:percentile(.95),usage:summarize(calls)},cases};
 }
@@ -90,8 +95,8 @@ async function check(write=false){
   else assert.deepEqual(report,JSON.parse(fs.readFileSync(target)),'Stale reliability dashboard');
   return report;
 }
-if(require.main===module)check(process.argv.includes('--write')).then(({cases,...stats})=>{
+if(require.main===module)check(process.argv.includes('--write')).then(({cases,probes,...stats})=>{
   console.log(stats);
-  for(const c of cases)if(!same(c.actual,c.expected))console.log(c.question,c.actual,c.expected);
+  for(const c of [...cases,...probes])if(!same(c.actual,c.expected))console.log(c.question,c.actual,c.expected);
 });
 module.exports={check};

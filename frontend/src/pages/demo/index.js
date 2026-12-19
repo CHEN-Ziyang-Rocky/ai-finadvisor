@@ -75,6 +75,6 @@ export default function Home(){
     {paths.map(([url,label,text])=><a href={url} key={url}><strong>{label}<span aria-hidden="true">↗</span></strong>{text}</a>)}
   </section>
   <WeeklyMarket/>
-  <footer>Research only. Historical results and simulations are not investment advice. Guest data is temporary and stays separate from your account. <a href="/methodology.html">Methodology</a> · <a href="https://github.com/CHEN-Ziyang-Rocky/ai-finadvisor">GitHub</a> · <a href="https://imrocky.com/">Portfolio</a></footer>
+  <footer>Research only. Historical results and simulations are not investment advice. Guest data is temporary and stays separate from your account. <a href="/methodology.html">Methodology</a> · <a href="/evaluation">Evaluation dashboard</a> · <a href="https://github.com/CHEN-Ziyang-Rocky/ai-finadvisor">GitHub</a> · <a href="https://imrocky.com/">Portfolio</a></footer>
  </main>;
 }

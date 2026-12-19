@@ -141,6 +141,10 @@ Public registration is available through `/signup` and has a visible Register bu
 
 ### Evidence-based research assistant
 
+[Evaluation dashboard](https://finance.imrocky.com/evaluation) · [Reproduce English evidence checks](evals/retrieval/RELIABILITY.md) · [Run an agent trace](https://finance.imrocky.com/evaluation#runs)
+
+Inspect 89 English regression questions, 16 follow-up probes, 13 injected faults and historical model usage. The private timeline shows step timings, server latency and estimated model cost for the current workspace.
+
 The assistant supports saved reports, permission-scoped trials, clarification and cited research. A signed-in user can opt into a configured DeepSeek integration. The numerical services own the calculations. The [retrieval checks](evals/retrieval/PRODUCT-CHECKS.md) and [recorded agent evaluation](evals/intent/SIMULATION-RESULTS.zh-CN.md) distinguish authored regressions from independent user evidence. Run `node backend/assistant/evaluate.cjs` to verify local contracts.
 
 Developers can package [three Skills](tools/finadvisor-plugin/README.md) with a [four-tool, read-only MCP server](tools/research-mcp/README.md) for public examples. The [filing archive](evals/events/README.md) matches a dated SEC sample with holdings. It does not deliver real-time alerts.

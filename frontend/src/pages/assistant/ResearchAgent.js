@@ -1,3 +1,4 @@
+import {TraceLink} from '../evaluation/Trace';
 import React,{useState} from 'react';
 import {Alert,Button,Checkbox,FormControlLabel,TextField} from '@mui/material';
 import api from '../../api';
@@ -56,6 +57,7 @@ export default function ResearchAgent({capabilities,attachment,onOpenSavedReport
     </form>
     {error && <Alert severity="error">{error}</Alert>}
     {result && <div aria-live="polite">
+      <TraceLink data={result}/>
       <h3>{result.question}</h3>
       <p>{result.model || 'Local workflow'} · {result.status}{result.trace.some(step=>step.step==='compare_cap' && step.receipt) && ` · Simulated cap ${result.cap_pct}%`}</p>
       <Alert severity={result.status==='completed'?'success':'warning'}>{result.reason}</Alert>

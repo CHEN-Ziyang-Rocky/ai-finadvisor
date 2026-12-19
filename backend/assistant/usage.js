@@ -56,7 +56,11 @@ function createUsageLedger(pool,{siteLimit=40,accountLimit=8}={}) {
         }
     }
 
-    return {async recordCall(context,send) {
+    return {async today(account){
+        const [rows]=await pool.execute(
+            'SELECT provider,model,outcome,prompt_tokens,completion_tokens,cached_prompt_tokens FROM assistant_model_calls WHERE usage_day=UTC_DATE() AND account_id=?',[account]);
+        return require('./observability').summarize(rows);
+    },async recordCall(context,send) {
         const id=await reserve(context);
         let response,error;
         try {

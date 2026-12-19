@@ -59,7 +59,7 @@ async function execute(skill,params,report,calculate){
  }
  return {facts,limitations:skill.limitations.map(id=>({id,text:limits[id]})),inputs,trial_calculation:trial?.calculation??null,baseline_calculation:report.calculation,context:report.data_context};
 }
-async function runAssistant({body,readReport,calculate,provider}){
+async function runAssistant({mark=()=>{},body,readReport,calculate,provider}){
  const p=validate(body),skill=skills.find(s=>s.id===p.skill),start=performance.now();
  const trace=[{step:'validate',status:'passed',detail:'Identity is taken from the authenticated session; browser-supplied identity and tool names are rejected.'}];
  let invocation;
@@ -69,10 +69,12 @@ async function runAssistant({body,readReport,calculate,provider}){
   if(invocation.name!==skill.tool||!invocation.arguments||Array.isArray(invocation.arguments)||Object.keys(invocation.arguments).length)throw fail('The model returned an unauthorized tool or arguments. No tool was executed.',502);
   trace.push({step:'model_tool_call',status:'passed',tool:invocation.name,detail:'Function call validated against the selected task. Numeric controls remain authoritative.'});
  }else trace.push({step:'workflow_selection',status:'passed',tool:skill.tool,detail:'Explicit task selection; no LLM was called.'});
+ mark(trace.at(-1).step);
  const report=structuredClone(await readReport());
  if(p.saved_receipt && report?.calculation?.calculation_id!==p.saved_receipt)
   throw fail('This calculation is unavailable in this workspace. Select a saved report.',404);
  const evidence=await execute(skill,p,report,calculate);
+ mark('tool_execution');
  trace.push({step:'tool_execution',status:'passed',tool:skill.tool,detail:'Read-only evidence produced by the saved receipt or numerical engine.'});
  let selected=evidence.facts.map(x=>x.id);
  if(p.mode==='llm'){
@@ -80,6 +82,7 @@ async function runAssistant({body,readReport,calculate,provider}){
   if(!Array.isArray(selected)||(!selected.length&&!p.question.trim())||new Set(selected).size!==selected.length||selected.some(id=>typeof id!=='string'||!evidence.facts.some(f=>f.id===id)))throw fail('Model citations failed validation. Unverified answer withheld.',502);
  }
  const insufficient=selected.length===0;
+ mark('verify_evidence');
  trace.push({step:'verify_evidence',status:insufficient?'insufficient_evidence':'passed',
   detail:insufficient?'No recorded figures were selected to answer this question.':'Displayed figures come from the calculation receipt. Required risk and comparison figures are retained.'});
  const mandatory=evidence.facts.filter(f=>skill.id!=='allocation_review'||/optimized_|equal_weight_|largest_holding/.test(f.id)).map(f=>f.id);

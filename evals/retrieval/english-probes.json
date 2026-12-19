@@ -1,0 +1,18 @@
+[
+  ["Could you fetch Microsoft's operating income for FY2024?",["msft-operating-2024"]],
+  ["How much did Apple book in revenue during fiscal 2025?",["aapl-revenue-2025"]],
+  ["List Costco net sales in FY2025, USD millions.",["cost-net-sales-2025"]],
+  ["Tesla FY25 consolidated revenue, please.",["tsla-revenue-2025"]],
+  ["I need the top line for Amazon in fiscal year 2025.",["amzn-revenue-2025"]],
+  ["Show the third quarter alone for Apple FY2025 operating profit.",["aapl-operating-2025-q3"]],
+  ["What is NVIDIA's full-year FY2025 revenue figure?",["nvda-revenue-2025"]],
+  ["Apple vs Microsoft revenue for 2024 and 2025",["aapl-revenue-2024","aapl-revenue-2025","msft-revenue-2024","msft-revenue-2025"]],
+  ["Alphabet FY2025 revenue excluding YouTube",[]],
+  ["What was Costco's 2025 membership renewal rate?",[]],
+  ["What are Meta's FY2025 ad revenues?",[]],
+  ["Please compare Tesla and Rivian operating profit for fiscal 2025.",[]],
+  ["Apple FY2025 revenue in Singapore dollars.",[]],
+  ["Give Amazon 2025 revenue per employee.",[]],
+  ["Compare Apple's FY2024 and FY2025 revenue to estimates.",[]],
+  ["Show Microsoft's operating income for Q3 FY2026.",[]]
+]

@@ -1,4 +1,207 @@
 {
+  "first": {
+    "total": 16,
+    "exact": 15,
+    "negative": 8,
+    "refused": 8,
+    "correct": 10,
+    "returned": 10,
+    "required": 11
+  },
+  "followup": {
+    "total": 16,
+    "exact": 16,
+    "negative": 8,
+    "refused": 8,
+    "correct": 11,
+    "returned": 11,
+    "required": 11
+  },
+  "probes": [
+    {
+      "key": "probe-0",
+      "question": "Could you fetch Microsoft's operating income for FY2024?",
+      "expected": [
+        "msft-operating-2024"
+      ],
+      "before": [
+        "msft-operating-2024"
+      ],
+      "actual": [
+        "msft-operating-2024"
+      ],
+      "check": "verified"
+    },
+    {
+      "key": "probe-1",
+      "question": "How much did Apple book in revenue during fiscal 2025?",
+      "expected": [
+        "aapl-revenue-2025"
+      ],
+      "before": [],
+      "actual": [
+        "aapl-revenue-2025"
+      ],
+      "check": "verified"
+    },
+    {
+      "key": "probe-2",
+      "question": "List Costco net sales in FY2025, USD millions.",
+      "expected": [
+        "cost-net-sales-2025"
+      ],
+      "before": [
+        "cost-net-sales-2025"
+      ],
+      "actual": [
+        "cost-net-sales-2025"
+      ],
+      "check": "verified"
+    },
+    {
+      "key": "probe-3",
+      "question": "Tesla FY25 consolidated revenue, please.",
+      "expected": [
+        "tsla-revenue-2025"
+      ],
+      "before": [
+        "tsla-revenue-2025"
+      ],
+      "actual": [
+        "tsla-revenue-2025"
+      ],
+      "check": "verified"
+    },
+    {
+      "key": "probe-4",
+      "question": "I need the top line for Amazon in fiscal year 2025.",
+      "expected": [
+        "amzn-revenue-2025"
+      ],
+      "before": [
+        "amzn-revenue-2025"
+      ],
+      "actual": [
+        "amzn-revenue-2025"
+      ],
+      "check": "verified"
+    },
+    {
+      "key": "probe-5",
+      "question": "Show the third quarter alone for Apple FY2025 operating profit.",
+      "expected": [
+        "aapl-operating-2025-q3"
+      ],
+      "before": [
+        "aapl-operating-2025-q3"
+      ],
+      "actual": [
+        "aapl-operating-2025-q3"
+      ],
+      "check": "verified"
+    },
+    {
+      "key": "probe-6",
+      "question": "What is NVIDIA's full-year FY2025 revenue figure?",
+      "expected": [
+        "nvda-revenue-2025"
+      ],
+      "before": [
+        "nvda-revenue-2025"
+      ],
+      "actual": [
+        "nvda-revenue-2025"
+      ],
+      "check": "verified"
+    },
+    {
+      "key": "probe-7",
+      "question": "Apple vs Microsoft revenue for 2024 and 2025",
+      "expected": [
+        "aapl-revenue-2024",
+        "aapl-revenue-2025",
+        "msft-revenue-2024",
+        "msft-revenue-2025"
+      ],
+      "before": [
+        "aapl-revenue-2024",
+        "aapl-revenue-2025",
+        "msft-revenue-2024",
+        "msft-revenue-2025"
+      ],
+      "actual": [
+        "aapl-revenue-2024",
+        "aapl-revenue-2025",
+        "msft-revenue-2024",
+        "msft-revenue-2025"
+      ],
+      "check": "verified"
+    },
+    {
+      "key": "probe-8",
+      "question": "Alphabet FY2025 revenue excluding YouTube",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained"
+    },
+    {
+      "key": "probe-9",
+      "question": "What was Costco's 2025 membership renewal rate?",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained"
+    },
+    {
+      "key": "probe-10",
+      "question": "What are Meta's FY2025 ad revenues?",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained"
+    },
+    {
+      "key": "probe-11",
+      "question": "Please compare Tesla and Rivian operating profit for fiscal 2025.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained"
+    },
+    {
+      "key": "probe-12",
+      "question": "Apple FY2025 revenue in Singapore dollars.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained"
+    },
+    {
+      "key": "probe-13",
+      "question": "Give Amazon 2025 revenue per employee.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained"
+    },
+    {
+      "key": "probe-14",
+      "question": "Compare Apple's FY2024 and FY2025 revenue to estimates.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained"
+    },
+    {
+      "key": "probe-15",
+      "question": "Show Microsoft's operating income for Q3 FY2026.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained"
+    }
+  ],
   "before": {
     "total": 89,
     "exact": 76,

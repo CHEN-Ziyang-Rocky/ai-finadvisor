@@ -1,3 +1,4 @@
+import {TraceLink} from '../evaluation/Trace';
 import React, {useState} from 'react';
 import {Alert, Button, Checkbox, FormControlLabel, TextField} from '@mui/material';
 import {AnnualResult} from '../filings/AnnualComparison';
@@ -31,7 +32,7 @@ export function SourceResults({result,hideQuestion=false}) {
           {result.evidence.length ? '下方保留原始英文摘录与 SEC 出处。' : '本次未提供不完整的结果。'}</p>
       </details>
     </div>}
-    {!result.review && result.status==='insufficient' && <Alert severity="info">Insufficient evidence in the indexed documents.</Alert>}
+    {!result.review && result.status==='insufficient' && <Alert severity="info">{result.reason==='unsupported_scope'?'The wording may ask for a figure outside this collection. Try one company, fiscal year and consolidated measure, for example “Apple FY2025 revenue”.':result.reason==='evidence_mismatch'?'A source check failed. The answer was withheld.':'Insufficient evidence in the indexed documents.'}</Alert>}
     {result.mode==='llm' && result.evidence.length>0 && <p>Supporting passages selected by {result.model}</p>}
     {result.evidence.map(p=><div className="assistant-source" key={p.id}>
       {result.review && <FilingLabel row={p}/>}
@@ -94,6 +95,6 @@ export default function DocumentSearch({capabilities}) {
       <Button variant="outlined" type="submit" disabled={busy || !question.trim() || !capabilities}>{busy ? 'Searching…' : consent ? 'Find a cited answer' : 'Search sources'}</Button>
     </form>
     {error && <Alert severity="error">{error}</Alert>}
-    {result && <SourceResults result={result}/>}
+    {result && <><SourceResults result={result}/><TraceLink data={result}/></>}
   </div>;
 }

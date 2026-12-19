@@ -1,3 +1,4 @@
+import {TraceLink} from '../evaluation/Trace';
 import React, {useEffect, useRef, useState} from 'react';
 import {Alert, Box, Button, Checkbox, FormControlLabel, LinearProgress, MenuItem, TextField} from '@mui/material';
 import DonutLargeIcon from '@mui/icons-material/DonutLarge';
@@ -152,7 +153,7 @@ export default function ResearchAssistant() {
   return <div className="research-page assistant-page">
     <header className="assistant-intro">
       <h1>Research Assistant</h1>
-      <p>Check your portfolio, test an assumption, or look up a source.</p>
+      <p>Check your portfolio, test an assumption, or look up a source. <a href="/evaluation">Evaluation dashboard</a></p>
     </header>
 
     <div className="assistant-report-bar">
@@ -191,6 +192,7 @@ export default function ResearchAssistant() {
       {run?.status==='complete' && (run.documents
         ? <div className="assistant-answer"><h2>{run.action.title}</h2><SourceResults result={run.data} hideQuestion/></div>
         : <StudyResult data={run.data} title={run.action.title} onAdjust={()=>adjustInputs(run.action)}/>)}
+      {run?.status==='complete' && <TraceLink data={run.data}/>}
       {run && !busy && <a className="assistant-return" href="#assistant-questions">Back to questions</a>}
     </section>
 

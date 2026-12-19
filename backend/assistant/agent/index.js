@@ -62,7 +62,7 @@ function makeComparison(facts) {
   return rows;
 }
 
-async function runAgent({body,readReport,calculate,provider,assertActive=()=>{}}) {
+async function runAgent({mark=()=>{},body,readReport,calculate,provider,assertActive=()=>{}}) {
   const p=validateAgent(body);
   if (p.mode==='llm' && !provider) throw fail('Live model is unavailable.',503);
   const start=performance.now();
@@ -79,6 +79,8 @@ async function runAgent({body,readReport,calculate,provider,assertActive=()=>{}}
     const selected = p.mode==='workflow' ? (options.includes(localAction)?localAction:'clarify') :
       await provider.agentDecision({stage,options,question:p.question,cap_pct:p.cap_pct,observations});
     if (!options.includes(selected)) throw fail('Unverified model decision. Retry or use the local workflow.',502);
+    mark(stage);
+    mark(selected);
     trace.push({step:stage,selected});
     return selected;
   }
@@ -94,6 +96,7 @@ async function runAgent({body,readReport,calculate,provider,assertActive=()=>{}}
       }
     }
     const baseline=await execute(skills.find(s=>s.id==='allocation_review'),p,report,calculate);
+    mark(step);
     trace.push({step,receipt:report.calculation.calculation_id,dataset:report.data_context.dataset_id});
     step='plan';
     const affirmative=p.question.replace(/\b(?:do not|don['’]t|never)\s+(?:buy|sell)\b[^.;!?。；？！]*|(?:不要|别|不用)(?:买入|卖出|卖掉)[^。；？！;.!?]*/giu,'');
@@ -144,6 +147,7 @@ async function runAgent({body,readReport,calculate,provider,assertActive=()=>{}}
       step='compare_cap';
       assertActive();
       evidence=await execute(skills.find(s=>s.id==='cap_comparison'),p,report,calculate);
+      mark(step);
       trace.push({step,cap_pct:p.cap_pct,receipt:evidence.trial_calculation.calculation_id});
     }
     const receipts=[evidence.baseline_calculation,evidence.trial_calculation].filter(Boolean);
@@ -158,6 +162,7 @@ async function runAgent({body,readReport,calculate,provider,assertActive=()=>{}}
     const focusSources={mean:'m17',volatility:'m17',holdings:'m17',growth:'m22',drawdown:'m22',turnover:'m21'};
     const citation=passages.find(doc=>doc.id===(result.focus?focusSources[topic]:topics[topic]));
     if (!citation) throw fail('Method evidence unavailable.',503);
+    mark('read_method');
     trace.push({step:'read_method',topic,passage:citation.id});
     const reason=action==='compare_cap' ? 'Holding-cap trial completed. Compare the saved and trial figures below.' : p.saved_receipt ? 'Reviewed the selected saved calculation and its method.' : 'Reviewed the current allocation and its method. To request a cap trial, ask to test the displayed holding cap.';
     return finish('completed',reason,{
@@ -167,6 +172,7 @@ async function runAgent({body,readReport,calculate,provider,assertActive=()=>{}}
     });
   } catch(error) {
     // Keep partial traces for diagnosis. Only expose messages from known application errors.
+    mark(step);
     trace.push({step,outcome:'stopped'});
     const safeStatuses=[400,409,422,429,502,503];
     return finish('stopped',safeStatuses.includes(error.status) && !error.isAxiosError ? error.message : 'The research step was unavailable. Retry the run.');

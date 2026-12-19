@@ -13,7 +13,7 @@ const vocabulary=new Set((
   'alone annual big combined compare comparison consolidated date dollar dollars during each earnings ended fee fees figure figures first fiscal full fy give '+
   'income line list membership million millions month months net nine operating period please profit q quarter quarterly quarters record report reported reports revenue revenues s sales separately '+
   'show take third three through to top total us usd week weeks were year years ytd vs versus between both find tell state amount amounts according sec k form filing filings company companies '+
-  'could would you kindly pull look up check fetch quote extract locate want need like see know tell us also their company reported filing item statement values value actual recorded earned disclose disclosed list give find based '+
+  'book booked recognize recognized post posted could would you kindly pull look up check fetch quote extract locate want need like see know tell us also their company reported filing item statement values value actual recorded earned disclose disclosed list give find based '+
   'financial statements statement provide each separately per respectively numbers number get made make generate generated bring earn earned only standalone separately source cite cited sources include give specify ending'
 ).split(' '));
 function unsupportedScope(question){
