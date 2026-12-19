@@ -56,26 +56,39 @@ function validateDocument(body) {
       (body.mode === 'llm' && !body.consent)) throw fail('Enter a question up to 500 characters and confirm live mode if selected.');
   return {...body, question:body.question.trim()};
 }
+const {unsupportedScope,verifiedResult}=require('./grounding');
 const {annualQuestion}=require('./annual-question');
 const {buildReviewer}=require('./reflect');
 // Each distribution supplies its own locked LangGraph runtime.
 function createSearch(runtime) {
   const review=buildReviewer(runtime,retrieve);
-  return async (body,provider)=>{
+  return async (body,provider,mark=()=>{})=>{
     const pair=annualQuestion(body.question);
     if(pair!==undefined){
       // Four mandatory facts exceed the optional model selector's three passages.
       // Use deterministic arithmetic even when model selection was permitted.
-      return {question:body.question,mode:'workflow',model:null,usage:null,
-        status:pair?'matches':'insufficient',...(pair||{evidence:[],reason:'annual_pair_scope'})};
+      mark('annual_lookup');
+      mark('verify_sources');
+      return verifiedResult({question:body.question,mode:'workflow',model:null,usage:null,
+        status:pair?'matches':'insufficient',...(pair||{evidence:[],reason:'annual_pair_scope'})});
     }
-    return selectEvidence(body,provider,await review(body.question));
+    if(unsupportedScope(body.question)){
+      mark('unsupported_scope');
+      return {question:body.question,mode:'workflow',model:null,usage:null,status:'insufficient',
+        evidence:[],reason:'unsupported_scope',grounding:'abstained'};
+    }
+    const retrieved=await review(body.question);
+    mark(retrieved.review?.rewritten?'retrieve_retry':'retrieve');
+    const result=await selectEvidence(body,provider,retrieved);
+    mark('select_evidence');
+    mark('verify_sources');
+    return verifiedResult(result);
   };
 }
 let search;
-async function answerDocuments(body,provider) {
+async function answerDocuments(body,provider,mark) {
   search ??= createSearch(require('@langchain/langgraph'));
-  return search(body,provider);
+  return search(body,provider,mark);
 }
 async function selectEvidence(body,provider,{candidates,review}) {
   let evidence = candidates;

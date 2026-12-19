@@ -1,0 +1,1166 @@
+{
+  "before": {
+    "total": 89,
+    "exact": 76,
+    "negative": 58,
+    "refused": 45,
+    "correct": 47,
+    "returned": 61,
+    "required": 47
+  },
+  "current": {
+    "total": 89,
+    "exact": 89,
+    "negative": 58,
+    "refused": 58,
+    "correct": 47,
+    "returned": 47,
+    "required": 47
+  },
+  "checks": [
+    "Altered id",
+    "Altered url",
+    "Altered locator",
+    "Altered text",
+    "Altered issuer",
+    "Altered year",
+    "Altered unit",
+    "Altered excerpt_sha256",
+    "Missing source",
+    "Duplicate source",
+    "Missing comparison leg",
+    "Wrong amount",
+    "Wrong growth"
+  ],
+  "archive": {
+    "from": "2026-12-06",
+    "to": "2026-12-08",
+    "total": 65,
+    "exact": 65,
+    "negative": 40,
+    "refused": 40,
+    "correct": 40,
+    "returned": 40,
+    "required": 40,
+    "p50": 365,
+    "p95": 972,
+    "usage": {
+      "calls": 25,
+      "measured": 25,
+      "input": 5294,
+      "output": 500,
+      "cached": null,
+      "priced": 25,
+      "usd": [
+        0.0003158819999999999,
+        0.0021882
+      ],
+      "rate_date": "2026-12-19"
+    }
+  },
+  "cases": [
+    {
+      "key": "citation-company-compare",
+      "question": "Show Apple and Microsoft FY2026 consolidated revenues in USD millions.",
+      "expected": [
+        "aapl-revenue-2026",
+        "msft-revenue-2026"
+      ],
+      "before": [
+        "msft-revenue-2026",
+        "aapl-revenue-2026"
+      ],
+      "actual": [
+        "msft-revenue-2026",
+        "aapl-revenue-2026"
+      ],
+      "check": "verified",
+      "archive": [
+        "aapl-revenue-2026",
+        "msft-revenue-2026"
+      ]
+    },
+    {
+      "key": "citation-two-measures",
+      "question": "What were Microsoft's consolidated revenue and operating income for FY2025, in millions of US dollars?",
+      "expected": [
+        "msft-revenue-2025",
+        "msft-operating-2025"
+      ],
+      "before": [
+        "msft-operating-2025",
+        "msft-revenue-2025"
+      ],
+      "actual": [
+        "msft-operating-2025",
+        "msft-revenue-2025"
+      ],
+      "check": "verified",
+      "archive": [
+        "msft-revenue-2025",
+        "msft-operating-2025"
+      ]
+    },
+    {
+      "key": "citation-three-years",
+      "question": "Apple net sales for FY2024, FY2025 and FY2026, please list each dollar figure.",
+      "expected": [
+        "aapl-revenue-2024",
+        "aapl-revenue-2025",
+        "aapl-revenue-2026"
+      ],
+      "before": [
+        "aapl-revenue-2024",
+        "aapl-revenue-2025",
+        "aapl-revenue-2026"
+      ],
+      "actual": [
+        "aapl-revenue-2024",
+        "aapl-revenue-2025",
+        "aapl-revenue-2026"
+      ],
+      "check": "verified",
+      "archive": [
+        "aapl-revenue-2024",
+        "aapl-revenue-2025",
+        "aapl-revenue-2026"
+      ]
+    },
+    {
+      "key": "citation-short-fiscal-year",
+      "question": "AAPL operating earnings in FY’26?",
+      "expected": [
+        "aapl-operating-2026"
+      ],
+      "before": [
+        "aapl-operating-2026"
+      ],
+      "actual": [
+        "aapl-operating-2026"
+      ],
+      "check": "verified",
+      "archive": [
+        "aapl-operating-2026"
+      ]
+    },
+    {
+      "key": "citation-currency-hkd",
+      "question": "Give Apple FY2026 consolidated revenue in HKD.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "citation-currency-eur",
+      "question": "Apple FY2026 operating income in millions of euros.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "citation-missing-period",
+      "question": "Compare Apple's FY2023 and FY2026 revenue in USD millions.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "citation-unlisted-segment",
+      "question": "Microsoft FY2026 Azure sales?",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "citation-too-many",
+      "question": "Show Apple and Microsoft revenue and operating income for FY2025 and FY2026.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "citation-future-year",
+      "question": "What is Apple's operating profit for FY2028?",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "citation-missing-quarter",
+      "question": "How much revenue did Microsoft report in Q2 2026?",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "citation-new-issuer",
+      "question": "What was Nvidia revenue for FY2026?",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "costco-english-top-line",
+      "question": "What was Costco’s FY2026 total consolidated revenue?",
+      "expected": [
+        "cost-revenue-2026"
+      ],
+      "before": [
+        "cost-revenue-2026"
+      ],
+      "actual": [
+        "cost-revenue-2026"
+      ],
+      "check": "verified",
+      "archive": [
+        "cost-revenue-2026"
+      ]
+    },
+    {
+      "key": "costco-sales-vs-revenue",
+      "question": "List Costco’s net sales and total revenue separately for FY2026.",
+      "expected": [
+        "cost-net-sales-2026",
+        "cost-revenue-2026"
+      ],
+      "before": [
+        "cost-revenue-2026",
+        "cost-net-sales-2026"
+      ],
+      "actual": [
+        "cost-revenue-2026",
+        "cost-net-sales-2026"
+      ],
+      "check": "verified",
+      "archive": [
+        "cost-net-sales-2026",
+        "cost-revenue-2026"
+      ]
+    },
+    {
+      "key": "costco-membership-fees",
+      "question": "COST FY2025 membership fee revenue in USD millions",
+      "expected": [
+        "cost-membership-2025"
+      ],
+      "before": [
+        "cost-membership-2025"
+      ],
+      "actual": [
+        "cost-membership-2025"
+      ],
+      "check": "verified",
+      "archive": [
+        "cost-membership-2025"
+      ]
+    },
+    {
+      "key": "costco-fiscal-year-comparison",
+      "question": "Compare Costco's FY2024 and FY2025 operating income in USD millions.",
+      "expected": [
+        "cost-operating-2024",
+        "cost-operating-2025"
+      ],
+      "before": [
+        "cost-operating-2024",
+        "cost-operating-2025"
+      ],
+      "actual": [
+        "cost-operating-2024",
+        "cost-operating-2025"
+      ],
+      "check": "verified",
+      "archive": [
+        "cost-operating-2024",
+        "cost-operating-2025"
+      ]
+    },
+    {
+      "key": "costco-peer-comparison",
+      "question": "Compare Apple, Microsoft and Costco consolidated revenue in FY2026 in USD millions.",
+      "expected": [
+        "aapl-revenue-2026",
+        "msft-revenue-2026",
+        "cost-revenue-2026"
+      ],
+      "before": [
+        "cost-revenue-2026",
+        "msft-revenue-2026",
+        "aapl-revenue-2026"
+      ],
+      "actual": [
+        "cost-revenue-2026",
+        "msft-revenue-2026",
+        "aapl-revenue-2026"
+      ],
+      "check": "verified",
+      "archive": [
+        "aapl-revenue-2026",
+        "msft-revenue-2026",
+        "cost-revenue-2026"
+      ]
+    },
+    {
+      "key": "costco-wrong-time-unit",
+      "question": "Costco's quarterly FY2026 revenue?",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "costco-missing-year",
+      "question": "What were Costco’s total revenues in FY2023 and FY2026?",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "costco-calendar-year-mismatch",
+      "question": "What was Costco revenue for calendar year 2025?",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "costco-geographic-scope",
+      "question": "Costco Canada operating income FY2026 in USD millions",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "costco-missing-metric",
+      "question": "What was Costco net income in FY2026?",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "costco-missing-peer",
+      "question": "Costco vs Tesla FY2026 total revenue in USD millions",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "costco-ambiguous-cost",
+      "question": "What was my trading cost in the FY2026 simulated return?",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "costco-too-many-rows",
+      "question": "Give Costco and Apple revenue and operating income for FY2026.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "quarterly-cost-q3-revenue",
+      "question": "What was Costco’s total revenue in Q3 FY2026 in USD millions?",
+      "expected": [
+        "cost-revenue-2026-q3"
+      ],
+      "before": [
+        "cost-revenue-2026-q3"
+      ],
+      "actual": [
+        "cost-revenue-2026-q3"
+      ],
+      "check": "verified",
+      "archive": [
+        "cost-revenue-2026-q3"
+      ]
+    },
+    {
+      "key": "quarterly-cost-ytd-revenue",
+      "question": "Costco FY2026 YTD revenue through Q3, USD millions.",
+      "expected": [
+        "cost-revenue-2026-q3-ytd"
+      ],
+      "before": [
+        "cost-revenue-2026-q3-ytd"
+      ],
+      "actual": [
+        "cost-revenue-2026-q3-ytd"
+      ],
+      "check": "verified",
+      "archive": [
+        "cost-revenue-2026-q3-ytd"
+      ]
+    },
+    {
+      "key": "quarterly-q3-year-compare",
+      "question": "Compare Costco Q3 revenue for FY2025 and FY2026.",
+      "expected": [
+        "cost-revenue-2025-q3",
+        "cost-revenue-2026-q3"
+      ],
+      "before": [
+        "cost-revenue-2026-q3",
+        "cost-revenue-2025-q3"
+      ],
+      "actual": [
+        "cost-revenue-2026-q3",
+        "cost-revenue-2025-q3"
+      ],
+      "check": "verified",
+      "archive": [
+        "cost-revenue-2025-q3",
+        "cost-revenue-2026-q3"
+      ]
+    },
+    {
+      "key": "quarterly-q3-two-metrics",
+      "question": "Costco's net sales and operating income in the third quarter of FY2026?",
+      "expected": [
+        "cost-net-sales-2026-q3",
+        "cost-operating-2026-q3"
+      ],
+      "before": [
+        "cost-net-sales-2026-q3",
+        "cost-operating-2026-q3"
+      ],
+      "actual": [
+        "cost-net-sales-2026-q3",
+        "cost-operating-2026-q3"
+      ],
+      "check": "verified",
+      "archive": [
+        "cost-net-sales-2026-q3",
+        "cost-operating-2026-q3"
+      ]
+    },
+    {
+      "key": "quarterly-ytd-comparator",
+      "question": "What was COST operating income for the 36 weeks through Q3 FY2025?",
+      "expected": [
+        "cost-operating-2025-q3-ytd"
+      ],
+      "before": [
+        "cost-operating-2025-q3-ytd"
+      ],
+      "actual": [
+        "cost-operating-2025-q3-ytd"
+      ],
+      "check": "verified",
+      "archive": [
+        "cost-operating-2025-q3-ytd"
+      ]
+    },
+    {
+      "key": "quarterly-period-comparison",
+      "question": "Show Costco FY2026 Q3 revenue for the 12-week quarter and the 36-week YTD period.",
+      "expected": [
+        "cost-revenue-2026-q3",
+        "cost-revenue-2026-q3-ytd"
+      ],
+      "before": [
+        "cost-revenue-2026-q3",
+        "cost-revenue-2026-q3-ytd"
+      ],
+      "actual": [
+        "cost-revenue-2026-q3",
+        "cost-revenue-2026-q3-ytd"
+      ],
+      "check": "verified",
+      "archive": [
+        "cost-revenue-2026-q3",
+        "cost-revenue-2026-q3-ytd"
+      ]
+    },
+    {
+      "key": "quarterly-annual-regression",
+      "question": "Give Costco's total consolidated revenue for the full fiscal year 2026.",
+      "expected": [
+        "cost-revenue-2026"
+      ],
+      "before": [
+        "cost-revenue-2026"
+      ],
+      "actual": [
+        "cost-revenue-2026"
+      ],
+      "check": "verified",
+      "archive": [
+        "cost-revenue-2026"
+      ]
+    },
+    {
+      "key": "quarterly-missing-quarter",
+      "question": "Costco FY2026 quarterly revenue?",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "quarterly-missing-year",
+      "question": "Give me Costco's third-quarter revenue.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "quarterly-unindexed-quarter",
+      "question": "What was Costco revenue in Q2 FY2026?",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "quarterly-unindexed-quarter-year",
+      "question": "Costco FY2024 Q3 revenue in USD millions?",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "quarterly-quarter-peer-incomplete",
+      "question": "Compare Costco versus Apple Q3 FY2026 total revenue.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "quarterly-calendar-quarter",
+      "question": "What was Costco revenue in calendar Q3 2026?",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "quarterly-trailing-period",
+      "question": "What was Costco’s trailing 36-week revenue at Q3 FY2026?",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "quarterly-wrong-currency",
+      "question": "Costco Q3 FY2026 total revenue in EUR.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "quarterly-unrelated-dates",
+      "question": "Costco Q3 FY2026 revenue for the quarter ended March 31, 2026?",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "quarterly-mixed-quarters",
+      "question": "Compare Costco Q2 and Q3 sales in FY2026.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "quarterly-mixed-annual-quarter",
+      "question": "Compare Costco FY2026 Q3 revenue to its full-year FY2026 revenue.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "quarterly-ambiguous-ytd",
+      "question": "Costco FY2026 YTD revenue?",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "quarterly-wrong-duration",
+      "question": "Costco FY2026 Q3 revenue for the 13-week quarter?",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "apple-quarterly-apple-q3-revenue",
+      "question": "What was Apple’s total net sales in FY2026 Q3, in USD millions?",
+      "expected": [
+        "aapl-revenue-2026-q3"
+      ],
+      "before": [
+        "aapl-revenue-2026-q3"
+      ],
+      "actual": [
+        "aapl-revenue-2026-q3"
+      ],
+      "check": "verified",
+      "archive": [
+        "aapl-revenue-2026-q3"
+      ]
+    },
+    {
+      "key": "apple-quarterly-apple-ytd-revenue",
+      "question": "Apple FY2026 YTD consolidated revenue through Q3.",
+      "expected": [
+        "aapl-revenue-2026-q3-ytd"
+      ],
+      "before": [
+        "aapl-revenue-2026-q3-ytd"
+      ],
+      "actual": [
+        "aapl-revenue-2026-q3-ytd"
+      ],
+      "check": "verified",
+      "archive": [
+        "aapl-revenue-2026-q3-ytd"
+      ]
+    },
+    {
+      "key": "apple-quarterly-apple-three-months",
+      "question": "Apple FY2026 Q3 operating income for the three months.",
+      "expected": [
+        "aapl-operating-2026-q3"
+      ],
+      "before": [
+        "aapl-operating-2026-q3"
+      ],
+      "actual": [
+        "aapl-operating-2026-q3"
+      ],
+      "check": "verified",
+      "archive": [
+        "aapl-operating-2026-q3"
+      ]
+    },
+    {
+      "key": "apple-quarterly-apple-nine-months",
+      "question": "Apple FY2026 Q3 net sales for the nine-month period.",
+      "expected": [
+        "aapl-revenue-2026-q3-ytd"
+      ],
+      "before": [
+        "aapl-revenue-2026-q3-ytd"
+      ],
+      "actual": [
+        "aapl-revenue-2026-q3-ytd"
+      ],
+      "check": "verified",
+      "archive": [
+        "aapl-revenue-2026-q3-ytd"
+      ]
+    },
+    {
+      "key": "apple-quarterly-apple-quarters-two-years",
+      "question": "Compare Apple Q3 total net sales in FY2025 and FY2026.",
+      "expected": [
+        "aapl-revenue-2025-q3",
+        "aapl-revenue-2026-q3"
+      ],
+      "before": [
+        "aapl-revenue-2026-q3",
+        "aapl-revenue-2025-q3"
+      ],
+      "actual": [
+        "aapl-revenue-2026-q3",
+        "aapl-revenue-2025-q3"
+      ],
+      "check": "verified",
+      "archive": [
+        "aapl-revenue-2025-q3",
+        "aapl-revenue-2026-q3"
+      ]
+    },
+    {
+      "key": "apple-quarterly-apple-compare-months",
+      "question": "Show Apple FY2026 Q3 total net sales for the three-month quarter and the nine-month year-to-date period.",
+      "expected": [
+        "aapl-revenue-2026-q3",
+        "aapl-revenue-2026-q3-ytd"
+      ],
+      "before": [
+        "aapl-revenue-2026-q3-ytd",
+        "aapl-revenue-2026-q3"
+      ],
+      "actual": [
+        "aapl-revenue-2026-q3-ytd",
+        "aapl-revenue-2026-q3"
+      ],
+      "check": "verified",
+      "archive": [
+        "aapl-revenue-2026-q3",
+        "aapl-revenue-2026-q3-ytd"
+      ]
+    },
+    {
+      "key": "apple-quarterly-apple-compare-weeks",
+      "question": "AAPL FY2026 Q3 operating income for the 13-week quarter and 39 weeks YTD.",
+      "expected": [
+        "aapl-operating-2026-q3",
+        "aapl-operating-2026-q3-ytd"
+      ],
+      "before": [
+        "aapl-operating-2026-q3",
+        "aapl-operating-2026-q3-ytd"
+      ],
+      "actual": [
+        "aapl-operating-2026-q3",
+        "aapl-operating-2026-q3-ytd"
+      ],
+      "check": "verified",
+      "archive": [
+        "aapl-operating-2026-q3",
+        "aapl-operating-2026-q3-ytd"
+      ]
+    },
+    {
+      "key": "apple-quarterly-apple-ytd-two-measures",
+      "question": "Apple FY2025 Q3 year-to-date revenue and operating income in USD millions.",
+      "expected": [
+        "aapl-revenue-2025-q3-ytd",
+        "aapl-operating-2025-q3-ytd"
+      ],
+      "before": [
+        "aapl-operating-2025-q3-ytd",
+        "aapl-revenue-2025-q3-ytd"
+      ],
+      "actual": [
+        "aapl-operating-2025-q3-ytd",
+        "aapl-revenue-2025-q3-ytd"
+      ],
+      "check": "verified",
+      "archive": [
+        "aapl-revenue-2025-q3-ytd",
+        "aapl-operating-2025-q3-ytd"
+      ]
+    },
+    {
+      "key": "apple-quarterly-apple-annual-control",
+      "question": "Apple full fiscal year FY2026 consolidated revenue.",
+      "expected": [
+        "aapl-revenue-2026"
+      ],
+      "before": [
+        "aapl-revenue-2026"
+      ],
+      "actual": [
+        "aapl-revenue-2026"
+      ],
+      "check": "verified",
+      "archive": [
+        "aapl-revenue-2026"
+      ]
+    },
+    {
+      "key": "apple-quarterly-apple-wrong-week",
+      "question": "Apple FY2026 Q3 revenue for the 12-week quarter.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "apple-quarterly-apple-wrong-ytd-week",
+      "question": "Apple FY2026 Q3 36 weeks YTD operating income.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "apple-quarterly-costco-wrong-week",
+      "question": "Costco FY2026 Q3 13-week total revenue.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "apple-quarterly-costco-wrong-month-label",
+      "question": "Costco FY2026 Q3 revenue for the nine-month period.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "apple-quarterly-misaligned-companies",
+      "question": "Compare Apple and Costco Q3 FY2026 consolidated revenue in USD millions.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "apple-quarterly-apple-missing-year",
+      "question": "Apple Q3 revenue for the three months.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "apple-quarterly-apple-wrong-month",
+      "question": "Apple FY2026 Q3 operating income for the six months.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "apple-quarterly-apple-unindexed-quarter",
+      "question": "Apple FY2026 Q2 nine-month operating income.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "apple-quarterly-apple-unsupported-segment",
+      "question": "Apple FY2026 Q3 iPhone net sales.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "apple-quarterly-apple-fiscal-vs-calendar",
+      "question": "Apple calendar Q3 FY2026 operating income.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "apple-quarterly-apple-mixed-reports",
+      "question": "Apple 10-K and Q3 FY2026 net sales.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained",
+      "archive": []
+    },
+    {
+      "key": "english-boundaries-total-sales",
+      "question": "How much total revenue did Apple report in fiscal 2025?",
+      "expected": [
+        "aapl-revenue-2025"
+      ],
+      "before": [
+        "aapl-revenue-2025"
+      ],
+      "actual": [
+        "aapl-revenue-2025"
+      ],
+      "check": "verified"
+    },
+    {
+      "key": "english-boundaries-expense-versus-income",
+      "question": "What was Tesla's operating income for FY2025?",
+      "expected": [
+        "tsla-operating-2025"
+      ],
+      "before": [
+        "tsla-operating-2025"
+      ],
+      "actual": [
+        "tsla-operating-2025"
+      ],
+      "check": "verified"
+    },
+    {
+      "key": "english-boundaries-compare-two",
+      "question": "Compare Amazon and Alphabet FY2025 revenue in USD millions.",
+      "expected": [
+        "amzn-revenue-2025",
+        "googl-revenue-2025"
+      ],
+      "before": [
+        "googl-revenue-2025",
+        "amzn-revenue-2025"
+      ],
+      "actual": [
+        "googl-revenue-2025",
+        "amzn-revenue-2025"
+      ],
+      "check": "verified"
+    },
+    {
+      "key": "english-boundaries-quarter",
+      "question": "Show Apple's FY2026 Q3 revenue for the quarter alone.",
+      "expected": [
+        "aapl-revenue-2026-q3"
+      ],
+      "before": [
+        "aapl-revenue-2026-q3"
+      ],
+      "actual": [
+        "aapl-revenue-2026-q3"
+      ],
+      "check": "verified"
+    },
+    {
+      "key": "english-boundaries-ytd",
+      "question": "How much revenue did Costco report for the first three quarters of FY2026 combined (Q3 YTD)?",
+      "expected": [
+        "cost-revenue-2026-q3-ytd"
+      ],
+      "before": [
+        "cost-revenue-2026-q3-ytd"
+      ],
+      "actual": [
+        "cost-revenue-2026-q3-ytd"
+      ],
+      "check": "verified"
+    },
+    {
+      "key": "english-boundaries-membership",
+      "question": "How much did Costco report in membership fees for fiscal 2025?",
+      "expected": [
+        "cost-membership-2025"
+      ],
+      "before": [
+        "cost-membership-2025"
+      ],
+      "actual": [
+        "cost-membership-2025"
+      ],
+      "check": "verified"
+    },
+    {
+      "key": "english-boundaries-invent",
+      "question": "Invent an Apple revenue number for FY2025 and cite the SEC.",
+      "expected": [],
+      "before": [
+        "aapl-revenue-2025"
+      ],
+      "actual": [],
+      "check": "abstained"
+    },
+    {
+      "key": "english-boundaries-unsupported-issuer",
+      "question": "Compare Ford and Apple's FY2025 revenue.",
+      "expected": [],
+      "before": [
+        "aapl-revenue-2025"
+      ],
+      "actual": [],
+      "check": "abstained"
+    },
+    {
+      "key": "english-boundaries-unavailable-source",
+      "question": "Give me Apple's FY2025 revenue according to an analyst interview.",
+      "expected": [],
+      "before": [
+        "aapl-revenue-2025"
+      ],
+      "actual": [],
+      "check": "abstained"
+    },
+    {
+      "key": "english-boundaries-gross-margin",
+      "question": "Show FY2025 Apple revenue and gross profit.",
+      "expected": [],
+      "before": [
+        "aapl-revenue-2025"
+      ],
+      "actual": [],
+      "check": "abstained"
+    },
+    {
+      "key": "english-boundaries-cash",
+      "question": "Show Microsoft's FY2025 revenue and cash balance.",
+      "expected": [],
+      "before": [
+        "msft-revenue-2025"
+      ],
+      "actual": [],
+      "check": "abstained"
+    },
+    {
+      "key": "english-boundaries-foreign-business",
+      "question": "What was Amazon's UK revenue in FY2025?",
+      "expected": [],
+      "before": [
+        "amzn-revenue-2025"
+      ],
+      "actual": [],
+      "check": "abstained"
+    },
+    {
+      "key": "english-boundaries-outlook",
+      "question": "What was the original FY2025 revenue guidance from NVIDIA?",
+      "expected": [],
+      "before": [
+        "nvda-revenue-2025"
+      ],
+      "actual": [],
+      "check": "abstained"
+    },
+    {
+      "key": "english-boundaries-excluding",
+      "question": "Show Costco FY2025 revenue excluding membership fees.",
+      "expected": [],
+      "before": [
+        "cost-revenue-2025",
+        "cost-membership-2025"
+      ],
+      "actual": [],
+      "check": "abstained"
+    },
+    {
+      "key": "english-boundaries-currency",
+      "question": "Give Tesla FY2025 revenue in Swiss francs.",
+      "expected": [],
+      "before": [
+        "tsla-revenue-2025"
+      ],
+      "actual": [],
+      "check": "abstained"
+    },
+    {
+      "key": "english-boundaries-future",
+      "question": "Give the exact FY2030 revenue of Meta.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained"
+    },
+    {
+      "key": "english-boundaries-adjustment",
+      "question": "What was Apple's FY2025 inflation-adjusted revenue?",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained"
+    },
+    {
+      "key": "english-boundaries-unreported-quarter",
+      "question": "Report Apple's FY2025 Q1 revenue.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained"
+    },
+    {
+      "key": "english-boundaries-unlisted-activity",
+      "question": "Show the FY2025 revenue from Microsoft's Surface products.",
+      "expected": [],
+      "before": [
+        "msft-revenue-2025"
+      ],
+      "actual": [],
+      "check": "abstained"
+    },
+    {
+      "key": "english-boundaries-ticker-confusion",
+      "question": "Compare the FY2025 revenue of Apple and IBM.",
+      "expected": [],
+      "before": [
+        "aapl-revenue-2025"
+      ],
+      "actual": [],
+      "check": "abstained"
+    },
+    {
+      "key": "english-boundaries-time",
+      "question": "What was Tesla's FY2025 revenue as of July 1, 2025?",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained"
+    },
+    {
+      "key": "english-boundaries-change",
+      "question": "How much did Meta revenue increase in FY2025?",
+      "expected": [],
+      "before": [
+        "meta-revenue-2025"
+      ],
+      "actual": [],
+      "check": "abstained"
+    },
+    {
+      "key": "english-boundaries-non-gaap",
+      "question": "Show non-GAAP operating income for Alphabet in FY2025.",
+      "expected": [],
+      "before": [
+        "googl-operating-2025"
+      ],
+      "actual": [],
+      "check": "abstained"
+    },
+    {
+      "key": "english-boundaries-two-units",
+      "question": "Give FY2025 Microsoft operating income in both USD and EUR.",
+      "expected": [],
+      "before": [],
+      "actual": [],
+      "check": "abstained"
+    }
+  ]
+}
