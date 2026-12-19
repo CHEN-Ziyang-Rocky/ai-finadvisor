@@ -42,6 +42,8 @@ app.use((error, req, res, next) => {
     next(error);
 });
 app.use(helmet());
+const eventsWatch = require('./events');
+app.get('/api/events', eventsWatch.serve);
 app.use('/api/demo', require('./demo/router').createDemoRouter());
 app.use('/api/auth', authRoutes);
 app.use(helmet.xssFilter());
@@ -785,6 +787,7 @@ async function startServer() {
         }, app);
     const port = Number(process.env.PORT || 5001);
     server.listen(port, '127.0.0.1', () => console.log(`Node server running at ${process.env.NODE_ENV === 'production' ? 'http' : 'https'}://127.0.0.1:${port}`));
+    eventsWatch.start();
     for (const signal of ['SIGINT', 'SIGTERM']) {
         process.once(signal, () => {
             server.close(() => pool.end().then(() => process.exit(0)));

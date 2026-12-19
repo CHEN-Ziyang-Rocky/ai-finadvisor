@@ -47,7 +47,7 @@
 .home-weights small {margin-top:9px;text-align:center;font-size:12px;}
 .unbalanced,.home-weights [role=alert] {color:#a34522;}
 .home-tools,.demo-home footer {grid-column:1/-1;}
-.home-tools {display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.home-tools {display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
 .home-tools a {padding:18px;border:1px solid #d7e4e7;border-radius:14px;font-size:14px;background:white;color:#506777;}
 .home-tools a:hover,.home-link:hover {background:#effaf7;border-color:#61a6a1;}
 .home-tools strong {font-weight:650;display:flex;justify-content:space-between;color:#183a4b;font-size:16px;margin-bottom:5px;}

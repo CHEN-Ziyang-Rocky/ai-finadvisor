@@ -1,0 +1,106 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const run=require('node:util').promisify(require('node:child_process').execFile);
+const {createProvider}=require('../assistant/provider');
+const {classify,eligible}=require('./signals');
+const HOUR=3600000,DAY=24*HOUR;
+const cache=path.resolve(__dirname,'../data/events-cache.json');
+
+async function collect(){
+  const {stdout}=await run('python3',[path.join(__dirname,'collect.py')],{
+    timeout:115000,maxBuffer:1024*1024,env:{PATH:process.env.PATH,LANG:'C.UTF-8'}
+  });
+  return JSON.parse(stdout);
+}
+function save(state){
+  fs.mkdirSync(path.dirname(cache),{recursive:true});
+  const tmp=cache+'.'+process.pid;
+  fs.writeFileSync(tmp,JSON.stringify(state),{mode:0o600});
+  fs.renameSync(tmp,cache);
+}
+function createWatch({load=collect,write=save,provider=createProvider,now=Date.now,initial={}}={}){
+  let state=initial,running=false;
+  const fresh=(s,t)=>s.ok&&t-s.success<3*HOUR;
+  function view(){
+    const t=now(),sources=state.sources||[],events=new Map();
+    for(const source of sources){
+      for(const row of source.rows){
+        const age=t-Date.parse(row.at);
+        if(!(age>=0&&age<=(row.kind==='news'?14:45)*DAY))continue;
+        const current=fresh(source,t);
+        if(events.get(row.id)?.current)continue;
+        const signal=row.signal||null;
+        const review=row.kind!=='news'||signal?.review===true;
+        events.set(row.id,{...row,signal,current,alert:current&&review&&age<=7*DAY});
+      }
+    }
+    const feeds=sources.map(({name,ticker,success,ok})=>({name,ticker,success,ok:fresh({ok,success},t)}));
+    return {checked:state.checked||null,status:!state.checked?'warming':
+      !feeds.some(s=>s.ok)?'unavailable':feeds.every(s=>s.ok)?'ready':'partial',
+      sources:feeds,events:[...events.values()].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))};
+  }
+  async function refresh(){
+    if(running)return;
+    running=true;
+    try{
+      let results;
+      try{results=await load();if(!Array.isArray(results)||!results.length)throw Error();}
+      catch{results=(state.sources||[]).map(({ticker,name})=>({ticker,name,rows:null}));}
+      const t=now(), previous=state.sources||[];
+      const existing=new Map(previous.flatMap(s=>s.rows.map(r=>[r.id,r])));
+      const sources=results.map(({ticker,name,rows})=>{
+        const old=previous.find(s=>s.name===name&&s.ticker===ticker);
+        const ok=Array.isArray(rows);
+        const records=ok?rows.map(row=>{
+          const last=existing.get(row.id);
+          const unchanged=last?.title===row.title;
+          return {...row,seenAt:unchanged?last.seenAt:t,signal:unchanged?last.signal:null};
+        }):old?.rows||[];
+        return {ticker,name,ok,success:ok?t:old?.success||null,rows:records};
+      });
+      state={checked:t,sources,budget:state.budget};
+      // Publish the snapshot even if AI is offline. A failed write must prevent spending.
+      write(state);
+      const pending=view().events.filter(r=>r.current&&!r.signal&&eligible(r)&&t-Date.parse(r.at)<=7*DAY);
+      if(!pending.length)return;
+      const ai=provider();
+      if(ai?.name!=='deepseek'||!['deepseek-flash','deepseek-v4-flash'].includes(ai.model))return;
+      const day=new Date(t).toISOString().slice(0,10);
+      if(state.budget?.day!==day)state.budget={day,calls:0};
+      if(state.budget.calls>=4)return;
+      // Prioritize issuer diversity when the worker first starts.
+      const priority=r=>Number(r.kind==='recall'||/\b(?:agreements?|partnerships?|acquir\w+|merger|invests?|investment|earnings|recall|lawsuit|outage|breach|dividend|guidance|resigns?|appoints?)\b/i.test(r.title));
+      pending.sort((a,b)=>priority(b)-priority(a));
+      const tickers=new Set();
+      const rows=pending.filter(r=>!tickers.has(r.ticker)&&tickers.add(r.ticker));
+      const batch=[...rows,...pending.filter(r=>!rows.includes(r))].slice(0,6);
+      state.budget.calls++;
+      write(state);
+      const signals=await classify(ai,batch);
+      for(const src of sources)for(const row of src.rows){
+        const i=batch.findIndex(r=>r.id===row.id);
+        if(i>=0)row.signal=signals[i];
+      }
+      write(state);
+    }catch{console.warn('Event refresh incomplete. Check feed health, storage or model availability.');}
+    finally{running=false;}
+  }
+  return {view,refresh};
+}
+
+// One timer in the single FinAdvisor API process. HTTP requests only read snapshots.
+let watch;
+function start(){
+  if(watch)return;
+  let initial={};
+  try{initial=JSON.parse(fs.readFileSync(cache,'utf8'));}
+  catch(e){if(e.code!=='ENOENT'){console.warn('Event cache unreadable. Worker paused.');return;}}
+  watch=createWatch({initial});
+  watch.refresh();
+  setInterval(watch.refresh,HOUR).unref();
+}
+function serve(_req,res){
+  if(!watch)return res.status(503).json({error:'Event feed offline'});
+  res.set('Cache-Control','public, max-age=30').json(watch.view());
+}
+module.exports={createWatch,start,serve};

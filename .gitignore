@@ -46,3 +46,5 @@ backend/python-service/stock_data_with_sector.csv.metadata.json
 /frontend/public/static/holdings-v1/
 
 /frontend/src/pages/filings/generated/
+
+/backend/data/events-cache.json*

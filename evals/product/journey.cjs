@@ -19,6 +19,13 @@ async function test(){
     await page.setViewportSize({width:390,height:844});
     await shot('mobile-home');
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+    await page.getByRole('link',{name:/Event watch/}).click();
+    await page.locator('.ew-story a').first().waitFor();
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+    await shot('mobile-events');
+    await page.getByRole('combobox',{name:'Company',exact:true}).selectOption('AAPL');
+    assert.match(await page.locator('.ew-story').first().innerText(),/AAPL/);
+    checks.push('Mobile event watch and issuer filter');
     await page.goto(origin+'/filings');
     await by('Financial statements').click();
     assert.match(await page.locator('.sec-matches a').first().innerText(),/Item 8/);
@@ -66,6 +73,12 @@ async function test(){
     const check=page.getByRole('region',{name:'Portfolio health check'});
     assert.match(await check.innerText(),/41.3%/);
     checks.push('Precomputed seven-stock report');
+    const watch=page.getByRole('region',{name:'Company event watch'});
+    await watch.locator('.ew-story').first().waitFor();
+    await watch.getByRole('combobox',{name:/What if this stock/}).selectOption('-10');
+    assert.match(await watch.innerText(),/pp portfolio impact/);
+    if(screenshots)await watch.screenshot({path:screenshots+'/portfolio-events.png'});
+    checks.push('Portfolio-linked hypothetical event impact');
     const archive=page.locator('.filings-watch');
     await archive.locator('summary').click();
     assert(await archive.locator('a[href^="https://www.sec.gov/"]').count()>0);
@@ -74,7 +87,7 @@ async function test(){
     checks.push('Dated filing archive with SEC links');
     await by('Explain my risk').click();await page.getByText('Where does the risk come from?').waitFor();
     await by('Stress test a stock').click();
-    assert.match(await page.getByRole('status').last().innerText(),/-8.27%/);
+    assert.match(await check.getByRole('status').last().innerText(),/-8.27%/);
     checks.push('Explain and shock before any new calculation');
     const preview=waitFor('allocate/preview');
     await by('Compare a 35% cap').click();

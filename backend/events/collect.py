@@ -1,0 +1,155 @@
+"""One bounded snapshot of fixed public feeds. No credentials or portfolio inputs."""
+import hashlib
+import json
+import re
+import time
+import unicodedata
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from html import unescape
+from urllib.parse import urlsplit, urlunsplit
+from urllib.request import build_opener, HTTPRedirectHandler, Request
+from xml.etree import ElementTree as ET
+
+UTC = timezone.utc
+CIKS = {'AAPL':320193, 'MSFT':789019, 'AMZN':1018724, 'GOOGL':1652044,
+        'META':1326801, 'NVDA':1045810, 'TSLA':1318605}
+FEEDS = {
+    'AAPL': ('https://www.apple.com/newsroom/rss-feed.rss', ['www.apple.com']),
+    'MSFT': ('https://news.microsoft.com/source/feed/', ['news.microsoft.com','blogs.microsoft.com','www.microsoft.com','azure.microsoft.com']),
+    'NVDA': ('https://nvidianews.nvidia.com/rss.xml', ['nvidianews.nvidia.com','blogs.nvidia.com','www.nvidia.com']),
+    'GOOGL': ('https://blog.google/rss/', ['blog.google']),
+    'META': ('https://about.fb.com/news/feed/', ['about.fb.com']),
+    'AMZN': ('https://www.aboutamazon.com/rss/feed.rss', ['www.aboutamazon.com']),
+}
+ITEMS = {
+    '1.01':'Material agreement', '1.02':'Agreement termination', '1.03':'Bankruptcy or receivership',
+    '1.05':'Cybersecurity incident', '2.01':'Acquisition or disposition', '2.02':'Financial results',
+    '2.03':'Financial obligation', '2.05':'Exit or disposal costs', '2.06':'Impairment',
+    '3.01':'Listing notice', '3.02':'Unregistered share sale', '4.01':'Auditor change',
+    '4.02':'Prior financial statements', '5.02':'Leadership or compensation',
+    '5.07':'Shareholder vote', '7.01':'Regulation FD disclosure', '8.01':'Other events',
+}
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+def fetch(url):
+    req = Request(url, headers={'User-Agent':'Rocky Finance research (https://finance.imrocky.com)'})
+    with build_opener(NoRedirect).open(req, timeout=6) as response:
+        data = response.read(3_000_001)
+        if len(data) > 3_000_000 or response.status != 200:
+            raise ValueError('Invalid response')
+        return data
+
+def clean(text):
+    text = unicodedata.normalize('NFKC', unescape(text))
+    text = ''.join(' ' if unicodedata.category(c).startswith('C') else c for c in text)
+    return ' '.join(text.split())
+
+def stamp(s):
+    try:
+        dt = datetime.fromisoformat(s.replace('Z', '+00:00'))
+    except ValueError:
+        dt = parsedate_to_datetime(s)
+    if dt.tzinfo is None:
+        raise ValueError('Unknown timezone')
+    return dt.astimezone(UTC)
+
+def record(ticker, kind, date, url, title, **extra):
+    key = hashlib.sha256((ticker+' '+url).encode()).hexdigest()[:24]
+    return dict(id=key, ticker=ticker, kind=kind, at=date.isoformat(), url=url, title=title, **extra)
+
+def filings(data, ticker, now):
+    obj = json.loads(data)
+    cik = CIKS[ticker]
+    if int(obj['cik']) != cik or ticker not in obj['tickers']:
+        raise ValueError('Issuer mismatch')
+    f = obj['filings']['recent']
+    rows = []
+    if not f['form']:
+        raise ValueError('Empty SEC snapshot')
+    for i, form in enumerate(f['form']):
+        if form.removesuffix('/A') not in {'8-K','10-Q','10-K'}:
+            continue
+        date = stamp(f['acceptanceDateTime'][i])
+        if not now-timedelta(days=45) <= date <= now:
+            continue
+        number, doc = f['accessionNumber'][i], f['primaryDocument'][i]
+        if not re.fullmatch(r'\d{10}-\d{2}-\d{6}',number) or not re.fullmatch(r'[\w.-]+\.html?',doc,re.ASCII):
+            raise ValueError('Invalid EDGAR document')
+        url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{number.replace('-', '')}/{doc}"
+        codes = [s.strip() for s in f['items'][i].split(',') if re.fullmatch(r'\d\.\d\d',s.strip())]
+        tags = [ITEMS[c] for c in codes if c in ITEMS]
+        title = {'10-K':'Annual report','10-Q':'Quarterly report'}.get(form.split('/')[0], ' · '.join(tags[:3]) or 'Current report')
+        rows.append(record(ticker,'sec',date,url,form+' · '+title,items=codes))
+    return rows
+
+def news(data, ticker, now):
+    xml = data.decode('utf-8-sig')
+    if re.search(r'<!DOCTYPE|<!ENTITY|\x00',xml,re.I):
+        raise ValueError('Unsafe XML')
+    root = ET.fromstring(xml)
+    entries = root.findall('.//{*}item') or root.findall('.//{*}entry')
+    rows = {}
+    for item in entries[:80]:
+        try:
+            title = clean(item.findtext('{*}title') or '')
+            if not 6 <= len(title) <= 240 or '<' in title or '>' in title:
+                continue
+            link = item.find('{*}link')
+            url = urlsplit((link.get('href') or link.text or '').strip())
+            if url.scheme!='https' or url.netloc not in FEEDS[ticker][1] or not url.path.startswith('/') or '\\' in url.path:
+                continue
+            uri = urlunsplit(('https',url.netloc,url.path,'',''))
+            if len(uri)>600:
+                continue
+            date = stamp(item.findtext('{*}published') or item.findtext('{*}pubDate') or item.findtext('{*}updated') or '')
+            if date <= now:
+                rows[uri] = record(ticker,'news',date,uri,title)
+        except (AttributeError, ValueError, TypeError, OverflowError):
+            continue
+    if not rows:
+        raise ValueError('No valid entries')
+    return sorted((r for r in rows.values() if stamp(r['at']) >= now-timedelta(days=14)),
+                  key=lambda x:x['at'], reverse=True)[:4]
+
+def recalls(data, now):
+    obj = json.loads(data)
+    if obj['Count'] != len(obj['results']):
+        raise ValueError('Incomplete recall results')
+    rows = []
+    for entry in obj['results']:
+        campaign = entry['NHTSACampaignNumber']
+        if not entry['Manufacturer'].lower().startswith('tesla') or not re.fullmatch(r'\d{2}V\d{6}',campaign):
+            raise ValueError('Invalid campaign')
+        date = datetime.strptime(entry['ReportReceivedDate'],'%d/%m/%Y').replace(tzinfo=UTC)
+        if now-timedelta(days=45) <= date <= now:
+            url = 'https://www.nhtsa.gov/recalls?nhtsaId='+campaign
+            rows.append(record('TSLA','recall',date,url,'Recall '+campaign+' · '+clean(entry['Component'])[:100]))
+    return rows
+
+def collect():
+    results = []
+    def run(ticker, name, url, parse):
+        src = dict(ticker=ticker,name=name)
+        try:
+            data = fetch(url)
+            src['rows'] = parse(data, datetime.now(UTC))
+        except Exception:
+            src['rows'] = None  # Partial outages must not erase previously verified rows.
+        results.append(src)
+    for ticker, cik in CIKS.items():
+        run(ticker,'SEC EDGAR',f'https://data.sec.gov/submissions/CIK{cik:010d}.json',
+            lambda data, now: filings(data,ticker,now))
+        time.sleep(.35)
+    for ticker, (url, _) in FEEDS.items():
+        run(ticker,'Company news',url,lambda data, now: news(data,ticker,now))
+    for model in ['Y','3']:
+        year = datetime.now(UTC).year
+        run('TSLA',f'NHTSA · {year} Model {model}',
+            f'https://api.nhtsa.gov/recalls/recallsByVehicle?make=TESLA&model=MODEL%20{model}&modelYear={year}',recalls)
+    return results
+
+if __name__=='__main__':
+    print(json.dumps(collect()))

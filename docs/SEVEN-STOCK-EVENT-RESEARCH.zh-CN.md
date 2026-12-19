@@ -1,4 +1,35 @@
-# 七股事件研究 · 2026-11-26
+# 七姐妹事件与持仓风险提醒
+
+## 2026-12-19 交付范围
+
+首页选择 Event watch 查看[公开动态](https://finance.imrocky.com/events)。在首页填权重并做风险体检，或打开已有组合，在体检下方查看对应公司。站内提示自动匹配页面中的组合，包括临时组合和试算组合。仅在当前标签页记录已读 ID。没有推送、交易、后台跟踪用户持仓或自动调仓。
+
+### 证据与时效
+
+| 来源 | 当前范围 | 时间口径 |
+|---|---|---|
+| [SEC EDGAR](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) | 七家公司的 8-K、10-Q、10-K 及 /A 修订，近 45 天 | EDGAR 接收时间。只读取元数据和项目编号。按[8-K 表格](https://www.sec.gov/files/form8-k.pdf)标示主题，5.02 还可能涉及薪酬。|
+| [Apple](https://www.apple.com/newsroom/rss-feed.rss)、[Microsoft](https://news.microsoft.com/source/feed/)、[Amazon](https://www.aboutamazon.com/rss/feed.rss)、[Google](https://blog.google/rss/)、[Meta](https://about.fb.com/news/feed/)、[NVIDIA](https://nvidianews.nvidia.com/rss.xml) | 各取官方订阅中近 14 天最新至多 4 条合规标题和链接。企业自行发布，可能有宣传倾向。没有转载正文。| 使用发布或订阅更新时间。短订阅列表会提前移出旧条目。|
+| [NHTSA](https://www.nhtsa.gov/nhtsa-datasets-and-apis) | Tesla 美国 Model 3 与 Model Y 的当前年份款，近 45 天。按召回编号合并。Tesla 新闻页无法稳定获取。| 召回报告接收日，仅精确到日。|
+
+服务启动后检查一次，再以一小时为间隔。无手动触发收费接口。15 个来源逐一获取，禁用重定向，限制响应大小和超时，SEC 请求间隔至少 350 毫秒。外链校验只允许指定 HTTPS 域名，隐藏跟踪参数。某一路失败则保留上次有效记录，标记延迟并停止该路的复核提醒。三小时没有刷新也停止提醒。页面打开时每五分钟检查快照。源端本身延迟、缺失、过期或撤回仍可能发生。相同链接与发行人去重，修订申报使用独立链接。公告、公司报道之间可能重复。
+
+### 如何解读
+
+- 七日内且对应来源可用的 SEC 披露和召回均进入复核列表。公司新闻须通过 DeepSeek Flash 的重要性分类。未覆盖的标题仍可查看。提示表示值得检查，不说明事件必然重大。
+- 选择七日内未处理的新闻及召回标题，优先协议、财报、召回等关键词并轮换发行人。只发序号、股票代码和公开标题。沿用现有输入过滤，模型无工具权限，严格验证序号、主题、语气和布尔值。没有合法输出则不显示判断。前端按主题提供固定核对问题。模型标签并未经过独立准确率校准。
+- AI 描述的是标题可能引起的投资者情绪。它没有读取用户信息、SEC 正文、社交情绪、实际成交或外部一致预期。价格方向和幅度由用户手选。若 Apple 占 20%，假设它跌 5% 且其余不动，则组合变动为 0.20 × (−5%) = −1 个百分点。不同事件不可直接相加。
+- 已读键为公开事件 ID 和首次观测时间，标题变更会重新提示。不同组合共用本标签页已读状态。GOOG 和 GOOGL 按同一发行人合并，假设两类股份等幅变动。未覆盖的股票单独列出。
+
+### 维护
+
+仅适用于当前单 API 进程。缓存和后台独立配额保存在未纳入版本管理的 backend/data/events-cache.json。每轮至多调用一次，每批至多六条，按 UTC 日最多四次。仅当已配置 DeepSeek Flash 时运行。先保存次数再发送，失败也计数。此公共批处理独立于登录用户用量。保留缓存文件以免重置计数，多进程部署前迁移到共享配额和任务锁。检查 GET /api/events 的 status、sources、checked 和 events，模型不可用时不影响来源链接。旧版本回滚需同步还原应用与前端，缓存可保留。
+
+本地复核可执行 python3 -m unittest discover -s evals/events、node --test backend/tests/events.test.js、CI=true npm test --prefix frontend -- --watchAll=false --runInBand EventWatch。直接运行 python3 backend/events/collect.py 只采集公开记录。离线演示服务器仅返回明确标记为不可用的示例，不调用模型。
+
+---
+
+## 历史原型 · 七股事件研究 · 2026-11-26
 
 建议放在组合页和研究助手之后，作为用户检查已持有股票风险的入口。首版目标是及时看到可能改变投资假设的事件，并知道哪些事实仍在更新。预测市场下跌或指导自动调仓需要不同的数据、评估及权限。
 

@@ -12,6 +12,7 @@ function page(load){
 }
 const Main=page(()=>import('../pages/main'));
 const Evaluation=page(()=>import('../pages/evaluation'));
+const Events=page(()=>import('../components/research/EventWatch'));
 const Filings=page(()=>import('../pages/filings'));
 const Dashboard=page(()=>import('../pages/user'));
 const Overview=page(()=>import('../pages/overview'));
@@ -51,6 +52,7 @@ export default createBrowserRouter([
         { path: '/', Component: Demo },
         { path: '/demo', Component: ()=> <Navigate replace to={'/'+window.location.hash}/> },
         { path: '/evaluation', Component: Evaluation },
+        { path: '/events', Component: Events },
         { path: '/filings', Component: Filings },
         { path: '/login', Component: Login },
         { path: '/signup', Component: SignUp },

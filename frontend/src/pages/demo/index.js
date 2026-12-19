@@ -12,6 +12,7 @@ const stocks=[
 const initial=['40','30','20','10','','',''];
 const paths=[
   ['/profile','Investor profile','Explore a household estimate using your own inputs.'],
+  ['/events','Event watch','Follow the Magnificent Seven and check exposure to company news.'],
   ['/filings','SEC filings','Compare companies or search annual and quarterly reports.'],
   ['/tools/assistant','Research assistant','Check your saved allocation and compare holding limits.'],
   ['/tools/simulator','Scenario simulator','Try different savings plans and see the range of outcomes.']

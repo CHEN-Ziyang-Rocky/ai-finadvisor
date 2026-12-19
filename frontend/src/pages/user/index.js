@@ -7,6 +7,7 @@ import {demoToken} from '../../utils/demo';
 import RiskCheck,{asPortfolio,holdingsSummary} from '../../components/research/RiskCheck';
 import ModelGuide from '../../components/research/ModelGuide';
 import InvestorForm,{validProfile} from './InvestorForm';
+import {EventWatch} from '../../components/research/EventWatch';
 import FilingsWatch from '../../components/research/FilingsWatch';
 import PortfolioReport from './PortfolioReport';
 import TrialSummary from './TrialSummary';
@@ -190,6 +191,7 @@ export default function User() {
                 <Button variant="contained" onClick={()=>calculate('preview',.35)}>Compare a 35% cap</Button>}
             {!trial&&sameSet&&!manual&&ready&&(!report||stale)&&<Button variant="contained" onClick={()=>calculate('review')}>Review these weights</Button>}
         </RiskCheck>}
+        {portfolio&&<EventWatch key={'events-'+portfolio.tickers.join(',')} portfolio={portfolio}/>}
         <Paper ref={editor} className="research-card no-print" sx={{mb:3,scrollMarginTop:180}}>
             <div className="review-row"><Typography variant="h5">Choose your stocks</Typography><Chip label={asOf?'Market history · '+asOf:'Loading history'} size="small"/></div>
             <Box className="risk-actions" sx={{my:2}}><Button variant="outlined" onClick={()=>choose(options)} disabled={!!busy||!!missing.length}>Load Magnificent Seven</Button>

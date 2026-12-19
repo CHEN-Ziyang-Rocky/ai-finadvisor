@@ -30,6 +30,11 @@ function createProvider({env=process.env,transport=axios,recordCall=(_metadata,s
    throw fail('The model provider did not return a complete supported response. No model answer was published; use workflow mode.',502);}
  }
  return {name:state.provider,model:state.model,usage,
+  async eventSignals(instruction,records) {
+   const message=await call({messages:[{role:'system',content:instruction},
+     {role:'user',content:JSON.stringify(records)}],response_format:{type:'json_object'}});
+   return message.content;
+  },
   async agentDecision(state) {
    const instruction = state.stage==='plan'
     ? 'Classify the research request in its original language. A numerical trial requires an explicit request to CHANGE or TEST a holding cap. A comparison to a benchmark or explanation of an existing backtest belongs to review_current. Existing portfolio metrics (including historical trading activity) are read-only review requests. Use clarify for an unrelated or unclear request, orders, forecasts or promised returns. Choose only an offered action.'

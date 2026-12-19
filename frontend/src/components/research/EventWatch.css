@@ -1,0 +1,31 @@
+.ew-page{max-width:960px;margin:38px auto;padding:0 18px 60px;color:#183847}
+.ew-page h1{font-size:clamp(30px,4vw,42px);margin:0;letter-spacing:-1px}
+.ew-page>p{color:#526b7a;line-height:1.6}
+.ew-box{min-width:0;overflow-wrap:anywhere;color:#183847;background:#fff;border:1px solid #d5e2e6;border-radius:18px;margin:20px 0;padding:clamp(16px,3vw,30px);font-size:14px;line-height:1.55;text-align:left}
+.ew-head,.ew-meta,.ew-controls,.ew-end,.ew-feed{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.ew-head,.ew-end,.ew-feed{justify-content:space-between}
+.ew-box h2,.ew-box h3,.ew-box p{margin:5px 0}
+.ew-box h2{font-size:clamp(21px,3vw,26px);font-weight:650;line-height:1.22}
+.ew-kicker{letter-spacing:1.5px;font-weight:700;color:#087477;font-size:11px}
+.ew-box a,.ew-box button,.ew-box summary{color:#006f70;font-weight:600;cursor:pointer}
+.ew-box p,.ew-meta,.ew-feed{color:#526a77}
+.ew-box .ew-warn,.ew-meta em{color:#87470a;font-style:normal;font-weight:600}
+.ew-controls{margin:18px 0 12px}
+.ew-controls label{flex:1 1 168px;min-width:0;font-size:13px;font-weight:600}
+.ew-controls select{display:block;width:100%;background:white;border:1px solid #aec3c8;border-radius:9px;color:#173947;font:inherit;font-size:15px;padding:10px 7px;margin-top:4px;min-height:44px}
+.ew-story{margin:14px 0 0;padding:16px 0 5px;border-top:1px solid #dbe6e9}
+.ew-story.ew-new{background:#f2faf8;padding:16px;border-radius:12px;border:1px solid #b9dfd8}
+.ew-story h3 a{color:#173947;text-decoration:none}
+.ew-story h3 a:hover{text-decoration:underline}
+.ew-story h3{font-size:17px;line-height:1.35;margin:10px 0}
+.ew-meta,.ew-feed{font-size:13px}
+.ew-meta b{padding:3px 8px;border-radius:6px;background:#dfefee;color:#006563}
+.ew-meta em,.ew-end button{margin-left:auto}
+.ew-signal b,.ew-end{color:#174e55}
+.ew-end:not(:empty){margin-top:10px}
+.ew-box button{border-radius:8px;background:white;border:1px solid #86b6b4;padding:9px 14px;font-size:14px;min-height:42px}
+.ew-box button:hover{background:#e5f6f4}
+.ew-more,.ew-box details{margin-top:18px}
+.ew-box details{border-top:1px solid #dbe6e9;padding-top:14px}
+.ew-box summary{padding:6px 0}
+.ew-feed{border-top:1px solid #e6eff0;padding:8px 0}
