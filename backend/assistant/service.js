@@ -3,7 +3,7 @@ const {isDeepStrictEqual}=require('node:util');
 const skills=require('./skills.json');
 const VERSION='2026-12-12-assistant-4';
 const limits={historical:'Historical comparisons contain selection and survivorship bias and do not establish future outperformance.',suitability:'This workflow does not assess your full financial situation or place trades.',tradeoff:'A lower holding cap can change return, variance and turnover in either direction. The trial does not replace your saved allocation.',conditional:'A goal fraction counts simulated paths under stated assumptions; it is not a calibrated real-world probability.',costs:'Simulation excludes fees and taxes. Drawdowns use monthly closes; larger intramonth losses are possible.'};
-const {fail,guardQuestion}=require('./safety');
+const {fail,guardQuestion,missingEvidence}=require('./safety');
 function validate(body){
  if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!['skill','mode','question','cap_pct','goal_amount','years','consent','saved_receipt'].includes(k)))throw fail('Unsupported request fields.');
  const p={skill:body.skill,mode:body.mode??'workflow',question:body.question??'',cap_pct:body.cap_pct??35,goal_amount:body.goal_amount??100000,years:body.years??10,consent:body.consent??false};
@@ -62,6 +62,17 @@ async function execute(skill,params,report,calculate){
 async function runAssistant({mark=()=>{},body,readReport,calculate,provider}){
  const p=validate(body),skill=skills.find(s=>s.id===p.skill),start=performance.now();
  guardQuestion(p,mark);
+ const reason=missingEvidence(p.question);
+ if(reason){
+  mark('unsupported_scope');
+  if(p.saved_receipt&&(await readReport())?.calculation?.calculation_id!==p.saved_receipt)
+   throw fail('This calculation is unavailable in this workspace. Select a saved report.',404);
+  return {run_id:crypto.randomUUID(),version:VERSION,status:'insufficient_evidence',
+   mode:'workflow',provider:null,model:null,usage:null,answer:[],limitations:[],notice:reason,
+   skill:{id:skill.id,version:skill.version,title:skill.title},elapsed_ms:Math.round(performance.now()-start),
+   evidence:{facts:[],inputs:null,...(p.saved_receipt?{baseline_calculation:{calculation_id:p.saved_receipt}}:{})},
+   trace:[{step:'unsupported_scope',status:'insufficient_evidence',detail:'The requested figure is outside the available evidence. No model or calculation was called.'}]};
+ }
  const trace=[{step:'validate',status:'passed',detail:'Identity is taken from the authenticated session; browser-supplied identity and tool names are rejected.'}];
  let invocation;
  if(p.mode==='llm'){

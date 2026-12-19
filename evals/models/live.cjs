@@ -2,7 +2,8 @@
 const {createHash}=require('node:crypto');
 const fs=require('node:fs');
 const path=require('node:path');
-const root=path.resolve(process.cwd(),'backend');
+const root=fs.existsSync(path.join(__dirname,'../../backend/assistant/provider.js'))
+  ?path.resolve(__dirname,'../../backend'):path.resolve(process.cwd(),'backend');
 const {status,createProvider}=require(root+'/assistant/provider');
 const {runAssistant}=require(root+'/assistant/service');
 const {runAgent}=require(root+'/assistant/agent');
@@ -97,4 +98,4 @@ async function main(){
   }finally{fs.closeSync(fd);}
 }
 if(require.main===module)main().catch(()=>{console.error('Benchmark stopped. Check availability and sanitized status counts.');process.exitCode=1;});
-module.exports={schedule,models,fingerprints};
+module.exports={schedule,models,fingerprints,root};

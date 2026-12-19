@@ -96,7 +96,7 @@ test('provider billing failure is actionable without exposing upstream details',
 
 test('an unsupported question produces an explicit abstention and no substitute figures',async()=>{
  const provider={name:'fixture',model:'fixture',choose:async()=>({name:'inspect_allocation',arguments:{}}),select:async()=>[]};
- const args={body:{...body(),mode:'llm',consent:true,question:'What was my personal income tax?'},provider,readReport:async()=>baseline(),calculate:calculateNever};
+ const args={body:{...body(),mode:'llm',consent:true,question:'Which trading venue handled my historical transactions?'},provider,readReport:async()=>baseline(),calculate:calculateNever};
  const result=await runAssistant(args);
  assert.equal(result.status,'insufficient_evidence');assert.deepEqual(result.answer,[]);
  assert.equal(result.trace.at(-1).status,'insufficient_evidence');assert.ok(result.evidence.facts.length>0);

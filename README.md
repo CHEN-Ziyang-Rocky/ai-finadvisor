@@ -141,6 +141,10 @@ Public registration is available through `/signup` and has a visible Register bu
 
 ### Evidence-based research assistant
 
+[Compare DeepSeek Flash and V4 Pro](https://finance.imrocky.com/evaluation#models) · [Replay the recorded evaluation](evals/models/README.md)
+
+Inspect two rounds of live evidence selection, tool use and read-only agent planning. The dashboard includes missed refusals, response times, cache-aware estimates and a separate numerical tool check.
+
 [AI safety evaluation](https://finance.imrocky.com/evaluation#safety) · [Reproduce the before/after comparison](evals/safety/README.md)
 
 The offline suite replays 24 targeted checks for instruction conflicts, tool permissions, privacy and document integrity. Seven normal requests check that the safeguards still allow ordinary research.

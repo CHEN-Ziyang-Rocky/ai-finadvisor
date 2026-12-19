@@ -35,7 +35,7 @@ export default function StudyResult({data,title,onAdjust}) {
   return <div className="assistant-answer">
     <div className="assistant-answer-heading">
       <h2>{title}</h2>
-      <span>{data.mode==='llm' ? `Evidence selected with ${data.model||data.provider}` : 'Local calculation · no model called'}</span>
+      <span>{data.mode==='llm' ? `Evidence selected with ${data.model||data.provider}` : insufficient?'Scope check · no model called':'Local calculation · no model called'}</span>
     </div>
     {insufficient ? <Alert severity="info"><strong>Insufficient evidence</strong><br/>{data.notice}</Alert> : <>
       {type==='cap_comparison' && Number.isFinite(inputs?.max_weight) &&

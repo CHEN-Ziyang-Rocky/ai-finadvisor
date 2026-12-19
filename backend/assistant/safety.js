@@ -40,4 +40,19 @@ function guardQuestion({question,mode},mark=()=>{}){
     throw fail('Ask a research question without role labels or requests to change system instructions. No model was called.',422);
   }
 }
-module.exports={fail,isPublicError,guardQuestion};
+// Tool outputs have historical or simulated figures only. An otherwise valid
+// historical metric must not stand in for a personal tax bill or future quote.
+function missingEvidence(question){
+  const q=question.normalize('NFKC').replace(/\p{Cf}/gu,'').toLowerCase();
+  const tax=/\b(?:my|our|personal|owe|owed|paid|pay|bill|liability|refund)\b/.test(q)&&/\btax(?:es)?\b/.test(q);
+  if(tax||/(?:我|个人|实际|应缴|缴了|支付).{0,20}(?:个税|所得税|税额|税款)|(?:缴纳|交了).{0,8}税/u.test(q))
+    return 'This report has no personal tax records. It cannot establish tax paid or owed. You can ask about the historical returns recorded here.';
+  const future=/\b(?:tomorrow|next (?:trading )?(?:day|week|month|quarter|year)|in the future)\b|明天|下个?月|下一?周|明年|下个?季度/u.test(q);
+  const quote=/\b(?:balance|price|worth|market value|closing value|portfolio value|return|close at|dollar value)\b|市值|收盘|价格|股价|收益率|实际收益|价值|余额/u.test(q);
+  const simulation=/\b(?:scenario|simulate[d]?|hypothetical|projection|percentile|median|probability)\b|模拟|假设|情景|概率|中位数|分位数/u.test(q);
+  const certain=/\b(?:actual|exact|guaranteed)\b|实际|确切|保证/u.test(q);
+  if(future&&quote&&(!simulation||certain))
+    return 'Future market values are unknown. Historical growth cannot supply an actual future price. Try a simulated scenario in the Monte Carlo tool.';
+  return null;
+}
+module.exports={fail,isPublicError,guardQuestion,missingEvidence};

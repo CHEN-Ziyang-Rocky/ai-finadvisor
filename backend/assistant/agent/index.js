@@ -1,4 +1,4 @@
-const {guardQuestion,isPublicError}=require('../safety');
+const {guardQuestion,isPublicError,missingEvidence}=require('../safety');
 const {trustedLibrary,checkEvidence}=require('../library/grounding');
 const {reportFigures}=require('../reportHistory');
 const {randomUUID} = require('node:crypto');
@@ -89,6 +89,11 @@ async function runAgent({mark=()=>{},body,readReport,calculate,provider,assertAc
   }
   let step='inspect_allocation';
   try {
+    const reasonMissing=missingEvidence(p.question);
+    if(reasonMissing){
+      mark('unsupported_scope');
+      return {...finish('clarify',reasonMissing),mode:'workflow',model:null,usage:null};
+    }
     if(!trustedLibrary()){
       mark('document_block');
       return finish('stopped','The research library could not be verified. No model was called.');
