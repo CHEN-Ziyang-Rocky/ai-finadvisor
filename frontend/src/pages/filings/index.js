@@ -1,4 +1,5 @@
 import React,{useEffect,useState} from 'react';
+import AnnualComparison from './AnnualComparison';
 import catalog from './catalog.json';
 import {rank} from './rank';
 import './style.css';
@@ -40,10 +41,19 @@ function Search({doc}){
  </>;
 }
 export default function Filings(){
+ const comparing=new URLSearchParams(window.location.search).has('compare');
  const [doc,setDoc]=useState(catalog[0]);
  return <main className="sec-explorer">
     <div className="demo-tag">RESEARCH LIBRARY · 8 COMPANIES</div>
-    <h1>Explore SEC filings</h1>
+    <h1>{comparing?'Compare annual results':'Explore SEC filings'}</h1>
+    <nav className="filing-views" aria-label="Filing tools">
+      <a href="/filings" aria-current={!comparing?'page':undefined}>Search a filing</a>
+      <a href="/filings?compare" aria-current={comparing?'page':undefined}>Compare companies</a>
+    </nav>
+    {comparing?<><p>Choose two companies and two consecutive fiscal years. See the change in reported revenue or operating income and verify each figure on SEC.</p>
+    <AnnualComparison/>
+    <p>Coverage uses one selected 10-K per company. Available periods reflect the reports in this library. Historical growth does not predict future results.</p>
+    </>:<>
     <p>Choose a report and a topic to find relevant sections in the original filing. For specific figures, <a href="/tools/assistant#financial-sources">ask the research assistant</a>.</p>
     <section className="sec-panel">
        <div className="sec-row">
@@ -58,7 +68,7 @@ export default function Filings(){
        <details key={doc.id+'toc'}><summary>All {doc.sections.length} filing items</summary>
         {doc.sections.map(row=><SectionLink key={row.item} doc={doc} row={row}/>)}</details>
     </section>
-    <p>Search runs in this browser. Coverage includes eight annual and two quarterly reports. Results link to sections of each primary document. Exhibits linked from those documents are outside the index.</p>
+    <p>Search runs in this browser. Coverage includes eight annual and two quarterly reports. Results link to sections of each primary document. Exhibits linked from those documents are outside the index.</p></>}
     <a href="/">← Portfolio health check</a>
  </main>;
 }

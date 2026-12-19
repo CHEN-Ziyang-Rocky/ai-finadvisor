@@ -31,7 +31,8 @@ async function reviewQuestions(questions,{live=false,getProvider=createProvider}
         // Local result on fallback is a list of matches. The model did not validate it.
         const usage=Object.fromEntries(Object.keys(totals).map(key=>[key,provider?.usage?.[key]??0]));
         for(const key of Object.keys(totals)) totals[key]+=usage[key];
-        rows.push({...row,status:result.status,evidence:result.evidence,model:provider?.model??null,
+        rows.push({...row,status:result.status,evidence:result.evidence,model:result.model??null,
+            ...(result.comparison?{comparison:result.comparison}:{}),
             usage,elapsed_ms:Math.round(performance.now()-started)});
     }
     return {mode:live?'llm':'workflow',totals,rows};

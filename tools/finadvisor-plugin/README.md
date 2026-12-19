@@ -17,6 +17,8 @@ For reproducible validation from the checkout, run `npm ci --prefix tools/resear
 
 Version 0.3.0 adds `simulate_example_shock` (ticker and positive drop percentage) and `compare_example_caps` (the precomputed 50% vs 35% research example). Run `python tools/research-mcp/rebuild_caps.py --check` to verify the figures from the bundled frozen prices. The plugin packages allocation review, scenario comparison and filing research workflows. Desktop auto-selection still requires a separate host test.
 
+Version 0.4.0 adds two-company annual comparisons to the existing library tool. Try “Compare Apple and Microsoft revenue FY2024 and FY2025”. Check all four SEC links and each company's reporting dates. Previously installed packages retain their original capabilities until updated.
+
 ## Local catalog and host verification
 
 Use a new output directory and keep it available while the catalog is registered. The build uses the locked MCP dependencies with lifecycle scripts disabled. Only the two `codex plugin` commands install the catalog and plugin into your local client.

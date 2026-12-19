@@ -6,6 +6,8 @@ How much does a single stock matter to a portfolio? This React, Express and Flas
 
 Edit seven stock weights on the home page and choose **Check portfolio risk** for a temporary review. Sign in for persistent saves and a wider universe. [Explore SEC filings](https://finance.imrocky.com/filings) without signing in. Five topics use precomputed hybrid retrieval and reranking. Free text uses browser BM25. See the [section retrieval benchmark](evals/retrieval/sec/README.md).
 
+[Compare annual results](https://finance.imrocky.com/filings?compare) for two companies over consecutive fiscal years. Each amount links to its SEC fact. The browser, assistant and packaged MCP connector share the same calculation. See [coverage, limits and evaluation](evals/retrieval/ANNUAL-COMPARISON.zh-CN.md).
+
 ## Three-minute walkthrough
 
 1. In a new guest tab, choose **View sample report**. Five of seven selected stocks have positive weights. Click **Explain my risk**, then **Stress test a stock**. See why an isolated 20% decline in Apple would cost this sample portfolio about 8.27%.

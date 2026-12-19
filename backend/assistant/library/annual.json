@@ -1,0 +1,402 @@
+{
+  "AAPL": {
+    "risk": "ie59c230427654e04baa2d272b23a8a12_52",
+    "sha256": "3fd58b89594b9680b4ef0b8bee4dc7b69f0eb08e34bdee903534409470411fb4",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+    "version": "FY2026",
+    "years": {
+      "2024": {
+        "end": "2024-09-28",
+        "operating": {
+          "amount": 123216,
+          "anchor": "f-102",
+          "concept": "us-gaap:OperatingIncomeLoss"
+        },
+        "revenue": {
+          "amount": 391035,
+          "anchor": "f-78",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+        },
+        "start": "2023-10-01"
+      },
+      "2025": {
+        "end": "2025-09-27",
+        "operating": {
+          "amount": 133050,
+          "anchor": "f-101",
+          "concept": "us-gaap:OperatingIncomeLoss"
+        },
+        "revenue": {
+          "amount": 416161,
+          "anchor": "f-77",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+        },
+        "start": "2024-09-29"
+      },
+      "2026": {
+        "end": "2026-09-26",
+        "operating": {
+          "amount": 158063,
+          "anchor": "f-100",
+          "concept": "us-gaap:OperatingIncomeLoss"
+        },
+        "revenue": {
+          "amount": 478834,
+          "anchor": "f-76",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+        },
+        "start": "2025-09-28"
+      }
+    }
+  },
+  "AMZN": {
+    "risk": "i9e7c0f1183ed47abbb1f061fe4864e14_16",
+    "sha256": "e0a42f634929ca64ad2d70ae77f275f878279719e3684151f6cc6a203599ca1a",
+    "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+    "version": "FY2025",
+    "years": {
+      "2023": {
+        "end": "2023-12-31",
+        "operating": {
+          "amount": 36852,
+          "anchor": "f-174",
+          "concept": "us-gaap:OperatingIncomeLoss"
+        },
+        "revenue": {
+          "amount": 574785,
+          "anchor": "f-150",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+        },
+        "start": "2023-01-01"
+      },
+      "2024": {
+        "end": "2024-12-31",
+        "operating": {
+          "amount": 68593,
+          "anchor": "f-175",
+          "concept": "us-gaap:OperatingIncomeLoss"
+        },
+        "revenue": {
+          "amount": 637959,
+          "anchor": "f-151",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+        },
+        "start": "2024-01-01"
+      },
+      "2025": {
+        "end": "2025-12-31",
+        "operating": {
+          "amount": 79975,
+          "anchor": "f-176",
+          "concept": "us-gaap:OperatingIncomeLoss"
+        },
+        "revenue": {
+          "amount": 716924,
+          "anchor": "f-152",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+        },
+        "start": "2025-01-01"
+      }
+    }
+  },
+  "COST": {
+    "risk": "iae87f9b9600946fdb18e1436ed6ec90c_19",
+    "sha256": "0e81129f78cd557a94f6d2d9b412fca796130fa122ade810d7db1a495c9f2128",
+    "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+    "version": "FY2026",
+    "years": {
+      "2024": {
+        "end": "2024-09-01",
+        "operating": {
+          "amount": 9285,
+          "anchor": "f-68",
+          "concept": "us-gaap:OperatingIncomeLoss"
+        },
+        "revenue": {
+          "amount": 254453,
+          "anchor": "f-59",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+        },
+        "start": "2023-09-04"
+      },
+      "2025": {
+        "end": "2025-08-31",
+        "operating": {
+          "amount": 10383,
+          "anchor": "f-67",
+          "concept": "us-gaap:OperatingIncomeLoss"
+        },
+        "revenue": {
+          "amount": 275235,
+          "anchor": "f-58",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+        },
+        "start": "2024-09-02"
+      },
+      "2026": {
+        "end": "2026-08-30",
+        "operating": {
+          "amount": 11685,
+          "anchor": "f-66",
+          "concept": "us-gaap:OperatingIncomeLoss"
+        },
+        "revenue": {
+          "amount": 303154,
+          "anchor": "f-57",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+        },
+        "start": "2025-09-01"
+      }
+    }
+  },
+  "GOOGL": {
+    "risk": "i6be430fe3ebf411481dcec8b0abe9149_43",
+    "sha256": "e8c3bd7912149d7b8d26b56ae049a279203a95d81e5bfcb57ca8aad1dcff2b3b",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+    "version": "FY2025",
+    "years": {
+      "2023": {
+        "end": "2023-12-31",
+        "operating": {
+          "amount": 84293,
+          "anchor": "f-206",
+          "concept": "us-gaap:OperatingIncomeLoss"
+        },
+        "revenue": {
+          "amount": 307394,
+          "anchor": "f-188",
+          "concept": "us-gaap:Revenues"
+        },
+        "start": "2023-01-01"
+      },
+      "2024": {
+        "end": "2024-12-31",
+        "operating": {
+          "amount": 112390,
+          "anchor": "f-207",
+          "concept": "us-gaap:OperatingIncomeLoss"
+        },
+        "revenue": {
+          "amount": 350018,
+          "anchor": "f-189",
+          "concept": "us-gaap:Revenues"
+        },
+        "start": "2024-01-01"
+      },
+      "2025": {
+        "end": "2025-12-31",
+        "operating": {
+          "amount": 129039,
+          "anchor": "f-208",
+          "concept": "us-gaap:OperatingIncomeLoss"
+        },
+        "revenue": {
+          "amount": 402836,
+          "anchor": "f-190",
+          "concept": "us-gaap:Revenues"
+        },
+        "start": "2025-01-01"
+      }
+    }
+  },
+  "META": {
+    "risk": "icc066a9e83ae4c46b57ee4d9dc9d7021_22",
+    "sha256": "ab2cc1a4532a033515fd1c022bba3278ac1b0d1edfd1e5b733a713ae40b81160",
+    "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+    "version": "FY2025",
+    "years": {
+      "2023": {
+        "end": "2023-12-31",
+        "operating": {
+          "amount": 46751,
+          "anchor": "f-147",
+          "concept": "us-gaap:OperatingIncomeLoss"
+        },
+        "revenue": {
+          "amount": 134902,
+          "anchor": "f-129",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+        },
+        "start": "2023-01-01"
+      },
+      "2024": {
+        "end": "2024-12-31",
+        "operating": {
+          "amount": 69380,
+          "anchor": "f-146",
+          "concept": "us-gaap:OperatingIncomeLoss"
+        },
+        "revenue": {
+          "amount": 164501,
+          "anchor": "f-128",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+        },
+        "start": "2024-01-01"
+      },
+      "2025": {
+        "end": "2025-12-31",
+        "operating": {
+          "amount": 83276,
+          "anchor": "f-145",
+          "concept": "us-gaap:OperatingIncomeLoss"
+        },
+        "revenue": {
+          "amount": 200966,
+          "anchor": "f-127",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+        },
+        "start": "2025-01-01"
+      }
+    }
+  },
+  "MSFT": {
+    "risk": "item_1a_risk_factors",
+    "sha256": "c1eed7262c67727b70d026915fd026924286ae3cf2176aabbb2d3d892db0ee89",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+    "version": "FY2026",
+    "years": {
+      "2024": {
+        "end": "2024-06-30",
+        "operating": {
+          "amount": 109433,
+          "anchor": "F_218d9485-03ac-48fc-b3b6-470b88d98822",
+          "concept": "us-gaap:OperatingIncomeLoss"
+        },
+        "revenue": {
+          "amount": 245122,
+          "anchor": "F_cd4db431-dd7e-4467-8995-65f47ac8d6d5",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+        },
+        "start": "2023-07-01"
+      },
+      "2025": {
+        "end": "2025-06-30",
+        "operating": {
+          "amount": 128528,
+          "anchor": "F_554afe61-f689-44e4-bf4a-bf7729f12fbb",
+          "concept": "us-gaap:OperatingIncomeLoss"
+        },
+        "revenue": {
+          "amount": 281724,
+          "anchor": "F_d3febf44-5717-45d3-a565-dab944f2f096",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+        },
+        "start": "2024-07-01"
+      },
+      "2026": {
+        "end": "2026-06-30",
+        "operating": {
+          "amount": 155237,
+          "anchor": "F_606d36b1-9131-48c7-bcf9-e3c31061fd5c",
+          "concept": "us-gaap:OperatingIncomeLoss"
+        },
+        "revenue": {
+          "amount": 331839,
+          "anchor": "F_a62216e4-4826-4209-89af-643bc5c2df10",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+        },
+        "start": "2025-07-01"
+      }
+    }
+  },
+  "NVDA": {
+    "risk": "if3830601512b46079053ec0daaf407ac_16",
+    "sha256": "c61bc89fc37220c63c36bae2aa811021045e81b3c379559bdc09bde7126c70eb",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm",
+    "version": "FY2025",
+    "years": {
+      "2023": {
+        "end": "2023-01-29",
+        "operating": {
+          "amount": 4224,
+          "anchor": "f-100",
+          "concept": "us-gaap:OperatingIncomeLoss"
+        },
+        "revenue": {
+          "amount": 26974,
+          "anchor": "f-79",
+          "concept": "us-gaap:Revenues"
+        },
+        "start": "2022-01-31"
+      },
+      "2024": {
+        "end": "2024-01-28",
+        "operating": {
+          "amount": 32972,
+          "anchor": "f-99",
+          "concept": "us-gaap:OperatingIncomeLoss"
+        },
+        "revenue": {
+          "amount": 60922,
+          "anchor": "f-78",
+          "concept": "us-gaap:Revenues"
+        },
+        "start": "2023-01-30"
+      },
+      "2025": {
+        "end": "2025-01-26",
+        "operating": {
+          "amount": 81453,
+          "anchor": "f-98",
+          "concept": "us-gaap:OperatingIncomeLoss"
+        },
+        "revenue": {
+          "amount": 130497,
+          "anchor": "f-77",
+          "concept": "us-gaap:Revenues"
+        },
+        "start": "2024-01-29"
+      }
+    }
+  },
+  "TSLA": {
+    "risk": "i39f9a11fdbe840828cbaefa2e098ffa8_154",
+    "sha256": "d6623a76990a63edbfa3de6972230440d77e3381ab1597860fd4d558e7ddc12d",
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
+    "version": "FY2025",
+    "years": {
+      "2023": {
+        "end": "2023-12-31",
+        "operating": {
+          "amount": 8891,
+          "anchor": "f-192",
+          "concept": "us-gaap:OperatingIncomeLoss"
+        },
+        "revenue": {
+          "amount": 96773,
+          "anchor": "f-156",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+        },
+        "start": "2023-01-01"
+      },
+      "2024": {
+        "end": "2024-12-31",
+        "operating": {
+          "amount": 7076,
+          "anchor": "f-191",
+          "concept": "us-gaap:OperatingIncomeLoss"
+        },
+        "revenue": {
+          "amount": 97690,
+          "anchor": "f-155",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+        },
+        "start": "2024-01-01"
+      },
+      "2025": {
+        "end": "2025-12-31",
+        "operating": {
+          "amount": 4355,
+          "anchor": "f-190",
+          "concept": "us-gaap:OperatingIncomeLoss"
+        },
+        "revenue": {
+          "amount": 94827,
+          "anchor": "f-154",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+        },
+        "start": "2025-01-01"
+      }
+    }
+  }
+}

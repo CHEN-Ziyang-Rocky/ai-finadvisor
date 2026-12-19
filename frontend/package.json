@@ -33,7 +33,9 @@
     "build": "react-scripts build && node scripts/verify-production-build.cjs && node scripts/stage-holdings.cjs build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "prestart": "node scripts/stage-holdings.cjs public"
+    "prebuild": "node scripts/stage-annual.cjs",
+    "pretest": "node scripts/stage-annual.cjs",
+    "prestart": "node scripts/stage-annual.cjs && node scripts/stage-holdings.cjs public"
   },
   "eslintConfig": {
     "extends": [

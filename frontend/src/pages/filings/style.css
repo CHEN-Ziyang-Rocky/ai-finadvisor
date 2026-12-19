@@ -22,3 +22,7 @@
 .sec-item b {font-size:14px;font-weight:650;color:#456476;}
 .sec-item:hover {background:#f1faf9;}
 .sec-panel summary {cursor:pointer;font-weight:650;}
+.filing-views {display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+.sec-explorer .filing-views a {border-radius:10px;border:1px solid #c1d5d9;background:white;text-decoration:none;font-size:14px;font-weight:650;padding:10px 14px}
+.sec-explorer .filing-views a[aria-current] {color:white;background:#143a4a;border-color:#143a4a}
+@media(max-width:450px){.sec-explorer .filing-views a{font-size:13px;padding:10px}}

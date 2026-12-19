@@ -1,0 +1,8 @@
+// CRA restricts imports to src. Copy only the public comparison and its audited data.
+const fs=require('node:fs');
+const path=require('node:path');
+const dest=path.resolve(__dirname,'../src/pages/filings/generated');
+fs.mkdirSync(dest,{recursive:true});
+for(const file of ['annual.js','annual.json']){
+  fs.copyFileSync(path.resolve(__dirname,'../../backend/assistant/library',file),path.join(dest,file));
+}

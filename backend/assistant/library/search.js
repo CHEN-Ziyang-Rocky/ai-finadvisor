@@ -56,11 +56,21 @@ function validateDocument(body) {
       (body.mode === 'llm' && !body.consent)) throw fail('Enter a question up to 500 characters and confirm live mode if selected.');
   return {...body, question:body.question.trim()};
 }
+const {annualQuestion}=require('./annual-question');
 const {buildReviewer}=require('./reflect');
 // Each distribution supplies its own locked LangGraph runtime.
 function createSearch(runtime) {
   const review=buildReviewer(runtime,retrieve);
-  return async (body,provider)=>selectEvidence(body,provider,await review(body.question));
+  return async (body,provider)=>{
+    const pair=annualQuestion(body.question);
+    if(pair!==undefined){
+      // Four mandatory facts exceed the optional model selector's three passages.
+      // Use deterministic arithmetic even when model selection was permitted.
+      return {question:body.question,mode:'workflow',model:null,usage:null,
+        status:pair?'matches':'insufficient',...(pair||{evidence:[],reason:'annual_pair_scope'})};
+    }
+    return selectEvidence(body,provider,await review(body.question));
+  };
 }
 let search;
 async function answerDocuments(body,provider) {
