@@ -60,7 +60,7 @@ test('model cannot hide equal-weight comparison and limitations by selecting fav
 });
 test('real provider adapter validates both protocol steps with no personal profile in context',async()=>{
  const calls=[];const env={FINANCE_AI_ENABLED:'true',FINANCE_AI_PROVIDER:'deepseek',FINANCE_AI_KEY:'synthetic-test-only',FINANCE_AI_MODEL:'test-model'};
- const transport={post:async(url,p,opts)=>{calls.push({url,p,opts});return {data:{choices:[{finish_reason:calls.length===1?'tool_calls':'stop',message:calls.length===1?{tool_calls:[{id:'call1',function:{name:'inspect_allocation',arguments:'{}'}}]}:{content:'{"fact_ids":["estimated_mean"]}'}}],usage:{prompt_tokens:10,completion_tokens:5}}};}};
+ const transport={post:async(url,p,opts)=>{calls.push({url,p,opts});return {data:{choices:[{finish_reason:calls.length===1?'tool_calls':'stop',message:calls.length===1?{tool_calls:[{type:'function',id:'call1',function:{name:'inspect_allocation',arguments:'{}'}}]}:{content:'{"fact_ids":["estimated_mean"]}'}}],usage:{prompt_tokens:10,completion_tokens:5}}};}};
  const provider=createProvider({env,transport});const r=await runAssistant({body:{...body(),mode:'llm',consent:true,question:'Explain concentration'},readReport:async()=>baseline(),calculate:calculateNever,provider});
  assert.equal(calls.length,2);assert.equal(r.usage.input_tokens,20);assert.equal(calls[0].url,'https://api.deepseek.com/chat/completions');assert.equal(calls[0].opts.maxRedirects,0);
  assert.ok(!JSON.stringify(calls[0].p.messages).includes('Explain concentration'));

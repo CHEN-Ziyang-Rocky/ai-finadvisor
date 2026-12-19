@@ -23,7 +23,7 @@ function summarize(rows){
     priced,usd:priced||!rows.length?[low,high]:null,rate_date:'2026-12-19'};
 }
 
-const steps=new Set(('workspace annual_lookup unsupported_scope retrieve retrieve_retry select_evidence verify_sources '+
+const steps=new Set(('workspace instruction_block privacy_block trusted_sources document_block annual_lookup unsupported_scope retrieve retrieve_retry select_evidence verify_sources '+
   'model_start model_received model_failed calculate_start calculate_end inspect_allocation plan review_current clarify turnover concentration evaluation compare_cap method read_method '+
   'workflow_selection model_tool_call tool_execution verify_evidence stopped complete failed').split(' '));
 function startRun(route){
@@ -43,7 +43,8 @@ function startRun(route){
     }
   }
   function finish(result,code){
-    const status=code>=400?'failed':result.status;
+    const blocked=events.some(e=>e.step.endsWith('_block'));
+    const status=blocked?'blocked':code>=400?'failed':result.status;
     mark(status==='failed'?'failed':status==='stopped'?'stopped':'complete');
     return {id:randomUUID(),route,at,code,status,grounding:result.grounding,
       elapsed_ms:events.at(-1).at_ms,events,usage:summarize(calls)};

@@ -1,6 +1,7 @@
 import React,{useEffect,useState} from 'react';
 import {demoToken,signedIn,ensureWorkspace} from '../../utils/demo';
 import {money} from './Trace';
+import Safety from './Safety';
 import report from './benchmark.json';
 import './style.css';
 
@@ -131,7 +132,7 @@ function Runs({selected}){
   const latency=q=>ms.length?ms[Math.ceil(ms.length*q)-1]+' ms':'—';
   const failures=rows.filter(r=>['failed','stopped'].includes(r.status)).length;
   const calls=rows.reduce((n,r)=>n+r.usage.calls,0);
-  const declined=rows.filter(r=>['clarify','insufficient','insufficient_evidence'].includes(r.status)).length;
+  const declined=rows.filter(r=>['blocked','clarify','insufficient','insufficient_evidence'].includes(r.status)).length;
   return <>
     <section>
       <div className="ev-heading"><h2>My assistant runs</h2><button disabled={busy} onClick={()=>refresh()}>Refresh</button></div>
@@ -163,12 +164,14 @@ export default function Evaluation(){
     window.addEventListener('hashchange',change);
     return ()=>window.removeEventListener('hashchange',change);
   },[]);
-  const runs=hash.startsWith('#runs');
+  const runs=hash.startsWith('#runs'),safety=hash==='#safety';
   return <main className="ev">
     <div className="ev-title"><div><div>ROCKY FINANCE / RESEARCH ASSISTANT</div><h1>Evaluation dashboard</h1></div>
-      <nav aria-label="Evaluation views"><a aria-current={!runs?'page':undefined} href="#reliability">Reliability</a><a aria-current={runs?'page':undefined} href="#runs">My runs</a></nav>
+      <nav aria-label="Evaluation views"><a aria-current={!runs&&!safety?'page':undefined} href="#reliability">Reliability</a>
+        <a aria-current={safety?'page':undefined} href="#safety">Safety</a>
+        <a aria-current={runs?'page':undefined} href="#runs">My runs</a></nav>
     </div>
-    {runs?<Runs selected={hash.split('/')[1]}/>:<Reliability/>}
-    <footer><a href="https://github.com/CHEN-Ziyang-Rocky/ai-finadvisor/blob/main/evals/retrieval/RELIABILITY.md">Method and test data ↗</a> · <a href="/tools/assistant">Open research assistant →</a></footer>
+    {safety?<Safety/>:runs?<Runs selected={hash.split('/')[1]}/>:<Reliability/>}
+    <footer><a href={'https://github.com/CHEN-Ziyang-Rocky/ai-finadvisor/blob/main/evals/'+(safety?'safety/README.md':'retrieval/RELIABILITY.md')}>Method and test data ↗</a> · <a href="/tools/assistant">Open research assistant →</a></footer>
   </main>;
 }

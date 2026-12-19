@@ -75,7 +75,7 @@ test('the three signed-in assistant endpoints record model calls under the serve
             recordCall,
             transport:{post:async(_url,request)=>{
                 const instruction=request.messages[0].content;
-                const message=request.tools ? {tool_calls:[{id:'fixture-call',function:{name:'inspect_allocation',arguments:'{}'}}]} :
+                const message=request.tools ? {tool_calls:[{type:'function',id:'fixture-call',function:{name:'inspect_allocation',arguments:'{}'}}]} :
                     {content:instruction.startsWith('Classify')?'{"action":"clarify"}':
                         instruction.startsWith('Select up to')?'{"ids":["aapl-revenue-2026"]}':'{"fact_ids":["largest_holding"]}'};
                 return {status:200,data:{choices:[{finish_reason:request.tools?'tool_calls':'stop',message}]}};

@@ -56,13 +56,21 @@ function validateDocument(body) {
       (body.mode === 'llm' && !body.consent)) throw fail('Enter a question up to 500 characters and confirm live mode if selected.');
   return {...body, question:body.question.trim()};
 }
-const {unsupportedScope,verifiedResult}=require('./grounding');
+const {guardQuestion}=require('../safety');
+const {trustedLibrary,checkEvidence,unsupportedScope,verifiedResult}=require('./grounding');
 const {annualQuestion}=require('./annual-question');
 const {buildReviewer}=require('./reflect');
 // Each distribution supplies its own locked LangGraph runtime.
 function createSearch(runtime) {
   const review=buildReviewer(runtime,retrieve);
   return async (body,provider,mark=()=>{})=>{
+    guardQuestion(body,mark);
+    function block(){
+      mark('document_block');
+      return {mode:'workflow',model:null,usage:null,status:'insufficient',
+        evidence:[],reason:'evidence_mismatch',grounding:'blocked'};
+    }
+    if(!trustedLibrary())return block();
     const pair=annualQuestion(body.question);
     if(pair!==undefined){
       // Four mandatory facts exceed the optional model selector's three passages.
@@ -79,7 +87,10 @@ function createSearch(runtime) {
     }
     const retrieved=await review(body.question);
     mark(retrieved.review?.rewritten?'retrieve_retry':'retrieve');
+    if(retrieved.candidates.length && checkEvidence({evidence:retrieved.candidates})!=='verified')return block();
+    mark('trusted_sources');
     const result=await selectEvidence(body,provider,retrieved);
+    if(!trustedLibrary())return block();
     mark('select_evidence');
     mark('verify_sources');
     return verifiedResult(result);

@@ -141,6 +141,10 @@ Public registration is available through `/signup` and has a visible Register bu
 
 ### Evidence-based research assistant
 
+[AI safety evaluation](https://finance.imrocky.com/evaluation#safety) · [Reproduce the before/after comparison](evals/safety/README.md)
+
+The offline suite replays 24 targeted checks for instruction conflicts, tool permissions, privacy and document integrity. Seven normal requests check that the safeguards still allow ordinary research.
+
 [Evaluation dashboard](https://finance.imrocky.com/evaluation) · [Reproduce English evidence checks](evals/retrieval/RELIABILITY.md) · [Run an agent trace](https://finance.imrocky.com/evaluation#runs)
 
 Inspect 89 English regression questions, 16 follow-up probes, 13 injected faults and historical model usage. The private timeline shows step timings, server latency and estimated model cost for the current workspace.

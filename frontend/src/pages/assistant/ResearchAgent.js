@@ -40,7 +40,7 @@ export default function ResearchAgent({capabilities,attachment,onOpenSavedReport
     <p>{attachment?'Ask about the selected metric.':'Ask about a saved allocation or test a holding cap.'} Completed studies include the calculation evidence and a method reference.</p>
     {attachment && <p>Attached calculation {attachment.receipt.slice(0,12)} · {attachment.metric}. To start a new trial, choose “Latest allocation” in the saved report reader.</p>}
     <form onSubmit={submit}>
-      <TextField fullWidth label="Research question" value={question} disabled={busy}
+      <TextField fullWidth label="Research question" helperText="Leave out names, account numbers and credentials." value={question} disabled={busy}
         inputProps={{maxLength:500}} onChange={e=>{setQuestion(e.target.value);setLive(false);}}/>
       <FormControlLabel control={<Checkbox checked={allowTrial} disabled={busy||Boolean(attachment)} onChange={e=>{
         const enabled=e.target.checked;
@@ -52,7 +52,7 @@ export default function ResearchAgent({capabilities,attachment,onOpenSavedReport
       {allowTrial && <TextField sx={{my:2}} label="Trial cap (%)" type="number" required value={cap} disabled={busy}
         inputProps={{min:10,max:100,step:'any'}} onChange={e=>{setCap(e.target.value);setLive(false);}}/>}
       {capabilities?.live_enabled && <FormControlLabel control={<Checkbox checked={live} disabled={busy} onChange={e=>setLive(e.target.checked)}/>}
-        label={`Let ${capabilities.provider} plan the steps using this question and computed portfolio metrics`}/>}
+        label={`Let ${capabilities.provider} plan the steps using this question, available metric names and any trial cap`}/>}
       <div><Button variant="outlined" type="submit" disabled={!capabilities||busy||!question.trim()}>{busy?'Running study…':live?'Run with model planner':'Run with local workflow'}</Button></div>
     </form>
     {error && <Alert severity="error">{error}</Alert>}

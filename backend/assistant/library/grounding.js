@@ -2,6 +2,14 @@ const {createHash}=require('node:crypto');
 const {isDeepStrictEqual}=require('node:util');
 const {compare}=require('./annual');
 const {hasIssuer}=require('./filing-scope');
+// Pinned separately from the runtime JSON. Verify the reviewed corpus before
+// model selection as well as checking the returned excerpts after selection.
+const reviewed=require('./reviewed.json');
+const sources={passages:require('./passages.json'),filings:require('./filings.json'),annual:require('./annual.json')};
+function trustedLibrary(){
+  return Object.entries(sources).every(([name,rows])=>
+    createHash('sha256').update(JSON.stringify(rows)).digest('hex')===reviewed[name]);
+}
 const corpus=[...require('./passages.json'),...require('./filings.json')];
 const reference=new Map(corpus.map(row=>[row.id,structuredClone(row)]));
 
@@ -52,4 +60,4 @@ function verifiedResult(result){
   return {...rest,status:'insufficient',evidence:[],reason:'evidence_mismatch',grounding:'blocked',
     ...(review?{review:{...review,outcome:'insufficient'}}:{})};
 }
-module.exports={unsupportedScope,checkEvidence,verifiedResult};
+module.exports={trustedLibrary,unsupportedScope,checkEvidence,verifiedResult};

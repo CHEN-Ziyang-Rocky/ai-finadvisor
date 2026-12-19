@@ -88,7 +88,7 @@ export default function DocumentSearch({capabilities}) {
       if(live) setConsent(false);
       search(question,live);
     }}>
-      <TextField fullWidth label="Document question" placeholder="What was Microsoft operating income in FY2026?" value={question}
+      <TextField fullWidth label="Document question" helperText="Use public information only. Leave out account and contact details." placeholder="What was Microsoft operating income in FY2026?" value={question}
         onChange={e=>setQuestion(e.target.value)} disabled={busy} inputProps={{maxLength:500}}/>
       {capabilities?.live_enabled && <FormControlLabel control={<Checkbox checked={consent} disabled={busy}
         onChange={e=>setConsent(e.target.checked)}/>} label={`Let ${capabilities.provider} read this question and public passages to select supporting evidence`}/>}

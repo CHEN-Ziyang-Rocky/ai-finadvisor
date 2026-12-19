@@ -15,6 +15,7 @@ const manifestFiles=['plugin.json','mcp.json','skills/review-portfolio-evidence/
     ])];
 const runtimeFiles=[
     'tools/research-mcp/server.mjs','tools/research-mcp/example-trial.json','tools/research-mcp/package.json','tools/research-mcp/package-lock.json',
+    'backend/assistant/safety.js','backend/assistant/library/reviewed.json',
     'backend/assistant/service.js','backend/assistant/skills.json','backend/demo/example.json',
     'backend/assistant/library/reflect.js','backend/assistant/library/search.js','backend/assistant/library/filing-scope.js',
     'backend/assistant/library/grounding.js','backend/assistant/library/annual.js','backend/assistant/library/annual.json','backend/assistant/library/annual-question.js',

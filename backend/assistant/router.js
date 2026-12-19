@@ -1,3 +1,4 @@
+const {isPublicError}=require('./safety');
 const {createHistory,startRun}=require('./observability');
 const express=require('express');
 const {validateDocument, answerDocuments}=require('./library/search');
@@ -64,7 +65,10 @@ function createAssistantRouter({getContext,upstream=axios,isDemo=false,providerF
    const result=documents ? await answerDocuments(body,provider,mark) : agent ? await runAgent(options) : await runAssistant(options);
    if(context.assertActive)context.assertActive();
    publish(result,200);
-  }catch(error){publish({error:error.status?error.message:'Calculation service unavailable. No verified answer was published.'},error.status||503);}
+  }catch(error){
+   if(isPublicError(error))publish({error:error.message},error.status);
+   else publish({error:'Calculation service unavailable. No verified answer was published.'},503);
+  }
   finally{if(occupied)active--;}
  });
  return router;

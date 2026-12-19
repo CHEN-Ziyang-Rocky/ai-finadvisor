@@ -153,7 +153,7 @@ export default function ResearchAssistant() {
   return <div className="research-page assistant-page">
     <header className="assistant-intro">
       <h1>Research Assistant</h1>
-      <p>Check your portfolio, test an assumption, or look up a source. <a href="/evaluation">Evaluation dashboard</a></p>
+      <p>Check your portfolio, test an assumption, or look up a source. <a href="/evaluation">Evaluation dashboard</a> · <a href="/evaluation#safety">AI safety</a></p>
     </header>
 
     <div className="assistant-report-bar">

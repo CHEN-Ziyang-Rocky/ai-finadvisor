@@ -1,3 +1,5 @@
+const {guardQuestion,isPublicError}=require('../safety');
+const {trustedLibrary,checkEvidence}=require('../library/grounding');
 const {reportFigures}=require('../reportHistory');
 const {randomUUID} = require('node:crypto');
 const {execute,skills,fail} = require('../service');
@@ -64,6 +66,7 @@ function makeComparison(facts) {
 
 async function runAgent({mark=()=>{},body,readReport,calculate,provider,assertActive=()=>{}}) {
   const p=validateAgent(body);
+  guardQuestion(p,mark);
   if (p.mode==='llm' && !provider) throw fail('Live model is unavailable.',503);
   const start=performance.now();
   const trace=[];
@@ -86,6 +89,10 @@ async function runAgent({mark=()=>{},body,readReport,calculate,provider,assertAc
   }
   let step='inspect_allocation';
   try {
+    if(!trustedLibrary()){
+      mark('document_block');
+      return finish('stopped','The research library could not be verified. No model was called.');
+    }
     const report=structuredClone(await readReport());
     if (p.saved_receipt) {
       if (report?.calculation?.calculation_id!==p.saved_receipt) return finish('clarify','The selected calculation is unavailable in this workspace. Choose a saved report.');
@@ -137,8 +144,8 @@ async function runAgent({mark=()=>{},body,readReport,calculate,provider,assertAc
     // A planner may reduce work or request clarification, but it cannot initiate
     // a numerical trial without a cap/limit request in the user's brief.
     const allowed=p.allow_trial === true && trialRequested ? actions : ['review_current','clarify'];
-    const observations=baseline.facts.map(({id,value})=>({id,value}));
-    if (result.focus) observations.unshift({id:'selected_metric',metric:result.focus.id,value:result.focus.value,window:result.focus.window});
+    const observations=baseline.facts.map(({id})=>({id}));
+    if (result.focus) observations.unshift({id:'selected_metric',metric:result.focus.id});
     const action=await choose(step,allowed,observations);
     if (action==='clarify' && p.allow_trial === false) return finish('clarify','This run is read-only. Ask about the saved allocation, or enable a holding-cap simulation and request the trial.');
     if (action==='clarify') return finish('clarify','Ask about the current allocation or a trial holding cap, then specify the aspect to examine.');
@@ -158,10 +165,13 @@ async function runAgent({mark=()=>{},body,readReport,calculate,provider,assertAc
       throw fail('A calculation receipt or metric source is incomplete. Recalculate the baseline.',422);
     }
     step='method';
-    const topic=result.focus ? result.focus.id : await choose(step,Object.keys(topics),evidence.facts.map(({id,value})=>({id,value})));
+    const topic=result.focus ? result.focus.id : await choose(step,Object.keys(topics),evidence.facts.map(({id})=>({id})));
     const focusSources={mean:'m17',volatility:'m17',holdings:'m17',growth:'m22',drawdown:'m22',turnover:'m21'};
     const citation=passages.find(doc=>doc.id===(result.focus?focusSources[topic]:topics[topic]));
-    if (!citation) throw fail('Method evidence unavailable.',503);
+    if (!citation || !trustedLibrary() || checkEvidence({evidence:[citation]})!=='verified'){
+      mark('document_block');
+      throw fail('Method evidence unavailable.',503);
+    }
     mark('read_method');
     trace.push({step:'read_method',topic,passage:citation.id});
     const reason=action==='compare_cap' ? 'Holding-cap trial completed. Compare the saved and trial figures below.' : p.saved_receipt ? 'Reviewed the selected saved calculation and its method.' : 'Reviewed the current allocation and its method. To request a cap trial, ask to test the displayed holding cap.';
@@ -174,8 +184,8 @@ async function runAgent({mark=()=>{},body,readReport,calculate,provider,assertAc
     // Keep partial traces for diagnosis. Only expose messages from known application errors.
     mark(step);
     trace.push({step,outcome:'stopped'});
-    const safeStatuses=[400,409,422,429,502,503];
-    return finish('stopped',safeStatuses.includes(error.status) && !error.isAxiosError ? error.message : 'The research step was unavailable. Retry the run.');
+
+    return finish('stopped',isPublicError(error) ? error.message : 'The research step was unavailable. Retry the run.');
   }
 }
 module.exports={runAgent,validateAgent,makeComparison};
