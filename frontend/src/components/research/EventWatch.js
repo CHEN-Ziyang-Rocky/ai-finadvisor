@@ -1,5 +1,6 @@
 import React,{useEffect,useState} from 'react';
 import {matchFilings} from './FilingsWatch';
+import EventBrief from './EventBrief';
 import './EventWatch.css';
 
 const companies={AAPL:'Apple',MSFT:'Microsoft',AMZN:'Amazon',GOOGL:'Alphabet',META:'Meta',NVDA:'NVIDIA',TSLA:'Tesla'};
@@ -23,7 +24,7 @@ function readAlerts(){
     }catch{}
     return new Set();
 }
-function useFeed(){
+export function useFeed(){
     const [data,setData]=useState(null);
     const [failed,setFailed]=useState(false);
     useEffect(()=>{
@@ -46,7 +47,7 @@ function useFeed(){
     },[]);
     return {data,failed};
 }
-function Story({row,position,unread,shock,onRead}){
+function Story({row,position,unread,shock,onRead,onResearch}){
     const {ticker,kind,url,title,signal,at,items}=row;
     const source=kind==='sec'?'SEC EDGAR':kind==='recall'?'NHTSA':companies[ticker]+' news';
     return <article className={'ew-story'+(unread?' ew-new':'')}>
@@ -60,6 +61,12 @@ function Story({row,position,unread,shock,onRead}){
              <p><b>AI · {signal.channel}</b> · Possible investor sentiment <strong>{signal.tone}</strong></p>
              <p>{questions[signal.channel]}</p>
           </div>:<p>No AI assessment available. Check the source for context.</p>}
+        {row.brief&&<details>
+          <summary>Read evidence &amp; compare sources</summary>
+          <EventBrief brief={row.brief}/>
+          {onResearch?<button type="button" onClick={()=>onResearch(row.id)}>Research with these weights →</button>:
+            <a href={'/tools/assistant?event='+encodeURIComponent(row.id)}>Open in Research Assistant →</a>}
+        </details>}
         <div className="ew-end">
           {position&&<span>{position.tickers.join(' + ')} at {shock>0?'+':''}{shock}% → <b>{shock>0?'+':''}{(shock*position.weight).toFixed(2)} pp</b> portfolio impact</span>}
           {unread&&<button type="button" onClick={onRead}>Mark as read</button>}
@@ -67,7 +74,7 @@ function Story({row,position,unread,shock,onRead}){
     </article>;
 }
 
-export function EventWatch({portfolio}){
+export function EventWatch({portfolio,onResearch}){
     const {data,failed}=useFeed();
     const [read,setRead]=useState(readAlerts);
     const [filter,setFilter]=useState('');
@@ -114,8 +121,8 @@ export function EventWatch({portfolio}){
               {[-10,-5,-2,2,5,10].map(x=><option value={x} key={x}>{x>0?'+':''}{x}%</option>)}</select></label>}
           </div>
           {portfolio&&<p>One issuer at a time, all others flat. Weight × assumed move gives percentage points (pp). This is a scenario, not a prediction.</p>}
-          <p>DeepSeek reads selected public headlines. Sentiment is an interpretation of wording, not observed trading or investor opinion.</p>
-          {rows.slice(0,limit).map(r=><Story key={r.id} row={failed?{...r,current:false}:r} position={matched?.covered.get(r.ticker)} shock={shock} unread={unread(r)} onRead={()=>mark(r)}/>)}
+          <p>DeepSeek reviews selected public headlines and article passages. Sentiment is an interpretation of wording, not observed trading or investor opinion.</p>
+          {rows.slice(0,limit).map(r=><Story key={r.id} onResearch={onResearch} row={failed?{...r,current:false}:r} position={matched?.covered.get(r.ticker)} shock={shock} unread={unread(r)} onRead={()=>mark(r)}/>)}
           {!rows.length&&<p>{offline||feeds.some(s=>!s.ok)?'No matches in available records. Coverage is incomplete.':'No matching records in this view. Try another filter.'}</p>}
           {limit<rows.length&&<button className="ew-more" type="button" onClick={()=>setLimit(limit+6)}>Show more events ({rows.length-limit} left)</button>}
           <details><summary>Sources, alert rules &amp; limits</summary>

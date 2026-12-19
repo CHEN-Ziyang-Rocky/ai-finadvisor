@@ -9,6 +9,7 @@ import EastIcon from '@mui/icons-material/East';
 import api from '../../api';
 import {demoToken} from '../../utils/demo';
 import ExampleReplay from './ExampleReplay';
+import EventResearch from './EventResearch';
 import ResearchAgent from './ResearchAgent';
 import SavedReportReader from './SavedReportReader';
 import DocumentSearch, {SourceResults} from './DocumentSearch';
@@ -25,12 +26,14 @@ const quickActions = [
 const defaultInputs = {cap_pct:35, goal_amount:100000, years:10};
 const skillNames = {allocation_review:'Review portfolio risk',cap_comparison:'Compare a holding limit',goal_check:'Check a wealth goal'};
 
-export default function ResearchAssistant() {
+export default function ResearchAssistant({exposure}) {
   const [attachment,setAttachment] = useState(()=>{
     const params=new URLSearchParams(window.location.search);
     const receipt=params.get('receipt');
     return receipt ? {receipt,metric:params.get('metric')||'mean'} : null;
   });
+  const eventId=new URLSearchParams(window.location.search).get('event')||'';
+  const [eventsOpen,setEventsOpen]=useState(Boolean(eventId));
   const [caps,setCaps] = useState(null);
   const [loadError,setLoadError] = useState('');
   const [loadAttempt,setLoadAttempt] = useState(0);
@@ -78,6 +81,7 @@ export default function ResearchAssistant() {
       if(panel){panel.open=true;panel.scrollIntoView?.({block:'start'});}
     }
     if (new URLSearchParams(window.location.search).has('receipt') || window.location.hash==='#saved-report') {
+      if(!saved.current)return;
       saved.current.open = true;
       saved.current.scrollIntoView?.({block:'start'});
     }
@@ -150,6 +154,12 @@ export default function ResearchAssistant() {
     saved.current.querySelector('summary').focus();
   }
 
+  if(eventId&&!attachment)return <div className="research-page assistant-page">
+    <header className="assistant-intro"><div className="eyebrow">RESEARCH ASSISTANT · EVENT REVIEW</div>
+      <h1>How could this affect my portfolio?</h1>
+      <a href="/tools/assistant">Other research tools · latest saved weights</a></header>
+    <EventResearch eventId={eventId} exposure={exposure}/>
+  </div>;
   return <div className="research-page assistant-page">
     <header className="assistant-intro">
       <h1>Research Assistant</h1>
@@ -175,6 +185,11 @@ export default function ResearchAssistant() {
         <EastIcon className="assistant-quick-arrow" aria-hidden="true" fontSize="small"/>
       </button>)}
     </div>
+    {!attachment&&<details className="assistant-disclosure" id="event-research" open={eventsOpen}
+      onToggle={e=>setEventsOpen(e.currentTarget.open)}>
+      <summary>Which company news affects my holdings?</summary>
+      {eventsOpen&&<EventResearch eventId={eventId}/>}
+    </details>}
     {loadError && <Alert severity="error" sx={{mt:2}} action={<Button color="inherit" onClick={()=>{
       setLoadError('');
       setLoadAttempt(n=>n+1);

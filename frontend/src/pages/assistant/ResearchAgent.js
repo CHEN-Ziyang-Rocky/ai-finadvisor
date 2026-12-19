@@ -1,6 +1,7 @@
 import {TraceLink} from '../evaluation/Trace';
 import React,{useState} from 'react';
 import {Alert,Button,Checkbox,FormControlLabel,TextField} from '@mui/material';
+import EventResearch,{eventQuestion} from './EventResearch';
 import api from '../../api';
 import {downloadCalculation} from '../../components/research/CalculationRecord';
 
@@ -12,12 +13,18 @@ export default function ResearchAgent({capabilities,attachment,onOpenSavedReport
   const [allowTrial,setAllowTrial]=useState(false);
   const [cap,setCap]=useState('35');
   const [live,setLive]=useState(false);
+  const [news,setNews]=useState('');
   const [busy,setBusy]=useState(false);
   const [result,setResult]=useState(null);
   const [error,setError]=useState('');
+  const newsMode=!attachment&&!allowTrial&&eventQuestion(question);
   async function submit(event) {
     event.preventDefault();
     if (busy || !capabilities || !question.trim()) return;
+    setNews('');
+    if(newsMode){
+      setLive(false);setResult(null);setError('');setNews(question.trim());return;
+    }
     setBusy(true); setResult(null); setError('');
     // Authorization is consumed even when the server cannot finish the run.
     setLive(false);
@@ -41,7 +48,7 @@ export default function ResearchAgent({capabilities,attachment,onOpenSavedReport
     {attachment && <p>Attached calculation {attachment.receipt.slice(0,12)} · {attachment.metric}. To start a new trial, choose “Latest allocation” in the saved report reader.</p>}
     <form onSubmit={submit}>
       <TextField fullWidth label="Research question" helperText="Leave out names, account numbers and credentials." value={question} disabled={busy}
-        inputProps={{maxLength:500}} onChange={e=>{setQuestion(e.target.value);setLive(false);}}/>
+        inputProps={{maxLength:500}} onChange={e=>{setQuestion(e.target.value);setNews('');setLive(false);}}/>
       <FormControlLabel control={<Checkbox checked={allowTrial} disabled={busy||Boolean(attachment)} onChange={e=>{
         const enabled=e.target.checked;
         setLive(false);
@@ -51,10 +58,12 @@ export default function ResearchAgent({capabilities,attachment,onOpenSavedReport
         label="Allow a holding-cap simulation for this run"/>
       {allowTrial && <TextField sx={{my:2}} label="Trial cap (%)" type="number" required value={cap} disabled={busy}
         inputProps={{min:10,max:100,step:'any'}} onChange={e=>{setCap(e.target.value);setLive(false);}}/>}
-      {capabilities?.live_enabled && <FormControlLabel control={<Checkbox checked={live} disabled={busy} onChange={e=>setLive(e.target.checked)}/>}
+      {newsMode&&<p>Event review uses cached public evidence. Your question is matched locally.</p>}
+      {!newsMode&&capabilities?.live_enabled && <FormControlLabel control={<Checkbox checked={live} disabled={busy} onChange={e=>setLive(e.target.checked)}/>}
         label={`Let ${capabilities.provider} plan the steps using this question, available metric names and any trial cap`}/>}
-      <div><Button variant="outlined" type="submit" disabled={!capabilities||busy||!question.trim()}>{busy?'Running study…':live?'Run with model planner':'Run with local workflow'}</Button></div>
+      <div><Button variant="outlined" type="submit" disabled={!capabilities||busy||!question.trim()}>{busy?'Running study…':newsMode?'Review event evidence':live?'Run with model planner':'Run with local workflow'}</Button></div>
     </form>
+    {news&&<EventResearch key={news} question={news}/>}
     {error && <Alert severity="error">{error}</Alert>}
     {result && <div aria-live="polite">
       <TraceLink data={result}/>

@@ -2,7 +2,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import {useLocation,useNavigate} from 'react-router-dom';
 import {Alert, Autocomplete, Box, Button, Chip, LinearProgress, MenuItem, Paper, Slider, TextField, Typography} from '@mui/material';
 import api, {fetchRiskTolerance, fetchAvailableAssets} from '../../api';
-import {readDraft} from '../../utils/draft';
+import {readDraft,storeExposure} from '../../utils/draft';
 import {demoToken} from '../../utils/demo';
 import RiskCheck,{asPortfolio,holdingsSummary} from '../../components/research/RiskCheck';
 import ModelGuide from '../../components/research/ModelGuide';
@@ -191,7 +191,9 @@ export default function User() {
                 <Button variant="contained" onClick={()=>calculate('preview',.35)}>Compare a 35% cap</Button>}
             {!trial&&sameSet&&!manual&&ready&&(!report||stale)&&<Button variant="contained" onClick={()=>calculate('review')}>Review these weights</Button>}
         </RiskCheck>}
-        {portfolio&&<EventWatch key={'events-'+portfolio.tickers.join(',')} portfolio={portfolio}/>}
+        {portfolio&&<EventWatch key={'events-'+portfolio.tickers.join(',')} portfolio={portfolio}
+          onResearch={id=>navigate('/tools/assistant?event='+encodeURIComponent(id),
+            {state:{exposure:storeExposure(portfolio,source)}})}/>}
         <Paper ref={editor} className="research-card no-print" sx={{mb:3,scrollMarginTop:180}}>
             <div className="review-row"><Typography variant="h5">Choose your stocks</Typography><Chip label={asOf?'Market history · '+asOf:'Loading history'} size="small"/></div>
             <Box className="risk-actions" sx={{my:2}}><Button variant="outlined" onClick={()=>choose(options)} disabled={!!busy||!!missing.length}>Load Magnificent Seven</Button>

@@ -1,0 +1,21 @@
+.eb,.eb-panel{font-size:15px;line-height:1.55;overflow-wrap:anywhere;color:#173746;min-width:0}
+.eb h4{font-size:15px;font-weight:700;margin:16px 0 4px}
+.eb .eb-meta,.eb small,.eb-panel small{display:block;color:#526b77;font-size:13px;margin:10px 0}
+.eb .eb-quote{border-left:3px solid #4d9994;padding:6px 14px;margin:10px 0;background:#f5faf9}
+.eb blockquote{margin:0 0 6px;font-size:15px}
+.eb a,.eb-panel a{font-size:14px;color:#00676a;font-weight:600}
+.eb-panel{padding:18px 0}
+.eb-panel h3{font-size:18px;margin:15px 0 8px;line-height:1.35}
+.eb-panel form,.eb-choices{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.eb-panel input,.eb-panel button,.eb-panel select{padding:10px 13px;border:1px solid #91bcb8;min-width:0;max-width:100%;font:inherit;border-radius:8px;background:white;color:#125654;min-height:44px}
+.eb-panel input{flex:1 1 280px;font-size:16px;color:#173746}
+.eb-panel button{cursor:pointer;font-weight:600;font-size:14px}
+.eb-panel button:hover,.eb-panel button[aria-pressed=true],.eb-panel button[type=submit]{background:#006f70;color:white}
+.eb-impact{padding:15px;margin:15px 0;background:#ebf5f8;border-radius:10px}
+.eb-impact strong{font-size:18px;display:block;margin-top:10px}
+.eb-impact select{margin:4px 8px}
+.eb-panel .eb-warning{color:#844113}
+.eb-panel .eb-choices button[aria-pressed=false]{background:white;color:#125654}
+.eb-panel .eb-choices button[aria-pressed=false]:hover{background:#e6f6f5}
+.eb-panel .eb-choices button[aria-pressed=true]{background:#006f70;color:white}
+.eb-panel .eb-choices button:focus-visible{outline:3px solid #d59836;outline-offset:3px}

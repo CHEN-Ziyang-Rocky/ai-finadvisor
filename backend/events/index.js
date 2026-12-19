@@ -2,6 +2,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const run=require('node:util').promisify(require('node:child_process').execFile);
 const {createProvider}=require('../assistant/provider');
+const briefs=require('./briefs');
 const {classify,eligible}=require('./signals');
 const HOUR=3600000,DAY=24*HOUR;
 const cache=path.resolve(__dirname,'../data/events-cache.json');
@@ -18,7 +19,7 @@ function save(state){
   fs.writeFileSync(tmp,JSON.stringify(state),{mode:0o600});
   fs.renameSync(tmp,cache);
 }
-function createWatch({load=collect,write=save,provider=createProvider,now=Date.now,initial={}}={}){
+function createWatch({load=collect,write=save,provider=createProvider,readArticles=null,now=Date.now,initial={}}={}){
   let state=initial,running=false;
   const fresh=(s,t)=>s.ok&&t-s.success<3*HOUR;
   function view(){
@@ -31,7 +32,8 @@ function createWatch({load=collect,write=save,provider=createProvider,now=Date.n
         if(events.get(row.id)?.current)continue;
         const signal=row.signal||null;
         const review=row.kind!=='news'||signal?.review===true;
-        events.set(row.id,{...row,signal,current,alert:current&&review&&age<=7*DAY});
+        const brief=row.brief?{...row.brief,delayed:!!row.brief.delayed||!current||t-row.brief.checked>8*HOUR}:null;
+        events.set(row.id,{...row,brief,signal,current,alert:current&&review&&age<=7*DAY});
       }
     }
     const feeds=sources.map(({name,ticker,success,ok})=>({name,ticker,success,ok:fresh({ok,success},t)}));
@@ -54,7 +56,8 @@ function createWatch({load=collect,write=save,provider=createProvider,now=Date.n
         const records=ok?rows.map(row=>{
           const last=existing.get(row.id);
           const unchanged=last?.title===row.title;
-          return {...row,seenAt:unchanged?last.seenAt:t,signal:unchanged?last.signal:null};
+          return {...row,seenAt:unchanged?last.seenAt:t,signal:unchanged?last.signal:null,
+            brief:unchanged?last.brief:null};
         }):old?.rows||[];
         return {ticker,name,ok,success:ok?t:old?.success||null,rows:records};
       });
@@ -62,25 +65,65 @@ function createWatch({load=collect,write=save,provider=createProvider,now=Date.n
       // Publish the snapshot even if AI is offline. A failed write must prevent spending.
       write(state);
       const pending=view().events.filter(r=>r.current&&!r.signal&&eligible(r)&&t-Date.parse(r.at)<=7*DAY);
-      if(!pending.length)return;
       const ai=provider();
-      if(ai?.name!=='deepseek'||!['deepseek-flash','deepseek-v4-flash'].includes(ai.model))return;
-      const day=new Date(t).toISOString().slice(0,10);
-      if(state.budget?.day!==day)state.budget={day,calls:0};
-      if(state.budget.calls>=4)return;
-      // Prioritize issuer diversity when the worker first starts.
-      const priority=r=>Number(r.kind==='recall'||/\b(?:agreements?|partnerships?|acquir\w+|merger|invests?|investment|earnings|recall|lawsuit|outage|breach|dividend|guidance|resigns?|appoints?)\b/i.test(r.title));
-      pending.sort((a,b)=>priority(b)-priority(a));
-      const tickers=new Set();
-      const rows=pending.filter(r=>!tickers.has(r.ticker)&&tickers.add(r.ticker));
-      const batch=[...rows,...pending.filter(r=>!rows.includes(r))].slice(0,6);
-      state.budget.calls++;
-      write(state);
-      const signals=await classify(ai,batch);
-      for(const src of sources)for(const row of src.rows){
-        const i=batch.findIndex(r=>r.id===row.id);
-        if(i>=0)row.signal=signals[i];
+      function reserve(){
+        if(ai?.name!=='deepseek'||!['deepseek-flash','deepseek-v4-flash'].includes(ai.model))return false;
+        const day=new Date(now()).toISOString().slice(0,10);
+        if(state.budget?.day!==day)state.budget={day,calls:0};
+        if(state.budget.calls>=4)return false;
+        state.budget.calls++;
+        write(state);
+        return true;
       }
+      if(pending.length&&reserve()){
+        try{
+          // Prioritize issuer diversity when the worker first starts.
+          const priority=r=>Number(r.kind==='recall'||/\b(?:agreements?|partnerships?|acquir\w+|merger|invests?|investment|earnings|recall|lawsuit|outage|breach|dividend|guidance|resigns?|appoints?)\b/i.test(r.title));
+          pending.sort((a,b)=>priority(b)-priority(a));
+          const tickers=new Set();
+          const rows=pending.filter(r=>!tickers.has(r.ticker)&&tickers.add(r.ticker));
+          const batch=[...rows,...pending.filter(r=>!rows.includes(r))].slice(0,6);
+          const signals=await classify(ai,batch);
+          for(const src of sources)for(const row of src.rows){
+            const i=batch.findIndex(r=>r.id===row.id);
+            if(i>=0)row.signal=signals[i];
+          }
+          write(state);
+        }catch{console.warn('Headline assessment unavailable.');}
+      }
+      if(!readArticles)return;
+      const selected=sources.filter(s=>s.ok).flatMap(s=>s.rows)
+        .filter(r=>r.kind==='news'&&r.signal?.review&&t-Date.parse(r.at)<=7*DAY&&
+          (!r.brief||r.brief.delayed||t-r.brief.checked>=6*HOUR))
+        .sort((a,b)=>(a.brief?.checked||0)-(b.brief?.checked||0)).slice(0,4);
+      if(!selected.length)return;
+      const docs=await readArticles(selected).catch(()=>[]);
+      const candidates=[];
+      for(const row of selected){
+        const doc=docs.find(d=>d.id===row.id);
+        // Other reviewed issuers can also be counterparties. Require both names
+        // in the lead passages and a narrow publication window before comparing.
+        const related=doc?docs.filter(d=>d.main.publisher!==doc.main.publisher&&
+          Math.abs(Date.parse(d.main.date)-Date.parse(doc.main.date))<=3*DAY&&
+          row.title.toLowerCase().includes(d.main.publisher.toLowerCase())).map(d=>d.main):[];
+        const prepared=doc&&briefs.prepare(row,{main:doc.main,extra:[...doc.extra,...related]});
+        if(!prepared){
+          if(row.brief)row.brief={...row.brief,delayed:true};
+          continue;
+        }
+        const same=row.brief?.digest===prepared.brief.digest;
+        if(same&&row.brief.model){
+          row.brief={...row.brief,checked:t,delayed:false};
+          continue;
+        }
+        if(row.brief&&!same)row.seenAt=t;
+        row.brief={...prepared.brief,checked:t};
+        candidates.push({row,...prepared});
+      }
+      write(state);
+      if(!candidates.length||!reserve())return;
+      const answers=await briefs.select(ai,candidates);
+      candidates.forEach(({row},i)=>{row.brief={...answers[i],checked:t};});
       write(state);
     }catch{console.warn('Event refresh incomplete. Check feed health, storage or model availability.');}
     finally{running=false;}
@@ -95,7 +138,7 @@ function start(){
   let initial={};
   try{initial=JSON.parse(fs.readFileSync(cache,'utf8'));}
   catch(e){if(e.code!=='ENOENT'){console.warn('Event cache unreadable. Worker paused.');return;}}
-  watch=createWatch({initial});
+  watch=createWatch({initial,readArticles:briefs.retrieve});
   watch.refresh();
   setInterval(watch.refresh,HOUR).unref();
 }

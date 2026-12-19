@@ -1,6 +1,29 @@
 # 七姐妹事件与持仓风险提醒
 
-## 2026-12-19 交付范围
+## 2026-12-20 · 正文与事件研究助手
+
+**入口**　在「Event watch」展开「Read evidence & compare sources」。从持仓页面点「Research with these weights」会暂存本次组合，进入研究助手。直接打开「Research Assistant」后选择「Which company news affects my holdings?」，或在「Ask about my portfolio」中输入 Apple news。选定旧报告或启用上限试算时保持原来的研究流程。
+
+**隐私与状态**　事件研究在浏览器编排公开证据和本人已有权限的组合。已登录或访客工作区通过既有的受保护接口读取最近组合。组合页交接只在前端内存保留一份按用户绑定的权重快照，历史记录仅含临时标识。刷新或切换身份后失效。后台事件服务不知道用户问题或权重。读取公开事件不会发起模型请求。
+
+### 从新闻到证据
+
+1. 标题分类后，仅处理七天内被标记复核的公司新闻。每轮最多四篇，每篇正文需通过 HTTPS 主机与路径、robots、响应大小、发布时间与可见正文检查。隐藏元素、脚本和可疑指令过滤。未能解析的页面不产生正文结论。SEC 和召回记录保留原有边界。
+2. 按网站结构提取文章段落，按与标题的共有词、句长、位置和数字特征为句子排序。完整文章只在采集和排序时短暂处理，不在公共接口提供全文。标注的段号指清洗后的顺序。超过长度、过滤不通过或切分失败的句子可能遗漏。每篇保留一条主要证据与最多一条细节。
+3. 后台 DeepSeek Flash 仅接收发行人名和从公开文章提取的候选句。限定模型选择证据编号及风险类别。无效编号或额外字段使整批降级为本地提取。固定检查问题依风险类别生成。每日四次预算与原有标题分类共享。应用每小时工作，六小时后复查正文。相同内容复用已有判断。失效或延迟的正文不参加助手当前检索。
+4. 如果标题提及合作方，检查 [Micron 官方站点地图](https://investors.micron.com/Sitemap.ashx)、[Zipline 新闻室](https://www.zipline.com/newsroom)或同批公司文章。发布日相差至多三天，需正文存在双方名称及协议动作。对照共同主题、否定词、限定词、金额或年份。用连续 13 词片段的重合识别通稿。规则是初步筛查，可能漏掉其他币种、间接否定及近义改写。单独列示仅有一个来源、文字高度重复、合作方分别表述、需要人工检查四种状态。匹配范围只到协议是否提及，不能确认金额、结果或实际股价方向。
+5. 客户端按公司、主题与当前持仓检索证据卡，显示直接敞口。用户选择的单股冲击乘以当前权重，按组合百分点报告。多个匹配时默认显示最近一条。没有映射成功的事件时返回空结果，不生成无来源的答案。
+
+### 实测案例与复现
+
+| 事件 | 旧版 | 新增证据与限制 |
+|---|---|---|
+| [Apple](https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/) 和 [Micron](https://investors.micron.com/news/press-release/2026/Micron-and-Apple-Expand-Partnership-with-American-made-Memory/default.aspx) | 只有标题语气 | 提取 Apple 正文 6 段，检测到两份发布的共同文字。按同稿处理。 |
+| [Amazon](https://www.aboutamazon.com/news/company-news/amazon-zipline-drone-delivery-agreement) 和 [Zipline](https://www.zipline.com/newsroom/zipline-amazon-sign-agreement-for-drone-delivery-across-the-country) | 只有标题语气 | 提取 Amazon 正文 13 段。两方分别提及配送协议，不能据此认定未来收益。 |
+
+上述为两组真实回放，无法估计总体准确率。测试命令包括 python3 -m unittest discover -s evals/events、node --test backend/tests/event-briefs.test.js 和 CI=true npm test --prefix frontend -- --watchAll=false --runInBand EventResearch。可在公开 /api/events 查看 brief.source、lead、detail、peer、check、checked 和 model。model 为空表示本地提取。旧标题模式的调用限制和日程由本节更新。
+
+## 2026-12-19 · 初版交付范围
 
 首页选择 Event watch 查看[公开动态](https://finance.imrocky.com/events)。在首页填权重并做风险体检，或打开已有组合，在体检下方查看对应公司。站内提示自动匹配页面中的组合，包括临时组合和试算组合。仅在当前标签页记录已读 ID。没有推送、交易、后台跟踪用户持仓或自动调仓。
 

@@ -24,7 +24,7 @@ const Login=page(()=>import('../pages/login'));
 const SignUp=page(()=>import('../pages/signup'));
 function AssistantPage(){
     const {state,key}=useLocation();
-    return state?.reviewInputs?<DraftAssistant key={key} inputs={state.reviewInputs}/>:<ResearchAssistant key={key}/>;
+    return state?.reviewInputs?<DraftAssistant key={key} inputs={state.reviewInputs}/>:<ResearchAssistant key={key} exposure={state?.exposure}/>;
 }
 function PublicLayout() {
     return <>
