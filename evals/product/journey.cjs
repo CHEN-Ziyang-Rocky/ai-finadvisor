@@ -194,6 +194,12 @@ async function test(){
     }
     checks.push('Mobile analysis and narrow account forms fit viewport');
     await page.setViewportSize({width:1440,height:1024});
+    await page.goto(origin+'/tools/assistant');
+    await page.locator('#event-research summary').click();
+    await page.locator('#event-research').getByRole('link',{name:'Historical event study'}).click();
+    await page.waitForURL(origin+'/evaluation#events');
+    await by('Earnings · 28').waitFor();
+    checks.push('Assistant opens the historical study independently of the live news feed');
     await page.goto(origin+'/evaluation');
     await page.getByRole('heading',{name:'English source checks'}).waitFor();
     await shot('evaluation');

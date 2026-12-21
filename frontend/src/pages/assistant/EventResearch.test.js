@@ -46,3 +46,12 @@ test('evidence search abstains on unsupported, ambiguous or predictive requests'
  for(const q of ['苹果新闻','AAPL','Apple news','Micron memory'])
    expect(findBriefs(q,[row]).matches).toHaveLength(1);
 });
+
+test.each(['warming','unavailable'])('study stays accessible during a %s feed',async status=>{
+ global.fetch=jest.fn().mockResolvedValue({ok:true,json:async()=>({sources:[],events:[],status})});
+ render(<EventResearch/>);
+ const notice=await screen.findByRole(status==='warming'?'status':'alert');
+ expect(notice).toBeVisible();
+ expect(screen.getByRole('link',{name:'Historical event study'})).toHaveAttribute('href','/evaluation#events');
+ expect(api.post).not.toHaveBeenCalled();
+});

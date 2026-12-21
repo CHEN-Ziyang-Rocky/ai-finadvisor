@@ -55,9 +55,10 @@ export default function EventResearch({question='',eventId='',exposure}){
     }).catch(()=>{if(active)setWorkspace({match:null});});
     return ()=>{active=false;};
   },[exposure]);
-  if(workspace?.expired)return <p role="alert">The temporary weights expired. Reopen the event from your portfolio to use those weights.</p>;
-  if(failed||data?.status==='unavailable')return <p role="alert">Event sources unavailable. No current risk assessment.</p>;
-  if(!data||!workspace||data.status==='warming')return <p role="status">Checking sources and portfolio…</p>;
+  const historyLink=<a href="/evaluation#events">Historical event study</a>;
+  if(workspace?.expired)return <><p role="alert">The temporary weights expired. Reopen the event from your portfolio to use those weights.</p>{historyLink}</>;
+  if(failed||data?.status==='unavailable')return <><p role="alert">Event sources unavailable. No current risk assessment.</p>{historyLink}</>;
+  if(!data||!workspace||data.status==='warming')return <><p role="status">Checking sources and portfolio…</p>{historyLink}</>;
   const positions=workspace.match?.covered;
   const rows=data.events.filter(r=>r.brief&&r.current&&!r.brief.delayed);
   const search=findBriefs(query,rows,positions);
@@ -78,7 +79,7 @@ export default function EventResearch({question='',eventId='',exposure}){
       {rows.map(r=><button type="button" key={r.id} onClick={()=>choose(r.id)}
         aria-pressed={row?.id===r.id}>{r.ticker} · {r.at.slice(5,10)}{positions?.has(r.ticker)?' · held':''}</button>)}
     </div>
-    <small>{workspace.label||(workspace.example?'Sample portfolio':positions?'Latest saved portfolio':'No portfolio available')} · {rows.length} article reviews · <a href="/events">All news &amp; filings</a> · <a href="/evaluation#events">Historical event study</a></small>
+    <small>{workspace.label||(workspace.example?'Sample portfolio':positions?'Latest saved portfolio':'No portfolio available')} · {rows.length} article reviews · <a href="/events">All news &amp; filings</a> · {historyLink}</small>
     {data.status==='partial'&&<p className="eb-warning">Some feeds are delayed. Only current sources are shown.</p>}
     {!row?<p className="eb-warning">{selected?'This review is no longer current. Choose another event.':search.error}</p>:<>
       {match.length>1&&<p>{match.length} matches. Showing the most recent. Choose another event above.</p>}
