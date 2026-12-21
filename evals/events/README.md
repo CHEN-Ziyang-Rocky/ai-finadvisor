@@ -2,6 +2,8 @@
 
 This offline experiment checks whether a portfolio research app can identify a material disclosure, preserve later changes to the story, and separate text tone from observed returns. The website displays the SEC filing archive as a fixed retrospective snapshot for matching holdings.
 
+For the all-issuer 2025 study, see [72 original 8-Ks, 288 return windows and DeepSeek evaluation](study/README.md). That experiment uses a broad US market benchmark. The earlier two-disclosure example below uses rounded S&P 500 changes and a different text model.
+
 ## Inputs and reproduction
 
 The capture script queries SEC submissions for AAPL, MSFT, AMZN, GOOGL, META, NVDA and TSLA in sequence. It retains 8-K, 10-Q, 10-K and amendments accepted in a selected UTC date range. The SEC updates the submissions index as disclosures are disseminated. Fetch frequency, delays and outages affect when a listener learns of a filing. [SEC API documentation](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)

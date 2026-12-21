@@ -1,0 +1,231 @@
+{
+  "model": "deepseek-flash",
+  "finished": "2026-12-19T18:41:08.172Z",
+  "hash": "5f9ae830f1537eacc5388227f613b9eae2ef2fc3806a8dbd66e428d931d913dd",
+  "calls": [
+    {
+      "kind": "values",
+      "offset": 0,
+      "ok": true,
+      "ms": 396,
+      "requests": 1,
+      "input_tokens": 484,
+      "output_tokens": 64
+    },
+    {
+      "kind": "values",
+      "offset": 4,
+      "ok": true,
+      "ms": 542,
+      "requests": 1,
+      "input_tokens": 487,
+      "output_tokens": 64
+    },
+    {
+      "kind": "values",
+      "offset": 8,
+      "ok": true,
+      "ms": 321,
+      "requests": 1,
+      "input_tokens": 406,
+      "output_tokens": 65
+    },
+    {
+      "kind": "values",
+      "offset": 12,
+      "ok": true,
+      "ms": 443,
+      "requests": 1,
+      "input_tokens": 489,
+      "output_tokens": 65
+    },
+    {
+      "kind": "values",
+      "offset": 16,
+      "ok": true,
+      "ms": 403,
+      "requests": 1,
+      "input_tokens": 471,
+      "output_tokens": 65
+    },
+    {
+      "kind": "values",
+      "offset": 20,
+      "ok": true,
+      "ms": 1886,
+      "requests": 1,
+      "input_tokens": 222,
+      "output_tokens": 20
+    }
+  ],
+  "score": [
+    {
+      "accession": "0001628280-26-003832",
+      "tone": null,
+      "values": [
+        59893,
+        22768
+      ]
+    },
+    {
+      "accession": "0001193125-26-027198",
+      "tone": null,
+      "values": [
+        81273,
+        38458
+      ]
+    },
+    {
+      "accession": "0001628280-26-003837",
+      "tone": null,
+      "values": [
+        24901,
+        840
+      ]
+    },
+    {
+      "accession": "0000320193-26-000005",
+      "tone": null,
+      "values": [
+        143756,
+        42097
+      ]
+    },
+    {
+      "accession": "0001652044-26-000012",
+      "tone": null,
+      "values": [
+        113828,
+        34455
+      ]
+    },
+    {
+      "accession": "0001018724-26-000002",
+      "tone": null,
+      "values": [
+        213386,
+        21192
+      ]
+    },
+    {
+      "accession": "0001045810-26-000019",
+      "tone": null,
+      "values": [
+        68127,
+        42960
+      ]
+    },
+    {
+      "accession": "0001628280-26-026551",
+      "tone": null,
+      "values": [
+        22387,
+        477
+      ]
+    },
+    {
+      "accession": "0001652044-26-000043",
+      "tone": null,
+      "values": [
+        109896,
+        62578
+      ]
+    },
+    {
+      "accession": "0001193125-26-191457",
+      "tone": null,
+      "values": [
+        82886,
+        31778
+      ]
+    },
+    {
+      "accession": "0001628280-26-028364",
+      "tone": null,
+      "values": [
+        56311,
+        26773
+      ]
+    },
+    {
+      "accession": "0001018724-26-000012",
+      "tone": null,
+      "values": [
+        181519,
+        30255
+      ]
+    },
+    {
+      "accession": "0000320193-26-000011",
+      "tone": null,
+      "values": [
+        111184,
+        29578
+      ]
+    },
+    {
+      "accession": "0001045810-26-000051",
+      "tone": null,
+      "values": [
+        81615,
+        58321
+      ]
+    },
+    {
+      "accession": "0001652044-26-000066",
+      "tone": null,
+      "values": [
+        119796,
+        112193
+      ]
+    },
+    {
+      "accession": "0001628280-26-049213",
+      "tone": null,
+      "values": [
+        28236,
+        1114
+      ]
+    },
+    {
+      "accession": "0001628280-26-050596",
+      "tone": null,
+      "values": [
+        60801,
+        15848
+      ]
+    },
+    {
+      "accession": "0001193125-26-323632",
+      "tone": null,
+      "values": [
+        90007,
+        35766
+      ]
+    },
+    {
+      "accession": "0001018724-26-000024",
+      "tone": null,
+      "values": [
+        200606,
+        62647
+      ]
+    },
+    {
+      "accession": "0000320193-26-000018",
+      "tone": null,
+      "values": [
+        109417,
+        29789
+      ]
+    },
+    {
+      "accession": "0001045810-26-000073",
+      "tone": null,
+      "values": [
+        96221,
+        59688
+      ]
+    }
+  ]
+}

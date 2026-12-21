@@ -1,0 +1,227 @@
+.ev nav {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.es-days {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.es .es-days button {
+  padding: 10px 16px;
+}
+.es .ev-filter label {
+  font-size: 14px;
+}
+.es .ev-filter select {
+  max-width: 100%;
+  margin-left: 4px;
+}
+.es-chart {
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 3px;
+}
+.es .es-chart button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 58px 46px minmax(20px, 1fr) 89px;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  padding: 9px 10px;
+  color: #213f51;
+  border: 1px solid transparent;
+  border-bottom-color: #e3eaef;
+  border-radius: 5px;
+  font-size: 14px;
+  min-height: 44px;
+  font-variant-numeric: tabular-nums;
+}
+.es-chart button span:nth-child(2) {
+  font-weight: 400;
+}
+.es-chart button span:last-child {
+  text-align: right;
+}
+.es .es-chart button[aria-pressed='true'] {
+  background: #edf9f6;
+  border-color: #5ba6a2;
+}
+.es-track {
+  height: 24px;
+  position: relative;
+  background: linear-gradient(90deg, transparent calc(50% - 1px), #a1b6bc 50%, transparent calc(50% + 1px));
+}
+.es-track i {
+  position: absolute;
+  top: 6px;
+  height: 12px;
+  border-radius: 2px;
+}
+.es-classes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 6px;
+}
+.es-classes div {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 7px 10px;
+  background: #f5f8fa;
+  text-transform: capitalize;
+}
+.es blockquote {
+  margin: 12px 0;
+  padding: 13px 18px;
+  border-left: 3px solid #087977;
+  background: #f5f8fa;
+}
+.es-formula {
+  padding: 14px 16px;
+  background: #eaf7f4;
+  border-radius: 10px;
+}
+.es-facts {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  gap: 10px 4px;
+  font-variant-numeric: tabular-nums;
+  margin: 14px 0;
+}
+.es-facts b {
+  text-align: right;
+}
+.es-case small {
+  margin-top: 12px;
+}
+.es section[id] {
+  scroll-margin-top: 82px;
+}
+@media (max-width: 550px) {
+  .es .es-chart button {
+    grid-template-columns: 46px 37px minmax(14px, 1fr) 76px;
+    gap: 4px;
+    padding: 7px 3px;
+    font-size: 12px;
+  }
+  .es-facts {
+    font-size: 13px;
+  }
+  .ev nav a {
+    padding: 8px 10px;
+  }
+}
+.es .es-days button[aria-pressed='true'] {
+  background: #076f70;
+  color: white;
+  border-color: #076f70;
+}
+.es-groups {
+  margin-bottom: 9px;
+}
+.es .es-chart button small {
+  grid-column: 1/-1;
+  text-align: left;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.ev .es-link {
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.es-actions {
+  margin-top: 14px;
+  font-size: 14px;
+}
+.es details {
+  margin: 12px 0;
+}
+.es .es-conflict {
+  background: #f8f5eb;
+  border-radius: 9px;
+  padding: 13px;
+}
+.es-later {
+  padding: 12px 0;
+  border-bottom: 1px solid #dbe8e9;
+}
+.es .es-horizons {
+  width: 100%;
+  margin-top: 12px;
+  table-layout: fixed;
+}
+.es .es-horizons th,
+.es .es-horizons td {
+  padding: 8px 3px;
+  text-align: right;
+  min-width: 0;
+  width: auto;
+}
+.es .es-horizons th:first-child {
+  width: 12%;
+  text-align: left;
+}
+.es section[tabindex]:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #5ba6a2;
+}
+@media (max-width: 600px) {
+  .ev .ev-title nav {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 3px;
+  }
+  .ev .ev-title nav a {
+    grid-column: span 2;
+    padding: 9px 1px;
+    white-space: nowrap;
+  }
+  .ev .ev-title nav a:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+  .es .es-days button {
+    padding: 10px 12px;
+  }
+  .es .ev-filter label {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 4px;
+  }
+  .es .ev-filter select {
+    margin: 0;
+    padding: 10px 6px;
+  }
+  .es .ev-filter .es-days {
+    width: 100%;
+  }
+  .es .ev-filter button {
+    flex: 1;
+  }
+  .es .es-horizons {
+    font-size: clamp(11px, 3vw, 14px);
+  }
+  .es .es-horizons td,
+  .es .es-horizons th {
+    padding: 8px 1px;
+  }
+  .es .es-groups button {
+    flex: 1;
+    padding: 10px 3px;
+    font-size: 13px;
+  }
+  .es .es-groups button.es-link {
+    flex: 1 0 100%;
+    text-align: left;
+    padding: 5px 0;
+  }
+  .es .ev-stat strong {
+    font-size: clamp(17px, 5vw, 24px);
+  }
+}

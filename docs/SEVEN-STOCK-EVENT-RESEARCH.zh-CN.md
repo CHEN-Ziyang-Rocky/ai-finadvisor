@@ -1,5 +1,15 @@
 # 七姐妹事件与持仓风险提醒
 
+## 2026-12-22 · 事件研究与 AI 评测
+
+从 [Event watch](https://finance.imrocky.com/events) 或研究助手的历史研究链接进入 [Event study](https://finance.imrocky.com/evaluation#events)。选择公司、交易日窗口以及财报语气或其他事件类型，点一条公告查看 SEC 原文、时间和超额收益。展开 **Compare horizons and market sensitivity** 可比较四个窗口，点击 **Link to this result** 可分享对应的案例。页面只使用公共历史快照，链接不包含用户数据。
+
+**基准如何计算。** 个股涨跌幅减掉同期美国大盘复合收益，差值用百分点表示。大盘用 [Kenneth French 日因子](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_factors.html)的市场超额收益加回无风险利率。个股使用[社区历史收盘价](WEEKLY-MARKET.zh-CN.md)，分红与复权处理仍有不确定性。盘前披露从上一交易日收盘算起，盘后披露从当日收盘算起。SEC 受理时刻可能晚于消息最初公开的时间。
+
+**第二种比较。** 另以反应日之前第 140 至第 21 个交易日估计个股与市场的线性关系，跳过紧邻披露的 20 个交易日。每一天都用实际收益减去按该关系推算的收益，再把差额相加，得到累计异常收益（CAR）。2025 年 28 份业绩披露中，20 日窗口有 5 份在两种比较下方向相反。同期新闻、重复事项和窗口重叠都会影响结果。
+
+**评测边界。** 英文短句语气和预定位表格上的数字提取分开计分。公司公告可以带有宣传性，单人次参考标注也会有偏差。评测没有测量真实市场情绪，不能直接说明线上新闻全文理解的准确率。详见[可复现说明、来源及反例](../evals/events/study/README.md)。
+
 ## 2026-12-20 · 正文与事件研究助手
 
 **入口**　在「Event watch」展开「Read evidence & compare sources」。从持仓页面点「Research with these weights」会暂存本次组合，进入研究助手。直接打开「Research Assistant」后选择「Which company news affects my holdings?」，或在「Ask about my portfolio」中输入 Apple news。选定旧报告或启用上限试算时保持原来的研究流程。

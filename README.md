@@ -8,6 +8,8 @@ Edit seven stock weights on the home page and choose **Check portfolio risk** fo
 
 [Compare annual results](https://finance.imrocky.com/filings?compare) for two companies over consecutive fiscal years. Each amount links to its SEC fact. The browser, assistant and packaged MCP connector share the same calculation. See [coverage, limits and evaluation](evals/retrieval/ANNUAL-COMPARISON.zh-CN.md).
 
+[Explore 72 SEC disclosures](https://finance.imrocky.com/evaluation#events) and compare close-to-close excess returns with a market model. Open the [NVIDIA example](https://finance.imrocky.com/evaluation#events/0001045810-25-000082/20) or [inspect a model disagreement](https://finance.imrocky.com/evaluation#events/0001326801-25-000050/1). The [historical study](evals/events/study/README.md) includes independent calculations, primary sources and a later-period check on extracted financial values.
+
 ## Three-minute walkthrough
 
 1. In a new guest tab, choose **View sample report**. Five of seven selected stocks have positive weights. Click **Explain my risk**, then **Stress test a stock**. See why an isolated 20% decline in Apple would cost this sample portfolio about 8.27%.

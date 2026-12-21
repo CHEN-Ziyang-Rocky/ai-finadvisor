@@ -137,7 +137,7 @@ export function EventWatch({portfolio,onResearch}){
 }
 export default function EventsPage(){
     return <main className="ew-page"><h1>Event watch</h1>
-        <p>Review company announcements, follow the original sources and test the impact on your portfolio.</p>
+        <p>Follow company announcements and test portfolio exposure. <a href="/evaluation#events">Explore 72 historical filings →</a></p>
         <EventWatch/>
     </main>;
 }

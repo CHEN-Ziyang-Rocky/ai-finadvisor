@@ -14,6 +14,16 @@
 | 1:50–2:25 | 侧栏 **Research Assistant → Search financial sources → Amazon vs. Alphabet** | 请面试官在 SEC 年报核对 FY2025 营业利润。单位为百万美元，Amazon 为 79,975，Alphabet 为 129,039。再问 `Tesla FY2030 revenue in USD millions?`，展示资料不足时如何处理。 |
 | 2:25–3:00 | 展开 **Recorded demo · DeepSeek and local workflow → Decline a trial** | 这是另一份样例的历史回放。即使已允许试算，用户明确要求暂停时，两条路径都只查看报告。切到 **Request a trial**，展示两条路径生成相同的试算回执，以及各自耗时与模型调用次数。 |
 
+## AI 岗位可替换的 35 秒演示
+
+把最后一段换成[历史事件研究](https://finance.imrocky.com/evaluation#events)，不需要登录或调用付费模型。
+
+1. 打开 [NVIDIA 20 日案例](https://finance.imrocky.com/evaluation#events/0001045810-25-000082/20)，展开 **Compare horizons and market sensitivity**。说明同一时间段，直接减去大盘得到 +10.56 个百分点，按历史市场敏感度计算的每日异常收益累计为 −3.86%。两个数字使用不同参照与累积方式，无法把涨跌全部归因于公告。
+2. 点 **See the AI accuracy check**，再点 **Inspect the META disagreement**。我先固定参考标签，模型只看到公司和短句。28 条中有 27 条一致，管理层的正面描述被模型判为信息不足。实际有 11 条模型判正面，下一交易日跑赢大盘的只有 4 条。
+3. 如果追问怎么发现评测本身的问题，展开 **Why the $1 million difference at Alphabet?**。模型读出的值与公告一致，但年报减去九个月累计值多出 100 万美元。原来 41/42 的得分保留，另列公告核验结果，并提供三份来源。
+
+[逐题输入与复现说明](../evals/events/study/README.md)中记录了样本选择、窗口计算、单份标注局限与后续批次。简历可以写做了有真实证据的模型评测和历史事件研究，避免把语气一致率写成预测股价的准确率。
+
 ## 面试追问
 
 **怎样防止回测偷看未来？** 每月用此前 60 个月重新估计权重，再用下月真实收益评分。两种策略都按交易金额计 10 个基点成本。今天选定股票池仍有选择偏差，短期结果无法证明长期优势。[试算记录](../tools/research-mcp/example-trial.json)

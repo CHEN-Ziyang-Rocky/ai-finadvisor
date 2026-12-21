@@ -1,0 +1,562 @@
+[
+  {
+    "ticker": "MSFT",
+    "accession": "0000950170-25-010484",
+    "accepted": "2025-01-29T21:08:56.000Z",
+    "period": "2024-12-31",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/789019/000095017025010484/msft-ex99_1.htm",
+    "sha256": "22ef306ec2a54b246aff89bc3e34705ea5f49fe1acf9a947cc6bfdd91c880707",
+    "text": "Net income was $24.1 billion and increased 10%",
+    "label": "positive",
+    "table": [
+      "2024 2023 2024 2023",
+      "Total revenue 69,632 62,020 135,217 118,537",
+      "Net income $24,108 $21,870 $48,775 $44,161"
+    ],
+    "gold": [
+      69632,
+      24108
+    ],
+    "statement": "0000950170-25-010491"
+  },
+  {
+    "ticker": "TSLA",
+    "accession": "0001628280-25-002993",
+    "accepted": "2025-01-29T21:09:13.000Z",
+    "period": "2024-12-31",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025002993/exhibit991.htm",
+    "sha256": "0c2bf0b187e28fc94aa784145fb02264a4dd0d424599c5cd9b851b69f834f307",
+    "text": "Total revenue increased 2% YoY in Q4 to $25.7B.",
+    "label": "positive",
+    "table": [
+      "Q4-2023 Q1-2024 Q2-2024 Q3-2024 Q4-2024 YoY",
+      "Total revenues 25,167 21,301 25,500 25,182 25,707 2%",
+      "Net income attributable to common stockholders (GAAP) 7,928 1,129 1,478 2,167 2,317 -71%"
+    ],
+    "gold": [
+      25707,
+      2317
+    ],
+    "statement": "0001628280-25-003063"
+  },
+  {
+    "ticker": "META",
+    "accession": "0001326801-25-000014",
+    "accepted": "2025-01-29T21:47:14.000Z",
+    "period": "2024-12-31",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000014/meta-12312024xexhibit991.htm",
+    "sha256": "2eb64d1981310e67eb7b0567b305f85b4df3f5edd10d1bbb7457a5ce918a8f01",
+    "text": "Meta Reports Fourth Quarter and Full Year 2024 Results",
+    "label": "unclear",
+    "table": [
+      "In millions, except percentages and per share amounts 2024 2023 2024 2023",
+      "Revenue $ 48,385 $ 40,111 21 % $ 164,501 $ 134,902 22 %",
+      "Net income $ 20,838 $ 14,017 49 % $ 62,360 $ 39,098 59 %"
+    ],
+    "gold": [
+      48385,
+      20838
+    ],
+    "statement": "0001326801-25-000017"
+  },
+  {
+    "ticker": "AAPL",
+    "accession": "0000320193-25-000007",
+    "accepted": "2025-01-30T21:30:23.000Z",
+    "period": "2024-12-28",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000007/a8-kex991q1202512282024.htm",
+    "sha256": "8ed49676291dea5f31507d3b85de4ccde5f55b81daaee2218dfa75b699e4ca63",
+    "text": "All-time records for total company revenue and EPS",
+    "label": "positive",
+    "table": [
+      "December 28, 2024 December 30, 2023",
+      "Total net sales (1) 124,300 119,575",
+      "Net income $ 36,330 $ 33,916"
+    ],
+    "gold": [
+      124300,
+      36330
+    ],
+    "statement": "0000320193-25-000008"
+  },
+  {
+    "ticker": "GOOGL",
+    "accession": "0001652044-25-000010",
+    "accepted": "2025-02-04T21:01:27.000Z",
+    "period": "2024-12-31",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000010/googexhibit991q42024.htm",
+    "sha256": "45dbeec9612a9e8cc1e0781ceedfe3367df32acbb2502f3a703f89d929a168d2",
+    "text": "Alphabet Announces Fourth Quarter and Fiscal Year 2024 Results",
+    "label": "unclear",
+    "table": [
+      "2023 2024 2023 2024",
+      "Revenues $ 86,310 $ 96,469 $ 307,394 $ 350,018",
+      "Net income $ 20,687 $ 26,536 $ 73,795 $ 100,118"
+    ],
+    "gold": [
+      96469,
+      26536
+    ],
+    "statement": "0001652044-25-000014"
+  },
+  {
+    "ticker": "AMZN",
+    "accession": "0001018724-25-000002",
+    "accepted": "2025-02-06T21:09:12.000Z",
+    "period": "2024-12-31",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000002/amzn-20241231xex991.htm",
+    "sha256": "18ba25c6c5135fc77d6bb174f5b59b7fc15e63455fdb8a561e168e208e5869e3",
+    "text": "Net sales increased 10% to $187.8 billion in the fourth quarter",
+    "label": "positive",
+    "table": [
+      "2023 2024 2023 2024",
+      "Total net sales 169,961 187,792 574,785 637,959",
+      "Net income $ 10,624 $ 20,004 $ 30,425 $ 59,248"
+    ],
+    "gold": [
+      187792,
+      20004
+    ],
+    "statement": "0001018724-25-000004"
+  },
+  {
+    "ticker": "NVDA",
+    "accession": "0001045810-25-000021",
+    "accepted": "2025-02-26T21:21:32.000Z",
+    "period": "2025-01-26",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000021/q4fy25pr.htm",
+    "sha256": "dc05768c208d829f8098317e3cedfdb2dd3e8cec8f7c1819dea72f785513a2df",
+    "text": "Record quarterly revenue of $39.3 billion, up 12% from Q3 and up 78% from a year ago",
+    "label": "positive",
+    "table": [
+      "($ in millions, except earnings per share) Q4 FY25 Q3 FY25 Q4 FY24 Q/Q Y/Y",
+      "Revenue $39,331 $35,082 $22,103 Up 12% Up 78%",
+      "Net income $22,091 $19,309 $12,285 Up 14% Up 80%"
+    ],
+    "gold": [
+      39331,
+      22091
+    ],
+    "statement": "0001045810-25-000023"
+  },
+  {
+    "ticker": "TSLA",
+    "accession": "0001628280-25-018851",
+    "accepted": "2025-04-22T20:10:12.000Z",
+    "period": "2025-03-31",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025018851/exhbit991.htm",
+    "sha256": "5369277ee270aa9b20e2b2de96217310c2d89e08b4253fde9ebb0e0e99533965",
+    "text": "Total revenue decreased 9% YoY to $19.3B.",
+    "label": "negative",
+    "table": [
+      "Q1-2024 Q2-2024 Q3-2024 Q4-2024 Q1-2025 YoY",
+      "Total revenues 21,301 25,500 25,182 25,707 19,335 -9%",
+      "Net income attributable to common stockholders (GAAP) (1) 1,390 1,400 2,173 2,128 409 -71%"
+    ],
+    "gold": [
+      19335,
+      409
+    ],
+    "statement": "0001628280-25-018911"
+  },
+  {
+    "ticker": "GOOGL",
+    "accession": "0001652044-25-000040",
+    "accepted": "2025-04-24T20:01:26.000Z",
+    "period": "2025-03-31",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000040/googexhibit991q12025.htm",
+    "sha256": "7a40434c125929f3f7d3d9fc90fdf5b91339e32d0d6f471936d63c00d7b0fc46",
+    "text": "Alphabet Announces First Quarter 2025 Results",
+    "label": "unclear",
+    "table": [
+      "2024 2025",
+      "Revenues $ 80,539 $ 90,234",
+      "Net income $ 23,662 $ 34,540"
+    ],
+    "gold": [
+      90234,
+      34540
+    ],
+    "statement": "0001652044-25-000043"
+  },
+  {
+    "ticker": "MSFT",
+    "accession": "0000950170-25-061032",
+    "accepted": "2025-04-30T20:06:03.000Z",
+    "period": "2025-03-31",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/789019/000095017025061032/msft-ex99_1.htm",
+    "sha256": "2ed7adb1803e60130f83abf6de9746b3348a2574e9602fd522a1f5a90d8bbd13",
+    "text": "Revenue was $70.1 billion and increased 13%",
+    "label": "positive",
+    "table": [
+      "2025 2024 2025 2024",
+      "Total revenue 70,066 61,858 205,283 180,395",
+      "Net income $25,824 $21,939 $74,599 $66,100"
+    ],
+    "gold": [
+      70066,
+      25824
+    ],
+    "statement": "0000950170-25-061046"
+  },
+  {
+    "ticker": "META",
+    "accession": "0001326801-25-000050",
+    "accepted": "2025-04-30T20:16:00.000Z",
+    "period": "2025-03-31",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000050/meta-03312025xexhibit991.htm",
+    "sha256": "99c6b4d55859e29013a44cf56b0564c9bd603239adad664327fdf518f9163833",
+    "text": "our community continues to grow and our business is performing very well",
+    "label": "positive",
+    "table": [
+      "In millions, except percentages and per share amounts 2025 2024",
+      "Revenue $ 42,314 $ 36,455 16 %",
+      "Net income $ 16,644 $ 12,369 35 %"
+    ],
+    "gold": [
+      42314,
+      16644
+    ],
+    "statement": "0001326801-25-000054"
+  },
+  {
+    "ticker": "AMZN",
+    "accession": "0001018724-25-000034",
+    "accepted": "2025-05-01T20:15:00.000Z",
+    "period": "2025-03-31",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000034/amzn-20250331xex991.htm",
+    "sha256": "bc46166dcb2c3b01c077d003ba7983b39f1cd09044e3d5489a001a63504cf335",
+    "text": "Free cash flow decreased to $25.9 billion for the trailing twelve months",
+    "label": "negative",
+    "table": [
+      "2024 2025",
+      "Total net sales 143,313 155,667",
+      "Net income $ 10,431 $ 17,127"
+    ],
+    "gold": [
+      155667,
+      17127
+    ],
+    "statement": "0001018724-25-000036"
+  },
+  {
+    "ticker": "AAPL",
+    "accession": "0000320193-25-000055",
+    "accepted": "2025-05-01T20:30:21.000Z",
+    "period": "2025-03-29",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000055/a8-kex991q2202503292025.htm",
+    "sha256": "8fb1962755d6502b6399d1c4ee2951fd9437005d558af7e1a1df0a9ece6fd0fa",
+    "text": "Services revenue reaches new all-time high",
+    "label": "positive",
+    "table": [
+      "March 29, 2025 March 30, 2024 March 29, 2025 March 30, 2024",
+      "Total net sales (1) 95,359 90,753 219,659 210,328",
+      "Net income $ 24,780 $ 23,636 $ 61,110 $ 57,552"
+    ],
+    "gold": [
+      95359,
+      24780
+    ],
+    "statement": "0000320193-25-000057"
+  },
+  {
+    "ticker": "NVDA",
+    "accession": "0001045810-25-000115",
+    "accepted": "2025-05-28T20:21:30.000Z",
+    "period": "2025-04-27",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000115/q1fy26pr.htm",
+    "sha256": "97882b24fe010e88a84e4c23a58c188afb24d92f1bd5e8635882f922429728d1",
+    "text": "First-quarter Automotive revenue was $567 million, down 1% from the previous quarter and up 72% from a year ago.",
+    "label": "mixed",
+    "table": [
+      "($ in millions, except earnings per share) Q1 FY26 Q4 FY25 Q1 FY25 Q/Q Y/Y",
+      "Revenue $44,062 $39,331 $26,044 12 % 69 %",
+      "Net income $18,775 $22,091 $14,881 (15) % 26 %"
+    ],
+    "gold": [
+      44062,
+      18775
+    ],
+    "statement": "0001045810-25-000116"
+  },
+  {
+    "ticker": "GOOGL",
+    "accession": "0001652044-25-000056",
+    "accepted": "2025-07-23T20:01:33.000Z",
+    "period": "2025-06-30",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000056/googexhibit991q22025.htm",
+    "sha256": "a5f1d7a02c67c61b7067b9bc2aaaec21844d819fd8f38cf1cc42221d4a58a889",
+    "text": "Operating margin benefited from strong revenue growth and continued efficiencies in the expense base, partially offset by a charge",
+    "label": "mixed",
+    "table": [
+      "2024 2025",
+      "Revenues $ 84,742 $ 96,428",
+      "Net income $ 23,619 $ 28,196"
+    ],
+    "gold": [
+      96428,
+      28196
+    ],
+    "statement": "0001652044-25-000062"
+  },
+  {
+    "ticker": "TSLA",
+    "accession": "0001628280-25-035738",
+    "accepted": "2025-07-23T20:14:09.000Z",
+    "period": "2025-06-30",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025035738/exhibit991.htm",
+    "sha256": "51929a3348c3d996249e7316f934a15bf4307550fe4f005b7ce0e859e63025dd",
+    "text": "Total revenue decreased 12% YoY to $22.5B.",
+    "label": "negative",
+    "table": [
+      "Q2-2024 Q3-2024 Q4-2024 Q1-2025 Q2-2025 YoY",
+      "Total revenues 25,500 25,182 25,707 19,335 22,496 -12%",
+      "Net income attributable to common stockholders (GAAP) (1) 1,400 2,173 2,128 409 1,172 -16%"
+    ],
+    "gold": [
+      22496,
+      1172
+    ],
+    "statement": "0001628280-25-035806"
+  },
+  {
+    "ticker": "MSFT",
+    "accession": "0000950170-25-100226",
+    "accepted": "2025-07-30T20:08:53.000Z",
+    "period": "2025-06-30",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100226/msft-ex99_1.htm",
+    "sha256": "b333fab9839f6da0b4e2ce175f076b6f4e07f23de27b17703c287acb94a357fb",
+    "text": "Operating income was $34.3 billion and increased 23%",
+    "label": "positive",
+    "table": [
+      "2025 2024 2025 2024",
+      "Total revenue 76,441 64,727 281,724 245,122",
+      "Net income $27,233 $22,036 $101,832 $88,136"
+    ],
+    "gold": [
+      76441,
+      27233
+    ],
+    "statement": "0000950170-25-100235"
+  },
+  {
+    "ticker": "META",
+    "accession": "0001628280-25-036719",
+    "accepted": "2025-07-30T20:13:01.000Z",
+    "period": "2025-06-30",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000162828025036719/meta-06302025xexhibit991.htm",
+    "sha256": "11ace139b52dd5177143f251d34b11f0ce88025f783f3b01b5c98b8e5c2f288c",
+    "text": "Meta Reports Second Quarter 2025 Results",
+    "label": "unclear",
+    "table": [
+      "In millions, except percentages and per share amounts 2025 2024",
+      "Revenue $ 47,516 $ 39,071 22 %",
+      "Net income $ 18,337 $ 13,465 36 %"
+    ],
+    "gold": [
+      47516,
+      18337
+    ],
+    "statement": "0001628280-25-036791"
+  },
+  {
+    "ticker": "AMZN",
+    "accession": "0001018724-25-000084",
+    "accepted": "2025-07-31T20:13:17.000Z",
+    "period": "2025-06-30",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000084/amzn-20250630xex991.htm",
+    "sha256": "d122f827d3a9936bb9a27d69d12c550ca11cafec870a1b6d284c575f8df6f4ff",
+    "text": "AMAZON.COM ANNOUNCES SECOND QUARTER RESULTS",
+    "label": "unclear",
+    "table": [
+      "2024 2025 2024 2025",
+      "Total net sales 147,977 167,702 291,290 323,369",
+      "Net income $ 13,485 $ 18,164 $ 23,916 $ 35,291"
+    ],
+    "gold": [
+      167702,
+      18164
+    ],
+    "statement": "0001018724-25-000086"
+  },
+  {
+    "ticker": "AAPL",
+    "accession": "0000320193-25-000071",
+    "accepted": "2025-07-31T20:30:25.000Z",
+    "period": "2025-06-28",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000071/a8-kex991q3202506282025.htm",
+    "sha256": "f6d51d8348a007390077650494401a604db7677c683154f04aa3bb5f1784fdac",
+    "text": "Apple reports third quarter results",
+    "label": "unclear",
+    "table": [
+      "June 28, 2025 June 29, 2024 June 28, 2025 June 29, 2024",
+      "Total net sales (1) 94,036 85,777 313,695 296,105",
+      "Net income $ 23,434 $ 21,448 $ 84,544 $ 79,000"
+    ],
+    "gold": [
+      94036,
+      23434
+    ],
+    "statement": "0000320193-25-000073"
+  },
+  {
+    "ticker": "NVDA",
+    "accession": "0001045810-25-000207",
+    "accepted": "2025-08-27T20:22:14.000Z",
+    "period": "2025-07-27",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000207/q2fy26pr.htm",
+    "sha256": "db106089834e06cc3373edc792ce1c35b93d4d5ffa612e54b288acf26439fcd2",
+    "text": "Data Center revenue of $41.1 billion, up 5% from Q1 and up 56% from a year ago",
+    "label": "positive",
+    "table": [
+      "($ in millions, except earnings per share) Q2 FY26 Q1 FY26 Q2 FY25 Q/Q Y/Y",
+      "Revenue $46,743 $44,062 $30,040 6 % 56 %",
+      "Net income $26,422 $18,775 $16,599 41 % 59 %"
+    ],
+    "gold": [
+      46743,
+      26422
+    ],
+    "statement": "0001045810-25-000209"
+  },
+  {
+    "ticker": "TSLA",
+    "accession": "0001628280-25-045861",
+    "accepted": "2025-10-22T20:06:36.000Z",
+    "period": "2025-09-30",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025045861/exhibit991.htm",
+    "sha256": "28baf235602bc34d75770d7d4553cd27894bde94c44ce258768270a64bdd8d96",
+    "text": "Our operating income decreased 40% YoY to $1.6B",
+    "label": "negative",
+    "table": [
+      "Q3-2024 Q4-2024 Q1-2025 Q2-2025 Q3-2025 YoY",
+      "Total revenues 25,182 25,707 19,335 22,496 28,095 12%",
+      "Net income attributable to common stockholders (GAAP) (1) 2,173 2,128 409 1,172 1,373 -37%"
+    ],
+    "gold": [
+      28095,
+      1373
+    ],
+    "statement": "0001628280-25-045968"
+  },
+  {
+    "ticker": "GOOGL",
+    "accession": "0001652044-25-000087",
+    "accepted": "2025-10-29T20:01:48.000Z",
+    "period": "2025-09-30",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000087/googexhibit991q32025.htm",
+    "sha256": "c437c918fa69816b1430d74fd1eb0d76bb02e4b323cce1774ac186f8e72bc6fa",
+    "text": "Total operating income increased 9% and operating margin was 30.5%.",
+    "label": "positive",
+    "table": [
+      "2024 2025",
+      "Revenues $ 88,268 $ 102,346",
+      "Net income $ 26,301 $ 34,979"
+    ],
+    "gold": [
+      102346,
+      34979
+    ],
+    "statement": "0001652044-25-000091"
+  },
+  {
+    "ticker": "MSFT",
+    "accession": "0001193125-25-256310",
+    "accepted": "2025-10-29T20:07:42.000Z",
+    "period": "2025-09-30",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/789019/000119312525256310/msft-ex99_1.htm",
+    "sha256": "ee4ef08d99580d6db5574ecd7ede4f7a0194105113386f1877723b94fd235587",
+    "text": "net income and diluted earnings per share were impacted by losses from investments in OpenAI",
+    "label": "negative",
+    "table": [
+      "2025 2024",
+      "Total revenue 77,673 65,585",
+      "Net income $27,747 $24,667"
+    ],
+    "gold": [
+      77673,
+      27747
+    ],
+    "statement": "0001193125-25-256321"
+  },
+  {
+    "ticker": "META",
+    "accession": "0001628280-25-047114",
+    "accepted": "2025-10-29T20:08:34.000Z",
+    "period": "2025-09-30",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000162828025047114/meta-09302025xexhibit991.htm",
+    "sha256": "f9c8976772fb7d254ee8f496791115718a45705ae46543ed35a21afe488bae71",
+    "text": "the third quarter 2025 provision for income taxes includes a one-time, non-cash income tax charge of $15.93 billion",
+    "label": "negative",
+    "table": [
+      "In millions, except percentages and per share amounts 2025 2024",
+      "Revenue $ 51,242 $ 40,589 26 %",
+      "Net income $ 2,709 $ 15,688 (83) %"
+    ],
+    "gold": [
+      51242,
+      2709
+    ],
+    "statement": "0001628280-25-047240"
+  },
+  {
+    "ticker": "AMZN",
+    "accession": "0001018724-25-000121",
+    "accepted": "2025-10-30T20:13:01.000Z",
+    "period": "2025-09-30",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000121/amzn-20250930xex991.htm",
+    "sha256": "ab393f014bd7db34473baeb817b3f6856b033b4835d30cf89252e362f7363964",
+    "text": "Free cash flow decreased to $14.8 billion for the trailing twelve months",
+    "label": "negative",
+    "table": [
+      "2024 2025 2024 2025",
+      "Total net sales 158,877 180,169 450,167 503,538",
+      "Net income $ 15,328 $ 21,187 $ 39,244 $ 56,478"
+    ],
+    "gold": [
+      180169,
+      21187
+    ],
+    "statement": "0001018724-25-000123"
+  },
+  {
+    "ticker": "AAPL",
+    "accession": "0000320193-25-000077",
+    "accepted": "2025-10-30T20:30:35.000Z",
+    "period": "2025-09-27",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000077/a8-kex991q4202509272025.htm",
+    "sha256": "8b05c17acdfb2a192001142a61ab3a8864b7d2b118c2598549a4d2ac3afb841e",
+    "text": "September quarter records for total company revenue, iPhone revenue and EPS",
+    "label": "positive",
+    "table": [
+      "September 27, 2025 September 28, 2024 September 27, 2025 September 28, 2024",
+      "Total net sales (1) 102,466 94,930 416,161 391,035",
+      "Net income $ 27,466 $ 14,736 $ 112,010 $ 93,736"
+    ],
+    "gold": [
+      102466,
+      27466
+    ],
+    "statement": "0000320193-25-000079"
+  },
+  {
+    "ticker": "NVDA",
+    "accession": "0001045810-25-000228",
+    "accepted": "2025-11-19T21:20:44.000Z",
+    "period": "2025-10-26",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000228/q3fy26pr.htm",
+    "sha256": "bf8289f391dc280f267bad361ed7a60707ad08b959505bd4e956d1cccd215ec7",
+    "text": "Third-quarter Gaming revenue was $4.3 billion, down 1% from the previous quarter and up 30% from a year ago.",
+    "label": "mixed",
+    "table": [
+      "($ in millions, except earnings per share) Q3 FY26 Q2 FY26 Q3 FY25 Q/Q Y/Y",
+      "Revenue $57,006 $46,743 $35,082 22 % 62 %",
+      "Net income $31,910 $26,422 $19,309 21 % 65 %"
+    ],
+    "gold": [
+      57006,
+      31910
+    ],
+    "statement": "0001045810-25-000230"
+  }
+]

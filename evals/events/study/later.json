@@ -1,0 +1,380 @@
+[
+  {
+    "ticker": "META",
+    "accession": "0001628280-26-003832",
+    "accepted": "2026-01-28T21:04:20.000Z",
+    "period": "2025-12-31",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003832/meta-12312025xexhibit991.htm",
+    "sha256": "8f8829a5a3fe4bbdf1d4006b6ad70089432c257292f5b52848aea069e8e7c5d0",
+    "table": [
+      "In millions, except percentages and per share amounts 2025 2024 2025 2024",
+      "Revenue $ 59,893 $ 48,385 24 % $ 200,966 $ 164,501 22 %",
+      "Net income $ 22,768 $ 20,838 9 % $ 60,458 $ 62,360 (3) %"
+    ],
+    "gold": [
+      59893,
+      22768
+    ],
+    "statement": "0001628280-26-003942"
+  },
+  {
+    "ticker": "MSFT",
+    "accession": "0001193125-26-027198",
+    "accepted": "2026-01-28T21:04:38.000Z",
+    "period": "2025-12-31",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/789019/000119312526027198/msft-ex99_1.htm",
+    "sha256": "d247e2863a63fd0a2c45ebb3b529dd9ba6300dc01bf232634aa1f81fcfa5c040",
+    "table": [
+      "2025 2024 2025 2024",
+      "Total revenue 81,273 69,632 158,946 135,217",
+      "Net income $38,458 $24,108 $66,205 $48,775"
+    ],
+    "gold": [
+      81273,
+      38458
+    ],
+    "statement": "0001193125-26-027207"
+  },
+  {
+    "ticker": "TSLA",
+    "accession": "0001628280-26-003837",
+    "accepted": "2026-01-28T21:11:04.000Z",
+    "period": "2025-12-31",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003837/exhibit991.htm",
+    "sha256": "00cbdf10e1112de13a8fdf002931d2b9f8188caa8ebf961b4d0243139b042822",
+    "table": [
+      "Q4-2024 Q1-2025 Q2-2025 Q3-2025 Q4-2025 YoY",
+      "Total revenues 25,707 19,335 22,496 28,095 24,901 -3%",
+      "Net income attributable to common stockholders (GAAP) (1) 2,128 409 1,172 1,373 840 -61%"
+    ],
+    "gold": [
+      24901,
+      840
+    ],
+    "statement": "0001628280-26-003952"
+  },
+  {
+    "ticker": "AAPL",
+    "accession": "0000320193-26-000005",
+    "accepted": "2026-01-29T21:30:33.000Z",
+    "period": "2025-12-27",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000005/a8-kex991q1202612272025.htm",
+    "sha256": "f9fb66c349ed0c193c41af90a4bb5cc240e070455817a9f5f18b5be88c5489f4",
+    "table": [
+      "December 27, 2025 December 28, 2024",
+      "Total net sales (1) 143,756 124,300",
+      "Net income $ 42,097 $ 36,330"
+    ],
+    "gold": [
+      143756,
+      42097
+    ],
+    "statement": "0000320193-26-000006"
+  },
+  {
+    "ticker": "GOOGL",
+    "accession": "0001652044-26-000012",
+    "accepted": "2026-02-04T21:01:37.000Z",
+    "period": "2025-12-31",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000012/googexhibit991q42025.htm",
+    "sha256": "02ff725da8a0ee4b246c69344fd51d32cdf6e40bbabb676fb60796bcebefe0e6",
+    "table": [
+      "2024 2025 2024 2025",
+      "Revenues $ 96,469 $ 113,828 $ 350,018 $ 402,836",
+      "Net income $ 26,536 $ 34,455 $ 100,118 $ 132,170"
+    ],
+    "gold": [
+      113829,
+      34455
+    ],
+    "statement": "0001652044-26-000018"
+  },
+  {
+    "ticker": "AMZN",
+    "accession": "0001018724-26-000002",
+    "accepted": "2026-02-05T21:25:12.000Z",
+    "period": "2025-12-31",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000002/amzn-20251231xex991.htm",
+    "sha256": "feff7671aec2e66e40ee4acabecac479e4b7fb9c04cdde155a4b71ecc5ce0c27",
+    "table": [
+      "2024 2025 2024 2025",
+      "Total net sales 187,792 213,386 637,959 716,924",
+      "Net income $ 20,004 $ 21,192 $ 59,248 $ 77,670"
+    ],
+    "gold": [
+      213386,
+      21192
+    ],
+    "statement": "0001018724-26-000004"
+  },
+  {
+    "ticker": "NVDA",
+    "accession": "0001045810-26-000019",
+    "accepted": "2026-02-25T21:31:25.000Z",
+    "period": "2026-01-25",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm",
+    "sha256": "7a65b709a0dd7e4107c976a179baeaa803f8968154bc545b19dbd50d1197bd8a",
+    "table": [
+      "($ in millions, except earnings per share) Q4 FY26 Q3 FY26 Q4 FY25 Q/Q Y/Y",
+      "Revenue $68,127 $57,006 $39,331 20 % 73 %",
+      "Net income $42,960 $31,910 $22,091 35 % 94 %"
+    ],
+    "gold": [
+      68127,
+      42960
+    ],
+    "statement": "0001045810-26-000021"
+  },
+  {
+    "ticker": "TSLA",
+    "accession": "0001628280-26-026551",
+    "accepted": "2026-04-22T20:10:44.000Z",
+    "period": "2026-03-31",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026026551/exhibit991.htm",
+    "sha256": "93281fab10938404359e281e1279b6ab916095f38a9712df652b768a5389c9de",
+    "table": [
+      "Q1-2025 Q2-2025 Q3-2025 Q4-2025 Q1-2026 YoY",
+      "Total revenues 19,335 22,496 28,095 24,901 22,387 16%",
+      "Net income attributable to common stockholders (GAAP) 409 1,172 1,373 840 477 17%"
+    ],
+    "gold": [
+      22387,
+      477
+    ],
+    "statement": "0001628280-26-026673"
+  },
+  {
+    "ticker": "GOOGL",
+    "accession": "0001652044-26-000043",
+    "accepted": "2026-04-29T20:01:35.000Z",
+    "period": "2026-03-31",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000043/googexhibit991q12026.htm",
+    "sha256": "b5bd07e596c937fb1b5ce627ffadadc10aca3f225b77f2f8bc783169dfa14f34",
+    "table": [
+      "2025 2026",
+      "Revenues $ 90,234 $ 109,896",
+      "Net income $ 34,540 $ 62,578"
+    ],
+    "gold": [
+      109896,
+      62578
+    ],
+    "statement": "0001652044-26-000048"
+  },
+  {
+    "ticker": "MSFT",
+    "accession": "0001193125-26-191457",
+    "accepted": "2026-04-29T20:03:31.000Z",
+    "period": "2026-03-31",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/789019/000119312526191457/msft-ex99_1.htm",
+    "sha256": "ca99bb83ea52716220c51cf62b00c462be3e3820c003a8d46c7628871535b150",
+    "table": [
+      "2026 2025 Percentage Change Y/Y Percentage Change Y/Y",
+      "Revenue $82,886 - $70,066 - 18% - $2,067 15% -",
+      "Net Income $31,778 $31,792 $25,824 $26,407 23% 20% $740 20% 18%"
+    ],
+    "gold": [
+      82886,
+      31778
+    ],
+    "statement": "0001193125-26-191507"
+  },
+  {
+    "ticker": "META",
+    "accession": "0001628280-26-028364",
+    "accepted": "2026-04-29T20:05:41.000Z",
+    "period": "2026-03-31",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026028364/meta-03312026xexhibit991.htm",
+    "sha256": "b24e8ac7fb6392b4deab8a0df6744985135755292fe5d87eabacf40f043174f6",
+    "table": [
+      "In millions, except percentages and per share amounts 2026 2025",
+      "Revenue $ 56,311 $ 42,314 33 %",
+      "Net income $ 26,773 $ 16,644 61 %"
+    ],
+    "gold": [
+      56311,
+      26773
+    ],
+    "statement": "0001628280-26-028526"
+  },
+  {
+    "ticker": "AMZN",
+    "accession": "0001018724-26-000012",
+    "accepted": "2026-04-29T20:18:55.000Z",
+    "period": "2026-03-31",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000012/amzn-20260331xex991.htm",
+    "sha256": "da57584b7b188abf4f3c70b192accd222d9c91079e7d0d65ba2ac2e9b33264b8",
+    "table": [
+      "2025 2026",
+      "Total net sales 155,667 181,519",
+      "Net income $ 17,127 $ 30,255"
+    ],
+    "gold": [
+      181519,
+      30255
+    ],
+    "statement": "0001018724-26-000014"
+  },
+  {
+    "ticker": "AAPL",
+    "accession": "0000320193-26-000011",
+    "accepted": "2026-04-30T20:30:41.000Z",
+    "period": "2026-03-28",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000011/a8-kex991q2202603282026.htm",
+    "sha256": "95781a714392114b761f233d23462e928d2198b2019d6a1fe3ade2982d13ba49",
+    "table": [
+      "March 28, 2026 March 29, 2025 March 28, 2026 March 29, 2025",
+      "Total net sales (1) 111,184 95,359 254,940 219,659",
+      "Net income $ 29,578 $ 24,780 $ 71,675 $ 61,110"
+    ],
+    "gold": [
+      111184,
+      29578
+    ],
+    "statement": "0000320193-26-000013"
+  },
+  {
+    "ticker": "NVDA",
+    "accession": "0001045810-26-000051",
+    "accepted": "2026-05-20T20:21:19.000Z",
+    "period": "2026-04-26",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/q1fy27pr.htm",
+    "sha256": "00b973b68af62bdc4e99bf0a9c4a50d5d81d91d374d1329718f31067665bb0de",
+    "table": [
+      "($ in millions, except earnings per share) Q1 FY27 Q4 FY26 Q1 FY26 Q/Q Y/Y",
+      "Revenue $81,615 $68,127 $44,062 20 % 85 %",
+      "Net income $58,321 $42,960 $18,775 36 % 211 %"
+    ],
+    "gold": [
+      81615,
+      58321
+    ],
+    "statement": "0001045810-26-000052"
+  },
+  {
+    "ticker": "GOOGL",
+    "accession": "0001652044-26-000066",
+    "accepted": "2026-07-22T20:01:36.000Z",
+    "period": "2026-06-30",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000066/googexhibit991q22026.htm",
+    "sha256": "f86d30fcf25fe0ddf0fd394d3fd0f68dd9eead6ed25d28ddb30907623e5eed34",
+    "table": [
+      "2025 2026",
+      "Revenues $ 96,428 $ 119,796",
+      "Net income 28,196 112,193 62,736 174,771"
+    ],
+    "gold": [
+      119796,
+      112193
+    ],
+    "statement": "0001652044-26-000071"
+  },
+  {
+    "ticker": "TSLA",
+    "accession": "0001628280-26-049213",
+    "accepted": "2026-07-22T20:35:52.000Z",
+    "period": "2026-06-30",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026049213/exhibit991.htm",
+    "sha256": "27fa0a397b1c9fbfb16d402c660ed3031e850be5c2eae128ac6ebcb7eff73634",
+    "table": [
+      "Q2-2025 Q3-2025 Q4-2025 Q1-2026 Q2-2026 YoY",
+      "Total revenues 22,496 28,095 24,901 22,387 28,236 26%",
+      "Net income attributable to common stockholders (GAAP) 1,172 1,373 840 477 1,114 -5%"
+    ],
+    "gold": [
+      28236,
+      1114
+    ],
+    "statement": "0001628280-26-049270"
+  },
+  {
+    "ticker": "META",
+    "accession": "0001628280-26-050596",
+    "accepted": "2026-07-29T20:03:23.000Z",
+    "period": "2026-06-30",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026050596/meta-06302026xexhibit991.htm",
+    "sha256": "00efd0fe9ade8605d940cdb2d29e6b6e3a0442ca20d1c33c9e64663393ae1802",
+    "table": [
+      "In millions, except percentages and per share amounts 2026 2025",
+      "Revenue $ 60,801 $ 47,516 28 %",
+      "Net income $ 15,848 $ 18,337 (14) %"
+    ],
+    "gold": [
+      60801,
+      15848
+    ],
+    "statement": "0001628280-26-050705"
+  },
+  {
+    "ticker": "MSFT",
+    "accession": "0001193125-26-323632",
+    "accepted": "2026-07-29T20:04:53.000Z",
+    "period": "2026-06-30",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/msft-ex99_1.htm",
+    "sha256": "493d7bdc8fc4a7b569a0f7b54590fefc4f511b85f7970a82c1b6efea48bf0967",
+    "table": [
+      "2026 2025 Percentage Change Y/Y Percentage Change Y/Y",
+      "Revenue $90,007 - $76,441 - 18% - $391 17% -",
+      "Net Income $35,766 $35,286 $27,233 $28,808 31% 22% $40 31% 22%"
+    ],
+    "gold": [
+      90007,
+      35766
+    ],
+    "statement": "0001193125-26-323660"
+  },
+  {
+    "ticker": "AMZN",
+    "accession": "0001018724-26-000024",
+    "accepted": "2026-07-30T20:06:23.000Z",
+    "period": "2026-06-30",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000024/amzn-20260630xex991.htm",
+    "sha256": "5a04d79f31c6efc53283ca2ad77c08756fd3cb9a3709b120d22a25502a8ca60a",
+    "table": [
+      "2025 2026 2025 2026",
+      "Total net sales 167,702 200,606 323,369 382,125",
+      "Net income $ 18,164 $ 62,647 $ 35,291 $ 92,902"
+    ],
+    "gold": [
+      200606,
+      62647
+    ],
+    "statement": "0001018724-26-000026"
+  },
+  {
+    "ticker": "AAPL",
+    "accession": "0000320193-26-000018",
+    "accepted": "2026-07-30T20:30:28.000Z",
+    "period": "2026-06-27",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000018/a8-kex991q3202606272026.htm",
+    "sha256": "23493939c7b90567c0d7f3e40482618a95bd0908a336cd81b883be152045bd4e",
+    "table": [
+      "June 27, 2026 June 28, 2025 June 27, 2026 June 28, 2025",
+      "Total net sales (1) 109,417 94,036 364,357 313,695",
+      "Net income $ 29,789 $ 23,434 $ 101,464 $ 84,544"
+    ],
+    "gold": [
+      109417,
+      29789
+    ],
+    "statement": "0000320193-26-000020"
+  },
+  {
+    "ticker": "NVDA",
+    "accession": "0001045810-26-000073",
+    "accepted": "2026-08-26T20:21:19.000Z",
+    "period": "2026-07-26",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/q2fy27pr.htm",
+    "sha256": "9487a615aa4a030f6949381d5781eaac2491f2953dd71485e743b02c99228020",
+    "table": [
+      "($ in millions, except earnings per share) Q2 FY27 Q1 FY27 Q2 FY26 Q/Q Y/Y",
+      "Revenue $96,221 $81,615 $46,743 18 % 106 %",
+      "Net income $59,688 $58,321 $26,422 2 % 126 %"
+    ],
+    "gold": [
+      96221,
+      59688
+    ],
+    "statement": "0001045810-26-000075"
+  }
+]

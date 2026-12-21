@@ -1,0 +1,4085 @@
+{
+  "model": "deepseek-flash",
+  "measured": "2026-12-19T18:31:43.142Z",
+  "results": [
+    {
+      "ticker": "MSFT",
+      "period": "2024-12-31",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/789019/000095017025010484/msft-ex99_1.htm",
+      "text": "Net income was $24.1 billion and increased 10%",
+      "label": "positive",
+      "gold": [
+        69632,
+        24108
+      ],
+      "statement": "0000950170-25-010491",
+      "accession": "0000950170-25-010484",
+      "tone": "positive",
+      "values": [
+        69632,
+        24108
+      ],
+      "acceptedET": "2025-01-29T16:08:56-05:00",
+      "base": "2025-01-29",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-07-10",
+        "end": "2024-12-27",
+        "alpha": -0.11733122,
+        "beta": 0.97118853
+      },
+      "windows": {
+        "1": {
+          "end": "2025-01-30",
+          "stock": -6.180915,
+          "market": 0.62,
+          "spread": -6.800915,
+          "car": -6.665721
+        },
+        "3": {
+          "end": "2025-02-03",
+          "stock": -7.101036,
+          "market": -0.694017,
+          "spread": -6.40702,
+          "car": -6.139373
+        },
+        "5": {
+          "end": "2025-02-05",
+          "stock": -6.565229,
+          "market": 0.500872,
+          "spread": -7.0661,
+          "car": -6.49416
+        },
+        "20": {
+          "end": "2025-02-27",
+          "stock": -11.080641,
+          "market": -3.527584,
+          "spread": -7.553057,
+          "car": -5.683341
+        }
+      }
+    },
+    {
+      "ticker": "TSLA",
+      "period": "2024-12-31",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025002993/exhibit991.htm",
+      "text": "Total revenue increased 2% YoY in Q4 to $25.7B.",
+      "label": "positive",
+      "gold": [
+        25707,
+        2317
+      ],
+      "statement": "0001628280-25-003063",
+      "accession": "0001628280-25-002993",
+      "tone": "positive",
+      "values": [
+        25707,
+        2317
+      ],
+      "acceptedET": "2025-01-29T16:09:13-05:00",
+      "base": "2025-01-29",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-07-10",
+        "end": "2024-12-27",
+        "alpha": 0.30171653,
+        "beta": 2.75507058
+      },
+      "windows": {
+        "1": {
+          "end": "2025-01-30",
+          "stock": 2.873295,
+          "market": 0.62,
+          "spread": 2.253295,
+          "car": 0.863435
+        },
+        "3": {
+          "end": "2025-02-03",
+          "stock": -1.392962,
+          "market": -0.694017,
+          "spread": -0.698945,
+          "car": -0.222151
+        },
+        "5": {
+          "end": "2025-02-05",
+          "stock": -2.809045,
+          "market": 0.500872,
+          "spread": -3.309916,
+          "car": -5.488172
+        },
+        "20": {
+          "end": "2025-02-27",
+          "stock": -27.537906,
+          "market": -3.527584,
+          "spread": -24.010322,
+          "car": -27.064925
+        }
+      }
+    },
+    {
+      "ticker": "META",
+      "period": "2024-12-31",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000014/meta-12312024xexhibit991.htm",
+      "text": "Meta Reports Fourth Quarter and Full Year 2024 Results",
+      "label": "unclear",
+      "gold": [
+        48385,
+        20838
+      ],
+      "statement": "0001326801-25-000017",
+      "accession": "0001326801-25-000014",
+      "tone": "unclear",
+      "values": [
+        48385,
+        20838
+      ],
+      "acceptedET": "2025-01-29T16:47:14-05:00",
+      "base": "2025-01-29",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-07-10",
+        "end": "2024-12-27",
+        "alpha": 0.03517751,
+        "beta": 1.12989133
+      },
+      "windows": {
+        "1": {
+          "end": "2025-01-30",
+          "stock": 1.5536,
+          "market": 0.62,
+          "spread": 0.9336,
+          "car": 0.81789
+        },
+        "3": {
+          "end": "2025-02-03",
+          "stock": 3.099842,
+          "market": -0.694017,
+          "spread": 3.793859,
+          "car": 3.746467
+        },
+        "5": {
+          "end": "2025-02-05",
+          "stock": 4.195174,
+          "market": 0.500872,
+          "spread": 3.694302,
+          "car": 3.38171
+        },
+        "20": {
+          "end": "2025-02-27",
+          "stock": -2.69776,
+          "market": -3.527584,
+          "spread": 0.829823,
+          "car": 0.762619
+        }
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "period": "2024-12-28",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000007/a8-kex991q1202512282024.htm",
+      "text": "All-time records for total company revenue and EPS",
+      "label": "positive",
+      "gold": [
+        124300,
+        36330
+      ],
+      "statement": "0000320193-25-000008",
+      "accession": "0000320193-25-000007",
+      "tone": "positive",
+      "values": [
+        124300,
+        36330
+      ],
+      "acceptedET": "2025-01-30T16:30:23-05:00",
+      "base": "2025-01-30",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-07-11",
+        "end": "2024-12-30",
+        "alpha": 0.02917178,
+        "beta": 0.78554538
+      },
+      "windows": {
+        "1": {
+          "end": "2025-01-31",
+          "stock": -0.669227,
+          "market": -0.51,
+          "spread": -0.159227,
+          "car": -0.297771
+        },
+        "3": {
+          "end": "2025-02-04",
+          "stock": -2.016084,
+          "market": -0.526237,
+          "spread": -1.489847,
+          "car": -1.633066
+        },
+        "5": {
+          "end": "2025-02-06",
+          "stock": -1.839315,
+          "market": 0.191239,
+          "spread": -2.030554,
+          "car": -2.07614
+        },
+        "20": {
+          "end": "2025-02-28",
+          "stock": 1.900707,
+          "market": -2.578392,
+          "spread": 4.479099,
+          "car": 3.540784
+        }
+      }
+    },
+    {
+      "ticker": "GOOGL",
+      "period": "2024-12-31",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000010/googexhibit991q42024.htm",
+      "text": "Alphabet Announces Fourth Quarter and Fiscal Year 2024 Results",
+      "label": "unclear",
+      "gold": [
+        96469,
+        26536
+      ],
+      "statement": "0001652044-25-000014",
+      "accession": "0001652044-25-000010",
+      "tone": "unclear",
+      "values": [
+        96469,
+        26536
+      ],
+      "acceptedET": "2025-02-04T16:01:27-05:00",
+      "base": "2025-02-04",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-07-16",
+        "end": "2025-01-03",
+        "alpha": -0.02797443,
+        "beta": 1.08961406
+      },
+      "windows": {
+        "1": {
+          "end": "2025-02-05",
+          "stock": -7.292376,
+          "market": 0.41,
+          "spread": -7.702376,
+          "car": -7.711143
+        },
+        "3": {
+          "end": "2025-02-07",
+          "stock": -10.194787,
+          "market": -0.245653,
+          "spread": -9.949134,
+          "car": -10.07305
+        },
+        "5": {
+          "end": "2025-02-11",
+          "stock": -10.204485,
+          "market": 0.302114,
+          "spread": -10.506599,
+          "car": -10.623427
+        },
+        "20": {
+          "end": "2025-03-05",
+          "stock": -16.164347,
+          "market": -4.005304,
+          "spread": -12.159043,
+          "car": -12.203721
+        }
+      }
+    },
+    {
+      "ticker": "AMZN",
+      "period": "2024-12-31",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000002/amzn-20241231xex991.htm",
+      "text": "Net sales increased 10% to $187.8 billion in the fourth quarter",
+      "label": "positive",
+      "gold": [
+        187792,
+        20004
+      ],
+      "statement": "0001018724-25-000004",
+      "accession": "0001018724-25-000002",
+      "tone": "positive",
+      "values": [
+        187792,
+        20004
+      ],
+      "acceptedET": "2025-02-06T16:09:12-05:00",
+      "base": "2025-02-06",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-07-18",
+        "end": "2025-01-07",
+        "alpha": 0.06383087,
+        "beta": 1.49850603
+      },
+      "windows": {
+        "1": {
+          "end": "2025-02-07",
+          "stock": -4.053095,
+          "market": -0.96,
+          "spread": -3.093095,
+          "car": -2.678361
+        },
+        "3": {
+          "end": "2025-02-11",
+          "stock": -2.54156,
+          "market": -0.416156,
+          "spread": -2.125404,
+          "car": -2.051975
+        },
+        "5": {
+          "end": "2025-02-13",
+          "stock": -3.542271,
+          "market": 0.397226,
+          "spread": -3.939498,
+          "car": -4.42487
+        },
+        "20": {
+          "end": "2025-03-07",
+          "stock": -16.572458,
+          "market": -6.064359,
+          "spread": -10.508099,
+          "car": -9.792446
+        }
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "period": "2025-01-26",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000021/q4fy25pr.htm",
+      "text": "Record quarterly revenue of $39.3 billion, up 12% from Q3 and up 78% from a year ago",
+      "label": "positive",
+      "gold": [
+        39331,
+        22091
+      ],
+      "statement": "0001045810-25-000023",
+      "accession": "0001045810-25-000021",
+      "tone": "positive",
+      "values": [
+        39331,
+        22091
+      ],
+      "acceptedET": "2025-02-26T16:21:32-05:00",
+      "base": "2025-02-26",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-08-06",
+        "end": "2025-01-28",
+        "alpha": -0.12271507,
+        "beta": 2.57262727
+      },
+      "windows": {
+        "1": {
+          "end": "2025-02-27",
+          "stock": -8.478047,
+          "market": -1.63,
+          "spread": -6.848047,
+          "car": -4.161949
+        },
+        "3": {
+          "end": "2025-03-03",
+          "stock": -13.116983,
+          "market": -1.95536,
+          "spread": -11.161623,
+          "car": -7.868253
+        },
+        "5": {
+          "end": "2025-03-05",
+          "stock": -10.648982,
+          "market": -2.028532,
+          "spread": -8.620449,
+          "car": -4.646973
+        },
+        "20": {
+          "end": "2025-03-26",
+          "stock": -13.337533,
+          "market": -4.058547,
+          "spread": -9.278986,
+          "car": 0.143498
+        }
+      }
+    },
+    {
+      "ticker": "TSLA",
+      "period": "2025-03-31",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025018851/exhbit991.htm",
+      "text": "Total revenue decreased 9% YoY to $19.3B.",
+      "label": "negative",
+      "gold": [
+        19335,
+        409
+      ],
+      "statement": "0001628280-25-018911",
+      "accession": "0001628280-25-018851",
+      "tone": "negative",
+      "values": [
+        19335,
+        409
+      ],
+      "acceptedET": "2025-04-22T16:10:12-04:00",
+      "base": "2025-04-22",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-09-30",
+        "end": "2025-03-24",
+        "alpha": 0.10913547,
+        "beta": 3.00047625
+      },
+      "windows": {
+        "1": {
+          "end": "2025-04-23",
+          "stock": 5.366224,
+          "market": 1.78,
+          "spread": 3.586224,
+          "car": -0.083759
+        },
+        "3": {
+          "end": "2025-04-25",
+          "stock": 19.741989,
+          "market": 4.674951,
+          "spread": 15.067038,
+          "car": 4.507362
+        },
+        "5": {
+          "end": "2025-04-29",
+          "stock": 22.717148,
+          "market": 5.40825,
+          "spread": 17.308898,
+          "car": 4.666378
+        },
+        "20": {
+          "end": "2025-05-20",
+          "stock": 44.480399,
+          "market": 12.987104,
+          "spread": 31.493295,
+          "car": -0.973863
+        }
+      }
+    },
+    {
+      "ticker": "GOOGL",
+      "period": "2025-03-31",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000040/googexhibit991q12025.htm",
+      "text": "Alphabet Announces First Quarter 2025 Results",
+      "label": "unclear",
+      "gold": [
+        90234,
+        34540
+      ],
+      "statement": "0001652044-25-000043",
+      "accession": "0001652044-25-000040",
+      "tone": "unclear",
+      "values": [
+        90234,
+        34540
+      ],
+      "acceptedET": "2025-04-24T16:01:26-04:00",
+      "base": "2025-04-24",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-10-02",
+        "end": "2025-03-26",
+        "alpha": -0.00667082,
+        "beta": 1.17094332
+      },
+      "windows": {
+        "1": {
+          "end": "2025-04-25",
+          "stock": 1.682582,
+          "market": 0.66,
+          "spread": 1.022582,
+          "car": 0.91643
+        },
+        "3": {
+          "end": "2025-04-29",
+          "stock": 0.552506,
+          "market": 1.365173,
+          "spread": -0.812667,
+          "car": -1.0036
+        },
+        "5": {
+          "end": "2025-05-01",
+          "stock": 1.268214,
+          "market": 2.034434,
+          "spread": -0.76622,
+          "car": -1.037937
+        },
+        "20": {
+          "end": "2025-05-22",
+          "stock": 7.276495,
+          "market": 6.827769,
+          "spread": 0.448726,
+          "car": -0.141377
+        }
+      }
+    },
+    {
+      "ticker": "MSFT",
+      "period": "2025-03-31",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/789019/000095017025061032/msft-ex99_1.htm",
+      "text": "Revenue was $70.1 billion and increased 13%",
+      "label": "positive",
+      "gold": [
+        70066,
+        25824
+      ],
+      "statement": "0000950170-25-061046",
+      "accession": "0000950170-25-061032",
+      "tone": "positive",
+      "values": [
+        70066,
+        25824
+      ],
+      "acceptedET": "2025-04-30T16:06:03-04:00",
+      "base": "2025-04-30",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-10-08",
+        "end": "2025-04-01",
+        "alpha": -0.04572288,
+        "beta": 1.01321626
+      },
+      "windows": {
+        "1": {
+          "end": "2025-05-01",
+          "stock": 7.625344,
+          "market": 0.62,
+          "spread": 7.005344,
+          "car": 7.042873
+        },
+        "3": {
+          "end": "2025-05-05",
+          "stock": 10.35014,
+          "market": 1.575873,
+          "spread": 8.774267,
+          "car": 8.688624
+        },
+        "5": {
+          "end": "2025-05-07",
+          "stock": 9.636705,
+          "market": 1.206749,
+          "spread": 8.429956,
+          "car": 8.498369
+        },
+        "20": {
+          "end": "2025-05-29",
+          "stock": 16.258176,
+          "market": 6.59075,
+          "spread": 9.667426,
+          "car": 9.77634
+        }
+      }
+    },
+    {
+      "ticker": "META",
+      "period": "2025-03-31",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000050/meta-03312025xexhibit991.htm",
+      "text": "our community continues to grow and our business is performing very well",
+      "label": "positive",
+      "gold": [
+        42314,
+        16644
+      ],
+      "statement": "0001326801-25-000054",
+      "accession": "0001326801-25-000050",
+      "tone": "unclear",
+      "values": [
+        42314,
+        16644
+      ],
+      "acceptedET": "2025-04-30T16:16:00-04:00",
+      "base": "2025-04-30",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-10-08",
+        "end": "2025-04-01",
+        "alpha": 0.01776656,
+        "beta": 1.24216303
+      },
+      "windows": {
+        "1": {
+          "end": "2025-05-01",
+          "stock": 4.227683,
+          "market": 0.62,
+          "spread": 3.607683,
+          "car": 3.439776
+        },
+        "3": {
+          "end": "2025-05-05",
+          "stock": 9.156647,
+          "market": 1.575873,
+          "spread": 7.580774,
+          "car": 6.924461
+        },
+        "5": {
+          "end": "2025-05-07",
+          "stock": 8.708542,
+          "market": 1.206749,
+          "spread": 7.501793,
+          "car": 6.957873
+        },
+        "20": {
+          "end": "2025-05-29",
+          "stock": 17.495441,
+          "market": 6.59075,
+          "spread": 10.904691,
+          "car": 8.302521
+        }
+      }
+    },
+    {
+      "ticker": "AMZN",
+      "period": "2025-03-31",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000034/amzn-20250331xex991.htm",
+      "text": "Free cash flow decreased to $25.9 billion for the trailing twelve months",
+      "label": "negative",
+      "gold": [
+        155667,
+        17127
+      ],
+      "statement": "0001018724-25-000036",
+      "accession": "0001018724-25-000034",
+      "tone": "negative",
+      "values": [
+        155667,
+        17127
+      ],
+      "acceptedET": "2025-05-01T16:15:00-04:00",
+      "base": "2025-05-01",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-10-09",
+        "end": "2025-04-02",
+        "alpha": 0.07244872,
+        "beta": 1.3939716
+      },
+      "windows": {
+        "1": {
+          "end": "2025-05-02",
+          "stock": -0.115668,
+          "market": 1.59,
+          "spread": -1.705668,
+          "car": -2.404532
+        },
+        "3": {
+          "end": "2025-05-06",
+          "stock": -2.728708,
+          "market": 0.152478,
+          "spread": -2.881186,
+          "car": -3.199795
+        },
+        "5": {
+          "end": "2025-05-08",
+          "stock": 0.988436,
+          "market": 1.347566,
+          "spread": -0.35913,
+          "car": -1.217814
+        },
+        "20": {
+          "end": "2025-05-30",
+          "stock": 7.786539,
+          "market": 5.933959,
+          "spread": 1.85258,
+          "car": -1.69352
+        }
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "period": "2025-03-29",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000055/a8-kex991q2202503292025.htm",
+      "text": "Services revenue reaches new all-time high",
+      "label": "positive",
+      "gold": [
+        95359,
+        24780
+      ],
+      "statement": "0000320193-25-000057",
+      "accession": "0000320193-25-000055",
+      "tone": "positive",
+      "values": [
+        95359,
+        24780
+      ],
+      "acceptedET": "2025-05-01T16:30:21-04:00",
+      "base": "2025-05-01",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-10-09",
+        "end": "2025-04-02",
+        "alpha": 0.00431377,
+        "beta": 0.73476605
+      },
+      "windows": {
+        "1": {
+          "end": "2025-05-02",
+          "stock": -3.736173,
+          "market": 1.59,
+          "spread": -5.326173,
+          "car": -4.908765
+        },
+        "3": {
+          "end": "2025-05-06",
+          "stock": -6.942619,
+          "market": 0.152478,
+          "spread": -7.095097,
+          "car": -7.210929
+        },
+        "5": {
+          "end": "2025-05-08",
+          "stock": -7.420776,
+          "market": 1.347566,
+          "spread": -8.768342,
+          "car": -8.600565
+        },
+        "20": {
+          "end": "2025-05-30",
+          "stock": -5.722211,
+          "market": 5.933959,
+          "spread": -11.65617,
+          "car": -9.85817
+        }
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "period": "2025-04-27",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000115/q1fy26pr.htm",
+      "text": "First-quarter Automotive revenue was $567 million, down 1% from the previous quarter and up 72% from a year ago.",
+      "label": "mixed",
+      "gold": [
+        44062,
+        18775
+      ],
+      "statement": "0001045810-25-000116",
+      "accession": "0001045810-25-000115",
+      "tone": "mixed",
+      "values": [
+        44062,
+        18775
+      ],
+      "acceptedET": "2025-05-28T16:21:30-04:00",
+      "base": "2025-05-28",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-11-04",
+        "end": "2025-04-29",
+        "alpha": -0.09093258,
+        "beta": 1.88799993
+      },
+      "windows": {
+        "1": {
+          "end": "2025-05-29",
+          "stock": 3.249021,
+          "market": 0.34,
+          "spread": 2.909021,
+          "car": 2.698033
+        },
+        "3": {
+          "end": "2025-06-02",
+          "stock": 1.906413,
+          "market": 0.761428,
+          "spread": 1.144985,
+          "car": 0.835148
+        },
+        "5": {
+          "end": "2025-06-04",
+          "stock": 5.274077,
+          "market": 1.476905,
+          "spread": 3.797172,
+          "car": 2.967342
+        },
+        "20": {
+          "end": "2025-06-26",
+          "stock": 14.999454,
+          "market": 4.640313,
+          "spread": 10.359141,
+          "car": 7.510702
+        }
+      }
+    },
+    {
+      "ticker": "GOOGL",
+      "period": "2025-06-30",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000056/googexhibit991q22025.htm",
+      "text": "Operating margin benefited from strong revenue growth and continued efficiencies in the expense base, partially offset by a charge",
+      "label": "mixed",
+      "gold": [
+        96428,
+        28196
+      ],
+      "statement": "0001652044-25-000062",
+      "accession": "0001652044-25-000056",
+      "tone": "mixed",
+      "values": [
+        96428,
+        28196
+      ],
+      "acceptedET": "2025-07-23T16:01:33-04:00",
+      "base": "2025-07-23",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-12-30",
+        "end": "2025-06-24",
+        "alpha": -0.12851071,
+        "beta": 0.98071973
+      },
+      "windows": {
+        "1": {
+          "end": "2025-07-24",
+          "stock": 1.019826,
+          "market": -0.02,
+          "spread": 1.039826,
+          "car": 1.167951
+        },
+        "3": {
+          "end": "2025-07-28",
+          "stock": 1.235359,
+          "market": 0.450116,
+          "spread": 0.785243,
+          "car": 1.179023
+        },
+        "5": {
+          "end": "2025-07-30",
+          "stock": 3.311791,
+          "market": 0.008425,
+          "spread": 3.303367,
+          "car": 3.912097
+        },
+        "20": {
+          "end": "2025-08-20",
+          "stock": 4.778431,
+          "market": 0.504004,
+          "spread": 4.274427,
+          "car": 6.862539
+        }
+      }
+    },
+    {
+      "ticker": "TSLA",
+      "period": "2025-06-30",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025035738/exhibit991.htm",
+      "text": "Total revenue decreased 12% YoY to $22.5B.",
+      "label": "negative",
+      "gold": [
+        22496,
+        1172
+      ],
+      "statement": "0001628280-25-035806",
+      "accession": "0001628280-25-035738",
+      "tone": "negative",
+      "values": [
+        22496,
+        1172
+      ],
+      "acceptedET": "2025-07-23T16:14:09-04:00",
+      "base": "2025-07-23",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-12-30",
+        "end": "2025-06-24",
+        "alpha": -0.16176138,
+        "beta": 2.29742872
+      },
+      "windows": {
+        "1": {
+          "end": "2025-07-24",
+          "stock": -8.19702,
+          "market": -0.02,
+          "spread": -8.17702,
+          "car": -7.98931
+        },
+        "3": {
+          "end": "2025-07-28",
+          "stock": -2.095863,
+          "market": 0.450116,
+          "spread": -2.545979,
+          "car": -2.205923
+        },
+        "5": {
+          "end": "2025-07-30",
+          "stock": -4.065429,
+          "market": 0.008425,
+          "spread": -4.073853,
+          "car": -2.892328
+        },
+        "20": {
+          "end": "2025-08-20",
+          "stock": -2.604042,
+          "market": 0.504004,
+          "spread": -3.108047,
+          "car": 0.095372
+        }
+      }
+    },
+    {
+      "ticker": "MSFT",
+      "period": "2025-06-30",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100226/msft-ex99_1.htm",
+      "text": "Operating income was $34.3 billion and increased 23%",
+      "label": "positive",
+      "gold": [
+        76441,
+        27233
+      ],
+      "statement": "0000950170-25-100235",
+      "accession": "0000950170-25-100226",
+      "tone": "positive",
+      "values": [
+        76441,
+        27233
+      ],
+      "acceptedET": "2025-07-30T16:08:53-04:00",
+      "base": "2025-07-30",
+      "timing": "After close",
+      "fit": {
+        "start": "2025-01-07",
+        "end": "2025-07-01",
+        "alpha": 0.09398253,
+        "beta": 0.90556451
+      },
+      "windows": {
+        "1": {
+          "end": "2025-07-31",
+          "stock": 3.947484,
+          "market": -0.31,
+          "spread": 4.257484,
+          "car": 4.134226
+        },
+        "3": {
+          "end": "2025-08-04",
+          "stock": 4.364435,
+          "market": -0.535767,
+          "spread": 4.900202,
+          "car": 4.567212
+        },
+        "5": {
+          "end": "2025-08-06",
+          "stock": 2.279642,
+          "market": -0.230477,
+          "spread": 2.510119,
+          "car": 2.09307
+        },
+        "20": {
+          "end": "2025-08-27",
+          "stock": -1.104149,
+          "market": 2.10846,
+          "spread": -3.21261,
+          "car": -4.756459
+        }
+      }
+    },
+    {
+      "ticker": "META",
+      "period": "2025-06-30",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000162828025036719/meta-06302025xexhibit991.htm",
+      "text": "Meta Reports Second Quarter 2025 Results",
+      "label": "unclear",
+      "gold": [
+        47516,
+        18337
+      ],
+      "statement": "0001628280-25-036791",
+      "accession": "0001628280-25-036719",
+      "tone": "unclear",
+      "values": [
+        47516,
+        18337
+      ],
+      "acceptedET": "2025-07-30T16:13:01-04:00",
+      "base": "2025-07-30",
+      "timing": "After close",
+      "fit": {
+        "start": "2025-01-07",
+        "end": "2025-07-01",
+        "alpha": 0.08005219,
+        "beta": 1.43005581
+      },
+      "windows": {
+        "1": {
+          "end": "2025-07-31",
+          "stock": 11.252707,
+          "market": -0.31,
+          "spread": 11.562707,
+          "car": 11.615972
+        },
+        "3": {
+          "end": "2025-08-04",
+          "stock": 11.674149,
+          "market": -0.535767,
+          "spread": 12.209916,
+          "car": 12.227162
+        },
+        "5": {
+          "end": "2025-08-06",
+          "stock": 11.044142,
+          "market": -0.230477,
+          "spread": 11.274619,
+          "car": 11.078172
+        },
+        "20": {
+          "end": "2025-08-27",
+          "stock": 7.504188,
+          "market": 2.10846,
+          "spread": 5.395728,
+          "car": 3.431585
+        }
+      }
+    },
+    {
+      "ticker": "AMZN",
+      "period": "2025-06-30",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000084/amzn-20250630xex991.htm",
+      "text": "AMAZON.COM ANNOUNCES SECOND QUARTER RESULTS",
+      "label": "unclear",
+      "gold": [
+        167702,
+        18164
+      ],
+      "statement": "0001018724-25-000086",
+      "accession": "0001018724-25-000084",
+      "tone": "unclear",
+      "values": [
+        167702,
+        18164
+      ],
+      "acceptedET": "2025-07-31T16:13:17-04:00",
+      "base": "2025-07-31",
+      "timing": "After close",
+      "fit": {
+        "start": "2025-01-08",
+        "end": "2025-07-02",
+        "alpha": -0.05994978,
+        "beta": 1.29521222
+      },
+      "windows": {
+        "1": {
+          "end": "2025-08-01",
+          "stock": -8.269617,
+          "market": -1.73,
+          "spread": -6.539617,
+          "car": -5.96895
+        },
+        "3": {
+          "end": "2025-08-05",
+          "stock": -8.696767,
+          "market": -0.645518,
+          "spread": -8.051249,
+          "car": -7.738071
+        },
+        "5": {
+          "end": "2025-08-07",
+          "stock": -4.690101,
+          "market": -0.060342,
+          "spread": -4.629759,
+          "car": -4.008812
+        },
+        "20": {
+          "end": "2025-08-28",
+          "stock": -1.072143,
+          "market": 2.815199,
+          "spread": -3.887343,
+          "car": -2.962383
+        }
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "period": "2025-06-28",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000071/a8-kex991q3202506282025.htm",
+      "text": "Apple reports third quarter results",
+      "label": "unclear",
+      "gold": [
+        94036,
+        23434
+      ],
+      "statement": "0000320193-25-000073",
+      "accession": "0000320193-25-000071",
+      "tone": "unclear",
+      "values": [
+        94036,
+        23434
+      ],
+      "acceptedET": "2025-07-31T16:30:25-04:00",
+      "base": "2025-07-31",
+      "timing": "After close",
+      "fit": {
+        "start": "2025-01-08",
+        "end": "2025-07-02",
+        "alpha": -0.15627541,
+        "beta": 1.32456505
+      },
+      "windows": {
+        "1": {
+          "end": "2025-08-01",
+          "stock": -2.500348,
+          "market": -1.73,
+          "spread": -0.770348,
+          "car": -0.052575
+        },
+        "3": {
+          "end": "2025-08-05",
+          "stock": -2.240213,
+          "market": -0.645518,
+          "spread": -1.594695,
+          "car": -0.942472
+        },
+        "5": {
+          "end": "2025-08-07",
+          "stock": 6.002787,
+          "market": -0.060342,
+          "spread": 6.063129,
+          "car": 6.858627
+        },
+        "20": {
+          "end": "2025-08-28",
+          "stock": 12.166468,
+          "market": 2.815199,
+          "spread": 9.351269,
+          "car": 11.203685
+        }
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "period": "2025-07-27",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000207/q2fy26pr.htm",
+      "text": "Data Center revenue of $41.1 billion, up 5% from Q1 and up 56% from a year ago",
+      "label": "positive",
+      "gold": [
+        46743,
+        26422
+      ],
+      "statement": "0001045810-25-000209",
+      "accession": "0001045810-25-000207",
+      "tone": "positive",
+      "values": [
+        46743,
+        26422
+      ],
+      "acceptedET": "2025-08-27T16:22:14-04:00",
+      "base": "2025-08-27",
+      "timing": "After close",
+      "fit": {
+        "start": "2025-02-06",
+        "end": "2025-07-30",
+        "alpha": 0.2590161,
+        "beta": 1.7725314
+      },
+      "windows": {
+        "1": {
+          "end": "2025-08-28",
+          "stock": -0.787453,
+          "market": 0.38,
+          "spread": -1.167453,
+          "car": -1.720031
+        },
+        "3": {
+          "end": "2025-09-02",
+          "stock": -5.958157,
+          "market": -0.900756,
+          "spread": -5.057401,
+          "car": -5.245864
+        },
+        "5": {
+          "end": "2025-09-04",
+          "stock": -5.473574,
+          "market": 0.421188,
+          "spread": -5.894762,
+          "car": -7.605508
+        },
+        "20": {
+          "end": "2025-09-25",
+          "stock": -2.147558,
+          "market": 2.270664,
+          "spread": -4.418222,
+          "car": -10.942401
+        }
+      }
+    },
+    {
+      "ticker": "TSLA",
+      "period": "2025-09-30",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025045861/exhibit991.htm",
+      "text": "Our operating income decreased 40% YoY to $1.6B",
+      "label": "negative",
+      "gold": [
+        28095,
+        1373
+      ],
+      "statement": "0001628280-25-045968",
+      "accession": "0001628280-25-045861",
+      "tone": "negative",
+      "values": [
+        28095,
+        1373
+      ],
+      "acceptedET": "2025-10-22T16:06:36-04:00",
+      "base": "2025-10-22",
+      "timing": "After close",
+      "fit": {
+        "start": "2025-04-03",
+        "end": "2025-09-24",
+        "alpha": 0.13784748,
+        "beta": 2.05546541
+      },
+      "windows": {
+        "1": {
+          "end": "2025-10-23",
+          "stock": 2.28034,
+          "market": 0.7,
+          "spread": 1.58034,
+          "car": 0.703667
+        },
+        "3": {
+          "end": "2025-10-27",
+          "stock": 3.063993,
+          "market": 2.744086,
+          "spread": 0.319907,
+          "car": -2.811345
+        },
+        "5": {
+          "end": "2025-10-29",
+          "stock": 5.134749,
+          "market": 2.877536,
+          "spread": 2.257213,
+          "car": -1.348802
+        },
+        "20": {
+          "end": "2025-11-19",
+          "stock": -7.968656,
+          "market": -1.067706,
+          "spread": -6.900951,
+          "car": -7.900922
+        }
+      }
+    },
+    {
+      "ticker": "GOOGL",
+      "period": "2025-09-30",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000087/googexhibit991q32025.htm",
+      "text": "Total operating income increased 9% and operating margin was 30.5%.",
+      "label": "positive",
+      "gold": [
+        102346,
+        34979
+      ],
+      "statement": "0001652044-25-000091",
+      "accession": "0001652044-25-000087",
+      "tone": "positive",
+      "values": [
+        102346,
+        34979
+      ],
+      "acceptedET": "2025-10-29T16:01:48-04:00",
+      "base": "2025-10-29",
+      "timing": "After close",
+      "fit": {
+        "start": "2025-04-10",
+        "end": "2025-10-01",
+        "alpha": 0.19082095,
+        "beta": 0.99137417
+      },
+      "windows": {
+        "1": {
+          "end": "2025-10-30",
+          "stock": 2.51668,
+          "market": -1.09,
+          "spread": 3.60668,
+          "car": 3.406457
+        },
+        "3": {
+          "end": "2025-11-03",
+          "stock": 3.332484,
+          "market": -0.535551,
+          "spread": 3.868035,
+          "car": 3.26635
+        },
+        "5": {
+          "end": "2025-11-05",
+          "stock": 3.547365,
+          "market": -1.346853,
+          "spread": 4.894217,
+          "car": 3.948804
+        },
+        "20": {
+          "end": "2025-11-26",
+          "stock": 16.527681,
+          "market": -1.054632,
+          "spread": 17.582313,
+          "car": 13.047009
+        }
+      }
+    },
+    {
+      "ticker": "MSFT",
+      "period": "2025-09-30",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/789019/000119312525256310/msft-ex99_1.htm",
+      "text": "net income and diluted earnings per share were impacted by losses from investments in OpenAI",
+      "label": "negative",
+      "gold": [
+        77673,
+        27747
+      ],
+      "statement": "0001193125-25-256321",
+      "accession": "0001193125-25-256310",
+      "tone": "negative",
+      "values": [
+        77673,
+        27747
+      ],
+      "acceptedET": "2025-10-29T16:07:42-04:00",
+      "base": "2025-10-29",
+      "timing": "After close",
+      "fit": {
+        "start": "2025-04-10",
+        "end": "2025-10-01",
+        "alpha": 0.07493174,
+        "beta": 0.91216556
+      },
+      "windows": {
+        "1": {
+          "end": "2025-10-30",
+          "stock": -2.9157,
+          "market": -1.09,
+          "spread": -1.8257,
+          "car": -1.996371
+        },
+        "3": {
+          "end": "2025-11-03",
+          "stock": -4.527744,
+          "market": -0.535551,
+          "spread": -3.992193,
+          "car": -4.319783
+        },
+        "5": {
+          "end": "2025-11-05",
+          "stock": -6.350288,
+          "market": -1.346853,
+          "spread": -5.003435,
+          "car": -5.64705
+        },
+        "20": {
+          "end": "2025-11-26",
+          "stock": -10.182127,
+          "market": -1.054632,
+          "spread": -9.127495,
+          "car": -11.146881
+        }
+      }
+    },
+    {
+      "ticker": "META",
+      "period": "2025-09-30",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000162828025047114/meta-09302025xexhibit991.htm",
+      "text": "the third quarter 2025 provision for income taxes includes a one-time, non-cash income tax charge of $15.93 billion",
+      "label": "negative",
+      "gold": [
+        51242,
+        2709
+      ],
+      "statement": "0001628280-25-047240",
+      "accession": "0001628280-25-047114",
+      "tone": "negative",
+      "values": [
+        51242,
+        2709
+      ],
+      "acceptedET": "2025-10-29T16:08:34-04:00",
+      "base": "2025-10-29",
+      "timing": "After close",
+      "fit": {
+        "start": "2025-04-10",
+        "end": "2025-10-01",
+        "alpha": -0.09745273,
+        "beta": 1.51332348
+      },
+      "windows": {
+        "1": {
+          "end": "2025-10-30",
+          "stock": -11.334763,
+          "market": -1.09,
+          "spread": -10.244763,
+          "car": -9.587788
+        },
+        "3": {
+          "end": "2025-11-03",
+          "stock": -15.160903,
+          "market": -0.535551,
+          "spread": -14.625352,
+          "car": -14.600226
+        },
+        "5": {
+          "end": "2025-11-05",
+          "stock": -15.395054,
+          "market": -1.346853,
+          "spread": -14.048201,
+          "car": -13.433109
+        },
+        "20": {
+          "end": "2025-11-26",
+          "stock": -15.706369,
+          "market": -1.054632,
+          "spread": -14.651737,
+          "car": -12.678221
+        }
+      }
+    },
+    {
+      "ticker": "AMZN",
+      "period": "2025-09-30",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000121/amzn-20250930xex991.htm",
+      "text": "Free cash flow decreased to $14.8 billion for the trailing twelve months",
+      "label": "negative",
+      "gold": [
+        180169,
+        21187
+      ],
+      "statement": "0001018724-25-000123",
+      "accession": "0001018724-25-000121",
+      "tone": "negative",
+      "values": [
+        180169,
+        21187
+      ],
+      "acceptedET": "2025-10-30T16:13:01-04:00",
+      "base": "2025-10-30",
+      "timing": "After close",
+      "fit": {
+        "start": "2025-04-11",
+        "end": "2025-10-02",
+        "alpha": -0.14453754,
+        "beta": 1.49690757
+      },
+      "windows": {
+        "1": {
+          "end": "2025-10-31",
+          "stock": 9.584493,
+          "market": 0.43,
+          "spread": 9.154493,
+          "car": 9.08536
+        },
+        "3": {
+          "end": "2025-11-04",
+          "stock": 11.872928,
+          "market": -0.706504,
+          "spread": 12.579432,
+          "car": 13.228009
+        },
+        "5": {
+          "end": "2025-11-06",
+          "stock": 9.055009,
+          "market": -1.466541,
+          "spread": 10.52155,
+          "car": 12.145978
+        },
+        "20": {
+          "end": "2025-11-28",
+          "stock": 4.648659,
+          "market": 0.605962,
+          "spread": 4.042697,
+          "car": 7.243451
+        }
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "period": "2025-09-27",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000077/a8-kex991q4202509272025.htm",
+      "text": "September quarter records for total company revenue, iPhone revenue and EPS",
+      "label": "positive",
+      "gold": [
+        102466,
+        27466
+      ],
+      "statement": "0000320193-25-000079",
+      "accession": "0000320193-25-000077",
+      "tone": "positive",
+      "values": [
+        102466,
+        27466
+      ],
+      "acceptedET": "2025-10-30T16:30:35-04:00",
+      "base": "2025-10-30",
+      "timing": "After close",
+      "fit": {
+        "start": "2025-04-11",
+        "end": "2025-10-02",
+        "alpha": 0.00077772,
+        "beta": 1.19464401
+      },
+      "windows": {
+        "1": {
+          "end": "2025-10-31",
+          "stock": -0.37951,
+          "market": 0.43,
+          "spread": -0.80951,
+          "car": -0.893985
+        },
+        "3": {
+          "end": "2025-11-04",
+          "stock": -0.501097,
+          "market": -0.706504,
+          "spread": 0.205407,
+          "car": 0.334154
+        },
+        "5": {
+          "end": "2025-11-06",
+          "stock": -0.600591,
+          "market": -1.466541,
+          "spread": 0.86595,
+          "car": 1.140583
+        },
+        "20": {
+          "end": "2025-11-28",
+          "stock": 2.844639,
+          "market": 0.605962,
+          "spread": 2.238677,
+          "car": 2.039121
+        }
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "period": "2025-10-26",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000228/q3fy26pr.htm",
+      "text": "Third-quarter Gaming revenue was $4.3 billion, down 1% from the previous quarter and up 30% from a year ago.",
+      "label": "mixed",
+      "gold": [
+        57006,
+        31910
+      ],
+      "statement": "0001045810-25-000230",
+      "accession": "0001045810-25-000228",
+      "tone": "mixed",
+      "values": [
+        57006,
+        31910
+      ],
+      "acceptedET": "2025-11-19T16:20:44-05:00",
+      "base": "2025-11-19",
+      "timing": "After close",
+      "fit": {
+        "start": "2025-05-02",
+        "end": "2025-10-22",
+        "alpha": 0.16630003,
+        "beta": 1.53102411
+      },
+      "windows": {
+        "1": {
+          "end": "2025-11-20",
+          "stock": -3.152483,
+          "market": -1.59,
+          "spread": -1.562483,
+          "car": -0.884455
+        },
+        "3": {
+          "end": "2025-11-24",
+          "stock": -2.128459,
+          "market": 1.094123,
+          "spread": -3.222582,
+          "car": -4.288784
+        },
+        "5": {
+          "end": "2025-11-26",
+          "stock": -3.356211,
+          "market": 2.891132,
+          "spread": -6.247342,
+          "car": -8.550195
+        },
+        "20": {
+          "end": "2025-12-18",
+          "stock": -6.632167,
+          "market": 2.618011,
+          "spread": -9.250179,
+          "car": -13.881491
+        }
+      }
+    }
+  ],
+  "summary": {
+    "tone": 27,
+    "majority": 12,
+    "macroF1": 0.9699,
+    "facts": 56,
+    "exact": 28
+  },
+  "others": [
+    {
+      "ticker": "TSLA",
+      "accession": "0001628280-25-000007",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025000007/tsla-20250102.htm",
+      "items": "2.02,9.01",
+      "title": "Tesla reported fourth-quarter 2024 production, deliveries and energy storage deployments.",
+      "category": "Operations",
+      "acceptedET": "2025-01-02T09:06:39-05:00",
+      "base": "2024-12-31",
+      "timing": "Before open",
+      "fit": {
+        "start": "2024-06-12",
+        "end": "2024-12-02",
+        "alpha": 0.36923852,
+        "beta": 2.8827327
+      },
+      "windows": {
+        "1": {
+          "end": "2025-01-02",
+          "stock": -6.081616,
+          "market": -0.13,
+          "spread": -5.951616,
+          "car": -6.076099
+        },
+        "3": {
+          "end": "2025-01-06",
+          "stock": 1.785358,
+          "market": 1.825401,
+          "spread": -0.040042,
+          "car": -4.07172
+        },
+        "5": {
+          "end": "2025-01-08",
+          "stock": -2.203842,
+          "market": 0.764999,
+          "spread": -2.968841,
+          "car": -5.725411
+        },
+        "20": {
+          "end": "2025-01-31",
+          "stock": 0.188196,
+          "market": 3.229665,
+          "spread": -3.041469,
+          "car": -15.411614
+        }
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "accession": "0001140361-25-000228",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000114036125000228/ef20040370_8k.htm",
+      "items": "5.02",
+      "title": "Apple appointed Kevan Parekh as chief financial officer.",
+      "category": "Leadership",
+      "acceptedET": "2025-01-03T16:30:56-05:00",
+      "base": "2025-01-03",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-06-14",
+        "end": "2024-12-04",
+        "alpha": 0.01373827,
+        "beta": 0.87394881
+      },
+      "windows": {
+        "1": {
+          "end": "2025-01-06",
+          "stock": 0.673901,
+          "market": 0.58,
+          "spread": 0.093901,
+          "car": 0.153272
+        },
+        "3": {
+          "end": "2025-01-08",
+          "stock": -0.271206,
+          "market": -0.467432,
+          "spread": 0.196226,
+          "car": 0.098226
+        },
+        "5": {
+          "end": "2025-01-13",
+          "stock": -3.681793,
+          "market": -1.852902,
+          "spread": -1.828891,
+          "car": -2.159257
+        },
+        "20": {
+          "end": "2025-02-04",
+          "stock": -4.339254,
+          "market": 1.950448,
+          "spread": -6.289703,
+          "car": -6.061381
+        }
+      }
+    },
+    {
+      "ticker": "META",
+      "accession": "0001326801-25-000005",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000005/meta-20241230.htm",
+      "items": "5.02,9.01",
+      "title": "Meta expanded the board to 13 seats and elected three directors.",
+      "category": "Leadership",
+      "acceptedET": "2025-01-06T16:40:45-05:00",
+      "base": "2025-01-06",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-06-17",
+        "end": "2024-12-05",
+        "alpha": 0.04117975,
+        "beta": 1.16742667
+      },
+      "windows": {
+        "1": {
+          "end": "2025-01-07",
+          "stock": -1.95335,
+          "market": -1.16,
+          "spread": -0.79335,
+          "car": -0.640315
+        },
+        "3": {
+          "end": "2025-01-10",
+          "stock": -2.275481,
+          "market": -2.545563,
+          "spread": 0.270081,
+          "car": 0.59294
+        },
+        "5": {
+          "end": "2025-01-14",
+          "stock": -5.704532,
+          "market": -2.233468,
+          "spread": -3.471064,
+          "car": -3.40019
+        },
+        "20": {
+          "end": "2025-02-05",
+          "stock": 11.848609,
+          "market": 1.778132,
+          "spread": 10.070477,
+          "car": 8.478225
+        }
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "accession": "0001045810-25-000007",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000007/nvda-20250113.htm",
+      "items": "8.01",
+      "title": "NVIDIA described the US AI Diffusion export rule.",
+      "category": "Legal & policy",
+      "acceptedET": "2025-01-17T16:59:50-05:00",
+      "base": "2025-01-17",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-06-28",
+        "end": "2024-12-17",
+        "alpha": -0.17393478,
+        "beta": 2.63141694
+      },
+      "windows": {
+        "1": {
+          "end": "2025-01-21",
+          "stock": 2.265622,
+          "market": 0.99,
+          "spread": 1.275622,
+          "car": -0.165546
+        },
+        "3": {
+          "end": "2025-01-23",
+          "stock": 6.905812,
+          "market": 2.073477,
+          "spread": 4.832334,
+          "car": 1.899578
+        },
+        "5": {
+          "end": "2025-01-27",
+          "stock": -14.007705,
+          "market": 0.260603,
+          "spread": -14.268309,
+          "car": -13.161376
+        },
+        "20": {
+          "end": "2025-02-18",
+          "stock": 1.227186,
+          "market": 2.347289,
+          "spread": -1.120103,
+          "car": 1.164823
+        }
+      }
+    },
+    {
+      "ticker": "MSFT",
+      "accession": "0001193125-25-010492",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/789019/000119312525010492/d929748d8k.htm",
+      "items": "5.02",
+      "title": "Christopher Young notified Microsoft of his decision to resign.",
+      "category": "Leadership",
+      "acceptedET": "2025-01-22T17:15:39-05:00",
+      "base": "2025-01-22",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-07-02",
+        "end": "2024-12-19",
+        "alpha": -0.10070047,
+        "beta": 0.98515934
+      },
+      "windows": {
+        "1": {
+          "end": "2025-01-23",
+          "stock": 0.114299,
+          "market": 0.51,
+          "spread": -0.395701,
+          "car": -0.287432
+        },
+        "3": {
+          "end": "2025-01-27",
+          "stock": -2.608681,
+          "market": -1.275106,
+          "spread": -1.333575,
+          "car": -1.065009
+        },
+        "5": {
+          "end": "2025-01-29",
+          "stock": -0.867312,
+          "market": -0.73587,
+          "spread": -0.131441,
+          "car": 0.414242
+        },
+        "20": {
+          "end": "2025-02-20",
+          "stock": -6.552123,
+          "market": 0.285132,
+          "spread": -6.837256,
+          "car": -4.78213
+        }
+      }
+    },
+    {
+      "ticker": "META",
+      "accession": "0001326801-25-000021",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000021/meta-20250213.htm",
+      "items": "5.02",
+      "title": "Meta disclosed changes to its executive cash bonus plan.",
+      "category": "Governance",
+      "acceptedET": "2025-02-20T16:33:09-05:00",
+      "base": "2025-02-20",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-07-31",
+        "end": "2025-01-22",
+        "alpha": 0.14931835,
+        "beta": 1.0302351
+      },
+      "windows": {
+        "1": {
+          "end": "2025-02-21",
+          "stock": -1.624848,
+          "market": -1.89,
+          "spread": 0.265152,
+          "car": 0.172978
+        },
+        "3": {
+          "end": "2025-02-25",
+          "stock": -5.373903,
+          "market": -2.975999,
+          "spread": -2.397904,
+          "car": -2.828966
+        },
+        "5": {
+          "end": "2025-02-27",
+          "stock": -5.267413,
+          "market": -4.509769,
+          "spread": -0.757644,
+          "car": -1.330752
+        },
+        "20": {
+          "end": "2025-03-20",
+          "stock": -15.58901,
+          "market": -7.751041,
+          "spread": -7.83797,
+          "car": -11.165336
+        }
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "accession": "0001140361-25-005876",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000114036125005876/ef20044022_8k.htm",
+      "items": "5.07",
+      "title": "Apple reported the results of its annual shareholder vote.",
+      "category": "Governance",
+      "acceptedET": "2025-02-25T16:47:19-05:00",
+      "base": "2025-02-25",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-08-05",
+        "end": "2025-01-27",
+        "alpha": -0.03510744,
+        "beta": 0.70058802
+      },
+      "windows": {
+        "1": {
+          "end": "2025-02-26",
+          "stock": -2.704016,
+          "market": 0.05,
+          "spread": -2.754016,
+          "car": -2.703938
+        },
+        "3": {
+          "end": "2025-02-28",
+          "stock": -2.104924,
+          "market": 0.003734,
+          "spread": -2.108658,
+          "car": -1.979613
+        },
+        "5": {
+          "end": "2025-03-04",
+          "stock": -4.497257,
+          "market": -3.122699,
+          "spread": -1.374558,
+          "car": -2.160217
+        },
+        "20": {
+          "end": "2025-03-25",
+          "stock": -9.427624,
+          "market": -2.834878,
+          "spread": -6.592745,
+          "car": -6.930179
+        }
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "accession": "0001045810-25-000039",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000039/nvda-20250303.htm",
+      "items": "5.02",
+      "title": "NVIDIA adopted its fiscal 2026 variable compensation plan.",
+      "category": "Governance",
+      "acceptedET": "2025-03-07T17:09:13-05:00",
+      "base": "2025-03-07",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-08-15",
+        "end": "2025-02-06",
+        "alpha": -0.16046603,
+        "beta": 2.55138283
+      },
+      "windows": {
+        "1": {
+          "end": "2025-03-10",
+          "stock": -5.067001,
+          "market": -2.88,
+          "spread": -2.187001,
+          "car": 2.441448
+        },
+        "3": {
+          "end": "2025-03-12",
+          "stock": 2.715984,
+          "market": -2.941419,
+          "spread": 5.657402,
+          "car": 11.006914
+        },
+        "5": {
+          "end": "2025-03-14",
+          "stock": 7.978688,
+          "market": -2.216104,
+          "spread": 10.194791,
+          "car": 14.468601
+        },
+        "20": {
+          "end": "2025-04-04",
+          "stock": -16.302537,
+          "market": -11.996047,
+          "spread": -4.306489,
+          "car": 18.280291
+        }
+      }
+    },
+    {
+      "ticker": "GOOGL",
+      "accession": "0001652044-25-000027",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000027/goog-20250318.htm",
+      "items": "7.01,8.01",
+      "title": "Google announced an agreement to acquire Wiz.",
+      "category": "Deals",
+      "acceptedET": "2025-03-18T08:43:32-04:00",
+      "base": "2025-03-17",
+      "timing": "Before open",
+      "fit": {
+        "start": "2024-08-23",
+        "end": "2025-02-14",
+        "alpha": 0.00419178,
+        "beta": 1.2048623
+      },
+      "windows": {
+        "1": {
+          "end": "2025-03-18",
+          "stock": -2.203415,
+          "market": -1.11,
+          "spread": -1.093415,
+          "car": -0.87021
+        },
+        "3": {
+          "end": "2025-03-20",
+          "stock": -0.906926,
+          "market": -0.113745,
+          "spread": -0.793181,
+          "car": -0.756476
+        },
+        "5": {
+          "end": "2025-03-24",
+          "stock": 2.063428,
+          "market": 1.935686,
+          "spread": 0.127743,
+          "car": -0.253735
+        },
+        "20": {
+          "end": "2025-04-14",
+          "stock": -3.17729,
+          "market": -4.812475,
+          "spread": 1.635184,
+          "car": 2.523877
+        }
+      }
+    },
+    {
+      "ticker": "TSLA",
+      "accession": "0001628280-25-016070",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025016070/tsla-20250402.htm",
+      "items": "2.02,9.01",
+      "title": "Tesla reported first-quarter 2025 production, deliveries and energy storage deployments.",
+      "category": "Operations",
+      "acceptedET": "2025-04-02T09:05:22-04:00",
+      "base": "2025-04-01",
+      "timing": "Before open",
+      "fit": {
+        "start": "2024-09-10",
+        "end": "2025-03-04",
+        "alpha": 0.11433932,
+        "beta": 2.76514132
+      },
+      "windows": {
+        "1": {
+          "end": "2025-04-02",
+          "stock": 5.326685,
+          "market": 0.82,
+          "spread": 4.506685,
+          "car": 2.94493
+        },
+        "3": {
+          "end": "2025-04-04",
+          "stock": -10.813529,
+          "market": -9.995373,
+          "spread": -0.818156,
+          "car": 17.321362
+        },
+        "5": {
+          "end": "2025-04-08",
+          "stock": -17.358263,
+          "market": -11.657488,
+          "spread": -5.700775,
+          "car": 14.744293
+        },
+        "20": {
+          "end": "2025-04-30",
+          "stock": 5.103186,
+          "market": -0.823792,
+          "spread": 5.926977,
+          "car": 6.936109
+        }
+      }
+    },
+    {
+      "ticker": "AMZN",
+      "accession": "0001104659-25-033450",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1018724/000110465925033450/tm254123d2_8k.htm",
+      "items": "7.01,9.01",
+      "title": "Amazon released its 2024 letter to shareholders.",
+      "category": "Operations",
+      "acceptedET": "2025-04-09T17:47:09-04:00",
+      "base": "2025-04-09",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-09-18",
+        "end": "2025-03-12",
+        "alpha": 0.05872135,
+        "beta": 1.37594842
+      },
+      "windows": {
+        "1": {
+          "end": "2025-04-10",
+          "stock": -5.17007,
+          "market": -3.53,
+          "spread": -1.64007,
+          "car": -0.371694
+        },
+        "3": {
+          "end": "2025-04-14",
+          "stock": -4.699116,
+          "market": -1.007793,
+          "spread": -3.691323,
+          "car": -3.540011
+        },
+        "5": {
+          "end": "2025-04-16",
+          "stock": -8.775512,
+          "market": -3.291911,
+          "spread": -5.483601,
+          "car": -4.797097
+        },
+        "20": {
+          "end": "2025-05-08",
+          "stock": 0.512818,
+          "market": 4.377755,
+          "spread": -3.864936,
+          "car": -6.27565
+        }
+      }
+    },
+    {
+      "ticker": "META",
+      "accession": "0001326801-25-000027",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000027/meta-20250411.htm",
+      "items": "5.02,9.01",
+      "title": "Meta expanded the board to 15 seats and elected two directors.",
+      "category": "Leadership",
+      "acceptedET": "2025-04-11T17:04:06-04:00",
+      "base": "2025-04-11",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-09-20",
+        "end": "2025-03-14",
+        "alpha": 0.08683926,
+        "beta": 1.15019389
+      },
+      "windows": {
+        "1": {
+          "end": "2025-04-14",
+          "stock": -2.224172,
+          "market": 0.81,
+          "spread": -3.034172,
+          "car": -3.242669
+        },
+        "3": {
+          "end": "2025-04-16",
+          "stock": -7.590554,
+          "market": -1.516062,
+          "spread": -6.074492,
+          "car": -6.316882
+        },
+        "5": {
+          "end": "2025-04-21",
+          "stock": -10.837598,
+          "market": -3.638857,
+          "spread": -7.198741,
+          "car": -7.536943
+        },
+        "20": {
+          "end": "2025-05-12",
+          "stock": 17.635271,
+          "market": 9.810273,
+          "spread": 7.824998,
+          "car": 4.385363
+        }
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "accession": "0001045810-25-000082",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000082/nvda-20250409.htm",
+      "items": "8.01",
+      "title": "NVIDIA disclosed a US export license requirement for its H20 chip.",
+      "category": "Legal & policy",
+      "acceptedET": "2025-04-15T17:22:59-04:00",
+      "base": "2025-04-15",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-09-24",
+        "end": "2025-03-18",
+        "alpha": 0.05993767,
+        "beta": 2.30295997
+      },
+      "windows": {
+        "1": {
+          "end": "2025-04-16",
+          "stock": -6.871655,
+          "market": -2.19,
+          "spread": -4.681655,
+          "car": -1.888111
+        },
+        "3": {
+          "end": "2025-04-21",
+          "stock": -13.627442,
+          "market": -4.298269,
+          "spread": -9.329173,
+          "car": -4.440463
+        },
+        "5": {
+          "end": "2025-04-23",
+          "stock": -8.458095,
+          "market": -0.081724,
+          "spread": -8.376372,
+          "car": -8.695227
+        },
+        "20": {
+          "end": "2025-05-14",
+          "stock": 20.623884,
+          "market": 10.063063,
+          "spread": 10.560821,
+          "car": -3.858638
+        }
+      }
+    },
+    {
+      "ticker": "GOOGL",
+      "accession": "0001652044-25-000033",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000033/goog-20250417.htm",
+      "items": "8.01",
+      "title": "Alphabet disclosed a mixed ruling in the US advertising technology antitrust case.",
+      "category": "Legal & policy",
+      "acceptedET": "2025-04-17T17:49:33-04:00",
+      "base": "2025-04-17",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-09-26",
+        "end": "2025-03-20",
+        "alpha": 0.02068485,
+        "beta": 1.13527245
+      },
+      "windows": {
+        "1": {
+          "end": "2025-04-21",
+          "stock": -2.308828,
+          "market": -2.38,
+          "spread": 0.071172,
+          "car": 0.372436
+        },
+        "3": {
+          "end": "2025-04-23",
+          "stock": 2.771884,
+          "market": 1.921063,
+          "spread": 0.850821,
+          "car": 0.51615
+        },
+        "5": {
+          "end": "2025-04-25",
+          "stock": 7.144735,
+          "market": 4.820026,
+          "spread": 2.324709,
+          "car": 1.474304
+        },
+        "20": {
+          "end": "2025-05-16",
+          "stock": 9.94309,
+          "market": 13.495695,
+          "spread": -3.552605,
+          "car": -4.900788
+        }
+      }
+    },
+    {
+      "ticker": "GOOGL",
+      "accession": "0001193125-25-110020",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525110020/d884388d8k.htm",
+      "items": "8.01,9.01",
+      "title": "Alphabet closed a US dollar bond offering.",
+      "category": "Financing",
+      "acceptedET": "2025-05-01T16:28:02-04:00",
+      "base": "2025-05-01",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-10-09",
+        "end": "2025-04-02",
+        "alpha": -0.01888621,
+        "beta": 1.21204693
+      },
+      "windows": {
+        "1": {
+          "end": "2025-05-02",
+          "stock": 1.69249,
+          "market": 1.59,
+          "spread": 0.10249,
+          "car": -0.215778
+        },
+        "3": {
+          "end": "2025-05-06",
+          "stock": 1.196526,
+          "market": 0.152478,
+          "spread": 1.044048,
+          "car": 1.056046
+        },
+        "5": {
+          "end": "2025-05-08",
+          "stock": -4.35213,
+          "market": 1.347566,
+          "spread": -5.699695,
+          "car": -5.692491
+        },
+        "20": {
+          "end": "2025-05-30",
+          "stock": 6.472422,
+          "market": 5.933959,
+          "spread": 0.538463,
+          "car": 0.079744
+        }
+      }
+    },
+    {
+      "ticker": "GOOGL",
+      "accession": "0001193125-25-113864",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525113864/d859422d8k.htm",
+      "items": "8.01,9.01",
+      "title": "Alphabet closed a euro-denominated bond offering.",
+      "category": "Financing",
+      "acceptedET": "2025-05-06T16:50:04-04:00",
+      "base": "2025-05-06",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-10-14",
+        "end": "2025-04-07",
+        "alpha": 0.03956638,
+        "beta": 1.03121677
+      },
+      "windows": {
+        "1": {
+          "end": "2025-05-07",
+          "stock": -7.259701,
+          "market": 0.43,
+          "spread": -7.689701,
+          "car": -7.74269
+        },
+        "3": {
+          "end": "2025-05-09",
+          "stock": -6.420388,
+          "market": 1.122433,
+          "spread": -7.542821,
+          "car": -7.60935
+        },
+        "5": {
+          "end": "2025-05-13",
+          "stock": -2.266741,
+          "market": 5.397602,
+          "spread": -7.664343,
+          "car": -7.606212
+        },
+        "20": {
+          "end": "2025-06-04",
+          "stock": 2.952892,
+          "market": 6.971139,
+          "spread": -4.018247,
+          "car": -4.358402
+        }
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "accession": "0001140361-25-018400",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000114036125018400/ef20048691_8k.htm",
+      "items": "8.01,9.01",
+      "title": "Apple issued several series of notes.",
+      "category": "Financing",
+      "acceptedET": "2025-05-12T16:30:28-04:00",
+      "base": "2025-05-12",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-10-18",
+        "end": "2025-04-11",
+        "alpha": -0.03368147,
+        "beta": 1.24141491
+      },
+      "windows": {
+        "1": {
+          "end": "2025-05-13",
+          "stock": 1.015225,
+          "market": 0.82,
+          "spread": 0.195225,
+          "car": 0.030946
+        },
+        "3": {
+          "end": "2025-05-15",
+          "stock": 0.313115,
+          "market": 1.243767,
+          "spread": -0.930652,
+          "car": -1.119307
+        },
+        "5": {
+          "end": "2025-05-19",
+          "stock": -0.953547,
+          "market": 2.064153,
+          "spread": -3.0177,
+          "car": -3.321252
+        },
+        "20": {
+          "end": "2025-06-10",
+          "stock": -3.852171,
+          "market": 3.593006,
+          "spread": -7.445177,
+          "car": -7.554068
+        }
+      }
+    },
+    {
+      "ticker": "TSLA",
+      "accession": "0001628280-25-026148",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025026148/tsla-20250515.htm",
+      "items": "5.02,9.01",
+      "title": "Tesla appointed Jack Hartung to the board and audit committee.",
+      "category": "Leadership",
+      "acceptedET": "2025-05-16T07:00:28-04:00",
+      "base": "2025-05-15",
+      "timing": "Before open",
+      "fit": {
+        "start": "2024-10-23",
+        "end": "2025-04-16",
+        "alpha": 0.38862714,
+        "beta": 2.43073981
+      },
+      "windows": {
+        "1": {
+          "end": "2025-05-16",
+          "stock": 2.088561,
+          "market": 0.77,
+          "spread": 1.318561,
+          "car": -0.171736
+        },
+        "3": {
+          "end": "2025-05-20",
+          "stock": 0.291698,
+          "market": 0.457472,
+          "spread": -0.165774,
+          "car": -1.944162
+        },
+        "5": {
+          "end": "2025-05-22",
+          "stock": -0.519223,
+          "market": -1.230383,
+          "spread": 0.711161,
+          "car": 0.605003
+        },
+        "20": {
+          "end": "2025-06-13",
+          "stock": -5.107639,
+          "market": 1.19357,
+          "spread": -6.301209,
+          "car": -14.085013
+        }
+      }
+    },
+    {
+      "ticker": "TSLA",
+      "accession": "0001104659-25-050072",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000110465925050072/tm2515421d1_8k.htm",
+      "items": "5.03,9.01",
+      "title": "Tesla revised its bylaws following changes to Texas law.",
+      "category": "Governance",
+      "acceptedET": "2025-05-16T17:01:19-04:00",
+      "base": "2025-05-16",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-10-24",
+        "end": "2025-04-17",
+        "alpha": 0.38055016,
+        "beta": 2.42952676
+      },
+      "windows": {
+        "1": {
+          "end": "2025-05-19",
+          "stock": -2.254419,
+          "market": 0.04,
+          "spread": -2.294419,
+          "car": -2.73215
+        },
+        "3": {
+          "end": "2025-05-21",
+          "stock": -4.388827,
+          "market": -1.994899,
+          "spread": -2.393928,
+          "car": -0.70712
+        },
+        "5": {
+          "end": "2025-05-23",
+          "stock": -3.040178,
+          "market": -2.612393,
+          "spread": -0.427784,
+          "car": 1.482501
+        },
+        "20": {
+          "end": "2025-06-16",
+          "stock": -5.957485,
+          "market": 1.424537,
+          "spread": -7.382021,
+          "car": -15.395042
+        }
+      }
+    },
+    {
+      "ticker": "AMZN",
+      "accession": "0001104659-25-052014",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1018724/000110465925052014/tm2515134d1_8k.htm",
+      "items": "5.07",
+      "title": "Amazon reported the results of its annual shareholder vote.",
+      "category": "Governance",
+      "acceptedET": "2025-05-22T16:31:45-04:00",
+      "base": "2025-05-22",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-10-30",
+        "end": "2025-04-24",
+        "alpha": 0.05020999,
+        "beta": 1.30415843
+      },
+      "windows": {
+        "1": {
+          "end": "2025-05-23",
+          "stock": -1.038897,
+          "market": -0.64,
+          "spread": -0.398897,
+          "car": -0.254446
+        },
+        "3": {
+          "end": "2025-05-28",
+          "stock": 0.797634,
+          "market": 0.837881,
+          "spread": -0.040246,
+          "car": -0.4395
+        },
+        "5": {
+          "end": "2025-05-30",
+          "stock": 0.940418,
+          "market": 1.180729,
+          "spread": -0.240312,
+          "car": -0.840075
+        },
+        "20": {
+          "end": "2025-06-23",
+          "stock": 2.644015,
+          "market": 3.418466,
+          "spread": -0.77445,
+          "car": -2.699916
+        }
+      }
+    },
+    {
+      "ticker": "META",
+      "accession": "0001326801-25-000090",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000090/meta-20250528.htm",
+      "items": "5.07,9.01",
+      "title": "Meta reported the results of its annual shareholder vote.",
+      "category": "Governance",
+      "acceptedET": "2025-05-30T16:22:05-04:00",
+      "base": "2025-05-30",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-11-06",
+        "end": "2025-05-01",
+        "alpha": 0.04732237,
+        "beta": 1.34029812
+      },
+      "windows": {
+        "1": {
+          "end": "2025-06-02",
+          "stock": 3.615507,
+          "market": 0.42,
+          "spread": 3.195507,
+          "car": 3.005259
+        },
+        "3": {
+          "end": "2025-06-04",
+          "stock": 6.24877,
+          "market": 1.133052,
+          "spread": 5.115718,
+          "car": 4.519483
+        },
+        "5": {
+          "end": "2025-06-06",
+          "stock": 7.756107,
+          "market": 1.714002,
+          "spread": 6.042105,
+          "car": 5.075407
+        },
+        "20": {
+          "end": "2025-06-30",
+          "stock": 14.080218,
+          "market": 5.320723,
+          "spread": 8.759494,
+          "car": 5.525389
+        }
+      }
+    },
+    {
+      "ticker": "GOOGL",
+      "accession": "0001193125-25-139948",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525139948/d949049d8k.htm",
+      "items": "5.07",
+      "title": "Alphabet reported the results of its annual shareholder vote.",
+      "category": "Governance",
+      "acceptedET": "2025-06-12T16:23:59-04:00",
+      "base": "2025-06-12",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-11-19",
+        "end": "2025-05-14",
+        "alpha": -0.03733323,
+        "beta": 1.01583239
+      },
+      "windows": {
+        "1": {
+          "end": "2025-06-13",
+          "stock": -0.586227,
+          "market": -1.13,
+          "spread": 0.543773,
+          "car": 0.598997
+        },
+        "3": {
+          "end": "2025-06-17",
+          "stock": 0.142277,
+          "market": -0.990099,
+          "spread": 1.132375,
+          "car": 1.259665
+        },
+        "5": {
+          "end": "2025-06-20",
+          "stock": -5.156519,
+          "market": -1.128807,
+          "spread": -4.027713,
+          "car": -3.872329
+        },
+        "20": {
+          "end": "2025-07-14",
+          "stock": 3.335226,
+          "market": 4.085346,
+          "spread": -0.75012,
+          "car": 0.167583
+        }
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "accession": "0001045810-25-000179",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000179/nvda-20250625.htm",
+      "items": "5.07",
+      "title": "NVIDIA reported the results of its annual shareholder vote.",
+      "category": "Governance",
+      "acceptedET": "2025-06-30T18:35:29-04:00",
+      "base": "2025-06-30",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-12-05",
+        "end": "2025-05-30",
+        "alpha": 0.04201604,
+        "beta": 1.89769793
+      },
+      "windows": {
+        "1": {
+          "end": "2025-07-01",
+          "stock": -2.968555,
+          "market": -0.1,
+          "spread": -2.868555,
+          "car": -2.820801
+        },
+        "3": {
+          "end": "2025-07-03",
+          "stock": 0.854462,
+          "market": 1.383702,
+          "spread": -0.52924,
+          "car": -1.807695
+        },
+        "5": {
+          "end": "2025-07-08",
+          "stock": 1.272199,
+          "market": 0.4921,
+          "spread": 0.780099,
+          "car": 0.200123
+        },
+        "20": {
+          "end": "2025-07-29",
+          "stock": 11.089297,
+          "market": 2.837741,
+          "spread": 8.251555,
+          "car": 4.620337
+        }
+      }
+    },
+    {
+      "ticker": "MSFT",
+      "accession": "0001193125-25-154103",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/789019/000119312525154103/d84624d8k.htm",
+      "items": "5.03,9.01",
+      "title": "Microsoft changed its bylaws to allow corrections to certain shareholder nomination notices.",
+      "category": "Governance",
+      "acceptedET": "2025-07-01T17:00:47-04:00",
+      "base": "2025-07-01",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-12-06",
+        "end": "2025-06-02",
+        "alpha": 0.06185366,
+        "beta": 0.91788909
+      },
+      "windows": {
+        "1": {
+          "end": "2025-07-02",
+          "stock": -0.195088,
+          "market": 0.57,
+          "spread": -0.765088,
+          "car": -0.780138
+        },
+        "3": {
+          "end": "2025-07-07",
+          "stock": 1.152333,
+          "market": 0.663157,
+          "spread": 0.489176,
+          "car": 0.357963
+        },
+        "5": {
+          "end": "2025-07-09",
+          "stock": 2.329041,
+          "market": 1.246545,
+          "spread": 1.082495,
+          "car": 0.868249
+        },
+        "20": {
+          "end": "2025-07-30",
+          "stock": 4.306475,
+          "market": 2.85833,
+          "spread": 1.448146,
+          "car": 0.417015
+        }
+      }
+    },
+    {
+      "ticker": "TSLA",
+      "accession": "0001628280-25-033842",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025033842/tsla-20250702.htm",
+      "items": "2.02,9.01",
+      "title": "Tesla reported second-quarter 2025 production, deliveries and energy storage deployments.",
+      "category": "Operations",
+      "acceptedET": "2025-07-02T09:05:13-04:00",
+      "base": "2025-07-01",
+      "timing": "Before open",
+      "fit": {
+        "start": "2024-12-06",
+        "end": "2025-06-02",
+        "alpha": 0.06428661,
+        "beta": 2.30810029
+      },
+      "windows": {
+        "1": {
+          "end": "2025-07-02",
+          "stock": 4.968243,
+          "market": 0.57,
+          "spread": 4.398243,
+          "car": 3.588339
+        },
+        "3": {
+          "end": "2025-07-07",
+          "stock": -2.251335,
+          "market": 0.663157,
+          "spread": -2.914492,
+          "car": -3.655365
+        },
+        "5": {
+          "end": "2025-07-09",
+          "stock": -1.606194,
+          "market": 1.246545,
+          "spread": -2.85274,
+          "car": -4.454105
+        },
+        "20": {
+          "end": "2025-07-30",
+          "stock": 6.09558,
+          "market": 2.85833,
+          "spread": 3.23725,
+          "car": -0.82036
+        }
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "accession": "0001140361-25-025275",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000114036125025275/ef20051741_8k.htm",
+      "items": "5.02",
+      "title": "Apple announced that Jeff Williams would hand over the COO role to Sabih Khan.",
+      "category": "Leadership",
+      "acceptedET": "2025-07-08T21:18:13-04:00",
+      "base": "2025-07-08",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-12-12",
+        "end": "2025-06-06",
+        "alpha": -0.12779553,
+        "beta": 1.29884427
+      },
+      "windows": {
+        "1": {
+          "end": "2025-07-09",
+          "stock": 0.538066,
+          "market": 0.65,
+          "spread": -0.111934,
+          "car": -0.178387
+        },
+        "3": {
+          "end": "2025-07-11",
+          "stock": 0.547593,
+          "market": 0.47777,
+          "spread": 0.069824,
+          "car": 0.311023
+        },
+        "5": {
+          "end": "2025-07-15",
+          "stock": -0.42855,
+          "market": 0.215322,
+          "spread": -0.643872,
+          "car": -0.063688
+        },
+        "20": {
+          "end": "2025-08-05",
+          "stock": -3.376035,
+          "market": 1.277295,
+          "spread": -4.65333,
+          "car": -2.508595
+        }
+      }
+    },
+    {
+      "ticker": "TSLA",
+      "accession": "0001628280-25-034692",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025034692/tsla-20250709.htm",
+      "items": "5.08",
+      "title": "Tesla announced its annual meeting date and shareholder nomination deadlines.",
+      "category": "Governance",
+      "acceptedET": "2025-07-09T21:18:15-04:00",
+      "base": "2025-07-09",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-12-13",
+        "end": "2025-06-09",
+        "alpha": -0.15371724,
+        "beta": 2.32475201
+      },
+      "windows": {
+        "1": {
+          "end": "2025-07-10",
+          "stock": 4.728265,
+          "market": 0.26,
+          "spread": 4.468265,
+          "car": 4.277547
+        },
+        "3": {
+          "end": "2025-07-14",
+          "stock": 7.104228,
+          "market": 0.068471,
+          "spread": 7.035756,
+          "car": 7.282675
+        },
+        "5": {
+          "end": "2025-07-16",
+          "stock": 8.716374,
+          "market": -0.013685,
+          "spread": 8.730059,
+          "car": 9.348974
+        },
+        "20": {
+          "end": "2025-08-06",
+          "stock": 8.121535,
+          "market": 1.357794,
+          "spread": 6.763742,
+          "car": 8.546371
+        }
+      }
+    },
+    {
+      "ticker": "GOOGL",
+      "accession": "0001193125-25-161225",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525161225/d21412d8k.htm",
+      "items": "8.01,9.01",
+      "title": "A federal court gave preliminary approval to a shareholder derivative settlement.",
+      "category": "Legal & policy",
+      "acceptedET": "2025-07-18T16:16:46-04:00",
+      "base": "2025-07-18",
+      "timing": "After close",
+      "fit": {
+        "start": "2024-12-24",
+        "end": "2025-06-18",
+        "alpha": -0.089325,
+        "beta": 0.98355617
+      },
+      "windows": {
+        "1": {
+          "end": "2025-07-21",
+          "stock": 2.723453,
+          "market": 0.06,
+          "spread": 2.663453,
+          "car": 2.753765
+        },
+        "3": {
+          "end": "2025-07-23",
+          "stock": 2.793689,
+          "market": 0.981299,
+          "spread": 1.812389,
+          "car": 2.099701
+        },
+        "5": {
+          "end": "2025-07-25",
+          "stock": 4.387767,
+          "market": 1.38514,
+          "spread": 3.002628,
+          "car": 3.430324
+        },
+        "20": {
+          "end": "2025-08-15",
+          "stock": 10.180486,
+          "market": 2.431222,
+          "spread": 7.749264,
+          "car": 9.264933
+        }
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "accession": "0001140361-25-027340",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000114036125027340/ef20052355_8k.htm",
+      "items": "5.02",
+      "title": "Sabih Khan became chief operating officer.",
+      "category": "Leadership",
+      "acceptedET": "2025-07-25T16:30:49-04:00",
+      "base": "2025-07-25",
+      "timing": "After close",
+      "fit": {
+        "start": "2025-01-02",
+        "end": "2025-06-26",
+        "alpha": -0.22074682,
+        "beta": 1.31226192
+      },
+      "windows": {
+        "1": {
+          "end": "2025-07-28",
+          "stock": 0.079476,
+          "market": 0.05,
+          "spread": 0.029476,
+          "car": 0.23461
+        },
+        "3": {
+          "end": "2025-07-30",
+          "stock": -2.258288,
+          "market": -0.389932,
+          "spread": -1.868357,
+          "car": -1.096057
+        },
+        "5": {
+          "end": "2025-08-01",
+          "stock": -5.376843,
+          "market": -2.416635,
+          "spread": -2.960207,
+          "car": -1.185857
+        },
+        "20": {
+          "end": "2025-08-22",
+          "stock": 6.610461,
+          "market": 1.458885,
+          "spread": 5.151576,
+          "car": 9.199608
+        }
+      }
+    },
+    {
+      "ticker": "TSLA",
+      "accession": "0001104659-25-073263",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000110465925073263/tm2522385d1_8k.htm",
+      "items": "5.02,7.01,9.01",
+      "title": "Tesla disclosed the 2025 interim equity award for its CEO.",
+      "category": "Governance",
+      "acceptedET": "2025-08-04T06:03:14-04:00",
+      "base": "2025-08-01",
+      "timing": "Before open",
+      "fit": {
+        "start": "2025-01-10",
+        "end": "2025-07-03",
+        "alpha": -0.22668181,
+        "beta": 2.25392675
+      },
+      "windows": {
+        "1": {
+          "end": "2025-08-04",
+          "stock": 2.190796,
+          "market": 1.53,
+          "spread": 0.660796,
+          "car": -1.031031
+        },
+        "3": {
+          "end": "2025-08-06",
+          "stock": 5.709942,
+          "market": 1.84163,
+          "spread": 3.868312,
+          "car": 2.173647
+        },
+        "5": {
+          "end": "2025-08-08",
+          "stock": 8.928391,
+          "market": 2.421115,
+          "spread": 6.507276,
+          "car": 4.369982
+        },
+        "20": {
+          "end": "2025-08-29",
+          "stock": 10.322833,
+          "market": 3.934689,
+          "spread": 6.388144,
+          "car": 6.05116
+        }
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "accession": "0001045810-25-000197",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000197/nvda-20250731.htm",
+      "items": "5.02",
+      "title": "NVIDIA reported that Ellen Ochoa had resigned from the board.",
+      "category": "Leadership",
+      "acceptedET": "2025-08-05T16:31:08-04:00",
+      "base": "2025-08-05",
+      "timing": "After close",
+      "fit": {
+        "start": "2025-01-14",
+        "end": "2025-07-08",
+        "alpha": 0.08995863,
+        "beta": 1.91307446
+      },
+      "windows": {
+        "1": {
+          "end": "2025-08-06",
+          "stock": 0.650737,
+          "market": 0.73,
+          "spread": -0.079263,
+          "car": -0.835766
+        },
+        "3": {
+          "end": "2025-08-08",
+          "stock": 2.490737,
+          "market": 1.30316,
+          "spread": 1.187577,
+          "car": -0.286065
+        },
+        "5": {
+          "end": "2025-08-12",
+          "stock": 2.748797,
+          "market": 2.384381,
+          "spread": 0.364416,
+          "car": -2.259067
+        },
+        "20": {
+          "end": "2025-09-03",
+          "stock": -4.285873,
+          "market": 2.622584,
+          "spread": -6.908457,
+          "car": -11.018698
+        }
+      }
+    },
+    {
+      "ticker": "GOOGL",
+      "accession": "0001652044-25-000067",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000067/goog-20250902.htm",
+      "items": "8.01",
+      "title": "Alphabet reported the September 2 remedies decision in the US search antitrust case.",
+      "category": "Legal & policy",
+      "acceptedET": "2025-09-03T16:30:34-04:00",
+      "base": "2025-09-03",
+      "timing": "After close",
+      "fit": {
+        "start": "2025-02-12",
+        "end": "2025-08-05",
+        "alpha": 0.01816738,
+        "beta": 0.95914972
+      },
+      "windows": {
+        "1": {
+          "end": "2025-09-04",
+          "stock": 0.711011,
+          "market": 0.88,
+          "spread": -0.168989,
+          "car": -0.151209
+        },
+        "3": {
+          "end": "2025-09-08",
+          "stock": 1.556101,
+          "market": 0.970207,
+          "spread": 0.585894,
+          "car": 0.56897
+        },
+        "5": {
+          "end": "2025-09-10",
+          "stock": 3.782149,
+          "market": 1.597128,
+          "spread": 2.185021,
+          "car": 2.134487
+        },
+        "20": {
+          "end": "2025-10-01",
+          "stock": 6.268543,
+          "market": 4.36009,
+          "spread": 1.908453,
+          "car": 1.783205
+        }
+      }
+    },
+    {
+      "ticker": "TSLA",
+      "accession": "0001104659-25-087862",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000110465925087862/tm2525337d1_8k.htm",
+      "items": "1.01,9.01",
+      "title": "Tesla updated indemnification agreements for officers and directors.",
+      "category": "Governance",
+      "acceptedET": "2025-09-05T16:46:03-04:00",
+      "base": "2025-09-05",
+      "timing": "After close",
+      "fit": {
+        "start": "2025-02-14",
+        "end": "2025-08-07",
+        "alpha": -0.07513375,
+        "beta": 2.25807727
+      },
+      "windows": {
+        "1": {
+          "end": "2025-09-08",
+          "stock": -1.265535,
+          "market": 0.29,
+          "spread": -1.555535,
+          "car": -1.845244
+        },
+        "3": {
+          "end": "2025-09-10",
+          "stock": -0.869339,
+          "market": 0.912698,
+          "spread": -1.782036,
+          "car": -2.694098
+        },
+        "5": {
+          "end": "2025-09-12",
+          "stock": 12.854864,
+          "market": 1.678363,
+          "spread": 11.176502,
+          "car": 9.139997
+        },
+        "20": {
+          "end": "2025-10-03",
+          "stock": 22.514534,
+          "market": 3.843687,
+          "spread": 18.670847,
+          "car": 14.338292
+        }
+      }
+    },
+    {
+      "ticker": "GOOGL",
+      "accession": "0001652044-25-000074",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000074/goog-20250905.htm",
+      "items": "8.01",
+      "title": "Alphabet disclosed a €2.95 billion European Commission fine concerning advertising technology.",
+      "category": "Legal & policy",
+      "acceptedET": "2025-09-05T16:53:32-04:00",
+      "base": "2025-09-05",
+      "timing": "After close",
+      "fit": {
+        "start": "2025-02-14",
+        "end": "2025-08-07",
+        "alpha": 0.02421301,
+        "beta": 0.95714597
+      },
+      "windows": {
+        "1": {
+          "end": "2025-09-08",
+          "stock": -0.319449,
+          "market": 0.29,
+          "spread": -0.609449,
+          "car": -0.621235
+        },
+        "3": {
+          "end": "2025-09-10",
+          "stock": 1.865488,
+          "market": 0.912698,
+          "spread": 0.95279,
+          "car": 0.933433
+        },
+        "5": {
+          "end": "2025-09-12",
+          "stock": 2.559728,
+          "market": 1.678363,
+          "spread": 0.881366,
+          "car": 0.838206
+        },
+        "20": {
+          "end": "2025-10-03",
+          "stock": 4.497623,
+          "market": 3.843687,
+          "spread": 0.653936,
+          "car": 0.46036
+        }
+      }
+    },
+    {
+      "ticker": "MSFT",
+      "accession": "0001193125-25-225125",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/789019/000119312525225125/d863209d8k.htm",
+      "items": "5.02",
+      "title": "Carlos Rodriguez decided against standing for board re-election.",
+      "category": "Leadership",
+      "acceptedET": "2025-09-30T16:37:10-04:00",
+      "base": "2025-09-30",
+      "timing": "After close",
+      "fit": {
+        "start": "2025-03-12",
+        "end": "2025-09-02",
+        "alpha": 0.1273319,
+        "beta": 0.87312552
+      },
+      "windows": {
+        "1": {
+          "end": "2025-10-01",
+          "stock": 0.339808,
+          "market": 0.36,
+          "spread": -0.020192,
+          "car": -0.101849
+        },
+        "3": {
+          "end": "2025-10-03",
+          "stock": -0.115849,
+          "market": 0.540704,
+          "spread": -0.656553,
+          "car": -0.965404
+        },
+        "5": {
+          "end": "2025-10-07",
+          "stock": 1.164201,
+          "market": 0.468257,
+          "spread": 0.695944,
+          "car": 0.141417
+        },
+        "20": {
+          "end": "2025-10-28",
+          "stock": 4.656826,
+          "market": 3.164065,
+          "spread": 1.492761,
+          "car": -0.693141
+        }
+      }
+    },
+    {
+      "ticker": "TSLA",
+      "accession": "0001628280-25-043530",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025043530/tsla-20251002.htm",
+      "items": "2.02,9.01",
+      "title": "Tesla reported third-quarter 2025 production, deliveries and energy storage deployments.",
+      "category": "Operations",
+      "acceptedET": "2025-10-02T09:04:54-04:00",
+      "base": "2025-10-01",
+      "timing": "Before open",
+      "fit": {
+        "start": "2025-03-13",
+        "end": "2025-09-03",
+        "alpha": 0.036163,
+        "beta": 2.14085324
+      },
+      "windows": {
+        "1": {
+          "end": "2025-10-02",
+          "stock": -5.105992,
+          "market": 0.14,
+          "spread": -5.245992,
+          "car": -5.441875
+        },
+        "3": {
+          "end": "2025-10-06",
+          "stock": -1.351585,
+          "market": 0.600812,
+          "spread": -1.952397,
+          "car": -2.465465
+        },
+        "5": {
+          "end": "2025-10-08",
+          "stock": -4.520522,
+          "market": 0.808623,
+          "spread": -5.329145,
+          "car": -6.142212
+        },
+        "20": {
+          "end": "2025-10-29",
+          "stock": 0.44618,
+          "market": 2.73233,
+          "spread": -2.28615,
+          "car": -5.274738
+        }
+      }
+    },
+    {
+      "ticker": "META",
+      "accession": "0001193125-25-262593",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000119312525262593/d75422d8k.htm",
+      "items": "8.01,9.01",
+      "title": "Meta completed a multi-tranche offering of senior notes.",
+      "category": "Financing",
+      "acceptedET": "2025-11-03T16:18:13-05:00",
+      "base": "2025-11-03",
+      "timing": "After close",
+      "fit": {
+        "start": "2025-04-15",
+        "end": "2025-10-06",
+        "alpha": -0.04584189,
+        "beta": 1.54415205
+      },
+      "windows": {
+        "1": {
+          "end": "2025-11-04",
+          "stock": -1.629274,
+          "market": -1.26,
+          "spread": -0.369274,
+          "car": 0.362199
+        },
+        "3": {
+          "end": "2025-11-06",
+          "stock": -2.943353,
+          "market": -2.0158,
+          "spread": -0.927553,
+          "car": 0.328391
+        },
+        "5": {
+          "end": "2025-11-10",
+          "stock": -0.933033,
+          "market": -0.34752,
+          "spread": -0.585513,
+          "car": -0.140933
+        },
+        "20": {
+          "end": "2025-12-02",
+          "stock": 1.47244,
+          "market": -0.256282,
+          "spread": 1.728722,
+          "car": 2.921144
+        }
+      }
+    },
+    {
+      "ticker": "GOOGL",
+      "accession": "0001193125-25-269979",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115d8k.htm",
+      "items": "8.01,9.01",
+      "title": "Alphabet closed offerings of senior notes in US dollars and euros.",
+      "category": "Financing",
+      "acceptedET": "2025-11-06T16:47:26-05:00",
+      "base": "2025-11-06",
+      "timing": "After close",
+      "fit": {
+        "start": "2025-04-21",
+        "end": "2025-10-09",
+        "alpha": 0.19570369,
+        "beta": 0.96426993
+      },
+      "windows": {
+        "1": {
+          "end": "2025-11-07",
+          "stock": -2.079014,
+          "market": 0.17,
+          "spread": -2.249014,
+          "car": -2.438644
+        },
+        "3": {
+          "end": "2025-11-11",
+          "stock": 2.303773,
+          "market": 1.885666,
+          "spread": 0.418107,
+          "car": -0.019971
+        },
+        "5": {
+          "end": "2025-11-13",
+          "stock": -2.170322,
+          "market": 0.091744,
+          "spread": -2.262066,
+          "car": -3.132438
+        },
+        "20": {
+          "end": "2025-12-05",
+          "stock": 12.825273,
+          "market": 2.673414,
+          "spread": 10.151859,
+          "car": 6.087328
+        }
+      }
+    },
+    {
+      "ticker": "TSLA",
+      "accession": "0001104659-25-108507",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000110465925108507/tm2530590d1_8k.htm",
+      "items": "5.02,5.07,9.01",
+      "title": "Tesla shareholders approved changes to the 2019 Equity Incentive Plan.",
+      "category": "Governance",
+      "acceptedET": "2025-11-07T16:27:23-05:00",
+      "base": "2025-11-07",
+      "timing": "After close",
+      "fit": {
+        "start": "2025-04-22",
+        "end": "2025-10-10",
+        "alpha": 0.06526468,
+        "beta": 2.26856683
+      },
+      "windows": {
+        "1": {
+          "end": "2025-11-10",
+          "stock": 3.657576,
+          "market": 1.53,
+          "spread": 2.127576,
+          "car": 0.121405
+        },
+        "3": {
+          "end": "2025-11-12",
+          "stock": 0.251447,
+          "market": 1.753439,
+          "spread": -1.501992,
+          "car": -3.820005
+        },
+        "5": {
+          "end": "2025-11-14",
+          "stock": -5.860026,
+          "market": -0.108099,
+          "spread": -5.751927,
+          "car": -5.856195
+        },
+        "20": {
+          "end": "2025-12-08",
+          "stock": 2.342149,
+          "market": 2.140418,
+          "spread": 0.201731,
+          "car": -3.201234
+        }
+      }
+    },
+    {
+      "ticker": "AMZN",
+      "accession": "0001104659-25-114647",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1018724/000110465925114647/tm2530638d3_8k.htm",
+      "items": "8.01,9.01",
+      "title": "Amazon closed a multi-tranche sale of notes.",
+      "category": "Financing",
+      "acceptedET": "2025-11-20T17:00:42-05:00",
+      "base": "2025-11-20",
+      "timing": "After close",
+      "fit": {
+        "start": "2025-05-05",
+        "end": "2025-10-23",
+        "alpha": -0.10301447,
+        "beta": 1.56120061
+      },
+      "windows": {
+        "1": {
+          "end": "2025-11-21",
+          "stock": 1.634891,
+          "market": 1.06,
+          "spread": 0.574891,
+          "car": 0.083033
+        },
+        "3": {
+          "end": "2025-11-25",
+          "stock": 5.77047,
+          "market": 3.806129,
+          "spread": 1.964341,
+          "car": 0.104927
+        },
+        "5": {
+          "end": "2025-11-28",
+          "stock": 7.405361,
+          "market": 5.149488,
+          "spread": 2.255874,
+          "car": -0.153361
+        },
+        "20": {
+          "end": "2025-12-19",
+          "stock": 4.702039,
+          "market": 5.256194,
+          "spread": -0.554156,
+          "car": -1.260209
+        }
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "accession": "0001140361-25-044561",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000114036125044561/ef20060722_8k.htm",
+      "items": "5.02",
+      "title": "Apple named Jennifer Newstead as its next general counsel.",
+      "category": "Leadership",
+      "acceptedET": "2025-12-05T16:31:42-05:00",
+      "base": "2025-12-05",
+      "timing": "After close",
+      "fit": {
+        "start": "2025-05-19",
+        "end": "2025-11-06",
+        "alpha": 0.09477036,
+        "beta": 1.07920449
+      },
+      "windows": {
+        "1": {
+          "end": "2025-12-08",
+          "stock": -0.319256,
+          "market": -0.35,
+          "spread": 0.030744,
+          "car": -0.036305
+        },
+        "3": {
+          "end": "2025-12-10",
+          "stock": 0.0,
+          "market": 0.347255,
+          "spread": -0.347255,
+          "car": -0.659535
+        },
+        "5": {
+          "end": "2025-12-12",
+          "stock": -0.179363,
+          "market": -0.558478,
+          "spread": 0.379116,
+          "car": -0.056913
+        },
+        "20": {
+          "end": "2026-01-06",
+          "stock": -5.889964,
+          "market": 1.289811,
+          "spread": -7.179775,
+          "car": -9.333122
+        }
+      }
+    },
+    {
+      "ticker": "MSFT",
+      "accession": "0001193125-25-311196",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/789019/000119312525311196/d34077d8k.htm",
+      "items": "5.02,5.07",
+      "title": "Shareholders approved the 2026 Stock Plan.",
+      "category": "Governance",
+      "acceptedET": "2025-12-08T16:00:35-05:00",
+      "base": "2025-12-08",
+      "timing": "After close",
+      "fit": {
+        "start": "2025-05-20",
+        "end": "2025-11-07",
+        "alpha": -0.01699131,
+        "beta": 0.79577198
+      },
+      "windows": {
+        "1": {
+          "end": "2025-12-09",
+          "stock": 0.20366,
+          "market": -0.04,
+          "spread": 0.24366,
+          "car": 0.252482
+        },
+        "3": {
+          "end": "2025-12-11",
+          "stock": -1.537617,
+          "market": 0.931313,
+          "spread": -2.46893,
+          "car": -2.195105
+        },
+        "5": {
+          "end": "2025-12-15",
+          "stock": -3.299248,
+          "market": -0.468667,
+          "spread": -2.830582,
+          "car": -2.852062
+        },
+        "20": {
+          "end": "2026-01-07",
+          "stock": -1.537617,
+          "market": 1.340633,
+          "spread": -2.87825,
+          "car": -2.19151
+        }
+      }
+    },
+    {
+      "ticker": "META",
+      "accession": "0001628280-25-056768",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000162828025056768/meta-20251205.htm",
+      "items": "8.01,9.01",
+      "title": "Meta reported a court scheduling order for a proposed shareholder derivative settlement.",
+      "category": "Legal & policy",
+      "acceptedET": "2025-12-12T16:14:29-05:00",
+      "base": "2025-12-12",
+      "timing": "After close",
+      "fit": {
+        "start": "2025-05-27",
+        "end": "2025-11-13",
+        "alpha": -0.18864715,
+        "beta": 1.39904849
+      },
+      "windows": {
+        "1": {
+          "end": "2025-12-15",
+          "stock": 0.591118,
+          "market": -0.26,
+          "spread": 0.851118,
+          "car": 1.143518
+        },
+        "3": {
+          "end": "2025-12-17",
+          "stock": 0.900262,
+          "market": -1.643819,
+          "spread": 2.544081,
+          "car": 3.790148
+        },
+        "5": {
+          "end": "2025-12-19",
+          "stock": 2.340366,
+          "market": 0.104759,
+          "spread": 2.235606,
+          "car": 3.138058
+        },
+        "20": {
+          "end": "2026-01-13",
+          "stock": -1.959735,
+          "market": 2.314743,
+          "spread": -4.274478,
+          "car": -1.313636
+        }
+      }
+    },
+    {
+      "ticker": "META",
+      "accession": "0001628280-25-058337",
+      "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000162828025058337/meta-20251219.htm",
+      "items": "5.02",
+      "title": "Dina Powell McCormick notified Meta of her decision to leave the board.",
+      "category": "Leadership",
+      "acceptedET": "2025-12-19T17:00:37-05:00",
+      "base": "2025-12-19",
+      "timing": "After close",
+      "fit": {
+        "start": "2025-06-03",
+        "end": "2025-11-20",
+        "alpha": -0.20634706,
+        "beta": 1.32582085
+      },
+      "windows": {
+        "1": {
+          "end": "2025-12-22",
+          "stock": 0.414404,
+          "market": 0.72,
+          "spread": -0.305596,
+          "car": -0.33384
+        },
+        "3": {
+          "end": "2025-12-24",
+          "stock": 1.332795,
+          "market": 1.375744,
+          "spread": -0.042949,
+          "car": 0.12963
+        },
+        "5": {
+          "end": "2025-12-29",
+          "stock": -0.012141,
+          "market": 0.929888,
+          "spread": -0.942029,
+          "car": -0.205986
+        },
+        "20": {
+          "end": "2026-01-21",
+          "stock": -6.953861,
+          "market": 1.069865,
+          "spread": -8.023726,
+          "car": -4.383436
+        }
+      }
+    }
+  ],
+  "later": {
+    "measured": "2026-12-19T18:41:08.172Z",
+    "statement": 41,
+    "source": 42,
+    "rows": [
+      {
+        "ticker": "META",
+        "period": "2025-12-31",
+        "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003832/meta-12312025xexhibit991.htm",
+        "statement": "0001628280-26-003942",
+        "gold": [
+          59893,
+          22768
+        ],
+        "accession": "0001628280-26-003832",
+        "values": [
+          59893,
+          22768
+        ],
+        "released": [
+          59893,
+          22768
+        ]
+      },
+      {
+        "ticker": "MSFT",
+        "period": "2025-12-31",
+        "exhibit": "https://www.sec.gov/Archives/edgar/data/789019/000119312526027198/msft-ex99_1.htm",
+        "statement": "0001193125-26-027207",
+        "gold": [
+          81273,
+          38458
+        ],
+        "accession": "0001193125-26-027198",
+        "values": [
+          81273,
+          38458
+        ],
+        "released": [
+          81273,
+          38458
+        ]
+      },
+      {
+        "ticker": "TSLA",
+        "period": "2025-12-31",
+        "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003837/exhibit991.htm",
+        "statement": "0001628280-26-003952",
+        "gold": [
+          24901,
+          840
+        ],
+        "accession": "0001628280-26-003837",
+        "values": [
+          24901,
+          840
+        ],
+        "released": [
+          24901,
+          840
+        ]
+      },
+      {
+        "ticker": "AAPL",
+        "period": "2025-12-27",
+        "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000005/a8-kex991q1202612272025.htm",
+        "statement": "0000320193-26-000006",
+        "gold": [
+          143756,
+          42097
+        ],
+        "accession": "0000320193-26-000005",
+        "values": [
+          143756,
+          42097
+        ],
+        "released": [
+          143756,
+          42097
+        ]
+      },
+      {
+        "ticker": "GOOGL",
+        "period": "2025-12-31",
+        "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000012/googexhibit991q42025.htm",
+        "statement": "0001652044-26-000018",
+        "gold": [
+          113829,
+          34455
+        ],
+        "accession": "0001652044-26-000012",
+        "values": [
+          113828,
+          34455
+        ],
+        "released": [
+          113828,
+          34455
+        ]
+      },
+      {
+        "ticker": "AMZN",
+        "period": "2025-12-31",
+        "exhibit": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000002/amzn-20251231xex991.htm",
+        "statement": "0001018724-26-000004",
+        "gold": [
+          213386,
+          21192
+        ],
+        "accession": "0001018724-26-000002",
+        "values": [
+          213386,
+          21192
+        ],
+        "released": [
+          213386,
+          21192
+        ]
+      },
+      {
+        "ticker": "NVDA",
+        "period": "2026-01-25",
+        "exhibit": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm",
+        "statement": "0001045810-26-000021",
+        "gold": [
+          68127,
+          42960
+        ],
+        "accession": "0001045810-26-000019",
+        "values": [
+          68127,
+          42960
+        ],
+        "released": [
+          68127,
+          42960
+        ]
+      },
+      {
+        "ticker": "TSLA",
+        "period": "2026-03-31",
+        "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026026551/exhibit991.htm",
+        "statement": "0001628280-26-026673",
+        "gold": [
+          22387,
+          477
+        ],
+        "accession": "0001628280-26-026551",
+        "values": [
+          22387,
+          477
+        ],
+        "released": [
+          22387,
+          477
+        ]
+      },
+      {
+        "ticker": "GOOGL",
+        "period": "2026-03-31",
+        "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000043/googexhibit991q12026.htm",
+        "statement": "0001652044-26-000048",
+        "gold": [
+          109896,
+          62578
+        ],
+        "accession": "0001652044-26-000043",
+        "values": [
+          109896,
+          62578
+        ],
+        "released": [
+          109896,
+          62578
+        ]
+      },
+      {
+        "ticker": "MSFT",
+        "period": "2026-03-31",
+        "exhibit": "https://www.sec.gov/Archives/edgar/data/789019/000119312526191457/msft-ex99_1.htm",
+        "statement": "0001193125-26-191507",
+        "gold": [
+          82886,
+          31778
+        ],
+        "accession": "0001193125-26-191457",
+        "values": [
+          82886,
+          31778
+        ],
+        "released": [
+          82886,
+          31778
+        ]
+      },
+      {
+        "ticker": "META",
+        "period": "2026-03-31",
+        "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026028364/meta-03312026xexhibit991.htm",
+        "statement": "0001628280-26-028526",
+        "gold": [
+          56311,
+          26773
+        ],
+        "accession": "0001628280-26-028364",
+        "values": [
+          56311,
+          26773
+        ],
+        "released": [
+          56311,
+          26773
+        ]
+      },
+      {
+        "ticker": "AMZN",
+        "period": "2026-03-31",
+        "exhibit": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000012/amzn-20260331xex991.htm",
+        "statement": "0001018724-26-000014",
+        "gold": [
+          181519,
+          30255
+        ],
+        "accession": "0001018724-26-000012",
+        "values": [
+          181519,
+          30255
+        ],
+        "released": [
+          181519,
+          30255
+        ]
+      },
+      {
+        "ticker": "AAPL",
+        "period": "2026-03-28",
+        "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000011/a8-kex991q2202603282026.htm",
+        "statement": "0000320193-26-000013",
+        "gold": [
+          111184,
+          29578
+        ],
+        "accession": "0000320193-26-000011",
+        "values": [
+          111184,
+          29578
+        ],
+        "released": [
+          111184,
+          29578
+        ]
+      },
+      {
+        "ticker": "NVDA",
+        "period": "2026-04-26",
+        "exhibit": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/q1fy27pr.htm",
+        "statement": "0001045810-26-000052",
+        "gold": [
+          81615,
+          58321
+        ],
+        "accession": "0001045810-26-000051",
+        "values": [
+          81615,
+          58321
+        ],
+        "released": [
+          81615,
+          58321
+        ]
+      },
+      {
+        "ticker": "GOOGL",
+        "period": "2026-06-30",
+        "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000066/googexhibit991q22026.htm",
+        "statement": "0001652044-26-000071",
+        "gold": [
+          119796,
+          112193
+        ],
+        "accession": "0001652044-26-000066",
+        "values": [
+          119796,
+          112193
+        ],
+        "released": [
+          119796,
+          112193
+        ]
+      },
+      {
+        "ticker": "TSLA",
+        "period": "2026-06-30",
+        "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026049213/exhibit991.htm",
+        "statement": "0001628280-26-049270",
+        "gold": [
+          28236,
+          1114
+        ],
+        "accession": "0001628280-26-049213",
+        "values": [
+          28236,
+          1114
+        ],
+        "released": [
+          28236,
+          1114
+        ]
+      },
+      {
+        "ticker": "META",
+        "period": "2026-06-30",
+        "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026050596/meta-06302026xexhibit991.htm",
+        "statement": "0001628280-26-050705",
+        "gold": [
+          60801,
+          15848
+        ],
+        "accession": "0001628280-26-050596",
+        "values": [
+          60801,
+          15848
+        ],
+        "released": [
+          60801,
+          15848
+        ]
+      },
+      {
+        "ticker": "MSFT",
+        "period": "2026-06-30",
+        "exhibit": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/msft-ex99_1.htm",
+        "statement": "0001193125-26-323660",
+        "gold": [
+          90007,
+          35766
+        ],
+        "accession": "0001193125-26-323632",
+        "values": [
+          90007,
+          35766
+        ],
+        "released": [
+          90007,
+          35766
+        ]
+      },
+      {
+        "ticker": "AMZN",
+        "period": "2026-06-30",
+        "exhibit": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000024/amzn-20260630xex991.htm",
+        "statement": "0001018724-26-000026",
+        "gold": [
+          200606,
+          62647
+        ],
+        "accession": "0001018724-26-000024",
+        "values": [
+          200606,
+          62647
+        ],
+        "released": [
+          200606,
+          62647
+        ]
+      },
+      {
+        "ticker": "AAPL",
+        "period": "2026-06-27",
+        "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000018/a8-kex991q3202606272026.htm",
+        "statement": "0000320193-26-000020",
+        "gold": [
+          109417,
+          29789
+        ],
+        "accession": "0000320193-26-000018",
+        "values": [
+          109417,
+          29789
+        ],
+        "released": [
+          109417,
+          29789
+        ]
+      },
+      {
+        "ticker": "NVDA",
+        "period": "2026-07-26",
+        "exhibit": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/q2fy27pr.htm",
+        "statement": "0001045810-26-000075",
+        "gold": [
+          96221,
+          59688
+        ],
+        "accession": "0001045810-26-000073",
+        "values": [
+          96221,
+          59688
+        ],
+        "released": [
+          96221,
+          59688
+        ]
+      }
+    ]
+  }
+}

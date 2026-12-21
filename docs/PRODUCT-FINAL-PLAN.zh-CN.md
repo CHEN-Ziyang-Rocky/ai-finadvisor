@@ -76,4 +76,5 @@ python evals/profile/benchmark.py scfp2019excel.zip scfp2022excel.zip
 - [ ] P2 在真实桌面客户端核对插件发现、Skill 选择和只读工具。跨应用批处理以重复使用需求为条件。继续测试独立券商低清版式和修订财报冲突，保留无法确认时拒绝导入。
 - [x] [七姐妹站内事件提醒](SEVEN-STOCK-EVENT-RESEARCH.zh-CN.md)已加入风险体检，提供每小时公开来源更新、标题情绪解读与单股冲击试算。
 - [x] 事件研究助手将重点新闻正文、来源比对和持仓风险试算关联起来。
+- [x] [2025 年披露与股价反应](https://finance.imrocky.com/evaluation#events)支持 72 份 8-K、四个交易日窗口、市场模型对照和实际 DeepSeek 语气与数值评测。[数据、复现和局限](../evals/events/study/README.md)
 - [ ] 跟踪修订更正、跨来源重复、漏报、误报、延迟，评估站外提醒与退出流程。实时行情、自动交易和方向预测不在当前产品承诺内。

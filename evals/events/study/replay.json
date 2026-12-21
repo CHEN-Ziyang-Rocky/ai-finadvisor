@@ -1,0 +1,341 @@
+{
+  "model": "deepseek-flash",
+  "finished": "2026-12-19T18:31:43.142Z",
+  "hash": "9c03f16a33abe06cf086ad974feeb2208486c2c8df2c386ff4bd820a8e0c99f0",
+  "calls": [
+    {
+      "kind": "tone",
+      "offset": 0,
+      "ok": true,
+      "ms": 580,
+      "requests": 1,
+      "input_tokens": 343,
+      "output_tokens": 116
+    },
+    {
+      "kind": "tone",
+      "offset": 6,
+      "ok": true,
+      "ms": 458,
+      "requests": 1,
+      "input_tokens": 353,
+      "output_tokens": 115
+    },
+    {
+      "kind": "tone",
+      "offset": 12,
+      "ok": true,
+      "ms": 519,
+      "requests": 1,
+      "input_tokens": 353,
+      "output_tokens": 115
+    },
+    {
+      "kind": "tone",
+      "offset": 18,
+      "ok": true,
+      "ms": 533,
+      "requests": 1,
+      "input_tokens": 356,
+      "output_tokens": 116
+    },
+    {
+      "kind": "tone",
+      "offset": 24,
+      "ok": true,
+      "ms": 399,
+      "requests": 1,
+      "input_tokens": 319,
+      "output_tokens": 78
+    },
+    {
+      "kind": "values",
+      "offset": 0,
+      "ok": true,
+      "ms": 495,
+      "requests": 1,
+      "input_tokens": 484,
+      "output_tokens": 65
+    },
+    {
+      "kind": "values",
+      "offset": 4,
+      "ok": true,
+      "ms": 365,
+      "requests": 1,
+      "input_tokens": 498,
+      "output_tokens": 64
+    },
+    {
+      "kind": "values",
+      "offset": 8,
+      "ok": true,
+      "ms": 414,
+      "requests": 1,
+      "input_tokens": 385,
+      "output_tokens": 65
+    },
+    {
+      "kind": "values",
+      "offset": 12,
+      "ok": true,
+      "ms": 406,
+      "requests": 1,
+      "input_tokens": 489,
+      "output_tokens": 65
+    },
+    {
+      "kind": "values",
+      "offset": 16,
+      "ok": true,
+      "ms": 443,
+      "requests": 1,
+      "input_tokens": 451,
+      "output_tokens": 65
+    },
+    {
+      "kind": "values",
+      "offset": 20,
+      "ok": true,
+      "ms": 357,
+      "requests": 1,
+      "input_tokens": 441,
+      "output_tokens": 65
+    },
+    {
+      "kind": "values",
+      "offset": 24,
+      "ok": true,
+      "ms": 427,
+      "requests": 1,
+      "input_tokens": 469,
+      "output_tokens": 65
+    }
+  ],
+  "score": [
+    {
+      "accession": "0000950170-25-010484",
+      "tone": "positive",
+      "values": [
+        69632,
+        24108
+      ]
+    },
+    {
+      "accession": "0001628280-25-002993",
+      "tone": "positive",
+      "values": [
+        25707,
+        2317
+      ]
+    },
+    {
+      "accession": "0001326801-25-000014",
+      "tone": "unclear",
+      "values": [
+        48385,
+        20838
+      ]
+    },
+    {
+      "accession": "0000320193-25-000007",
+      "tone": "positive",
+      "values": [
+        124300,
+        36330
+      ]
+    },
+    {
+      "accession": "0001652044-25-000010",
+      "tone": "unclear",
+      "values": [
+        96469,
+        26536
+      ]
+    },
+    {
+      "accession": "0001018724-25-000002",
+      "tone": "positive",
+      "values": [
+        187792,
+        20004
+      ]
+    },
+    {
+      "accession": "0001045810-25-000021",
+      "tone": "positive",
+      "values": [
+        39331,
+        22091
+      ]
+    },
+    {
+      "accession": "0001628280-25-018851",
+      "tone": "negative",
+      "values": [
+        19335,
+        409
+      ]
+    },
+    {
+      "accession": "0001652044-25-000040",
+      "tone": "unclear",
+      "values": [
+        90234,
+        34540
+      ]
+    },
+    {
+      "accession": "0000950170-25-061032",
+      "tone": "positive",
+      "values": [
+        70066,
+        25824
+      ]
+    },
+    {
+      "accession": "0001326801-25-000050",
+      "tone": "unclear",
+      "values": [
+        42314,
+        16644
+      ]
+    },
+    {
+      "accession": "0001018724-25-000034",
+      "tone": "negative",
+      "values": [
+        155667,
+        17127
+      ]
+    },
+    {
+      "accession": "0000320193-25-000055",
+      "tone": "positive",
+      "values": [
+        95359,
+        24780
+      ]
+    },
+    {
+      "accession": "0001045810-25-000115",
+      "tone": "mixed",
+      "values": [
+        44062,
+        18775
+      ]
+    },
+    {
+      "accession": "0001652044-25-000056",
+      "tone": "mixed",
+      "values": [
+        96428,
+        28196
+      ]
+    },
+    {
+      "accession": "0001628280-25-035738",
+      "tone": "negative",
+      "values": [
+        22496,
+        1172
+      ]
+    },
+    {
+      "accession": "0000950170-25-100226",
+      "tone": "positive",
+      "values": [
+        76441,
+        27233
+      ]
+    },
+    {
+      "accession": "0001628280-25-036719",
+      "tone": "unclear",
+      "values": [
+        47516,
+        18337
+      ]
+    },
+    {
+      "accession": "0001018724-25-000084",
+      "tone": "unclear",
+      "values": [
+        167702,
+        18164
+      ]
+    },
+    {
+      "accession": "0000320193-25-000071",
+      "tone": "unclear",
+      "values": [
+        94036,
+        23434
+      ]
+    },
+    {
+      "accession": "0001045810-25-000207",
+      "tone": "positive",
+      "values": [
+        46743,
+        26422
+      ]
+    },
+    {
+      "accession": "0001628280-25-045861",
+      "tone": "negative",
+      "values": [
+        28095,
+        1373
+      ]
+    },
+    {
+      "accession": "0001652044-25-000087",
+      "tone": "positive",
+      "values": [
+        102346,
+        34979
+      ]
+    },
+    {
+      "accession": "0001193125-25-256310",
+      "tone": "negative",
+      "values": [
+        77673,
+        27747
+      ]
+    },
+    {
+      "accession": "0001628280-25-047114",
+      "tone": "negative",
+      "values": [
+        51242,
+        2709
+      ]
+    },
+    {
+      "accession": "0001018724-25-000121",
+      "tone": "negative",
+      "values": [
+        180169,
+        21187
+      ]
+    },
+    {
+      "accession": "0000320193-25-000077",
+      "tone": "positive",
+      "values": [
+        102466,
+        27466
+      ]
+    },
+    {
+      "accession": "0001045810-25-000228",
+      "tone": "mixed",
+      "values": [
+        57006,
+        31910
+      ]
+    }
+  ]
+}

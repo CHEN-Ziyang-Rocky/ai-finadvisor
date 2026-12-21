@@ -1,0 +1,442 @@
+[
+  {
+    "ticker": "TSLA",
+    "accession": "0001628280-25-000007",
+    "accepted": "2025-01-02T14:06:39.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025000007/tsla-20250102.htm",
+    "items": "2.02,9.01",
+    "sha256": "6ea103640b32b3b4ecae86c01a15d712282e35b23107c190f46d95d8b759dd9a",
+    "category": "Operations",
+    "title": "Tesla reported fourth-quarter 2024 production, deliveries and energy storage deployments."
+  },
+  {
+    "ticker": "AAPL",
+    "accession": "0001140361-25-000228",
+    "accepted": "2025-01-03T21:30:56.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000114036125000228/ef20040370_8k.htm",
+    "items": "5.02",
+    "sha256": "a84b9c0f3c3dea86aa65cb1ef3b52735f1f0955bfca5ebc130466c5bd88ed1da",
+    "category": "Leadership",
+    "title": "Apple appointed Kevan Parekh as chief financial officer."
+  },
+  {
+    "ticker": "META",
+    "accession": "0001326801-25-000005",
+    "accepted": "2025-01-06T21:40:45.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000005/meta-20241230.htm",
+    "items": "5.02,9.01",
+    "sha256": "e805487ba40d70ceab55c464d5dee2795c2a728f0ca47d6eed40521f191cd4de",
+    "category": "Leadership",
+    "title": "Meta expanded the board to 13 seats and elected three directors."
+  },
+  {
+    "ticker": "NVDA",
+    "accession": "0001045810-25-000007",
+    "accepted": "2025-01-17T21:59:50.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000007/nvda-20250113.htm",
+    "items": "8.01",
+    "sha256": "06fde1633a63202c25253fdb9a80296221d1ed7a4d7d2e6ce5bff28a57675b61",
+    "category": "Legal & policy",
+    "title": "NVIDIA described the US AI Diffusion export rule."
+  },
+  {
+    "ticker": "MSFT",
+    "accession": "0001193125-25-010492",
+    "accepted": "2025-01-22T22:15:39.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/789019/000119312525010492/d929748d8k.htm",
+    "items": "5.02",
+    "sha256": "8e5983a86395f0aab94b3370af33c096e9ee2a30a65fdcf4ed0aec9db5b19847",
+    "category": "Leadership",
+    "title": "Christopher Young notified Microsoft of his decision to resign."
+  },
+  {
+    "ticker": "META",
+    "accession": "0001326801-25-000021",
+    "accepted": "2025-02-20T21:33:09.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000021/meta-20250213.htm",
+    "items": "5.02",
+    "sha256": "8d8cdd83b23130928d317c6b0c5446cfd11ecf1c284745d7e66c1f755af00615",
+    "category": "Governance",
+    "title": "Meta disclosed changes to its executive cash bonus plan."
+  },
+  {
+    "ticker": "AAPL",
+    "accession": "0001140361-25-005876",
+    "accepted": "2025-02-25T21:47:19.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000114036125005876/ef20044022_8k.htm",
+    "items": "5.07",
+    "sha256": "00ee4f66fb2c99d2444204fd7ff175fcefaa7d37747303a3c7be55d9b2d7f939",
+    "category": "Governance",
+    "title": "Apple reported the results of its annual shareholder vote."
+  },
+  {
+    "ticker": "NVDA",
+    "accession": "0001045810-25-000039",
+    "accepted": "2025-03-07T22:09:13.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000039/nvda-20250303.htm",
+    "items": "5.02",
+    "sha256": "719f8a38c54222741279422b7aed027e4dcc7552f5b01ac5aa64cf54a6784280",
+    "category": "Governance",
+    "title": "NVIDIA adopted its fiscal 2026 variable compensation plan."
+  },
+  {
+    "ticker": "GOOGL",
+    "accession": "0001652044-25-000027",
+    "accepted": "2025-03-18T12:43:32.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000027/goog-20250318.htm",
+    "items": "7.01,8.01",
+    "sha256": "47e67f7b5a9cc69fbea4855bab599be27a7f4840eb0cd57770aad8e9f1e00eda",
+    "category": "Deals",
+    "title": "Google announced an agreement to acquire Wiz."
+  },
+  {
+    "ticker": "TSLA",
+    "accession": "0001628280-25-016070",
+    "accepted": "2025-04-02T13:05:22.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025016070/tsla-20250402.htm",
+    "items": "2.02,9.01",
+    "sha256": "155521a85f2dcde8f32246c12a88c24e1bac8f13337ce500ece47c0d66af64ee",
+    "category": "Operations",
+    "title": "Tesla reported first-quarter 2025 production, deliveries and energy storage deployments."
+  },
+  {
+    "ticker": "AMZN",
+    "accession": "0001104659-25-033450",
+    "accepted": "2025-04-09T21:47:09.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1018724/000110465925033450/tm254123d2_8k.htm",
+    "items": "7.01,9.01",
+    "sha256": "b3989e97dc8bbef48d1089cca8c1fcd8bc9b4c9f2c2d9c9c8d54b856b1ec3024",
+    "category": "Operations",
+    "title": "Amazon released its 2024 letter to shareholders."
+  },
+  {
+    "ticker": "META",
+    "accession": "0001326801-25-000027",
+    "accepted": "2025-04-11T21:04:06.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000027/meta-20250411.htm",
+    "items": "5.02,9.01",
+    "sha256": "e957ab6f7bb0f9c27f996425f8a78be289fc8a8860e5678e7b97c3fd0b18d4d4",
+    "category": "Leadership",
+    "title": "Meta expanded the board to 15 seats and elected two directors."
+  },
+  {
+    "ticker": "NVDA",
+    "accession": "0001045810-25-000082",
+    "accepted": "2025-04-15T21:22:59.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000082/nvda-20250409.htm",
+    "items": "8.01",
+    "sha256": "29677e602227d7dd6c0b441b0e671c6bc965b3635a378925b2c5c9045ca5a213",
+    "category": "Legal & policy",
+    "title": "NVIDIA disclosed a US export license requirement for its H20 chip."
+  },
+  {
+    "ticker": "GOOGL",
+    "accession": "0001652044-25-000033",
+    "accepted": "2025-04-17T21:49:33.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000033/goog-20250417.htm",
+    "items": "8.01",
+    "sha256": "813d1b9ef6f2f1eec5a0a4683f83a568fb47aad905b1149f127df782ad4f5325",
+    "category": "Legal & policy",
+    "title": "Alphabet disclosed a mixed ruling in the US advertising technology antitrust case."
+  },
+  {
+    "ticker": "GOOGL",
+    "accession": "0001193125-25-110020",
+    "accepted": "2025-05-01T20:28:02.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525110020/d884388d8k.htm",
+    "items": "8.01,9.01",
+    "sha256": "58dfa16eca7711b0eb62c3d057a82d66822e3da8664bbe67ffc927843d6c6abf",
+    "category": "Financing",
+    "title": "Alphabet closed a US dollar bond offering."
+  },
+  {
+    "ticker": "GOOGL",
+    "accession": "0001193125-25-113864",
+    "accepted": "2025-05-06T20:50:04.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525113864/d859422d8k.htm",
+    "items": "8.01,9.01",
+    "sha256": "72f31bc22a763aeacd9807bb5de29305c118c683e3df7d42642da9a29c795179",
+    "category": "Financing",
+    "title": "Alphabet closed a euro-denominated bond offering."
+  },
+  {
+    "ticker": "AAPL",
+    "accession": "0001140361-25-018400",
+    "accepted": "2025-05-12T20:30:28.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000114036125018400/ef20048691_8k.htm",
+    "items": "8.01,9.01",
+    "sha256": "33cce50c3715be43618f8f68d2e4e334bdd176a2b14093aaa91cd54df30a5111",
+    "category": "Financing",
+    "title": "Apple issued several series of notes."
+  },
+  {
+    "ticker": "TSLA",
+    "accession": "0001628280-25-026148",
+    "accepted": "2025-05-16T11:00:28.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025026148/tsla-20250515.htm",
+    "items": "5.02,9.01",
+    "sha256": "5ba652ca61387f5d17eba252a27319a1766c0c481a63c28bd674a32f16144a88",
+    "category": "Leadership",
+    "title": "Tesla appointed Jack Hartung to the board and audit committee."
+  },
+  {
+    "ticker": "TSLA",
+    "accession": "0001104659-25-050072",
+    "accepted": "2025-05-16T21:01:19.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000110465925050072/tm2515421d1_8k.htm",
+    "items": "5.03,9.01",
+    "sha256": "7319ab106274f879250259cb61e6dc05893d266fc8bdff83eb50b6f9b712b083",
+    "category": "Governance",
+    "title": "Tesla revised its bylaws following changes to Texas law."
+  },
+  {
+    "ticker": "AMZN",
+    "accession": "0001104659-25-052014",
+    "accepted": "2025-05-22T20:31:45.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1018724/000110465925052014/tm2515134d1_8k.htm",
+    "items": "5.07",
+    "sha256": "e97832c7ad3c5c1a975fc86d000f1904854975a7287adf29262ed8e1c3d40ef1",
+    "category": "Governance",
+    "title": "Amazon reported the results of its annual shareholder vote."
+  },
+  {
+    "ticker": "META",
+    "accession": "0001326801-25-000090",
+    "accepted": "2025-05-30T20:22:05.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000090/meta-20250528.htm",
+    "items": "5.07,9.01",
+    "sha256": "291e75b5b704e23f8b9e532b931bf0bb1cf05751ae8941986bd7e6aa462cebe6",
+    "category": "Governance",
+    "title": "Meta reported the results of its annual shareholder vote."
+  },
+  {
+    "ticker": "GOOGL",
+    "accession": "0001193125-25-139948",
+    "accepted": "2025-06-12T20:23:59.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525139948/d949049d8k.htm",
+    "items": "5.07",
+    "sha256": "1126b685467272d683e91e8d67fa71477bc7607f0cbc2104b16e401d550fc785",
+    "category": "Governance",
+    "title": "Alphabet reported the results of its annual shareholder vote."
+  },
+  {
+    "ticker": "NVDA",
+    "accession": "0001045810-25-000179",
+    "accepted": "2025-06-30T22:35:29.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000179/nvda-20250625.htm",
+    "items": "5.07",
+    "sha256": "e4b148cdbf95810ba5fe2630193409ce81a858b36ae396a83405dfd824644ad3",
+    "category": "Governance",
+    "title": "NVIDIA reported the results of its annual shareholder vote."
+  },
+  {
+    "ticker": "MSFT",
+    "accession": "0001193125-25-154103",
+    "accepted": "2025-07-01T21:00:47.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/789019/000119312525154103/d84624d8k.htm",
+    "items": "5.03,9.01",
+    "sha256": "1bd2e7291e81193bca1b2af1dfa661ad16b8fe40b9794136c7b9318e0f27fed5",
+    "category": "Governance",
+    "title": "Microsoft changed its bylaws to allow corrections to certain shareholder nomination notices."
+  },
+  {
+    "ticker": "TSLA",
+    "accession": "0001628280-25-033842",
+    "accepted": "2025-07-02T13:05:13.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025033842/tsla-20250702.htm",
+    "items": "2.02,9.01",
+    "sha256": "8633a8258c55ca8a825bcb35ddf1b7a3ec7322e0f4ff1cf706ea0b1cdffb4991",
+    "category": "Operations",
+    "title": "Tesla reported second-quarter 2025 production, deliveries and energy storage deployments."
+  },
+  {
+    "ticker": "AAPL",
+    "accession": "0001140361-25-025275",
+    "accepted": "2025-07-09T01:18:13.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000114036125025275/ef20051741_8k.htm",
+    "items": "5.02",
+    "sha256": "aab9e2396fb9937e732a0d8e733f9908ee34b6caa33492f94dc998f51c81a2aa",
+    "category": "Leadership",
+    "title": "Apple announced that Jeff Williams would hand over the COO role to Sabih Khan."
+  },
+  {
+    "ticker": "TSLA",
+    "accession": "0001628280-25-034692",
+    "accepted": "2025-07-10T01:18:15.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025034692/tsla-20250709.htm",
+    "items": "5.08",
+    "sha256": "972da842fe93b6e4f5e810dbd080acc5e2924839e5829dfd2da0f01830a692bb",
+    "category": "Governance",
+    "title": "Tesla announced its annual meeting date and shareholder nomination deadlines."
+  },
+  {
+    "ticker": "GOOGL",
+    "accession": "0001193125-25-161225",
+    "accepted": "2025-07-18T20:16:46.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525161225/d21412d8k.htm",
+    "items": "8.01,9.01",
+    "sha256": "6f624a7133a4d6d506df7fd480c7e569f43eff8fe9b2381cd0cf41359ab299dc",
+    "category": "Legal & policy",
+    "title": "A federal court gave preliminary approval to a shareholder derivative settlement."
+  },
+  {
+    "ticker": "AAPL",
+    "accession": "0001140361-25-027340",
+    "accepted": "2025-07-25T20:30:49.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000114036125027340/ef20052355_8k.htm",
+    "items": "5.02",
+    "sha256": "c5d8811b4eb5f1fa082533da02849c1ea7965eb17a30b8bfdf296fa69095080e",
+    "category": "Leadership",
+    "title": "Sabih Khan became chief operating officer."
+  },
+  {
+    "ticker": "TSLA",
+    "accession": "0001104659-25-073263",
+    "accepted": "2025-08-04T10:03:14.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000110465925073263/tm2522385d1_8k.htm",
+    "items": "5.02,7.01,9.01",
+    "sha256": "2856c0b9835b80e81f0d464d178af169ca6ec49881f23b727fd15c71e55a6ee1",
+    "category": "Governance",
+    "title": "Tesla disclosed the 2025 interim equity award for its CEO."
+  },
+  {
+    "ticker": "NVDA",
+    "accession": "0001045810-25-000197",
+    "accepted": "2025-08-05T20:31:08.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000197/nvda-20250731.htm",
+    "items": "5.02",
+    "sha256": "18b74394073b8ed4a0e08c2a326c41eadd10de0ce6013b419f7ce4e97ef1db6a",
+    "category": "Leadership",
+    "title": "NVIDIA reported that Ellen Ochoa had resigned from the board."
+  },
+  {
+    "ticker": "GOOGL",
+    "accession": "0001652044-25-000067",
+    "accepted": "2025-09-03T20:30:34.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000067/goog-20250902.htm",
+    "items": "8.01",
+    "sha256": "07a51835d1fc7cec3f54b3ef9deb3d32424482ce620eafc6ad3d8ecd3aaa8742",
+    "category": "Legal & policy",
+    "title": "Alphabet reported the September 2 remedies decision in the US search antitrust case."
+  },
+  {
+    "ticker": "TSLA",
+    "accession": "0001104659-25-087862",
+    "accepted": "2025-09-05T20:46:03.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000110465925087862/tm2525337d1_8k.htm",
+    "items": "1.01,9.01",
+    "sha256": "0fd4a32945d35d09fdeacc2cdec618f6bb5c9b12c834ad0f4b31e7aab851467a",
+    "category": "Governance",
+    "title": "Tesla updated indemnification agreements for officers and directors."
+  },
+  {
+    "ticker": "GOOGL",
+    "accession": "0001652044-25-000074",
+    "accepted": "2025-09-05T20:53:32.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000074/goog-20250905.htm",
+    "items": "8.01",
+    "sha256": "18c435d0b76b134bd96fd480dba2642689aceafc2f7fe740b4f03f8f151773c1",
+    "category": "Legal & policy",
+    "title": "Alphabet disclosed a €2.95 billion European Commission fine concerning advertising technology."
+  },
+  {
+    "ticker": "MSFT",
+    "accession": "0001193125-25-225125",
+    "accepted": "2025-09-30T20:37:10.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/789019/000119312525225125/d863209d8k.htm",
+    "items": "5.02",
+    "sha256": "ed230a796db78304ca8881604ed672e2178aa8f499f3c359975ce0ef591de3dd",
+    "category": "Leadership",
+    "title": "Carlos Rodriguez decided against standing for board re-election."
+  },
+  {
+    "ticker": "TSLA",
+    "accession": "0001628280-25-043530",
+    "accepted": "2025-10-02T13:04:54.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025043530/tsla-20251002.htm",
+    "items": "2.02,9.01",
+    "sha256": "9676d353c75d6f38a07cb0833b6dfb0e828ea0003a77bd9fdbb0732ad5954720",
+    "category": "Operations",
+    "title": "Tesla reported third-quarter 2025 production, deliveries and energy storage deployments."
+  },
+  {
+    "ticker": "META",
+    "accession": "0001193125-25-262593",
+    "accepted": "2025-11-03T21:18:13.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000119312525262593/d75422d8k.htm",
+    "items": "8.01,9.01",
+    "sha256": "840fd198a477314a30a08e931c44358a52d4f65257e28ca87fa3027cf11dd9b1",
+    "category": "Financing",
+    "title": "Meta completed a multi-tranche offering of senior notes."
+  },
+  {
+    "ticker": "GOOGL",
+    "accession": "0001193125-25-269979",
+    "accepted": "2025-11-06T21:47:26.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115d8k.htm",
+    "items": "8.01,9.01",
+    "sha256": "1de6c462c95166c6ff742d1e0cd6e0f391fe65daac80616a2c615295b19555aa",
+    "category": "Financing",
+    "title": "Alphabet closed offerings of senior notes in US dollars and euros."
+  },
+  {
+    "ticker": "TSLA",
+    "accession": "0001104659-25-108507",
+    "accepted": "2025-11-07T21:27:23.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000110465925108507/tm2530590d1_8k.htm",
+    "items": "5.02,5.07,9.01",
+    "sha256": "a364e756ee69342570793900109acb3bd0dc09bbe491e0b878b8132286a57f8a",
+    "category": "Governance",
+    "title": "Tesla shareholders approved changes to the 2019 Equity Incentive Plan."
+  },
+  {
+    "ticker": "AMZN",
+    "accession": "0001104659-25-114647",
+    "accepted": "2025-11-20T22:00:42.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1018724/000110465925114647/tm2530638d3_8k.htm",
+    "items": "8.01,9.01",
+    "sha256": "4e151948c457c873b41fc8ba5cd554f12aa35b882781bdf2c9bd714da60d5928",
+    "category": "Financing",
+    "title": "Amazon closed a multi-tranche sale of notes."
+  },
+  {
+    "ticker": "AAPL",
+    "accession": "0001140361-25-044561",
+    "accepted": "2025-12-05T21:31:42.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000114036125044561/ef20060722_8k.htm",
+    "items": "5.02",
+    "sha256": "0688d43478de0c989d9e1145c35e116c13adb16f7ed02433f7e5d79350400778",
+    "category": "Leadership",
+    "title": "Apple named Jennifer Newstead as its next general counsel."
+  },
+  {
+    "ticker": "MSFT",
+    "accession": "0001193125-25-311196",
+    "accepted": "2025-12-08T21:00:35.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/789019/000119312525311196/d34077d8k.htm",
+    "items": "5.02,5.07",
+    "sha256": "ed338e7c25a0cbaedc9058ada9f70142076041548ea3d8e726509c5db5720779",
+    "category": "Governance",
+    "title": "Shareholders approved the 2026 Stock Plan."
+  },
+  {
+    "ticker": "META",
+    "accession": "0001628280-25-056768",
+    "accepted": "2025-12-12T21:14:29.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000162828025056768/meta-20251205.htm",
+    "items": "8.01,9.01",
+    "sha256": "cc63606bbdccbc2a50ee9dffd1c352625880eeaccb43813702077d3c9eaeaa7f",
+    "category": "Legal & policy",
+    "title": "Meta reported a court scheduling order for a proposed shareholder derivative settlement."
+  },
+  {
+    "ticker": "META",
+    "accession": "0001628280-25-058337",
+    "accepted": "2025-12-19T22:00:37.000Z",
+    "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000162828025058337/meta-20251219.htm",
+    "items": "5.02",
+    "sha256": "5c42ac15e074094624cc0d3b032408c79a93daec8db6c5a01a11f69152f7ba4e",
+    "category": "Leadership",
+    "title": "Dina Powell McCormick notified Meta of her decision to leave the board."
+  }
+]
