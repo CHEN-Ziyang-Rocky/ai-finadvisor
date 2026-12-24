@@ -1,6 +1,7 @@
 from flask import Blueprint, request, jsonify
 import pyotp
 import qrcode
+from qrcode.image.pure import PyPNGImage
 import base64
 from io import BytesIO
 
@@ -9,9 +10,9 @@ signup_bp = Blueprint('signup_bp', __name__)
 
 def generate_qr_code(totp_secret, username):
     totp_uri = pyotp.totp.TOTP(totp_secret).provisioning_uri(username, issuer_name="Intelligent Financial Advisor")
-    qr = qrcode.make(totp_uri)
+    qr = qrcode.make(totp_uri, image_factory=PyPNGImage)
     buffered = BytesIO()
-    qr.save(buffered, format="PNG")
+    qr.save(buffered)
     qr_code_base64 = base64.b64encode(buffered.getvalue()).decode('utf-8')
     return qr_code_base64
 
