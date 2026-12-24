@@ -44,6 +44,7 @@ app.use((error, req, res, next) => {
 app.use(helmet());
 const eventsWatch = require('./events');
 app.get('/api/events', eventsWatch.serve);
+app.get('/api/events/history', eventsWatch.serveHistory);
 app.use('/api/demo', require('./demo/router').createDemoRouter());
 app.use('/api/auth', authRoutes);
 app.use(helmet.xssFilter());

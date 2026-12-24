@@ -67,7 +67,16 @@ function Source({ row }) {
     </>
   );
 }
-function Evidence({ row, plan }) {
+function Changes({ row, guard }) {
+  const updates = guard?.related?.[row.id];
+  return updates?.length ? (
+    <p className="er-overlap">
+      A later notice is linked to this filing.{' '}
+      <a href={'/events#history/' + updates[0]}>Review the original and update →</a>
+    </p>
+  ) : null;
+}
+function Evidence({ row, plan, guard }) {
   return (
     <header className="er-evidence">
       <div className="er-kicker">
@@ -75,6 +84,7 @@ function Evidence({ row, plan }) {
         {row.hypothetical ? 'Hypothetical' : stamp(row)}
       </div>
       <h3>{row.title}</h3>
+      <Changes row={row} guard={guard} />
       {!row.hypothetical && (
         <div className="er-links">
           <Source row={row} />{' '}
@@ -90,6 +100,12 @@ function Evidence({ row, plan }) {
         </p>
       )}
       {row.hypothetical && <p>This is a stress test. The filings below document past restrictions.</p>}
+      {['competition', 'litigation'].includes(row.topic) && (
+        <p className="er-overlap">
+          Check the jurisdiction, parties and remedy before comparing legal events. Two filings about lawsuits
+          can concern different cases. <a href="/evaluation#matching">See matching errors →</a>
+        </p>
+      )}
       {plan?.related.map((r) => (
         <div className="er-related" key={r.id}>
           <b>
@@ -298,7 +314,7 @@ function ReviewButton({ plan, capabilities, onReviewed }) {
   );
 }
 
-function ReplayCard({ row, n, snapshot, panel, review, selected, onTest }) {
+function ReplayCard({ row, n, snapshot, panel, review, selected, onTest, guard }) {
   const result = replay(snapshot, row, n, panel);
   const driver = result?.parts
     .filter((x) => x.change != null)
@@ -307,6 +323,7 @@ function ReplayCard({ row, n, snapshot, panel, review, selected, onTest }) {
   const sameIssuer = events.filter(
     (x) =>
       x.id !== row.id &&
+      !guard?.held?.includes(x.id) &&
       x.ticker === row.ticker &&
       x.at.slice(0, 10) >= row.base &&
       x.at.slice(0, 10) <= result?.end &&
@@ -326,6 +343,7 @@ function ReplayCard({ row, n, snapshot, panel, review, selected, onTest }) {
         </div>
       </div>
       {!selected && <p>{row.title}</p>}
+      {!selected && <Changes row={row} guard={guard} />}
       {!selected && row.additional && <p className="er-overlap">Also disclosed · {row.additional}</p>}
       {review && (
         <strong className="er-flag">
@@ -441,7 +459,7 @@ const loaders = {
   5: () => import('./panels/returns5.json'),
   20: () => import('./panels/returns20.json'),
 };
-function Comparisons({ plan, snapshot, capabilities, onTest, trial }) {
+function Comparisons({ plan, snapshot, capabilities, onTest, trial, guard }) {
   const [reviews, setReviews] = useState([]);
   const { anchor, history, horizon: n, date, skipped } = plan;
   const [panel, setPanel] = useState(null);
@@ -494,6 +512,7 @@ function Comparisons({ plan, snapshot, capabilities, onTest, trial }) {
             {history.map((r, i) => (
               <ReplayCard
                 key={r.id}
+                guard={guard}
                 row={r}
                 n={n}
                 snapshot={snapshot}
@@ -515,13 +534,27 @@ function Comparisons({ plan, snapshot, capabilities, onTest, trial }) {
         <small>
           Excluded earlier cases · {skipped.incomplete} incomplete at the time · {skipped.episode} same
           episode · {skipped.overlap} overlapping · {skipped.older} beyond the latest three.
+          {skipped.held > 0 && (
+            <>
+              {' '}
+              {skipped.held} on hold. <a href="/events#history/check">See pending verification →</a>
+            </>
+          )}
         </small>
       )}
       {!anchor.hypothetical && (
         <div className="er-actual">
           <h4>What followed the selected filing</h4>
           <p>Shown separately with hindsight. These returns played no part in matching.</p>
-          <ReplayCard row={anchor} n={n} snapshot={snapshot} panel={panel} onTest={onTest} selected />
+          <ReplayCard
+            row={anchor}
+            n={n}
+            snapshot={snapshot}
+            panel={panel}
+            onTest={onTest}
+            guard={guard}
+            selected
+          />
         </div>
       )}
       <div className="er-export">
@@ -541,13 +574,13 @@ function Comparisons({ plan, snapshot, capabilities, onTest, trial }) {
   );
 }
 
-export default function EventRisk({ row, snapshot, capabilities, initialHorizon = 1, assumed }) {
+export default function EventRisk({ row, snapshot, capabilities, initialHorizon = 1, assumed, guard }) {
   const [n, setN] = useState(initialHorizon);
   const [trial, setTrial] = useState({ move: assumed || '-5', custom: Boolean(assumed) });
-  const plan = planFor(row.id, n);
+  const plan = planFor(row.id, n, guard);
   return (
     <div className="er-result">
-      <Evidence row={row} plan={plan} />
+      <Evidence row={row} plan={plan} guard={guard} />
       <Shock
         position={snapshot?.issuers.get(row.ticker)}
         snapshot={snapshot}
@@ -573,6 +606,7 @@ export default function EventRisk({ row, snapshot, capabilities, initialHorizon 
           </p>
           <Comparisons
             key={n}
+            guard={guard}
             plan={plan}
             onTest={setTrial}
             trial={trial}
@@ -626,7 +660,8 @@ export default function EventRisk({ row, snapshot, capabilities, initialHorizon 
               rel="noreferrer"
             >
               Reproduce this study ↗
-            </a>
+            </a>{' '}
+            · <a href="/evaluation#matching">Inspect matching accuracy →</a>
           </details>
         </section>
       ) : (

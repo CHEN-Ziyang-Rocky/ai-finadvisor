@@ -1,0 +1,506 @@
+[
+  {
+    "id": "0001140361-26-000199",
+    "pairs": [
+      {
+        "id": "0001140361-25-044561",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001140361-25-027340",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001140361-25-000228",
+        "expected": "different_scope"
+      }
+    ],
+    "reason": "Accounting officer, counsel, operations and CFO are different mandates."
+  },
+  {
+    "id": "0001140361-26-006577",
+    "pairs": [
+      {
+        "id": "0001140361-25-018400",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001140361-25-005876",
+        "expected": "similar"
+      },
+      {
+        "id": "0001140361-25-044561",
+        "expected": "different_scope"
+      }
+    ],
+    "reason": "Compare annual meeting outcomes, excluding borrowing and officer appointments."
+  },
+  {
+    "id": "0000320193-26-000011",
+    "pairs": [
+      {
+        "id": "0000320193-26-000005",
+        "expected": "similar"
+      },
+      {
+        "id": "0001140361-26-000199",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0000320193-25-000077",
+        "expected": "similar"
+      }
+    ],
+    "reason": "Compare quarterly financial reports, excluding personnel decisions."
+  },
+  {
+    "id": "0001140361-26-042798",
+    "pairs": [
+      {
+        "id": "0001140361-26-015711",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001140361-26-006577",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001140361-25-018400",
+        "expected": "similar"
+      }
+    ],
+    "reason": "Compare note issuances. Exclude succession and votes."
+  },
+  {
+    "id": "0001193125-26-191457",
+    "pairs": [
+      {
+        "id": "0001193125-26-027198",
+        "expected": "similar"
+      },
+      {
+        "id": "0001193125-25-256310",
+        "expected": "mixed"
+      },
+      {
+        "id": "0000950170-25-100226",
+        "expected": "similar"
+      }
+    ],
+    "reason": "A separate partnership update makes the September 2025 results a mixed case."
+  },
+  {
+    "id": "0001193125-26-258667",
+    "pairs": [
+      {
+        "id": "0001193125-25-225125",
+        "expected": "similar"
+      },
+      {
+        "id": "0001193125-26-224155",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001193125-25-010492",
+        "expected": "different_scope"
+      }
+    ],
+    "reason": "Directors declining re-election differ from a new director or an executive resignation."
+  },
+  {
+    "id": "0001193125-26-447173",
+    "pairs": [
+      {
+        "id": "0001193125-26-258667",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001193125-26-380280",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001193125-25-311196",
+        "expected": "different_scope"
+      }
+    ],
+    "reason": "Board departures, segment updates and a stock plan do not describe debt issuance."
+  },
+  {
+    "id": "0001193125-26-448357",
+    "pairs": [
+      {
+        "id": "0001193125-26-224155",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001193125-25-225125",
+        "expected": "similar"
+      },
+      {
+        "id": "0001193125-26-258667",
+        "expected": "similar"
+      }
+    ],
+    "reason": "Compare board members who chose not to stand again, excluding appointments."
+  },
+  {
+    "id": "0001104659-26-041034",
+    "pairs": [
+      {
+        "id": "0001104659-25-052014",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001104659-25-033450",
+        "expected": "similar"
+      },
+      {
+        "id": "0001104659-26-027729",
+        "expected": "different_scope"
+      }
+    ],
+    "reason": "Only the earlier annual shareholder letter has the same purpose."
+  },
+  {
+    "id": "0001104659-26-065717",
+    "pairs": [
+      {
+        "id": "0001104659-25-052014",
+        "expected": "similar"
+      },
+      {
+        "id": "0001104659-26-041034",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001104659-26-021050",
+        "expected": "different_scope"
+      }
+    ],
+    "reason": "Compare annual votes separately from shareholder letters and investments."
+  },
+  {
+    "id": "0001104659-26-082293",
+    "pairs": [
+      {
+        "id": "0001104659-26-073562",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001104659-26-028556",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001104659-26-027729",
+        "expected": "similar"
+      }
+    ],
+    "reason": "Match the US dollar note offering. The euro and Canadian dollar terms differ."
+  },
+  {
+    "id": "0001104659-26-134848",
+    "pairs": [
+      {
+        "id": "0001104659-26-107526",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001104659-26-082293",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001104659-26-073562",
+        "expected": "different_scope"
+      }
+    ],
+    "reason": "Private convertible securities differ from ordinary note offerings."
+  },
+  {
+    "id": "0001652044-25-000074",
+    "pairs": [
+      {
+        "id": "0001652044-25-000033",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001193125-25-113864",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001193125-25-161225",
+        "expected": "different_scope"
+      }
+    ],
+    "reason": "An EU fine differs from a US ruling, a financing and a shareholder settlement."
+  },
+  {
+    "id": "0001652044-26-000043",
+    "pairs": [
+      {
+        "id": "0001652044-26-000012",
+        "expected": "similar"
+      },
+      {
+        "id": "0001652044-25-000056",
+        "expected": "mixed"
+      },
+      {
+        "id": "0001652044-25-000087",
+        "expected": "similar"
+      }
+    ],
+    "reason": "The June 2025 results also carried a dividend disclosure."
+  },
+  {
+    "id": "0001652044-26-000066",
+    "pairs": [
+      {
+        "id": "0001652044-26-000034",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001652044-26-000043",
+        "expected": "similar"
+      },
+      {
+        "id": "0001652044-26-000012",
+        "expected": "similar"
+      }
+    ],
+    "reason": "Executive awards and quarterly results are different announcements."
+  },
+  {
+    "id": "0001193125-26-449835",
+    "pairs": [
+      {
+        "id": "0001193125-26-342390",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001193125-25-113864",
+        "expected": "similar"
+      },
+      {
+        "id": "0001193125-26-234488",
+        "expected": "different_scope"
+      }
+    ],
+    "reason": "Compare single-currency euro notes, excluding dollar and yen offerings."
+  },
+  {
+    "id": "0001628280-26-028364",
+    "pairs": [
+      {
+        "id": "0001628280-26-003832",
+        "expected": "similar"
+      },
+      {
+        "id": "0001628280-26-025108",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001628280-25-047114",
+        "expected": "similar"
+      }
+    ],
+    "reason": "Board departures are separate from earnings."
+  },
+  {
+    "id": "0001193125-26-204128",
+    "pairs": [
+      {
+        "id": "0001628280-25-056768",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001628280-26-002429",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001193125-25-262593",
+        "expected": "similar"
+      }
+    ],
+    "reason": "Compare senior note offerings separately from litigation and staffing."
+  },
+  {
+    "id": "0001628280-26-039193",
+    "pairs": [
+      {
+        "id": "0001326801-25-000090",
+        "expected": "similar"
+      },
+      {
+        "id": "0001628280-26-028364",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001628280-26-025108",
+        "expected": "different_scope"
+      }
+    ],
+    "reason": "The previous annual vote is the direct counterpart."
+  },
+  {
+    "id": "0001628280-26-075541",
+    "pairs": [
+      {
+        "id": "0001628280-26-050596",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001628280-25-056768",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001193125-26-204128",
+        "expected": "different_scope"
+      }
+    ],
+    "reason": "The Class C case differs from the earlier derivative settlement. A standalone earnings release or bond sale is also unrelated."
+  },
+  {
+    "id": "0001045810-25-000082",
+    "pairs": [
+      {
+        "id": "0001045810-25-000007",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001045810-23-000217",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001045810-22-000146",
+        "expected": "different_scope"
+      }
+    ],
+    "reason": "H20 licensing differs in product scope from the A800/H800 and A100/H100 restrictions and the broader policy framework."
+  },
+  {
+    "id": "0001045810-26-000003",
+    "pairs": [
+      {
+        "id": "0001045810-25-000179",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001045810-25-000197",
+        "expected": "similar"
+      },
+      {
+        "id": "0001045810-25-000039",
+        "expected": "different_scope"
+      }
+    ],
+    "reason": "Compare director resignations rather than shareholder votes or compensation."
+  },
+  {
+    "id": "0001045810-26-000024",
+    "pairs": [
+      {
+        "id": "0001045810-25-000039",
+        "expected": "similar"
+      },
+      {
+        "id": "0001045810-26-000003",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001045810-25-000197",
+        "expected": "different_scope"
+      }
+    ],
+    "reason": "Compare annual variable compensation plans. A board departure is a different event."
+  },
+  {
+    "id": "0001045810-26-000082",
+    "pairs": [
+      {
+        "id": "0001045810-26-000060",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001045810-26-000026",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001045810-26-000003",
+        "expected": "different_scope"
+      }
+    ],
+    "reason": "A CEO transition with an interim successor is distinct from other retirements and a board departure."
+  },
+  {
+    "id": "0001628280-26-049213",
+    "pairs": [
+      {
+        "id": "0001628280-26-046717",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001628280-26-026551",
+        "expected": "similar"
+      },
+      {
+        "id": "0001628280-26-022956",
+        "expected": "different_scope"
+      }
+    ],
+    "reason": "Use financial results and exclude delivery releases, despite Item 2.02 in both."
+  },
+  {
+    "id": "0001628280-26-064366",
+    "pairs": [
+      {
+        "id": "0001628280-26-049213",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001628280-26-046717",
+        "expected": "similar"
+      },
+      {
+        "id": "0001628280-26-022956",
+        "expected": "similar"
+      }
+    ],
+    "reason": "Operating delivery updates do not report complete quarterly financial results."
+  },
+  {
+    "id": "0001628280-26-066738",
+    "pairs": [
+      {
+        "id": "0001628280-26-049213",
+        "expected": "similar"
+      },
+      {
+        "id": "0001628280-26-064366",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001628280-26-026551",
+        "expected": "similar"
+      }
+    ],
+    "reason": "Only the two financial releases are comparable to quarterly earnings."
+  },
+  {
+    "id": "0001628280-26-077324",
+    "pairs": [
+      {
+        "id": "0001104659-25-108507",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001628280-25-034692",
+        "expected": "different_scope"
+      },
+      {
+        "id": "0001628280-26-003837",
+        "expected": "different_scope"
+      }
+    ],
+    "reason": "A compensation plan change, meeting date or results release does not give a comparable vote result."
+  }
+]

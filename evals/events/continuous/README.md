@@ -1,0 +1,68 @@
+# Continuous Event Intelligence
+
+[Review queue](https://finance.imrocky.com/events#history) · [Comparison dashboard](https://finance.imrocky.com/evaluation#matching) · [Portfolio risk methodology](../risk/README.md) · [中文路线图](../../../docs/AI-UPGRADE-ROADMAP.zh-CN.md)
+
+Two separate checks answer two different questions. Is the source still usable? Given two public disclosures, does an optional model review agree with the reference judgement of comparability?
+
+## Following a disclosure
+
+1. The existing hourly worker in [backend/events](../../../backend/events/index.js) reuses the seven [SEC submissions indexes](https://www.sec.gov/search-filings/edgar-application-programming-interfaces). It checks issuer identity, accession, acceptance time, document name and column lengths. No second scheduler, broker upload or API key is required.
+2. A new 8-K, 10-Q or 10-K is recorded once by accession. The recent alerts only cover 45 days of filings. The review history persists across refreshes and restarts in the existing, atomically replaced application cache. A failed write leaves the last successful state visible. The public [history API](https://finance.imrocky.com/api/events/history) only reads the snapshot. It includes no portfolio and cannot trigger a model run.
+3. Only reviewed 8-Ks with documented event subjects may be used as historical examples. Each replay still needs a complete, non-overlapping price window. Financial reports are candidates for document review. Registrations supply context for withdrawal requests. New candidates cannot update the studied prices or release themselves.
+4. The worker compares covered index rows, logs changed fields and rotates one primary 8-K or 8-K/A body check per sweep when there is time. It stores a SHA-256 fingerprint, not the filing text. On an unchanged universe of 165 eligible documents, an uninterrupted hourly cycle takes about a week. Requests may fail or be skipped. Other forms, exhibits and changes between checks do not have continuous text coverage.
+5. A missing row within the covered interval prompts verification. A second absence at least 30 minutes later is recorded separately. The oldest potentially truncated day, empty results, malformed data and a failed issuer request cannot establish removal. A reappearance is recorded. A discrepancy, Item 4.02 or unresolved amendment places affected comparisons on hold in both the local assistant and server-side reviewer. A change to the shortlist while the model runs invalidates its response. See [SEC guidance on index corrections and deletions](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data).
+6. The service proposes amendment links by issuer, original form, report period and compatible file number. Registration amendments use the registration file number. A request to withdraw a registration (RW) or amendment (AW) can refer only to a relevant registration or amendment, respectively. A request to withdraw a request is its own notice. Confirmed links require reviewed evidence. A request alone leaves the final disposition unconfirmed. See [SEC withdrawal types](https://www.sec.gov/submit-filings/filer-support-resources/how-do-i-guides/withdraw-registration-or-certification-statement).
+
+The [starting snapshot](../../../backend/events/tracking/seed.json) is dated 2026-12-24 17:58 UTC. It contains 259 selected filings since January 2025 and 22 earlier sources. The 281 accessions comprise 164 reviewed current reports, 56 financial reports queued for review, 41 reference filings, 17 amendment accessions and 3 withdrawal requests. The risk library also has four earlier NVIDIA events outside this monitoring interval. Counts on the website can change. The 17 amendment links include six reporting amendments, one S-4/A and ten S-8 POS submissions covering two shared amendments. Counts refer to filings, not independent shocks. The 3 RW examples are historical NVIDIA submissions from 1998 and 2000. No recent withdrawal is inferred.
+
+| Examine | What to check |
+| --- | --- |
+| [Apple](https://finance.imrocky.com/events#history/0001140361-26-035325) | [September 2026 supplement](https://www.sec.gov/Archives/edgar/data/320193/000114036126035325/ef20081427_8ka.htm) adds compensation information to the earlier CEO transition. Both versions stay visible. |
+| [Meta](https://finance.imrocky.com/events#history/0001326801-25-000098) and [Microsoft](https://finance.imrocky.com/events#history/0001193125-25-337091) | The [Meta amendment](https://www.sec.gov/Archives/edgar/data/1326801/000132680125000098/a2025forms-8pos.htm) covers eight registrations. The [Microsoft amendment](https://www.sec.gov/Archives/edgar/data/789019/000119312525337091/d76076ds8pos.htm) covers two. Each follows its own registration number. |
+| [NVIDIA](https://finance.imrocky.com/events#history/0001012870-00-005325) | The [October 2000 request](https://www.sec.gov/Archives/edgar/data/1045810/000101287000005325/0001012870-00-005325-index.htm) concerns a registration on Form S-3. A missing index entry would not supply that evidence. |
+
+### Reviewing the queue
+
+Use the accession permalink to inspect the original and the proposed link in EDGAR. Check issuer, registrant file number, reporting period, acceptance date and the cited explanatory text. Record the amendment or withdrawal relationship in [build.py](build.py), with an excerpt locator and identifying phrase. Rebuild a **new dated edition** of the snapshot in a separate working tree or cache, inspect the differences and keep the earlier edition in Git. Include older SEC submission files if the recent index has rolled forward. Review the affected subject, related disclosures and independent market data before using the [catalog release procedure](../risk/README.md). Reconcile new fingerprints with actual documents before clearing a hold. A public browser has no write permission. Removing a record from an index does not remove the audit trail.
+
+## How the comparison test was run
+
+The [reference table](pairs.json) was fixed before the paid run. Four anchors per issuer, seven issuers, three earlier candidates per anchor. The 84 unique pairs reuse 82 SEC 8-Ks and three Tesla delivery exhibits. A candidate has a complete five-session window ending before the reference day. Same-episode pairs are excluded. An internal review labelled 28 pairs comparable, 54 different in scope and two mixed. The model can also say unclear. There are no unclear reference labels here. The set does not test recognition of truly ambiguous inputs and has no independent second rater.
+
+[DeepSeek Flash](recorded.json) received only the issuer, reference topic, dates and reviewed public summaries through the [application reviewer](../../../backend/assistant/eventRisk.js). No returns, holdings, model answer keys or free-form user messages were sent. The model provides a label per candidate. A deterministic rule keeps independently identified mixed disclosures labelled mixed. Invalid answers remain in the denominator. No score changes historical prices, user weights or the order of precedents.
+
+| Decision rule | Correct | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: | ---: |
+| Same first SEC item | 50/84 | 45.2% | 100.0% | 62.2% |
+| Same curated topic | 71/84 | 68.3% | 100.0% | 81.2% |
+| DeepSeek Flash | 81/84 | 90.3% | 100.0% | 94.9% |
+| DeepSeek plus filing rules | 81/84 | 90.3% | 100.0% | 94.9% |
+
+For the binary decision only comparable is positive. The model had 28 true positives, 53 true negatives, 3 false matches and zero missed matches **given the supplied pairs**. The stricter label agreement was 77/84 (91.7%). The false matches concern distinct Microsoft roles, a US versus EU competition decision and separate Meta lawsuits. Three unclear Microsoft responses and one Tesla mixed label account for four more exact-label disagreements.
+
+The separate five-session retrieval check admits 39 of the tested pairs. It finds 26/28 comparable pairs (92.9% recall within these examples), missing two earlier bond offerings. On those 39 pairs, 37 binary labels agreed in the challenge run. The experiment deliberately supplied harder alternatives outside the usual shortlist. This is a subset analysis of the same recorded calls. Model answers might differ with different companion candidates. It cannot establish end-to-end accuracy on future events, general retrieval recall across all filings or price-prediction ability.
+
+The 28 sequential calls completed on 2026-12-24 UTC. They used 9,424 input and 461 output tokens. Median response time was 371 ms and p95 was 523 ms. The recorded 2026-12-19 rate assumptions imply USD 0.0016902–0.0033804 for the run. These are estimates, not an invoice. The dashboard replays labels without live calls. A new independent, time-separated test with adjudicated ambiguous cases is the next check.
+
+## Reproduce
+
+From the repository root after installing the backend and frontend dependencies, offline by default.
+
+~~~sh
+node evals/events/continuous/run.cjs --check
+node --test backend/tests/filing-history.test.js
+python3 -B -m unittest discover -s evals/events -p test_continuous.py
+CI=true npm test --prefix frontend -- --watchAll=false --runInBand 'FilingHistory|Matching|EventRisk'
+~~~
+
+The Node test recomputes each dashboard score, checks the digest binding the public evidence to the reference set, and compares the result with the committed [dashboard file](../../../frontend/src/pages/evaluation/matching.json). Use “--build” in place of “--check” to regenerate that file from the recorded labels. Retain a copy of the earlier evidence before changing either input.
+
+To verify primary sources from a clean, external cache, use a single process and follow [SEC fair access guidance](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data). Omit “--fetch” for a fully offline recheck. A changed source or a rolling submission boundary requires reconciliation.
+
+~~~sh
+cache_dir=$(mktemp -d)
+python3 -B evals/events/continuous/build.py "$cache_dir" --fetch --check
+python3 -B evals/events/continuous/verify_sources.py "$cache_dir" --fetch
+~~~
+
+For a separate paid operator rerun only, supply the existing approved provider configuration outside Git. Run “node evals/events/continuous/run.cjs --live /path/to/new-run.json” with a new private output path. A partial file with the same evidence digest and model can resume. Budget for 28 calls. The browser and CI never run this mode.

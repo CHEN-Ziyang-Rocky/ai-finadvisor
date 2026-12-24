@@ -3,6 +3,7 @@ const path=require('node:path');
 const run=require('node:util').promisify(require('node:child_process').execFile);
 const {createProvider}=require('../assistant/provider');
 const briefs=require('./briefs');
+const tracking=require('./tracking');
 const {classify,eligible}=require('./signals');
 const HOUR=3600000,DAY=24*HOUR;
 const cache=path.resolve(__dirname,'../data/events-cache.json');
@@ -21,6 +22,7 @@ function save(state){
 }
 function createWatch({load=collect,write=save,provider=createProvider,readArticles=null,now=Date.now,initial={}}={}){
   let state=initial,running=false;
+  let guard=tracking.receipt(state.history,now()).guard;
   const fresh=(s,t)=>s.ok&&t-s.success<3*HOUR;
   function view(){
     const t=now(),sources=state.sources||[],events=new Map();
@@ -39,7 +41,7 @@ function createWatch({load=collect,write=save,provider=createProvider,readArticl
     const feeds=sources.map(({name,ticker,success,ok})=>({name,ticker,success,ok:fresh({ok,success},t)}));
     return {checked:state.checked||null,status:!state.checked?'warming':
       !feeds.some(s=>s.ok)?'unavailable':feeds.every(s=>s.ok)?'ready':'partial',
-      sources:feeds,events:[...events.values()].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))};
+      sources:feeds,filingGuard:guard,events:[...events.values()].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))};
   }
   async function refresh(){
     if(running)return;
@@ -61,9 +63,13 @@ function createWatch({load=collect,write=save,provider=createProvider,readArticl
         }):old?.rows||[];
         return {ticker,name,ok,success:ok?t:old?.success||null,rows:records};
       });
-      state={checked:t,sources,budget:state.budget};
+      const history=tracking.advance(state.history,results,t);
+      const next={checked:t,sources,budget:state.budget,history};
+      const nextGuard=tracking.receipt(history,t).guard;
       // Publish the snapshot even if AI is offline. A failed write must prevent spending.
-      write(state);
+      write(next);
+      state=next;
+      guard=nextGuard;
       const pending=view().events.filter(r=>r.current&&!r.signal&&eligible(r)&&t-Date.parse(r.at)<=7*DAY);
       const ai=provider();
       function reserve(){
@@ -128,7 +134,13 @@ function createWatch({load=collect,write=save,provider=createProvider,readArticl
     }catch{console.warn('Event refresh incomplete. Check feed health, storage or model availability.');}
     finally{running=false;}
   }
-  return {view,refresh};
+  function history(){
+    const output=tracking.receipt(state.history,now());
+    const current=new Map(view().events.filter(r=>r.current&&r.kind==='sec').map(r=>[r.url,r.id]));
+    for(const r of output.records)if(current.has(r.url))r.liveId=current.get(r.url);
+    return output;
+  }
+  return {view,refresh,history,guard:()=>guard};
 }
 
 // One timer in the single FinAdvisor API process. HTTP requests only read snapshots.
@@ -146,4 +158,8 @@ function serve(_req,res){
   if(!watch)return res.status(503).json({error:'Event feed offline'});
   res.set('Cache-Control','public, max-age=30').json(watch.view());
 }
-module.exports={createWatch,start,serve};
+function serveHistory(_req,res){
+  res.set('Cache-Control','public, max-age=30').json(watch?.history()||tracking.receipt(null,Date.now()));
+}
+function currentGuard(){return watch?.guard();}
+module.exports={createWatch,start,serve,serveHistory,currentGuard};

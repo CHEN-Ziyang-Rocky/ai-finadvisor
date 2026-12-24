@@ -30,6 +30,16 @@
 2. 展开第一张案例的 **How each holding contributed**。示例里英伟达约占 14.80%，首个完整交易日跌 6.87%，贡献约 −1.02 个百分点。同期整组重放为 −3.77%。点击 **Test -6.87% on NVDA alone**，解释只动一只股票的假设。改选下跌 10% 时约为 −1.48%，可与已有 MCP 单股试算交叉核对。
 3. 如果面试官追问为什么用规则，展示 [Meta 的多事项公告](https://finance.imrocky.com/tools/assistant?event=0001628280-26-066700) 和 [两轮模型分歧及修复记录](../evals/events/risk/README.md)。模型可以提示两段公开材料有哪些可比性问题。计算、引用、时间约束和已核对的风险提示由代码控制。无需把用户持仓发给模型。
 
+## 用 40 秒说清检索与模型的区别
+
+1. 打开[苹果补充公告](https://finance.imrocky.com/events#history/0001140361-26-035325)，沿 Filing timeline 回到 4 月原件。说明系统按 SEC 受理编号增量保存，9 月披露的薪酬信息不会提前写入 4 月的比较。
+2. 打开[匹配评测](https://finance.imrocky.com/evaluation#matching)，在 Incorrect decisions 里选 GOOGL。两条广告技术反垄断披露分别涉及美国裁决和欧盟罚款。给面试官看两份 SEC 原文，再解释为何同主题仍可能误配。
+3. 公司切回 All companies，选择 Missed by shortlist。解释 84 对预选样本里，DeepSeek 二分类正确 81 对。但检索只找到 28 个应当相似样本中的 26 个。模型无法弥补没有进入候选的证据。样本由项目内部标注，结论只适用于这组题。
+
+可用于英文简历的表述
+
+- Built an hourly SEC filing review queue for seven issuers with revision tracking and evidence checks. Evaluated DeepSeek on 84 internally labelled event pairs, separating classification accuracy (81/84) from shortlist recall on the test set (26/28).
+
 ## 面试追问
 
 **怎样防止回测偷看未来？** 每月用此前 60 个月重新估计权重，再用下月真实收益评分。两种策略都按交易金额计 10 个基点成本。今天选定股票池仍有选择偏差，短期结果无法证明长期优势。[试算记录](../tools/research-mcp/example-trial.json)

@@ -1,6 +1,7 @@
 import React,{useEffect,useState} from 'react';
 import {matchFilings} from './FilingsWatch';
 import EventBrief from './EventBrief';
+import FilingHistory from './FilingHistory';
 import './EventWatch.css';
 
 const companies={AAPL:'Apple',MSFT:'Microsoft',AMZN:'Amazon',GOOGL:'Alphabet',META:'Meta',NVDA:'NVIDIA',TSLA:'Tesla'};
@@ -28,10 +29,11 @@ export function useFeed(){
     const [data,setData]=useState(null);
     const [failed,setFailed]=useState(false);
     useEffect(()=>{
-        let active=true,timer;
-        const controller=new AbortController();
+        let active=true,timer,controller;
         async function update(){
             let delay=300000;
+            controller=new AbortController();
+            const deadline=setTimeout(()=>controller.abort(),12000);
             try{
                 const r=await fetch('/api/events',{credentials:'omit',signal:controller.signal,cache:'no-store'});
                 if(!r.ok)throw Error();
@@ -40,6 +42,7 @@ export function useFeed(){
                 if(active){setData(body);setFailed(false);}
                 if(body.status==='warming')delay=8000;
             }catch{if(active)setFailed(true);delay=60000;}
+            finally{clearTimeout(deadline);}
             if(active)timer=setTimeout(update,delay);
         }
         update();
@@ -138,8 +141,20 @@ export function EventWatch({portfolio,onResearch}){
     </section>;
 }
 export default function EventsPage(){
+    const [hash,setHash]=useState(window.location.hash);
+    useEffect(()=>{
+        const change=()=>{setHash(window.location.hash);window.scrollTo(0,0);};
+        window.addEventListener('hashchange',change);
+        return ()=>window.removeEventListener('hashchange',change);
+    },[]);
+    const history=hash==='#history'||hash.startsWith('#history/');
     return <main className="ew-page"><h1>Event watch</h1>
-        <p>Follow company announcements and test portfolio exposure. <a href="/evaluation#events">Explore 72 historical filings →</a></p>
-        <EventWatch/>
+        <p>Follow company announcements and check for revisions before comparing past events.</p>
+        <nav className="fh-nav" aria-label="Event tools">
+          <a href="#news" aria-current={!history?'page':undefined}>News &amp; filings</a>
+          <a href="#history" aria-current={history?'page':undefined}>Filing history &amp; review queue</a>
+          <a href="/evaluation#matching">Matching accuracy ↗</a>
+        </nav>
+        {history?<FilingHistory path={hash}/>:<><EventWatch/><a href="/evaluation#events">Explore 72 historical filings →</a></>}
     </main>;
 }

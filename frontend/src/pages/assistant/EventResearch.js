@@ -134,7 +134,7 @@ export default function EventResearch({
         {historyLink}
       </>
     );
-  if (!workspace)
+  if (!workspace || (!data && !failed))
     return (
       <>
         <p role="status">Checking sources and portfolio…</p>
@@ -174,6 +174,7 @@ export default function EventResearch({
   const horizon = chosenDays ?? schedule(normalized, revision === 0 ? requestedHorizon : null);
   const row = error || !horizon ? null : choice;
   const delayed = data?.sources?.filter((s) => !s.ok).map((s) => s.ticker + ' · ' + s.name) || [];
+  const guard = data?.filingGuard;
 
   function choose(id, scope = 'all') {
     setChosenDays(null);
@@ -268,7 +269,7 @@ export default function EventResearch({
       <small>
         {query ? (search.matches?.length || 0) + ' matches · ' : ''}
         {events.length} SEC filings indexed through {filingCutoff} · <a href="/events">News &amp; filings</a>{' '}
-        · {historyLink}
+        · <a href="/events#history">Filing changes</a> · {historyLink}
       </small>
       {offline ? (
         <p role="alert" className="eb-warning">
@@ -282,10 +283,16 @@ export default function EventResearch({
           items and the dated SEC collection are available.
         </p>
       ) : null}
-      {row ? (
+      {row && guard?.held?.includes(row.id) ? (
+        <p className="er-note" role="alert">
+          This filing needs verification. Comparisons are paused.{' '}
+          <a href={'/events#history/' + row.id}>Inspect the change →</a>
+        </p>
+      ) : row ? (
         <EventRisk
-          key={row.id + '-' + revision}
+          key={row.id + '-' + revision + '-' + (guard?.held || []).join(',')}
           row={row}
+          guard={guard}
           assumed={assumed}
           initialHorizon={horizon}
           snapshot={snapshot}

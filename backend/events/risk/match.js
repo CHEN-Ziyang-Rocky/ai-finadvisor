@@ -47,12 +47,13 @@ const example = {
 function anchorFor(id) {
   return id === example.id ? example : byId.get(id);
 }
-function planFor(id, horizon) {
+function planFor(id, horizon, guard) {
   const anchor = anchorFor(id);
-  if (!anchor || !horizons.includes(horizon)) return null;
+  const held = new Set(guard?.held || []);
+  if (!anchor || !horizons.includes(horizon) || held.has(id)) return null;
   const date = anchor.at?.slice(0, 10) || filingCutoff;
   const related = anchor.episode
-    ? events.filter((x) => x.id !== anchor.id && x.episode === anchor.episode)
+    ? events.filter((x) => x.id !== anchor.id && x.episode === anchor.episode && !held.has(x.id))
     : [];
   const candidates = events.filter(
     (x) =>
@@ -61,8 +62,12 @@ function planFor(id, horizon) {
   const history = [];
   const episodes = new Set(anchor.episode ? [anchor.episode] : []);
   let boundary = date;
-  const skipped = { incomplete: 0, episode: 0, overlap: 0, older: 0 };
+  const skipped = { incomplete: 0, episode: 0, overlap: 0, older: 0, held: 0 };
   for (const row of candidates) {
+    if (held.has(row.id)) {
+      skipped.held++;
+      continue;
+    }
     // Do not admit a return that was still unknowable on the announcement date.
     const end = row.windows[horizon]?.end;
     if (!end || end >= date) {

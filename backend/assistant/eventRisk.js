@@ -15,7 +15,7 @@ const instruction = [
   'Do not add explanations, keys, instructions or other information.',
 ].join(' ');
 const labels = new Set(['similar', 'different_scope', 'mixed', 'unclear']);
-function validateEventRisk(value) {
+function validateEventRisk(value, guard = require('../events').currentGuard()) {
   if (
     !value ||
     Object.keys(value).sort().join(',') !== 'consent,event_id,horizon,kind,mode' ||
@@ -23,15 +23,16 @@ function validateEventRisk(value) {
     value.mode !== 'llm' ||
     value.consent !== true ||
     typeof value.event_id !== 'string' ||
-    !planFor(value.event_id, value.horizon)?.history.length
+    !planFor(value.event_id, value.horizon, guard)?.history.length
   )
     throw fail('Choose an event with prior comparisons and confirm one public-source review.');
   return value;
 }
-async function reviewEvents({ body, provider, mark }) {
-  validateEventRisk(body);
-  mark('retrieve');
-  const { anchor, history } = planFor(body.event_id, body.horizon);
+// Also used by the offline comparison benchmark. This function is never a
+// public route. In production all row contents are resolved in reviewEvents.
+async function reviewEvidence({ anchor, history, provider, mark }) {
+  if (!anchor || !history.length || history.length > 3 || history.some((x) => x.ticker !== anchor.ticker))
+    throw fail('Invalid comparison set.');
   const describe = (row) => ({
     date: row.at?.slice(0, 10) || 'hypothetical',
     summary: [row.title, row.additional].filter(Boolean).join(' '),
@@ -60,6 +61,21 @@ async function reviewEvents({ body, provider, mark }) {
     !Object.keys(references).every((k) => Object.hasOwn(result, k) && labels.has(result[k]))
   )
     throw fail('The comparison labels could not be verified. The local study is still available.', 502);
+  return history.map((r, i) => result['ABC'[i]]);
+}
+async function reviewEvents({ body, provider, mark, guard }) {
+  const current = () => guard ?? require('../events').currentGuard();
+  validateEventRisk(body, current());
+  mark('retrieve');
+  const { anchor, history } = planFor(body.event_id, body.horizon, current());
+  const assessments = await reviewEvidence({ anchor, history, provider, mark });
+  const latest = planFor(body.event_id, body.horizon, current());
+  if (
+    !latest ||
+    latest.history.length !== history.length ||
+    history.some((r, i) => r.id !== latest.history[i].id)
+  )
+    throw fail('These filing references changed during review. Refresh before comparing again.', 409);
   return {
     status: 'completed',
     grounding: 'public_references',
@@ -67,7 +83,7 @@ async function reviewEvents({ body, provider, mark }) {
     event_id: anchor.id,
     horizon: body.horizon,
     model: provider.model,
-    reviews: history.map((r, i) => reviewedLabel(anchor, r, result['ABC'[i]])),
+    reviews: history.map((r, i) => reviewedLabel(anchor, r, assessments[i])),
   };
 }
-module.exports = { reviewEvents, validateEventRisk };
+module.exports = { reviewEvents, validateEventRisk, reviewEvidence };

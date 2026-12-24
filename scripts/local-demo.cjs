@@ -13,7 +13,9 @@ const app=express();
 app.use(express.json({limit:'64kb'}));
 app.use('/api/demo',require('../backend/demo/router').createDemoRouter());
 // Static archive for the offline browser smoke test. Never starts the public worker.
+app.get('/api/events/history',require('../backend/events').serveHistory);
 app.get('/api/events',(_req,res)=>res.json({status:'unavailable',checked:null,sources:[],
+  filingGuard:require('../backend/events/tracking').receipt(null,Date.now()).guard,
   events:[{id:'offline',ticker:'AAPL',kind:'sec',title:'Offline example · SEC filing archive',
     at:'2026-11-09T21:30:40Z',url:'https://www.sec.gov/edgar/browse/?CIK=320193',current:false,alert:false}]}));
 app.get('/api/assets',(_req,res)=>res.json({weekly:null}));

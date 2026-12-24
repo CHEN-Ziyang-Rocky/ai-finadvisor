@@ -341,3 +341,23 @@ test('only an explicit public review adds labels to the exact citations, keeping
   expect(screen.getAllByText('Portfolio replay').map((x) => x.textContent)).toEqual(before);
   expect(api.post).toHaveBeenCalledTimes(1);
 });
+
+test('filing status blocks a flagged reference before portfolio or model review, and filters an earlier comparison',async()=>{
+  const filingGuard={held:[h20.id],related:{}};
+  global.fetch.mockResolvedValue({ok:true,json:async()=>({...publicData,filingGuard})});
+  const view=render(<EventResearch eventId={h20.id} capabilities={caps}/>);
+  expect(await screen.findByText(/Comparisons are paused/)).toBeVisible();
+  expect(screen.queryAllByRole('article')).toHaveLength(0);
+  view.unmount();
+  render(<EventResearch eventId={nvidia} capabilities={caps} requestedHorizon="5"/>);
+  await screen.findByText(/held for verification|pending verification|exclud.*verification|awaiting verification|under review/i);
+  expect(screen.getAllByRole('article',{name:/Prior event/})).toHaveLength(2);
+  expect(api.post).not.toHaveBeenCalled();
+});
+test('a reviewed supplement stays reachable from the original announcement',async()=>{
+  const id='0001140361-26-015711',notice='0001140361-26-035325';
+  global.fetch.mockResolvedValue({ok:true,json:async()=>({...publicData,filingGuard:{held:[],related:{[id]:[notice]}}})});
+  render(<EventResearch eventId={id}/>);
+  expect(await screen.findByRole('link',{name:/Review the original and update/})).toHaveAttribute('href','/events#history/'+notice);
+  expect(api.post).not.toHaveBeenCalled();
+});

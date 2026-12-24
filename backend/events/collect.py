@@ -36,11 +36,11 @@ class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *args):
         return None
 
-def fetch(url):
+def fetch(url, *, limit=3_000_000):
     req = Request(url, headers={'User-Agent':'Rocky Finance research (https://finance.imrocky.com)'})
     with build_opener(NoRedirect).open(req, timeout=6) as response:
-        data = response.read(3_000_001)
-        if len(data) > 3_000_000 or response.status != 200:
+        data = response.read(limit+1)
+        if len(data) > limit or response.status != 200:
             raise ValueError('Invalid response')
         return data
 
@@ -70,7 +70,45 @@ def record(ticker, kind, date, url, title, **extra):
     key = hashlib.sha256((ticker+' '+url).encode()).hexdigest()[:24]
     return dict(id=key, ticker=ticker, kind=kind, at=date.isoformat(), url=url, title=title, **extra)
 
-def filings(data, ticker, now):
+TRACK_FROM = '2025-01-01'
+BASE_FORMS = {'8-K', '10-K', '10-Q', '8-A12B', '8-A12G', 'S-1', 'S-3', 'S-4',
+              'S-8', 'S-11', 'F-1', 'F-3', 'F-4', 'S-3ASR', 'F-3ASR'}
+TRACK_FORMS = BASE_FORMS | {name+'/A' for name in BASE_FORMS} | {
+    'RW', 'AW', 'RW WD', 'AW WD', 'S-8 POS', 'POS AM', 'POSASR'}
+
+def index_record(f, i):
+    """Only public accession metadata. Never forward the EDGAR response itself."""
+    key = f['accessionNumber'][i]
+    doc = f['primaryDocument'][i]
+    if not re.fullmatch(r'\d{10}-\d{2}-\d{6}', key):
+        raise ValueError('Invalid accession')
+    if not isinstance(doc, str) or (doc and not re.fullmatch(
+            r'[A-Za-z0-9_][A-Za-z0-9._-]{0,199}\.(?:html?|txt|pdf|xml)', doc, re.I)):
+        raise ValueError('Unknown document format')
+    if type(f['size'][i]) is not int or f['size'][i] < 0:
+        raise ValueError('Invalid byte count')
+    return dict(id=key, form=f['form'][i], doc=doc, accepted=stamp(f['acceptanceDateTime'][i]).isoformat(),
+                filed=f['filingDate'][i], period=f['reportDate'][i], file=f['fileNumber'][i],
+                items=sorted(set(code.strip() for code in f['items'][i].split(',')
+                                 if re.fullmatch(r'\d\.\d\d',code.strip()))), size=f['size'][i])
+
+def filing_index(f, now):
+    # The oldest day can be truncated when an issuer rolls over to an archive.
+    # Never infer absence on a partial boundary day.
+    dates = [datetime.strptime(x, '%Y-%m-%d').date() for x in f['filingDate']]
+    if not dates or any(len(f[key]) != len(dates) for key in (
+            'form','accessionNumber','acceptanceDateTime','primaryDocument',
+            'reportDate','fileNumber','items','size')):
+        raise ValueError('Incomplete submission index')
+    start = max(TRACK_FROM, (min(dates)+timedelta(days=1)).isoformat())
+    rows = [index_record(f,i) for i,form in enumerate(f['form'])
+            if form in TRACK_FORMS and f['filingDate'][i] >= TRACK_FROM
+            and stamp(f['acceptanceDateTime'][i]) <= now]
+    if len({x['id'] for x in rows}) != len(rows):
+        raise ValueError('Duplicate submission')
+    return dict(since=start, records=rows)
+
+def filings(data, ticker, now, source=None):
     obj = json.loads(data)
     cik = CIKS[ticker]
     if int(obj['cik']) != cik or ticker not in obj['tickers']:
@@ -79,6 +117,12 @@ def filings(data, ticker, now):
     rows = []
     if not f['form']:
         raise ValueError('Empty SEC snapshot')
+    if source is not None:
+        try:
+            source['index'] = filing_index(f, now)
+        except (ValueError, KeyError, IndexError, TypeError):
+            # A malformed history must not erase the last good one or break alerts.
+            source['index'] = None
     for i, form in enumerate(f['form']):
         if form.removesuffix('/A') not in {'8-K','10-Q','10-K'}:
             continue
@@ -139,7 +183,24 @@ def recalls(data, now):
             rows.append(record('TSLA','recall',date,url,'Recall '+campaign+' · '+clean(entry['Component'])[:100]))
     return rows
 
+def check_document(sources, now):
+    """Rotate one 8-K body check per sweep within the existing worker budget."""
+    candidates = sorted((r['id'], s['ticker'], r) for s in sources if s.get('index') and s.get('rows') is not None
+                        for r in s['index']['records'] if r['form'] in ('8-K', '8-K/A') and r['size'] > 0
+                        and r['doc'].lower().endswith(('.htm','.html')))
+    if not candidates:
+        return
+    key, ticker, row = candidates[int(now.timestamp()//3600) % len(candidates)]
+    url = f"https://www.sec.gov/Archives/edgar/data/{CIKS[ticker]}/{key.replace('-', '')}/{row['doc']}"
+    try:
+        data = fetch(url)
+        if len(data) > 1000 and b'8-K' in data and b'<html' in data.lower():
+            row['sha256'] = hashlib.sha256(data).hexdigest()
+    except (OSError, IncompleteRead, ValueError):
+        pass  # A failed download is not evidence of withdrawal.
+
 def collect():
+    started = time.monotonic()
     results = []
     # The parent process has a 115-second limit for all 15 feeds. At most
     # two extra fetches per snapshot, never more than one per endpoint.
@@ -156,13 +217,14 @@ def collect():
                 retries -= 1
                 time.sleep(0.8)
                 data = fetch(url)
-            src['rows'] = parse(data, datetime.now(UTC))
+            now = datetime.now(UTC)
+            src['rows'] = filings(data,ticker,now,src) if parse is filings else parse(data,now)
         except Exception:
             src['rows'] = None  # Partial outages must not erase previously verified rows.
         results.append(src)
     for ticker, cik in CIKS.items():
         run(ticker,'SEC EDGAR',f'https://data.sec.gov/submissions/CIK{cik:010d}.json',
-            lambda data, now: filings(data,ticker,now))
+            filings)
         time.sleep(.35)
     for ticker, (url, _) in FEEDS.items():
         run(ticker,'Company news',url,lambda data, now: news(data,ticker,now))
@@ -170,6 +232,8 @@ def collect():
         year = datetime.now(UTC).year
         run('TSLA',f'NHTSA · {year} Model {model}',
             f'https://api.nhtsa.gov/recalls/recallsByVehicle?make=TESLA&model=MODEL%20{model}&modelYear={year}',recalls)
+    if time.monotonic() - started < 100:
+        check_document(results, datetime.now(UTC))
     return results
 
 if __name__=='__main__':

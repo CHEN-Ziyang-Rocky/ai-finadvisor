@@ -3,6 +3,7 @@ import {demoToken,signedIn,ensureWorkspace} from '../../utils/demo';
 import {money} from './Trace';
 import Models from './Models';
 import Events from './Events';
+import Matching from './Matching';
 import Safety from './Safety';
 import report from './benchmark.json';
 import './style.css';
@@ -166,16 +167,17 @@ export default function Evaluation(){
     window.addEventListener('hashchange',change);
     return ()=>window.removeEventListener('hashchange',change);
   },[]);
-  const runs=hash.startsWith('#runs'),safety=hash==='#safety',models=hash==='#models',events=hash==='#events'||hash.startsWith('#events/');
+  const matching=hash==='#matching',runs=hash.startsWith('#runs'),safety=hash==='#safety',models=hash==='#models',events=hash==='#events'||hash.startsWith('#events/');
   return <main className="ev">
     <div className="ev-title"><div><div>ROCKY FINANCE / RESEARCH ASSISTANT</div><h1>Evaluation dashboard</h1></div>
-      <nav aria-label="Evaluation views"><a aria-current={!runs&&!safety&&!models&&!events?'page':undefined} href="#reliability">Reliability</a>
+      <nav aria-label="Evaluation views"><a aria-current={!runs&&!safety&&!models&&!events&&!matching?'page':undefined} href="#reliability">Reliability</a>
         <a aria-current={safety?'page':undefined} href="#safety">Safety</a>
         <a aria-current={models?'page':undefined} href="#models">Models</a>
         <a aria-current={events?'page':undefined} href="#events">Event study</a>
+        <a aria-current={matching?'page':undefined} href="#matching">Matching</a>
         <a aria-current={runs?'page':undefined} href="#runs">My runs</a></nav>
     </div>
-    {events?<Events key={hash} path={hash}/>:models?<Models/>:safety?<Safety/>:runs?<Runs selected={hash.split('/')[1]}/>:<Reliability/>}
-    <footer><a href={'https://github.com/CHEN-Ziyang-Rocky/ai-finadvisor/blob/main/evals/'+(events?'events/study/README.md':models?'models/README.md':safety?'safety/README.md':'retrieval/RELIABILITY.md')}>Method and test data ↗</a> · <a href="/tools/assistant">Open research assistant →</a></footer>
+    {matching?<Matching/>:events?<Events key={hash} path={hash}/>:models?<Models/>:safety?<Safety/>:runs?<Runs selected={hash.split('/')[1]}/>:<Reliability/>}
+    <footer><a href={'https://github.com/CHEN-Ziyang-Rocky/ai-finadvisor/blob/main/evals/'+(matching?'events/continuous/README.md':events?'events/study/README.md':models?'models/README.md':safety?'safety/README.md':'retrieval/RELIABILITY.md')}>Method and test data ↗</a> · <a href="/tools/assistant">Open research assistant →</a></footer>
   </main>;
 }

@@ -12,6 +12,8 @@ Edit seven stock weights on the home page and choose **Check portfolio risk** fo
 
 [Explore 72 SEC disclosures](https://finance.imrocky.com/evaluation#events) and compare close-to-close excess returns with a market model. Open the [NVIDIA example](https://finance.imrocky.com/evaluation#events/0001045810-25-000082/20) or [inspect a model disagreement](https://finance.imrocky.com/evaluation#events/0001326801-25-000050/1). The [historical study](evals/events/study/README.md) includes independent calculations, primary sources and a later-period check on extracted financial values.
 
+[Follow new SEC filings and amendments](https://finance.imrocky.com/events#history) from seven issuers. Open [an Apple supplement](https://finance.imrocky.com/events#history/0001140361-26-035325) to trace the original or [inspect an NVIDIA registration withdrawal request](https://finance.imrocky.com/events#history/0001012870-00-005325). The [matching dashboard](https://finance.imrocky.com/evaluation#matching) separates model errors from retrieval misses on 84 internally labelled pairs. [Review policy and reproducibility](evals/events/continuous/README.md)
+
 ## Three-minute walkthrough
 
 1. In a new guest tab, choose **View sample report**. Five of seven selected stocks have positive weights. Click **Explain my risk**, then **Stress test a stock**. See why an isolated 20% decline in Apple would cost this sample portfolio about 8.27%.
