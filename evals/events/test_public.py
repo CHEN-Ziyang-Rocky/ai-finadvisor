@@ -1,6 +1,8 @@
 from datetime import datetime, timezone
 import json
 import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError, URLError
 from pathlib import Path
 import importlib.util
 
@@ -10,6 +12,34 @@ spec.loader.exec_module(events)
 NOW = datetime(2026, 12, 19, tzinfo=timezone.utc)
 
 class EventTests(unittest.TestCase):
+    def test_transient_failure_retries_once_without_repeating_the_snapshot(self):
+        failed = []
+        def read(url):
+            if 'nhtsa.gov' in url:
+                failed.append(url)
+                if len(failed) == 1:
+                    raise URLError(TimeoutError())
+                return b'{"Count":0,"results":[]}'
+            raise ValueError('Invalid format')
+        with patch.object(events,'fetch',side_effect=read) as fetch, patch.object(events.time,'sleep'):
+            result = events.collect()
+        self.assertEqual(fetch.call_count, len(result) + 1)
+        self.assertEqual(failed[0], failed[1])
+        self.assertEqual([s['rows'] for s in result[-2:]], [[], []])
+        self.assertTrue(all(s['rows'] is None for s in result[:-2]))
+
+    def test_only_two_transient_retries_and_no_retry_on_rate_limits_or_bad_data(self):
+        def count(error):
+            with patch.object(events,'fetch',side_effect=error) as fetch, patch.object(events.time,'sleep'):
+                result = events.collect()
+            self.assertTrue(all(s['rows'] is None for s in result))
+            return fetch.call_count - len(result)
+        self.assertEqual(count(TimeoutError()), 2)
+        self.assertEqual(count(HTTPError('https://example.org',503,'busy',{},None)), 2)
+        self.assertEqual(count(HTTPError('https://example.org',503,'busy',{'Retry-After':'60'},None)), 0)
+        self.assertEqual(count(HTTPError('https://example.org',429,'rate limit',{},None)), 0)
+        self.assertEqual(count(ValueError('Invalid response')), 0)
+
     def test_sec_amendment_and_identity(self):
         f = dict(form=['8-K/A'], primaryDocument=['test.htm'], accessionNumber=['0000320193-26-000099'],
                  acceptanceDateTime=['2026-12-18T10:12:00Z'], items=['5.02,9.01'])

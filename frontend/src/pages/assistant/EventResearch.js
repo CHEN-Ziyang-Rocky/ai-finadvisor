@@ -30,36 +30,50 @@ function describe(row, positions) {
     (topics[row.topic] || row.title)
   );
 }
-function schedule(question, requested) {
-  const n = Number(
-    question
-      .match(
-        /\b(1|3|5|20)\s*[- ]?(?:d\b|(?:trading )?(?:day|session)s?\b)|(?<!\d)(1|3|5|20)\s*(?:个)?交易日/i
-      )?.[0]
-      .match(/\d+/)?.[0]
-  );
-  return horizons.includes(n) ? n : horizons.includes(requested) ? requested : 1;
+// Ambiguous or unsupported numeric instructions need clarification. In
+// particular, never report a 1D replay for a user who asked for 10D.
+function schedule(q, requested) {
+  if (requested != null) return horizons.includes(Number(requested)) ? Number(requested) : null;
+  const unit =
+    /(?:\d+(?:\.\d+)?|[一二两三四五六七八九十]+)\s*-?\s*(?:d\b|(?:trading )?(?:day|session)s?\b|(?:个)?交易日|天|weeks?\b|months?\b|周|个月)/gi;
+  const found = q.match(unit) || [];
+  if (!found.length) return 1;
+  if (
+    found.length > 1 ||
+    /(?<![\d.-])\d{1,3}\s*(?:\/|,|-|–|or|to|and|或|和|到|至)\s*\d+\s*(?:d\b|(?:trading )?(?:days?|sessions?)|个?交易日|天)/i.test(
+      q
+    )
+  )
+    return null;
+  if (/(?:weeks?|months?|周|个月)/i.test(found[0])) return null;
+  const amount = found[0].match(/^(?:[\d.]+|[一二两三四五六七八九十]+)/)[0];
+  const n = { 一: 1, 三: 3, 五: 5, 二十: 20 }[amount] || Number(amount);
+  return horizons.includes(n) ? n : null;
 }
 function assumedShock(q) {
-  const figures = q.match(/[+-]?\d+(?:\.\d+)?\s*[%％]/g);
-  if (!figures) return {};
-  const m = q.match(
-    /(fall(?:s)?|fell|drop(?:s)?|decline(?:s)?|rise(?:s)?|rose|gain(?:s)?|下跌|跌|下降|上涨|涨)\s*(?:by\s+)?(\d+(?:\.\d+)?)\s*[%％]/i
+  const error = {
+    error:
+      'Choose a single hypothetical move between −100% and +100%, for example “NVIDIA export limits, −5%”.',
+  };
+  const signs = q.match(/%/g);
+  if (!signs)
+    return /(?:跌|涨|下降|跌幅|涨幅|\b(?:drop|fall|rise|gain)s?(?: by)?)\s*[+-]?\d|\d\s*(?:bps?\b|basis points)/i.test(
+      q
+    )
+      ? error
+      : {};
+  const figure = q.match(/([+-]?)\s*(\d+(?:\.\d+)?|\.\d+)\s*%/);
+  if (signs.length !== 1 || !figure) return error;
+  const prefix = q.slice(0, figure.index).trim();
+  if (/[+−\-.]$/.test(prefix) || (/\d,$/.test(prefix) && !figure[1])) return error;
+  const direction = prefix.match(
+    /(?:\b(fall(?:s)?|fell|drop(?:s)?|decline(?:s)?|down|rise(?:s)?|rose|gain(?:s)?|up)\s*(?:by)?|下跌|跌|下降|上涨|涨|涨幅|跌幅)$/i
   );
-  const val = m
-    ? (/rise|rose|gain|涨/i.test(m[1]) ? 1 : -1) * Number(m[2])
-    : Number(figures[0].replace(/[\s%％]/g, ''));
-  if (
-    figures.length !== 1 ||
-    (!m && !/^[+-]/.test(figures[0])) ||
-    !Number.isFinite(val) ||
-    Math.abs(val) > 100
-  )
-    return {
-      error:
-        'Choose a single hypothetical move between −100% and +100%, for example “NVIDIA export limits, −5%”.',
-    };
-  return { assumed: String(val) };
+  const sign = figure[1] && (figure[1] === '-' ? -1 : 1);
+  const implied = direction && (/rise|rose|gain|up|涨/i.test(direction[0]) ? 1 : -1);
+  if ((!sign && !implied) || (sign && implied && sign !== implied)) return error;
+  const val = (sign || implied) * Number(figure[2]);
+  return Number.isFinite(val) && Math.abs(val) <= 100 ? { assumed: String(val) } : error;
 }
 export default function EventResearch({
   question = '',
@@ -73,6 +87,7 @@ export default function EventResearch({
   const [input, setInput] = useState(question);
   const [query, setQuery] = useState(question);
   const [selected, setSelected] = useState(eventId);
+  const [chosenDays, setChosenDays] = useState(null);
   const [revision, setRevision] = useState(0);
   const [filter, setFilter] = useState(!eventId && !question ? 'held' : 'all');
   useEffect(() => {
@@ -154,10 +169,14 @@ export default function EventResearch({
         : query
           ? search.matches?.[0]
           : list[0];
-  const { assumed, error } = assumedShock(query.replaceAll('−', '-'));
-  const row = error ? null : choice;
+  const normalized = query.normalize('NFKC').replaceAll('−', '-');
+  const { assumed, error } = assumedShock(normalized);
+  const horizon = chosenDays ?? schedule(normalized, revision === 0 ? requestedHorizon : null);
+  const row = error || !horizon ? null : choice;
+  const delayed = data?.sources?.filter((s) => !s.ok).map((s) => s.ticker + ' · ' + s.name) || [];
 
   function choose(id, scope = 'all') {
+    setChosenDays(null);
     setInput('');
     setQuery('');
     setFilter(scope);
@@ -166,6 +185,7 @@ export default function EventResearch({
   }
   function submit(e) {
     e.preventDefault();
+    setChosenDays(null);
     setQuery(input.trim());
     setFilter('all');
     setSelected('');
@@ -258,7 +278,8 @@ export default function EventResearch({
         <p role="status">Checking live sources…</p>
       ) : data?.status === 'partial' ? (
         <p className="eb-warning">
-          Some feeds are delayed. Only current items and the dated SEC collection are available.
+          Some feeds are delayed. {delayed.length > 0 && <span>{delayed.join(', ')}. </span>}Only current
+          items and the dated SEC collection are available.
         </p>
       ) : null}
       {row ? (
@@ -266,12 +287,23 @@ export default function EventResearch({
           key={row.id + '-' + revision}
           row={row}
           assumed={assumed}
-          initialHorizon={schedule(query, revision === 0 ? requestedHorizon : null)}
+          initialHorizon={horizon}
           snapshot={snapshot}
           capabilities={capabilities}
         />
+      ) : !horizon && choice && !error ? (
+        <div className="er-note">
+          <p role="alert">Choose one supported window to replay this event. No return has been calculated.</p>
+          <div className="er-tabs" role="group" aria-label="Choose trading sessions">
+            {horizons.map((n) => (
+              <button type="button" key={n} onClick={() => setChosenDays(n)}>
+                {n}D
+              </button>
+            ))}
+          </div>
+        </div>
       ) : (
-        <p className="er-note">
+        <p className="er-note" role="status">
           {error ||
             (selected === 'risk'
               ? 'Select an announcement above to start.'

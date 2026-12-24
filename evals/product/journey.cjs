@@ -243,6 +243,25 @@ async function test(){
     assert.equal(await cards.count(),0);
     assert.equal(eventCalls,calls.length);
     checks.push('Event risk uses cited earlier disclosures, requested horizon, no model POST and no invented precedent');
+    const searchEvents=async question=>{
+      await page.getByLabel('Search event evidence').fill(question);
+      await by('Find evidence').click();
+    };
+    await searchEvents('腾讯公告');
+    await page.getByText(/could not verify the company or topic/).waitFor();
+    assert.equal(await page.locator('.er-result').count(),0);
+    await searchEvents('如果英伟达再次受到出口限制，下跌10%，10个交易日会怎样？');
+    await page.getByText(/Choose one supported window/).waitFor();
+    assert.equal(await page.locator('.er-result').count(),0);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+    await by('3D').click();
+    assert.equal(await by('3D').getAttribute('aria-pressed'),'true');
+    assert.match(await page.locator('.er-answer').innerText(),/× -10%/);
+    await searchEvents('NVIDIA export limits, rise by -10%');
+    await page.getByText(/Choose a single hypothetical move/).waitFor();
+    assert.equal(await page.locator('.er-result').count(),0);
+    assert.equal(eventCalls,calls.length);
+    checks.push('Unknown issuer, invalid shock and ambiguous windows do not produce unrelated results');
     await page.setViewportSize({width:1440,height:1024});
     await page.locator('#event-research').getByRole('link',{name:'Historical event study'}).click();
     await page.waitForURL(origin+'/evaluation#events');

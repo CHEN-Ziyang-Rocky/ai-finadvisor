@@ -158,7 +158,7 @@ export default function ResearchAssistant({exposure}) {
     <header className="assistant-intro"><div className="eyebrow">RESEARCH ASSISTANT · EVENT REVIEW</div>
       <h1>How could this affect my portfolio?</h1>
       <a href="/tools/assistant">Other research tools · latest saved weights</a></header>
-    <EventResearch eventId={eventId} exposure={exposure} capabilities={caps} requestedHorizon={Number(new URLSearchParams(window.location.search).get('sessions'))}/>
+    <EventResearch eventId={eventId} exposure={exposure} capabilities={caps} requestedHorizon={new URLSearchParams(window.location.search).get('sessions')}/>
   </div>;
   return <div className="research-page assistant-page">
     <header className="assistant-intro">

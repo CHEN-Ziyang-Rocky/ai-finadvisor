@@ -31,9 +31,11 @@ test('Chinese and English intents use the right evidence, handle a specific date
   const tests = [
     ['如果英伟达再次受到出口限制，组合会受什么影响？', nvidia],
     ['NVIDIA H20 export limits', h20.id],
+    [h20.id, h20.id],
     ['Tesla deliveries on 2026-10-02', '0001628280-26-064366'],
     ['英伟达黄仁勋复职公告', '0001045810-26-000090'],
     ['2026-11-12 NVIDIA CEO resignation', '0001045810-26-000082'],
+    ['2026年11月12日英伟达黄仁勋辞职公告', '0001045810-26-000082'],
     ['Apple earnings', '0000320193-26-000024'],
     ['苹果财报', '0000320193-26-000024'],
     ['Google antitrust ruling', '0001652044-25-000074'],
@@ -55,10 +57,94 @@ test('Chinese and English intents use the right evidence, handle a specific date
     'Apple earnings and CEO change',
     'NVIDIA exports today',
     'NVDA 2026-12-02 earnings',
+    'Apple earnings 2026-01-1',
+    '腾讯公告',
+    '苹果被法院判决破产公告',
+    '苹果与招商银行合作公告',
+    '微软宣布裁员公告',
+    '英伟达2026年11月11日黄仁勋辞职公告',
+    'NVIDIA earnings 2025 and 2026',
+    'NVIDIA earnings 0001045810-25-000082',
+    'NVDA 2026-04-15 0001045810-25-000082',
+    '0001045810-25-000082 or 0001045810-26-000082',
   ]) {
     expect(searchEvents(q, []).error).toBeTruthy();
   }
   expect(eventQuestion('Explain the turnover in my current allocation')).toBe(false);
+});
+test('a live article cannot supply unrelated evidence for an unknown subject', () => {
+  const items = [{ id: '1', ticker: 'AAPL', title: 'Apple sports streaming announcement' }];
+  for (const q of ['腾讯公告', '苹果被法院判决破产公告', '苹果与招商银行合作公告', '苹果辞退高管新闻']) {
+    const answer = searchEvents(q, items);
+    expect(answer.matches).toBeUndefined();
+    expect(answer.error).toBeTruthy();
+  }
+  expect(searchEvents('苹果新闻', items).matches).toEqual(items);
+});
+test('an unsupported window requires a choice and retains the requested shock', async () => {
+  render(<EventResearch question="如果英伟达再次受到出口限制，下跌10%，10个交易日会怎样？" />);
+  expect(await screen.findByText(/Choose one supported window/)).toBeVisible();
+  expect(screen.queryByText(/Direct portfolio change/)).toBeNull();
+  expect(screen.queryAllByRole('article')).toHaveLength(0);
+  choose('5D');
+  expect(screen.getByText(/20.00% held × -10% = -2.00 pp/)).toBeVisible();
+  expect(screen.getByRole('button', { name: '5D' })).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getAllByRole('article', { name: /Prior event/ })).toHaveLength(3);
+  const input = screen.getByLabelText('Search event evidence');
+  for (const q of [
+    'NVIDIA export restrictions after 5 days or 20 days',
+    'NVIDIA export limits 10D',
+    'NVIDIA export limits 5-20 days',
+    'Apple earnings 2 weeks',
+    '英伟达出口限制，十个交易日',
+  ]) {
+    fireEvent.change(input, { target: { value: q } });
+    choose('Find evidence');
+    expect(screen.getByText(/Choose one supported window/)).toBeVisible();
+    expect(screen.queryAllByRole('article')).toHaveLength(0);
+  }
+  expect(api.post).not.toHaveBeenCalled();
+});
+test('rejects contrary signs, multiple amounts and malformed percentages before showing a replay', async () => {
+  render(<EventResearch eventId={nvidia} requestedHorizon="10" />);
+  await screen.findByText(/Choose one supported window/);
+  const input = screen.getByLabelText('Search event evidence');
+  for (const q of [
+    '如果英伟达出口限制，下跌+5%',
+    'NVIDIA export limits, rise by -10%',
+    '如果英伟达出口限制，下跌10',
+    'NVIDIA exports 1,001%',
+    'NVDA export +5% or -5%',
+    'NVDA export 10%',
+  ]) {
+    fireEvent.change(input, { target: { value: q } });
+    choose('Find evidence');
+    expect(screen.getByText(/Choose a single hypothetical move/)).toBeVisible();
+    expect(screen.queryByText(/Direct portfolio change/)).toBeNull();
+  }
+  fireEvent.change(input, {
+    target: { value: '如果英伟达再次受到出口限制，上涨０．５％，三个交易日会怎样？' },
+  });
+  choose('Find evidence');
+  expect(screen.getByText(/20.00% held × 0.5% = 0.10 pp/)).toBeVisible();
+  expect(screen.getByRole('button', { name: '3D' })).toHaveAttribute('aria-pressed', 'true');
+  expect(api.post).not.toHaveBeenCalled();
+});
+test('a delayed feed is identified while the archive remains usable', async () => {
+  global.fetch = jest.fn().mockResolvedValue({
+    ok: true,
+    json: async () => ({
+      ...publicData,
+      status: 'partial',
+      sources: [
+        { ticker: 'NVDA', name: 'SEC EDGAR', ok: true },
+        { ticker: 'TSLA', name: 'NHTSA · 2026 Model 3', ok: false },
+      ],
+    }),
+  });
+  render(<EventResearch eventId={nvidia} />);
+  expect(await screen.findByText(/TSLA · NHTSA · 2026 Model 3/)).toBeVisible();
+  expect(screen.getAllByRole('article', { name: /Prior event/ })).toHaveLength(3);
 });
 test('only exact live SEC document joins, with outages and stale feeds withheld', () => {
   const row = {

@@ -4,6 +4,8 @@ import json
 import re
 import time
 import unicodedata
+from http.client import IncompleteRead, RemoteDisconnected
+from urllib.error import HTTPError, URLError
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html import unescape
@@ -41,6 +43,14 @@ def fetch(url):
         if len(data) > 3_000_000 or response.status != 200:
             raise ValueError('Invalid response')
         return data
+
+def transient(error):
+    """Only retry interrupted reads, timeouts and temporary upstream errors."""
+    if isinstance(error, HTTPError):
+        return error.code in (408, 502, 503, 504) and not (error.headers or {}).get('Retry-After')
+    if isinstance(error, URLError):
+        error = error.reason
+    return isinstance(error, (TimeoutError, ConnectionResetError, RemoteDisconnected, IncompleteRead))
 
 def clean(text):
     text = unicodedata.normalize('NFKC', unescape(text))
@@ -131,10 +141,21 @@ def recalls(data, now):
 
 def collect():
     results = []
+    # The parent process has a 115-second limit for all 15 feeds. At most
+    # two extra fetches per snapshot, never more than one per endpoint.
+    retries = 2
     def run(ticker, name, url, parse):
+        nonlocal retries
         src = dict(ticker=ticker,name=name)
         try:
-            data = fetch(url)
+            try:
+                data = fetch(url)
+            except (OSError, IncompleteRead) as error:
+                if retries <= 0 or not transient(error):
+                    raise
+                retries -= 1
+                time.sleep(0.8)
+                data = fetch(url)
             src['rows'] = parse(data, datetime.now(UTC))
         except Exception:
             src['rows'] = None  # Partial outages must not erase previously verified rows.

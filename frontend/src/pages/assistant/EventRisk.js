@@ -220,7 +220,7 @@ function Shock({ position, snapshot, ticker, trial, setTrial }) {
         {capital !== '' && result.usd == null && <p>Use a positive value up to $1 trillion.</p>}
         <small>
           Hypothetical change in percentage points (pp). All other stocks stay flat. No trades or saved
-          changes.
+          changes.{result.amount != null && ' Dollar amounts use the full weight before rounding.'}
         </small>
       </div>
     </section>
