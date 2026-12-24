@@ -8,6 +8,8 @@ Edit seven stock weights on the home page and choose **Check portfolio risk** fo
 
 [Compare annual results](https://finance.imrocky.com/filings?compare) for two companies over consecutive fiscal years. Each amount links to its SEC fact. The browser, assistant and packaged MCP connector share the same calculation. See [coverage, limits and evaluation](evals/retrieval/ANNUAL-COMPARISON.zh-CN.md).
 
+[Stress-test the sample portfolio against a past announcement](https://finance.imrocky.com/tools/assistant?event=nvda-export). The event-driven risk agent matches the same issuer and disclosure type across 168 reviewed SEC filings. Compare a one-stock shock with a replay of all covered stocks and download a calculation record. Signed-in users can ask the model to flag differences using public summaries. [Matching rules, model disagreements and reproduction](evals/events/risk/README.md)
+
 [Explore 72 SEC disclosures](https://finance.imrocky.com/evaluation#events) and compare close-to-close excess returns with a market model. Open the [NVIDIA example](https://finance.imrocky.com/evaluation#events/0001045810-25-000082/20) or [inspect a model disagreement](https://finance.imrocky.com/evaluation#events/0001326801-25-000050/1). The [historical study](evals/events/study/README.md) includes independent calculations, primary sources and a later-period check on extracted financial values.
 
 ## Three-minute walkthrough

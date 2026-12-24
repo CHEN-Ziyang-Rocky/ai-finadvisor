@@ -63,7 +63,7 @@ export default function ResearchAgent({capabilities,attachment,onOpenSavedReport
         label={`Let ${capabilities.provider} plan the steps using this question, available metric names and any trial cap`}/>}
       <div><Button variant="outlined" type="submit" disabled={!capabilities||busy||!question.trim()}>{busy?'Running study…':newsMode?'Review event evidence':live?'Run with model planner':'Run with local workflow'}</Button></div>
     </form>
-    {news&&<EventResearch key={news} question={news}/>}
+    {news&&<EventResearch key={news} question={news} capabilities={capabilities}/>}
     {error && <Alert severity="error">{error}</Alert>}
     {result && <div aria-live="polite">
       <TraceLink data={result}/>

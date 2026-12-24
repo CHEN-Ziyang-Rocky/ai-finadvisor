@@ -3,6 +3,7 @@ const {createHistory,startRun}=require('./observability');
 const express=require('express');
 const {validateDocument, answerDocuments}=require('./library/search');
 const axios=require('axios');
+const {reviewEvents,validateEventRisk}=require('./eventRisk');
 const {runAgent,validateAgent}=require('./agent');
 const {runAssistant,validate,skills,fail}=require('./service');
 const {createProvider,status}=require('./provider');
@@ -36,9 +37,10 @@ function createAssistantRouter({getContext,upstream=axios,isDemo=false,providerF
   try{
    const documents=req.path==='/documents';
    const agent=req.path==='/agent';
-   const body=(agent?validateAgent:documents?validateDocument:validate)(isDemo?req.body:cleanTransport(req.body));
+   const events=agent&&req.body?.kind==='event_risk';
+   const body=(events?validateEventRisk:agent?validateAgent:documents?validateDocument:validate)(isDemo?req.body:cleanTransport(req.body));
    if(isDemo&&body.mode==='llm')throw fail('Live model calls are disabled for anonymous demo sessions.',403);
-   const context=await getContext(req,documents,body.saved_receipt),now=Date.now(),key=(isDemo?'demo:':'user:')+context.owner;
+   const context=await getContext(req,documents||events,body.saved_receipt),now=Date.now(),key=(isDemo?'demo:':'user:')+context.owner;
    owner=context.owner;
    mark('workspace');
    if(!agent && body.saved_receipt && context.report?.calculation?.calculation_id!==body.saved_receipt)throw fail('This calculation is unavailable in this workspace. Select a saved report.',404);
@@ -62,7 +64,7 @@ function createAssistantRouter({getContext,upstream=axios,isDemo=false,providerF
     const reply=await upstream.post(`${process.env.PYTHON_SERVICE_URL||'http://127.0.0.1:5002'}${routes[name]}`,payload,{timeout:45000,maxContentLength:4*1024*1024});mark('calculate_end');return reply.data;
    };
    const options={mark,body,provider,calculate,readReport:()=>context.report,assertActive:context.assertActive};
-   const result=documents ? await answerDocuments(body,provider,mark) : agent ? await runAgent(options) : await runAssistant(options);
+   const result=events ? await reviewEvents(options) : documents ? await answerDocuments(body,provider,mark) : agent ? await runAgent(options) : await runAssistant(options);
    if(context.assertActive)context.assertActive();
    publish(result,200);
   }catch(error){

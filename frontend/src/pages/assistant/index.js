@@ -158,7 +158,7 @@ export default function ResearchAssistant({exposure}) {
     <header className="assistant-intro"><div className="eyebrow">RESEARCH ASSISTANT · EVENT REVIEW</div>
       <h1>How could this affect my portfolio?</h1>
       <a href="/tools/assistant">Other research tools · latest saved weights</a></header>
-    <EventResearch eventId={eventId} exposure={exposure}/>
+    <EventResearch eventId={eventId} exposure={exposure} capabilities={caps} requestedHorizon={Number(new URLSearchParams(window.location.search).get('sessions'))}/>
   </div>;
   return <div className="research-page assistant-page">
     <header className="assistant-intro">
@@ -187,8 +187,8 @@ export default function ResearchAssistant({exposure}) {
     </div>
     {!attachment&&<details className="assistant-disclosure" id="event-research" open={eventsOpen}
       onToggle={e=>setEventsOpen(e.currentTarget.open)}>
-      <summary>Which company news affects my holdings?</summary>
-      {eventsOpen&&<EventResearch eventId={eventId}/>}
+      <summary>Which company news affects my holdings? <span className="er-summary">Compare SEC filings and replay a portfolio shock</span></summary>
+      {eventsOpen&&<EventResearch eventId={eventId} capabilities={caps}/>}
     </details>}
     {loadError && <Alert severity="error" sx={{mt:2}} action={<Button color="inherit" onClick={()=>{
       setLoadError('');

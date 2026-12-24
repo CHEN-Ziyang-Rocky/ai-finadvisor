@@ -1,0 +1,257 @@
+import React from 'react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import EventResearch from './EventResearch';
+import ResearchAgent from './ResearchAgent';
+import { eventQuestion, searchEvents, availableSources } from './eventSearch';
+import { replay, scenario, snapshotFor } from './eventPortfolio';
+import { anchorFor, planFor, symbols, version, otherSymbols } from './generated/match';
+import panel from './panels/returns1.json';
+import api from '../../api';
+import { readExposure } from '../../utils/draft';
+
+jest.mock('../../api', () => ({ __esModule: true, default: { get: jest.fn(), post: jest.fn() } }));
+jest.mock('../../utils/draft', () => ({ readExposure: jest.fn() }));
+const original = global.fetch;
+const publicData = { sources: [], events: [], status: 'ready' };
+const caps = { live_enabled: true, provider: 'deepseek' };
+const snapshot = { tickers: ['NVDA', 'MSFT', 'UNKNOWN'], weights: [0.2, 0.4, 0.4] };
+const h20 = anchorFor('0001045810-25-000082');
+const nvidia = 'nvda-export';
+const choose = (name) => fireEvent.click(screen.getByRole('button', { name }));
+beforeEach(() => {
+  jest.clearAllMocks();
+  global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => publicData });
+  api.get.mockResolvedValue({ data: { portfolio: snapshot } });
+});
+afterEach(() => {
+  global.fetch = original;
+});
+
+test('Chinese and English intents use the right evidence, handle a specific date and reject guesses', () => {
+  const tests = [
+    ['如果英伟达再次受到出口限制，组合会受什么影响？', nvidia],
+    ['NVIDIA H20 export limits', h20.id],
+    ['Tesla deliveries on 2026-10-02', '0001628280-26-064366'],
+    ['英伟达黄仁勋复职公告', '0001045810-26-000090'],
+    ['2026-11-12 NVIDIA CEO resignation', '0001045810-26-000082'],
+    ['Apple earnings', '0000320193-26-000024'],
+    ['苹果财报', '0000320193-26-000024'],
+    ['Google antitrust ruling', '0001652044-25-000074'],
+  ];
+  for (const [q, id] of tests) {
+    expect(eventQuestion(q)).toBe(true);
+    expect(searchEvents(q, []).matches?.[0].id).toBe(id);
+  }
+  for (const q of [
+    'NVIDIA and Apple announcements',
+    'Intel earnings',
+    '中国银行新闻',
+    'NVIDIA export ban 2019',
+    'Apple bankruptcy filing',
+    '苹果裁员公告',
+    '不要查苹果公告',
+    '买入英伟达财报',
+    'Predict NVIDIA earnings',
+    'Apple earnings and CEO change',
+    'NVIDIA exports today',
+    'NVDA 2026-12-02 earnings',
+  ]) {
+    expect(searchEvents(q, []).error).toBeTruthy();
+  }
+  expect(eventQuestion('Explain the turnover in my current allocation')).toBe(false);
+});
+test('only exact live SEC document joins, with outages and stale feeds withheld', () => {
+  const row = {
+    id: 'current',
+    kind: 'sec',
+    title: '8-K',
+    ticker: 'NVDA',
+    at: '2025-04-15T21:22:59Z',
+    current: true,
+    url: h20.url,
+  };
+  const data = { ...publicData, events: [row, { ...row, current: false }] };
+  expect(availableSources(data, false)).toEqual([h20]);
+  expect(availableSources(data, true)).toEqual([]);
+  expect(availableSources({ ...data, status: 'warming' }, false)).toEqual([]);
+  expect(availableSources({ ...data, events: [{ ...row, ticker: 'AAPL' }] }, false)[0].topic).toBeUndefined();
+});
+test('single-issuer shock uses signed percentage points and optional USD without filling invalid values', () => {
+  expect(scenario(0.2, '-7.5', '10000')).toMatchObject({ impact: -1.5, amount: -150 });
+  expect(scenario(0.1, '+10', '10000')).toMatchObject({ impact: 1, amount: 100 });
+  expect(scenario(1, -100, '')).toMatchObject({ impact: -100, amount: null });
+  expect(scenario(0.2, 0, 0)).toMatchObject({ impact: 0, amount: null });
+  for (const x of ['', 100.1, -101, 'Infinity', '0e1', 'abc'])
+    expect(scenario(0.5, x, 2000).impact).toBeNull();
+});
+test('replay preserves both share classes and keeps extra positions and unavailable prices separate', () => {
+  const state = snapshotFor({
+    tickers: ['GOOG', 'GOOGL', 'JPM', 'UNKNOWN'],
+    weights: [0.15, 0.2, 0.3, 0.35],
+  });
+  expect(state.issuers.get('GOOGL').weight).toBeCloseTo(0.35);
+  const issuer = anchorFor('0001652044-25-000074');
+  const result = replay(state, issuer, 1, panel);
+  const moves = issuer.windows[1].moves;
+  const direct = 0.15 * moves[symbols.indexOf('GOOG')] + 0.2 * moves[symbols.indexOf('GOOGL')];
+  expect(result.issuer).toBeCloseTo(direct, 9);
+  expect(result.coverage).toBeCloseTo(0.65);
+  expect(result.outside).toEqual(['UNKNOWN']);
+  expect(result.total).toBeCloseTo(
+    direct + (0.3 * panel.moves[issuer.base][otherSymbols.indexOf('JPM')]) / 1e6,
+    8
+  );
+  for (const invalid of [null, { ...panel, horizon: 5 }, { ...panel, vintage: version - 1 }]) {
+    expect(replay(state, issuer, 1, invalid).total).toBeCloseTo(direct, 9);
+  }
+  expect(replay(snapshotFor({ tickers: ['UNKNOWN'], weights: [1] }), issuer, 1).total).toBeNull();
+  expect(replay(state, anchorFor('0001045810-26-000090'), 20, panel)).toBeNull();
+  for (const tickers of [
+    ['AAPL', 'AAPL'],
+    ['BK', 'BNY'],
+    ['', 'AAPL'],
+    ['wrong', 'NVDA'],
+  ])
+    expect(snapshotFor({ tickers, weights: [0.3, 0.7] })).toBeNull();
+  expect(snapshotFor({ tickers: ['AAPL', 'MSFT'], weights: [0.9, 0.9] })).toBeNull();
+});
+test('free text question routes locally, carrying a requested horizon and shock but never auto-invoking a model', async () => {
+  render(<ResearchAgent capabilities={caps} />);
+  const question = screen.getByLabelText('Research question');
+  fireEvent.change(question, { target: { value: '如果英伟达再次受到出口限制，下跌10%，5个交易日会怎样？' } });
+  fireEvent.submit(question.closest('form'));
+  expect(await screen.findByText(/20.00% held × -10% = -2.00 pp/)).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: '5D' })).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getAllByRole('article', { name: /Prior event/ })).toHaveLength(3);
+  fireEvent.change(screen.getByLabelText('Portfolio value (USD)'), { target: { value: '5000' } });
+  expect(screen.getByText('-$100.00 on $5,000.00')).toBeVisible();
+  expect(screen.getAllByText(/60.00% covered/)).toHaveLength(3);
+  expect(api.post).not.toHaveBeenCalled();
+});
+test('a pending or mismatched model response cannot relabel another horizon', async () => {
+  let done;
+  api.post.mockImplementationOnce(
+    () =>
+      new Promise((resolve) => {
+        done = resolve;
+      })
+  );
+  render(<EventResearch eventId={nvidia} capabilities={caps} />);
+  const name = 'Review comparisons with deepseek';
+  await screen.findByRole('button', { name });
+  choose(name);
+  expect(api.post).toHaveBeenCalledWith(
+    '/assistant/agent',
+    { kind: 'event_risk', event_id: nvidia, horizon: 1, mode: 'llm', consent: true },
+    expect.any(Object)
+  );
+  choose('5D');
+  done({
+    data: {
+      kind: 'event_risk',
+      event_id: nvidia,
+      horizon: 1,
+      reviews: planFor(nvidia, 1).history.map((r) => ({ id: r.id, assessment: 'similar' })),
+    },
+  });
+  api.post.mockResolvedValueOnce({
+    data: {
+      kind: 'event_risk',
+      event_id: nvidia,
+      horizon: 5,
+      reviews: [{ id: 'unrelated', assessment: 'similar' }],
+    },
+  });
+  choose(name);
+  expect(await screen.findByRole('alert')).toHaveTextContent('AI review unavailable');
+  expect(screen.queryByText(/AI review ·/)).not.toBeInTheDocument();
+  expect(screen.getAllByRole('article')).toHaveLength(3);
+});
+test('a temporary portfolio can replay additional stocks without renormalization or a portfolio read', async () => {
+  readExposure.mockReturnValue({
+    label: 'Custom non-sample weights',
+    portfolio: { tickers: ['JPM', 'NVDA'], weights: [0.8, 0.2] },
+  });
+  render(<EventResearch eventId={h20.id} exposure="temporary" />);
+  const card = await screen.findByRole('article', { name: 'Selected event 2025-04-15' });
+  const replayData = replay(snapshotFor(readExposure.mock.results[0].value.portfolio), h20, 1, panel);
+  expect(within(card).getByText(replayData.total.toFixed(2) + '%')).toBeVisible();
+  expect(screen.getAllByRole('article', { name: /Prior event/ })).toHaveLength(2);
+  expect(screen.getByText('Custom non-sample weights')).toBeVisible();
+  expect(api.get).not.toHaveBeenCalled();
+  expect(api.post).not.toHaveBeenCalled();
+});
+test('leadership episode shows the later announcement without using it as a precedent', async () => {
+  render(<EventResearch eventId="0001045810-26-000082" capabilities={caps} />);
+  const notice = await screen.findByText(/Later update/);
+  expect(notice.parentElement).toHaveTextContent('reinstated');
+  expect(screen.getByText(/No comparable earlier/)).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: /Review comparisons/ })).not.toBeInTheDocument();
+  choose('Tesla deliveries');
+  expect(screen.getByText(/No direct position in TSLA/)).toBeInTheDocument();
+  expect(screen.getAllByRole('article', { name: /Prior event/ })).toHaveLength(3);
+});
+test('selecting an indexed filing works while fresh feeds are unavailable', async () => {
+  global.fetch.mockRejectedValueOnce(Error('offline'));
+  render(<EventResearch />);
+  await screen.findByRole('alert');
+  choose('Apple earnings');
+  expect(screen.getAllByRole('article', { name: /Prior event/ })).toHaveLength(3);
+  fireEvent.change(screen.getByLabelText('Filter announcements by company'), { target: { value: 'GOOGL' } });
+  const picker = screen.getByLabelText('Choose announcement');
+  expect([...picker.options].filter((x) => x.value).every((x) => x.text.startsWith('GOOGL'))).toBe(true);
+  expect(api.post).not.toHaveBeenCalled();
+});
+test('an observed move can be reused on one issuer without carrying over the other price changes', async () => {
+  render(<EventResearch eventId={nvidia} />);
+  const action = await screen.findByRole('button', { name: 'Test -6.87% on NVDA alone' });
+  fireEvent.change(screen.getByLabelText('Portfolio value (USD)'), { target: { value: '10000' } });
+  fireEvent.click(action);
+  expect(screen.getByText('20.00% held × -6.87% = -1.37 pp')).toBeVisible();
+  expect(screen.getByText('-$137.40 on $10,000.00')).toBeVisible();
+  expect(screen.getByLabelText('Direct stock scenario')).toHaveFocus();
+  expect(screen.getByText(/Reusing the rounded/)).toBeVisible();
+  fireEvent.change(screen.getByLabelText('Change (%)'), { target: { value: '5' } });
+  expect(screen.queryByText(/Reusing the rounded/)).toBeNull();
+  expect(api.post).not.toHaveBeenCalled();
+});
+test('tiny optimizer residuals do not create fictional holdings', () => {
+  expect(snapshotFor({ tickers: ['AAPL', 'TSLA'], weights: [1, 1e-17] }).issuers.has('TSLA')).toBe(false);
+});
+test('receipt can reconstruct the replay and omits unneeded private inputs', () => {
+  const { eventRecord } = require('./eventPortfolio');
+  const plan = planFor(nvidia, 1);
+  const record = eventRecord(
+    plan,
+    snapshotFor(snapshot),
+    null,
+    { move: '-3', capital: '884422', question: 'private prompt' },
+    []
+  );
+  expect(record.market_data.sha256).toMatch(/^[0-9a-f]{64}$/);
+  expect(record.comparisons[0].source.id).toBe(h20.id);
+  expect(record.selected_outcome).toBeNull();
+  expect(record.shock.impact_pp).toBeCloseTo(-0.6);
+  const { total, parts } = record.comparisons[0].outcome;
+  expect(parts.reduce((n, p) => n + p.weight * (p.change ?? 0), 0)).toBeCloseTo(total, 10);
+  expect(JSON.stringify(record)).not.toMatch(/884422|private prompt|authToken/);
+});
+test('only an explicit public review adds labels to the exact citations, keeping all replay values intact', async () => {
+  const plan = planFor(nvidia, 1);
+  api.post.mockResolvedValueOnce({
+    data: {
+      kind: 'event_risk',
+      event_id: nvidia,
+      horizon: 1,
+      model: 'deepseek-flash',
+      reviews: plan.history.map((x) => ({ id: x.id, assessment: 'similar', basis: 'model' })),
+    },
+  });
+  render(<EventResearch eventId={nvidia} capabilities={caps} />);
+  const button = await screen.findByRole('button', { name: 'Review comparisons with deepseek' });
+  const before = screen.getAllByText('Portfolio replay').map((x) => x.textContent);
+  fireEvent.click(button);
+  expect(await screen.findAllByText('AI review · Similar disclosure')).toHaveLength(3);
+  expect(screen.getAllByText('Portfolio replay').map((x) => x.textContent)).toEqual(before);
+  expect(api.post).toHaveBeenCalledTimes(1);
+});

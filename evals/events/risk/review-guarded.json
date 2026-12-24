@@ -1,0 +1,113 @@
+{
+  "checked": "2026-12-24T15:19:49.724Z",
+  "cases": [
+    {
+      "event_id": "nvda-export",
+      "horizon": 5,
+      "model": "deepseek-flash",
+      "reviews": [
+        {
+          "id": "0001045810-25-000082",
+          "assessment": "similar",
+          "basis": "model"
+        },
+        {
+          "id": "0001045810-23-000217",
+          "assessment": "similar",
+          "basis": "model"
+        },
+        {
+          "id": "0001045810-22-000146",
+          "assessment": "similar",
+          "basis": "model"
+        }
+      ],
+      "duration_ms": 436,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 346,
+        "output": 13,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.00004088399999999999,
+          0.00008176799999999998
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "event_id": "0000320193-26-000024",
+      "horizon": 5,
+      "model": "deepseek-flash",
+      "reviews": [
+        {
+          "id": "0000320193-26-000018",
+          "assessment": "similar",
+          "basis": "model"
+        },
+        {
+          "id": "0000320193-26-000011",
+          "assessment": "similar",
+          "basis": "model"
+        },
+        {
+          "id": "0000320193-26-000005",
+          "assessment": "similar",
+          "basis": "model"
+        }
+      ],
+      "duration_ms": 485,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 343,
+        "output": 13,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000040434,
+          0.000080868
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "event_id": "0001628280-26-066700",
+      "horizon": 5,
+      "model": "deepseek-flash",
+      "reviews": [
+        {
+          "id": "0001628280-26-050596",
+          "assessment": "mixed",
+          "basis": "filing"
+        },
+        {
+          "id": "0001628280-26-028364",
+          "assessment": "mixed",
+          "basis": "filing"
+        },
+        {
+          "id": "0001628280-26-003832",
+          "assessment": "mixed",
+          "basis": "filing"
+        }
+      ],
+      "duration_ms": 439,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 364,
+        "output": 19,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.000066,
+          0.000132
+        ],
+        "rate_date": "2026-12-19"
+      }
+    }
+  ]
+}

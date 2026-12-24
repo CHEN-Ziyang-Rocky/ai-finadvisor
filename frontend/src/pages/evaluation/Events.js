@@ -94,6 +94,7 @@ function Review({ row, n }) {
           {row.statement ? 'SEC earnings release' : 'SEC Form 8-K'} ↗
         </a>
       </div>
+      <a href={'/tools/assistant?event=' + row.accession + '&sessions=' + n}>Replay with my portfolio →</a>
       {row.title && (
         <p>
           <b>{row.title}</b> Form items {row.items}.

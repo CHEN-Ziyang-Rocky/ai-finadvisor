@@ -48,3 +48,5 @@ backend/python-service/stock_data_with_sector.csv.metadata.json
 /frontend/src/pages/filings/generated/
 
 /backend/data/events-cache.json*
+
+/frontend/src/pages/assistant/generated/

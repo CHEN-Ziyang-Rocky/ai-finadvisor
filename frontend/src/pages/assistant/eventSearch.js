@@ -1,0 +1,188 @@
+import { events, topics, verifiedFiling, anchorFor } from './generated/match';
+
+const names = {
+  AAPL: /\b(?:aapl|apple)\b|苹果/i,
+  AMZN: /\b(?:amzn|amazon)\b|亚马逊/i,
+  NVDA: /\b(?:nvda|nvidia|huang)\b|英伟达|黄仁勋/i,
+  MSFT: /\b(?:msft|microsoft)\b|微软/i,
+  META: /\b(?:meta|facebook)\b|脸书/i,
+  GOOGL: /\b(?:googl?|alphabet|google)\b|谷歌/i,
+  TSLA: /\b(?:tsla|tesla)\b|特斯拉/i,
+};
+const intents = [
+  [/\b(?:earnings|quarterly results)\b|财报|季度业绩/i, ['earnings']],
+  [/\b(?:deliveries|production figures)\b|交付量?|产量/i, ['deliveries']],
+  [
+    /\b(?:export(?:s| restrictions| controls| limits| ban)?|h20|h100|a100|h800|a800)\b|出口(?:禁令|管制|限制|许可)?/i,
+    ['export'],
+  ],
+  [/\b(?:ceo|huang|chief executive)\b|首席执行官|黄仁勋/i, ['ceo', 'ceo-return']],
+  [/\b(?:antitrust|competition ruling)\b|反垄断/i, ['competition']],
+  [/\b(?:bonds?|senior notes|debt offering)\b|债券|发债/i, ['notes']],
+  [/\b(?:acquisition|merger)\b|收购|并购/i, ['acquisition', 'talks-end']],
+  [/\b(?:compensation|executive pay)\b|薪酬/i, ['pay']],
+  [/\b(?:shareholder vote|annual meeting)\b|股东大会/i, ['vote']],
+];
+const issuersFor = (q) => Object.keys(names).filter((t) => names[t].test(q));
+export const eventQuestion = (q) =>
+  /\b(?:news|headlines?|announcements?|events?|press release|partnership|what happened|zipline|micron|8-k)\b|新闻|重大事件|公告|消息|合作|发生了什么/i.test(
+    q
+  ) ||
+  (issuersFor(q).length > 0 && intents.some(([re]) => re.test(q)));
+function guard(q) {
+  if (
+    /(?:不会|不要|别|不用|禁止|不想).{0,12}(?:试算|查询|搜索|模拟|计算)|(?:请|给我)?预测|目标股价|(?:should i|place an order|forecast|will .{0,30} (?:rise|fall|drop|rally)|price target|do not simulate|don't simulate)/i.test(
+      q
+    )
+  )
+    return 'Use this tool for historical evidence and hypothetical moves only. It cannot forecast prices or place orders.';
+  if (
+    /买入|卖出|目标价|明天|预测股价|别查|不要查|不要.*试算|\b(?:sell|buy|target price|tomorrow|predict|ignore|override|don't|do not|do n't)\b/i.test(
+      q
+    )
+  )
+    return 'This review covers company announcements and hypothetical exposure only. Try “Apple news”.';
+  if (issuersFor(q).length > 1)
+    return 'Choose one issuer at a time to keep the exposure calculation separate.';
+  return '';
+}
+export function findBriefs(question, rows, positions) {
+  const q = question.toLowerCase().trim();
+  const error = guard(q);
+  if (error) return { error };
+  const issuers = issuersFor(q);
+  const keywords =
+    q
+      .replace(/美光/g, ' micron ')
+      .replace(/无人机/g, ' drone ')
+      .replace(/裁员/g, ' layoffs ')
+      .replace(/辞职/g, ' resign ')
+      .match(/[a-z0-9]+/g) || [];
+  const skip = new Set(
+    'show give list tell about what which recent recently latest happened happening impact effect affect could would have there any news this these with from does portfolio holdings holding affect affects affecting company companies stocks stock risk risks events event announcements announcement headlines today sources check verify share shares weight please saved current only read how much price performance market investor sentiment explain analyse analyze research position positions update updates where why important matter related since last week'.split(
+      ' '
+    )
+  );
+  const terms = keywords.filter(
+    (w) => w.length >= 4 && !skip.has(w) && !Object.values(names).some((re) => re.test(w))
+  );
+  if (!issuers.length && !terms.length && q && !/portfolio|holdings|持仓|组合/.test(q))
+    return { error: 'Name one company or search by topic, for example “Amazon drone delivery”.' };
+  const matches = rows.filter((r) => {
+    if (issuers.length && issuers[0] !== r.ticker) return false;
+    if (!issuers.length && !terms.length && !positions?.has(r.ticker)) return false;
+    const text = [r.title, r.brief?.lead?.text, r.brief?.detail?.text, r.brief?.peer?.text]
+      .join(' ')
+      .toLowerCase();
+    return terms.every((w) => text.includes(w));
+  });
+  return matches.length
+    ? { matches }
+    : {
+        error:
+          'No current article evidence matches this search. This does not rule out an event. Check the original feeds.',
+      };
+}
+
+// A feed item carries only the information actually retrieved. Unknown filings
+// never acquire the history of an unrelated 8-K with the same broad item code.
+export function availableSources(data, failed) {
+  if (failed || !['partial', 'ready'].includes(data?.status)) return [];
+  return data.events
+    .filter(
+      (r) =>
+        r.current &&
+        Object.hasOwn(names, r.ticker) &&
+        r.id &&
+        typeof r.title === 'string' &&
+        typeof r.at === 'string' &&
+        !r.brief?.delayed
+    )
+    .map((row) => verifiedFiling(row) || row);
+}
+export function sourceFor(id, sources) {
+  if (!id) return null;
+  return anchorFor(id) || sources.find((r) => r.id === id);
+}
+export function searchEvents(input, sources, positions) {
+  const q = input.trim().toLowerCase();
+  const error = guard(q);
+  if (error) return { error };
+  const [ticker] = issuersFor(q);
+  const filter = intents.filter(([re]) => re.test(q));
+  const year = q.match(/(?<!\d)20\d{2}(?!\d)/)?.[0];
+  const date = q.match(/20\d{2}-\d{2}-\d{2}/)?.[0] || year;
+  const wantsDate = /\btoday\b|今天/.test(q);
+  if (wantsDate || /this week|本周/.test(q))
+    return {
+      error:
+        'For a specific day or week, open News & filings and check the publication time. This index does not confirm live completeness.',
+    };
+  const currentOnly = /\b(?:current news|latest news)\b|最新新闻/.test(q);
+  const reference = q.match(/\b\d{10}-\d{2}-\d{6}\b/)?.[0];
+  if (reference) {
+    const row = anchorFor(reference);
+    return row && (!ticker || ticker === row.ticker)
+      ? { matches: [row] }
+      : { error: 'No matching SEC accession in this edition.' };
+  }
+  if (filter.length > 1) return { error: 'Choose one type of announcement to compare at a time.' };
+  if (filter.length) {
+    if (!ticker) return { error: 'Include one company name with the announcement type.' };
+    let list = filter[0][1];
+    if (list.includes('ceo') && /reinstat|return of|复职|回归/.test(q)) list = ['ceo-return'];
+    if (list.includes('ceo') && /resign|depart|oust|fired|辞职|离职|踢出|免职|开除/.test(q)) list = ['ceo'];
+    const feature = q.match(/\b(?:h20|a800|a100|h800|h100|wiz|spacex|hugging face|globalstar)\b/)?.[0];
+    if (
+      !year &&
+      !feature &&
+      !currentOnly &&
+      ticker === 'NVDA' &&
+      list.includes('export') &&
+      /\b(?:what if|again|another|new restrictions|were to)\b|如果|再次|再度|假设/.test(q)
+    )
+      return { matches: [anchorFor('nvda-export')] };
+    const matches = (currentOnly ? sources.filter((r) => r.topic) : events).filter(
+      (r) =>
+        r.ticker === ticker &&
+        list.includes(r.topic) &&
+        (!date || r.at.startsWith(date)) &&
+        (!feature || r.title.toLowerCase().includes(feature))
+    );
+    return matches.length
+      ? { matches }
+      : { error: 'No verified filing matches that company, date and event type. Check the original source.' };
+  }
+  const live = findBriefs(q, sources, positions);
+  if (currentOnly) return live;
+  const terms =
+    q
+      .replace(/8-k/g, ' ')
+      .replace(
+        /\b(?:sec|filings?|disclosures?|reports?|announcements?|news|historical|history|events?|latest|recent|show|company|what happened|portfolio|holdings|risk|my|please|for|the|and|stocks?|about|your|me)\b/g,
+        ' '
+      )
+      .replace(/裁员/g, ' layoffs ')
+      .replace(/破产/g, ' bankruptcy ')
+      .replace(/造假/g, ' fraud ')
+      .replace(/20\d{2}/g, ' ')
+      .match(/[a-z0-9]+/g)
+      ?.filter((w) => !Object.values(names).some((re) => re.test(w)) && w.length >= 3) || [];
+  const allowArchive =
+    !q ||
+    /8-k|sec|filing|disclosure|公告|历史|historical/.test(q) ||
+    !!year ||
+    (!terms.length && ticker && q.match(/^[a-z0-9]+$/));
+  const archive = allowArchive
+    ? events.filter(
+        (r) =>
+          (ticker ? r.ticker === ticker : !q ? positions?.has(r.ticker) : true) &&
+          (!date || r.at.startsWith(date)) &&
+          terms.every((w) => (r.title + ' ' + topics[r.topic]).toLowerCase().includes(w))
+      )
+    : [];
+  const onlySEC = /\b(?:8-k|sec|filings?)\b|历史公告|监管公告/.test(q);
+  const ordered = [...(!year && !onlySEC ? live.matches || [] : []), ...archive];
+  const matches = Array.from(new Map(ordered.map((r) => [r.id, r])).values());
+  return matches.length ? { matches } : { error: live.error || 'No matching evidence in this edition.' };
+}

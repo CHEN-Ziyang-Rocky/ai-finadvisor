@@ -74,6 +74,8 @@ python evals/profile/benchmark.py scfp2019excel.zip scfp2022excel.zip
 - [ ] P1 在与生产同版本的 MySQL 8.4 上复核并发行为。对齐 UTC 日期、模型、请求和服务商账单。不要用估算费用冒充实付金额。
 - [ ] P1 使用真实、自愿、去标识化反馈检验否定、历史引用和歧义。记录错误试算、澄清率、耗时及成本。公开样本和合成样本分开报告。独立评测无稳定收益时继续使用本地规则及按需 API，暂缓自托管、SFT/LoRA、偏好训练和从零训练大模型。
 - [ ] P2 在真实桌面客户端核对插件发现、Skill 选择和只读工具。跨应用批处理以重复使用需求为条件。继续测试独立券商低清版式和修订财报冲突，保留无法确认时拒绝导入。
+- [x] [事件驱动持仓风险助手](https://finance.imrocky.com/tools/assistant?event=nvda-export)能从当前持仓或样例出发，查看同类公告、重放历史涨跌、单独试算发行人冲击和下载计算记录。模型按次复核公开摘要。参见[证据、限制与复现](../evals/events/risk/README.md)。
+
 - [x] [七姐妹站内事件提醒](SEVEN-STOCK-EVENT-RESEARCH.zh-CN.md)已加入风险体检，提供每小时公开来源更新、标题情绪解读与单股冲击试算。
 - [x] 事件研究助手将重点新闻正文、来源比对和持仓风险试算关联起来。
 - [x] [2025 年披露与股价反应](https://finance.imrocky.com/evaluation#events)支持 72 份 8-K、四个交易日窗口、市场模型对照和实际 DeepSeek 语气与数值评测。[数据、复现和局限](../evals/events/study/README.md)

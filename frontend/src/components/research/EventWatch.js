@@ -64,9 +64,9 @@ function Story({row,position,unread,shock,onRead,onResearch}){
         {row.brief&&<details>
           <summary>Read evidence &amp; compare sources</summary>
           <EventBrief brief={row.brief}/>
-          {onResearch?<button type="button" onClick={()=>onResearch(row.id)}>Research with these weights →</button>:
-            <a href={'/tools/assistant?event='+encodeURIComponent(row.id)}>Open in Research Assistant →</a>}
         </details>}
+        {row.current&&(onResearch?<button type="button" onClick={()=>onResearch(row.id)}>Research with these weights →</button>:
+            <a href={'/tools/assistant?event='+encodeURIComponent(row.id)}>Open in Research Assistant →</a>)}
         <div className="ew-end">
           {position&&<span>{position.tickers.join(' + ')} at {shock>0?'+':''}{shock}% → <b>{shock>0?'+':''}{(shock*position.weight).toFixed(2)} pp</b> portfolio impact</span>}
           {unread&&<button type="button" onClick={onRead}>Mark as read</button>}
@@ -103,6 +103,8 @@ export function EventWatch({portfolio,onResearch}){
                 <h2>{portfolio?'Events affecting your holdings':'Company news & filings'}</h2></div>
             {portfolio?<a href="/events" target="_blank" rel="noreferrer">All seven companies ↗</a>:<a href="/">Check my holdings →</a>}
         </div>
+        {onResearch?<button type="button" onClick={()=>onResearch('risk')}>Replay past announcements with these weights →</button>:
+          <a href="/tools/assistant?event=risk">Explore event risk and historical examples →</a>}
         {portfolio&&!symbols.length?<p>No matching positions. This watch covers the seven companies only.</p>:<>
         {matched&&<p><b>{percent([...matched.covered.values()].reduce((s,p)=>s+p.weight,0))} of this portfolio covered</b>
             {matched.outside.length>0?' · Outside coverage: '+matched.outside.join(', '):''}</p>}

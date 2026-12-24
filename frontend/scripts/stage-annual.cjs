@@ -6,3 +6,9 @@ fs.mkdirSync(dest,{recursive:true});
 for(const file of ['annual.js','annual.json']){
   fs.copyFileSync(path.resolve(__dirname,'../../backend/assistant/library',file),path.join(dest,file));
 }
+// Use exactly the reviewed SEC catalog and matcher also used by the API.
+const risk = path.resolve(__dirname, '../src/pages/assistant/generated');
+fs.mkdirSync(risk, {recursive:true});
+for (const file of ['catalog.json','match.js']) {
+  fs.copyFileSync(path.resolve(__dirname,'../../backend/events/risk',file),path.join(risk,file));
+}

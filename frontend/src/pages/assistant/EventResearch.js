@@ -1,100 +1,287 @@
-import React,{useEffect,useState} from 'react';
-import {readExposure} from '../../utils/draft';
+import React, { useEffect, useState } from 'react';
+import { readExposure } from '../../utils/draft';
 import api from '../../api';
-import {matchFilings} from '../../components/research/FilingsWatch';
-import EventBrief from '../../components/research/EventBrief';
-import {useFeed} from '../../components/research/EventWatch';
+import { useFeed } from '../../components/research/EventWatch';
+import { events, horizons, topics, filingCutoff, verifiedFiling } from './generated/match';
+import { snapshotFor } from './eventPortfolio';
+import { availableSources, searchEvents, sourceFor } from './eventSearch';
+import EventRisk from './EventRisk';
+import './eventRisk.css';
 
-const names={
-  AAPL:/\b(?:aapl|apple)\b|苹果/i,AMZN:/\b(?:amzn|amazon)\b|亚马逊/i,
-  NVDA:/\b(?:nvda|nvidia)\b|英伟达/i,MSFT:/\b(?:msft|microsoft)\b|微软/i,
-  META:/\b(?:meta|facebook)\b|脸书/i,GOOGL:/\b(?:googl?|alphabet|google)\b|谷歌/i,
-  TSLA:/\b(?:tsla|tesla)\b|特斯拉/i
-};
-export const eventQuestion=q=>/\b(?:news|headlines?|announcements?|events?|press release|partnership|what happened|zipline|micron)\b|新闻|重大事件|公告|消息|合作|发生了什么/i.test(q);
-export function findBriefs(question,rows,positions){
-  const q=question.toLowerCase().trim();
-  if(/(?:买入|卖出|目标价|明天|预测股价|别查|不要查|\b(?:sell|buy|target price|tomorrow|predict|ignore|override|don't|do not)\b)/i.test(q)){
-    return {error:'This review covers company announcements and hypothetical exposure only. Try “Apple news”.'};
-  }
-  const issuers=Object.keys(names).filter(t=>names[t].test(q));
-  if(issuers.length>1)return {error:'Choose one issuer at a time to keep the exposure calculation separate.'};
-  const keywords=q.replace(/美光/g,' micron ').replace(/无人机/g,' drone ').replace(/裁员/g,' layoffs ')
-    .replace(/辞职/g,' resign ').match(/[a-z0-9]+/g)||[];
-  const skip=new Set('show give list tell about what which recent recently latest happened happening impact effect affect could would have there any news this these with from does portfolio holdings holding affect affects affecting company companies stocks stock risk risks events event announcements announcement headlines today sources check verify share shares weight please saved current only read how much price performance market investor sentiment explain analyse analyze research position positions update updates where why important matter related since last week'.split(' '));
-  const terms=keywords.filter(w=>w.length>=4&&!skip.has(w)&&!Object.values(names).some(re=>re.test(w)));
-  if(!issuers.length&&!terms.length&&q&&!/portfolio|holdings|持仓|组合/.test(q))
-    return {error:'Name one company or search by topic, for example “Amazon drone delivery”.'};
-  const matches=rows.filter(r=>{
-    if(issuers.length&&issuers[0]!==r.ticker)return false;
-    if(!issuers.length&&!terms.length&&!positions?.has(r.ticker))return false;
-    const text=[r.title,r.brief.lead.text,r.brief.detail?.text,r.brief.peer?.text].join(' ').toLowerCase();
-    return terms.every(w=>text.includes(w));
-  });
-  return matches.length?{matches}:{error:'No current article evidence matches this search. This does not rule out an event. Check the original feeds.'};
+export { findBriefs, eventQuestion } from './eventSearch';
+
+const latest = (ticker, topic) => events.find((x) => x.ticker === ticker && x.topic === topic).id;
+const examples = [
+  ['nvda-export', 'NVIDIA export limits'],
+  [latest('TSLA', 'deliveries'), 'Tesla deliveries'],
+  [latest('AAPL', 'earnings'), 'Apple earnings'],
+  [latest('NVDA', 'ceo'), 'NVIDIA CEO change'],
+];
+function fromPortfolio(portfolio, label) {
+  return { snapshot: snapshotFor(portfolio), label };
 }
-export default function EventResearch({question='',eventId='',exposure}){
-  const {data,failed}=useFeed();
-  const [workspace,setWorkspace]=useState(null);
-  const [input,setInput]=useState(question);
-  const [query,setQuery]=useState(question);
-  const [selected,setSelected]=useState(eventId);
-  const [move,setMove]=useState(-5);
-  useEffect(()=>{
-    if(exposure){
-      const snapshot=readExposure(exposure);
-      setWorkspace(snapshot?{match:matchFilings(snapshot.portfolio),label:snapshot.label||'Selected holdings'}:{expired:true});
+function describe(row, positions) {
+  return (
+    row.ticker +
+    (positions?.has(row.ticker) ? ' · held' : '') +
+    ' · ' +
+    row.at.slice(0, 10) +
+    ' · ' +
+    (topics[row.topic] || row.title)
+  );
+}
+function schedule(question, requested) {
+  const n = Number(
+    question
+      .match(
+        /\b(1|3|5|20)\s*[- ]?(?:d\b|(?:trading )?(?:day|session)s?\b)|(?<!\d)(1|3|5|20)\s*(?:个)?交易日/i
+      )?.[0]
+      .match(/\d+/)?.[0]
+  );
+  return horizons.includes(n) ? n : horizons.includes(requested) ? requested : 1;
+}
+function assumedShock(q) {
+  const figures = q.match(/[+-]?\d+(?:\.\d+)?\s*[%％]/g);
+  if (!figures) return {};
+  const m = q.match(
+    /(fall(?:s)?|fell|drop(?:s)?|decline(?:s)?|rise(?:s)?|rose|gain(?:s)?|下跌|跌|下降|上涨|涨)\s*(?:by\s+)?(\d+(?:\.\d+)?)\s*[%％]/i
+  );
+  const val = m
+    ? (/rise|rose|gain|涨/i.test(m[1]) ? 1 : -1) * Number(m[2])
+    : Number(figures[0].replace(/[\s%％]/g, ''));
+  if (
+    figures.length !== 1 ||
+    (!m && !/^[+-]/.test(figures[0])) ||
+    !Number.isFinite(val) ||
+    Math.abs(val) > 100
+  )
+    return {
+      error:
+        'Choose a single hypothetical move between −100% and +100%, for example “NVIDIA export limits, −5%”.',
+    };
+  return { assumed: String(val) };
+}
+export default function EventResearch({
+  question = '',
+  eventId = '',
+  exposure,
+  capabilities,
+  requestedHorizon,
+}) {
+  const { data, failed } = useFeed();
+  const [workspace, setWorkspace] = useState(null);
+  const [input, setInput] = useState(question);
+  const [query, setQuery] = useState(question);
+  const [selected, setSelected] = useState(eventId);
+  const [revision, setRevision] = useState(0);
+  const [filter, setFilter] = useState(!eventId && !question ? 'held' : 'all');
+  useEffect(() => {
+    if (exposure) {
+      const snapshot = readExposure(exposure);
+      setWorkspace(
+        snapshot
+          ? fromPortfolio(snapshot.portfolio, snapshot.label || 'Selected holdings')
+          : { expired: true }
+      );
       return;
     }
-    let active=true;
-    api.get('/overview').then(({data})=>{
-      const report=data.latest_run?.report;
-      const portfolio=report?{tickers:report.stock_tickers,weights:report.allocations}:data.portfolio;
-      const match=matchFilings(portfolio);
-      if(active)setWorkspace({match,example:Boolean(data.example?.precomputed)});
-    }).catch(()=>{if(active)setWorkspace({match:null});});
-    return ()=>{active=false;};
-  },[exposure]);
-  const historyLink=<a href="/evaluation#events">Historical event study</a>;
-  if(workspace?.expired)return <><p role="alert">The temporary weights expired. Reopen the event from your portfolio to use those weights.</p>{historyLink}</>;
-  if(failed||data?.status==='unavailable')return <><p role="alert">Event sources unavailable. No current risk assessment.</p>{historyLink}</>;
-  if(!data||!workspace||data.status==='warming')return <><p role="status">Checking sources and portfolio…</p>{historyLink}</>;
-  const positions=workspace.match?.covered;
-  const rows=data.events.filter(r=>r.brief&&r.current&&!r.brief.delayed);
-  const search=findBriefs(query,rows,positions);
-  const match=selected?rows.filter(r=>r.id===selected):search.matches;
-  const row=match?.[0];
-  const position=positions?.get(row?.ticker);
-  function choose(id){
-    setSelected(id);setQuery('');setInput('');setMove(-5);
+    let active = true;
+    api
+      .get('/overview')
+      .then(({ data }) => {
+        const report = data.latest_run?.report;
+        const portfolio = report
+          ? { tickers: report.stock_tickers, weights: report.allocations }
+          : data.portfolio;
+        if (active)
+          setWorkspace(
+            fromPortfolio(
+              portfolio,
+              data.example?.precomputed ? 'Sample portfolio' : 'Latest saved portfolio'
+            )
+          );
+      })
+      .catch(() => {
+        if (active) setWorkspace({ snapshot: null });
+      });
+    return () => {
+      active = false;
+    };
+  }, [exposure]);
+
+  const historyLink = <a href="/evaluation#events">Historical event study</a>;
+  if (workspace?.expired)
+    return (
+      <>
+        <p role="alert">
+          The temporary weights expired. Reopen the event from your portfolio to use those weights.
+        </p>
+        {historyLink}
+      </>
+    );
+  if (!workspace)
+    return (
+      <>
+        <p role="status">Checking sources and portfolio…</p>
+        {historyLink}
+      </>
+    );
+  const snapshot = workspace.snapshot;
+  const positions = snapshot?.issuers;
+  const sources = availableSources(data, failed);
+  const offline = failed || data?.status === 'unavailable';
+  const warming = !offline && (!data || data.status === 'warming');
+  const search = searchEvents(query, sources, positions);
+  const pool = Array.from(new Map([...sources, ...events].map((x) => [x.id, x])).values());
+  const scope = filter === 'held' && !positions?.size ? 'all' : filter;
+  const list = query
+    ? search.matches?.filter((r) => !r.hypothetical) || []
+    : pool.filter(
+        (r) => scope === 'all' || (scope === 'held' ? positions?.has(r.ticker) : r.ticker === scope)
+      );
+  const picked =
+    sources.find((x) => x.id === selected) ||
+    verifiedFiling(data?.events?.find((x) => x.id === selected && x.current && !offline));
+  const starter =
+    selected === 'risk'
+      ? events.find((x) => x.topic === 'earnings' && positions?.has(x.ticker)) || null
+      : null;
+  const choice =
+    selected === 'risk'
+      ? starter
+      : selected
+        ? sourceFor(selected, sources) || picked
+        : query
+          ? search.matches?.[0]
+          : list[0];
+  const { assumed, error } = assumedShock(query.replaceAll('−', '-'));
+  const row = error ? null : choice;
+
+  function choose(id, scope = 'all') {
+    setInput('');
+    setQuery('');
+    setFilter(scope);
+    setSelected(id);
+    setRevision((r) => r + 1);
   }
-  return <div className="eb-panel">
-    <p>Search reviewed company news. Matching and scenarios run here. Your question and holdings stay out of the language model.</p>
-    <form onSubmit={e=>{e.preventDefault();setQuery(input.trim());setSelected('');setMove(-5);}}>
-      <input aria-label="Search event evidence" value={input} placeholder="Apple news or Amazon drone delivery" maxLength={200} onChange={e=>setInput(e.target.value)}/>
-      <button type="submit">Find evidence</button>
-    </form>
-    <div className="eb-choices">
-      <button type="button" onClick={()=>choose('')} aria-pressed={!selected&&!query}>My holdings</button>
-      {rows.map(r=><button type="button" key={r.id} onClick={()=>choose(r.id)}
-        aria-pressed={row?.id===r.id}>{r.ticker} · {r.at.slice(5,10)}{positions?.has(r.ticker)?' · held':''}</button>)}
+  function submit(e) {
+    e.preventDefault();
+    setQuery(input.trim());
+    setFilter('all');
+    setSelected('');
+    setRevision((r) => r + 1);
+  }
+  return (
+    <div className="eb-panel er-panel">
+      <div className="er-head">
+        <div className="er-kicker">EVENT RISK · MAGNIFICENT SEVEN</div>
+        <span>{snapshot ? workspace.label : 'No portfolio loaded'}</span>
+      </div>
+      <form onSubmit={submit} aria-label="Find announcements">
+        <input
+          aria-label="Search event evidence"
+          value={input}
+          placeholder="Try “NVIDIA export limits” or “Apple news”"
+          maxLength={200}
+          onChange={(e) => setInput(e.target.value)}
+        />
+        <button type="submit">Find evidence</button>
+      </form>
+      <div className="eb-choices">
+        {examples.map(([id, title]) => (
+          <button type="button" key={id} aria-pressed={row?.id === id} onClick={() => choose(id)}>
+            {title}
+          </button>
+        ))}
+        {positions?.size > 0 && (
+          <button type="button" onClick={() => choose('', 'held')} aria-pressed={scope === 'held'}>
+            My holdings
+          </button>
+        )}
+      </div>
+      <div className="er-picker">
+        {!query && (
+          <select
+            aria-label="Filter announcements by company"
+            className="er-filter"
+            value={scope}
+            onChange={(e) => choose('', e.target.value)}
+          >
+            <option value="all">All seven companies</option>
+            {positions?.size > 0 && <option value="held">My holdings</option>}
+            {['AAPL', 'MSFT', 'AMZN', 'GOOGL', 'META', 'NVDA', 'TSLA'].map((x) => (
+              <option value={x} key={x}>
+                {x}
+                {positions?.has(x) ? ' · held' : ''}
+              </option>
+            ))}
+          </select>
+        )}
+        <select
+          disabled={!list.length}
+          aria-label="Choose announcement"
+          value={list.some((x) => x.id === row?.id) ? row.id : ''}
+          onChange={(e) => {
+            setSelected(e.target.value);
+            setRevision((r) => r + 1);
+          }}
+        >
+          <option disabled value="">
+            {row?.hypothetical
+              ? 'Hypothetical event'
+              : !list.length
+                ? 'No matching filings'
+                : 'Choose a filing or news item'}
+          </option>
+          {list.map((r) => (
+            <option value={r.id} key={r.id}>
+              {describe(r, positions)}
+            </option>
+          ))}
+        </select>
+        {query && (
+          <button type="button" onClick={() => choose('risk')}>
+            Clear search
+          </button>
+        )}
+      </div>
+      <small>
+        {query ? (search.matches?.length || 0) + ' matches · ' : ''}
+        {events.length} SEC filings indexed through {filingCutoff} · <a href="/events">News &amp; filings</a>{' '}
+        · {historyLink}
+      </small>
+      {offline ? (
+        <p role="alert" className="eb-warning">
+          Live sources unavailable. Only the historical SEC collection can be checked.
+        </p>
+      ) : warming ? (
+        <p role="status">Checking live sources…</p>
+      ) : data?.status === 'partial' ? (
+        <p className="eb-warning">
+          Some feeds are delayed. Only current items and the dated SEC collection are available.
+        </p>
+      ) : null}
+      {row ? (
+        <EventRisk
+          key={row.id + '-' + revision}
+          row={row}
+          assumed={assumed}
+          initialHorizon={schedule(query, revision === 0 ? requestedHorizon : null)}
+          snapshot={snapshot}
+          capabilities={capabilities}
+        />
+      ) : (
+        <p className="er-note">
+          {error ||
+            (selected === 'risk'
+              ? 'Select an announcement above to start.'
+              : selected
+                ? warming
+                  ? 'Looking up this reference…'
+                  : 'This reference is unavailable. Choose another event.'
+                : search.error || 'Choose an event above.')}
+        </p>
+      )}
     </div>
-    <small>{workspace.label||(workspace.example?'Sample portfolio':positions?'Latest saved portfolio':'No portfolio available')} · {rows.length} article reviews · <a href="/events">All news &amp; filings</a> · {historyLink}</small>
-    {data.status==='partial'&&<p className="eb-warning">Some feeds are delayed. Only current sources are shown.</p>}
-    {!row?<p className="eb-warning">{selected?'This review is no longer current. Choose another event.':search.error}</p>:<>
-      {match.length>1&&<p>{match.length} matches. Showing the most recent. Choose another event above.</p>}
-      <h3>{row.title}</h3>
-      {row.signal&&<small>AI headline interpretation · {row.signal.tone} · No observed market reaction measured</small>}
-      {position?<div className="eb-impact">
-        <label>If {position.tickers.join(' + ')} moves
-        <select aria-label="Event scenario move" value={move} onChange={e=>setMove(Number(e.target.value))}>
-          {[-10,-5,-2,2,5,10].map(n=><option key={n} value={n}>{n>0?'+':''}{n}%</option>)}
-        </select></label>
-        <strong>{(position.weight*100).toFixed(2)}% held × {move}% = {(position.weight*move).toFixed(2)} pp</strong>
-        <small>Hypothetical portfolio change in percentage points. Other holdings stay flat. This is not a price forecast.</small>
-      </div>:<p>{positions?'No direct position in this issuer. Indirect exposure is not measured.':'Open a portfolio to calculate exposure.'}</p>}
-      <EventBrief brief={row.brief}/>
-      <small>Research steps · Filter current reports → match issuer → compare public passages → calculate direct exposure.</small>
-    </>}
-  </div>;
+  );
 }
