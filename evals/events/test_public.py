@@ -1,7 +1,10 @@
 from datetime import datetime, timezone
+from http.client import HTTPResponse, IncompleteRead
+from io import BytesIO
 import json
+import socket
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from urllib.error import HTTPError, URLError
 from pathlib import Path
 import importlib.util
@@ -12,6 +15,56 @@ spec.loader.exec_module(events)
 NOW = datetime(2026, 12, 19, tzinfo=timezone.utc)
 
 class EventTests(unittest.TestCase):
+    def test_bounded_http_read_detects_truncation_even_if_json_is_parseable(self):
+        def read(headers, payload, limit=30):
+            sock = Mock()
+            sock.makefile.return_value = BytesIO(b'HTTP/1.1 200 OK\r\n'+headers+b'\r\n\r\n'+payload)
+            response = HTTPResponse(sock)
+            response.begin()
+            with patch.object(events, 'build_opener') as opener:
+                opener.return_value.open.return_value = response
+                return events.fetch('https://example.org', limit=limit)
+        with self.assertRaises(IncompleteRead):
+            read(b'Content-Length: 8', b'{}')
+        with self.assertRaises(ValueError):
+            read(b'Content-Length: 32', b'{}')
+        with self.assertRaises(ValueError):
+            read(b'Connection: close', b'')
+        self.assertEqual(read(b'Content-Length: 2', b'{}'), b'{}')
+        self.assertEqual(read(b'Transfer-Encoding: chunked', b'2\r\n{}\r\n0\r\n\r\n'), b'{}')
+
+    def test_retry_labels_and_backoff_do_not_disclose_exception_text(self):
+        def http(code, headers=None):
+            return HTTPError('https://example.org',code,'private text',headers or {},None)
+        for error, code, retry in [
+            (http(500), 'temporary', True), (http(403), 'http', False),
+            (http(503, {'retry-after':'0'}), 'backoff', False),
+            (http(429, {'Retry-After':'60'}), 'rate_limit', False),
+            (URLError(socket.gaierror(socket.EAI_AGAIN, 'busy')), 'temporary', True),
+            (URLError(socket.gaierror(socket.EAI_NONAME, 'missing')), 'network', False),
+            (URLError(ConnectionAbortedError()), 'interrupted', True),
+            (IncompleteRead(b'private text'), 'interrupted', True),
+            (TimeoutError(), 'timeout', True), (ValueError('private text'), 'invalid', False),
+        ]:
+            with self.subTest(issue=code):
+                self.assertEqual(events.issue_for(error), code)
+                self.assertEqual(events.transient(error), retry)
+
+    def test_retry_failure_keeps_last_reason_and_respects_worker_deadline(self):
+        failures = [ConnectionResetError(), HTTPError('https://example.org',429,'private text',{},None)]
+        def read(url):
+            if failures:
+                raise failures.pop(0)
+            raise TimeoutError('private text')
+        with patch.object(events, 'fetch', side_effect=read) as fetch, patch.object(events.time, 'sleep'), \
+                patch.object(events.time, 'monotonic', side_effect=[0, 1]+[101]*20):
+            sources = events.collect()
+        self.assertEqual(fetch.call_count, len(sources)+1)
+        self.assertEqual(sources[0]['retry'], 'interrupted')
+        self.assertEqual(sources[0]['issue'], 'rate_limit')
+        self.assertTrue(all(s['issue']=='timeout' and 'retry' not in s for s in sources[1:]))
+        self.assertNotIn('private text', json.dumps(sources))
+
     def test_transient_failure_retries_once_without_repeating_the_snapshot(self):
         failed = []
         def read(url):
@@ -26,6 +79,9 @@ class EventTests(unittest.TestCase):
         self.assertEqual(fetch.call_count, len(result) + 1)
         self.assertEqual(failed[0], failed[1])
         self.assertEqual([s['rows'] for s in result[-2:]], [[], []])
+        self.assertEqual(result[-2]['retry'], 'timeout')
+        self.assertNotIn('issue', result[-2])
+        self.assertNotIn('retry', result[-1])
         self.assertTrue(all(s['rows'] is None for s in result[:-2]))
 
     def test_only_two_transient_retries_and_no_retry_on_rate_limits_or_bad_data(self):

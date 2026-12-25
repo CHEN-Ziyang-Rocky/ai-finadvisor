@@ -11,6 +11,50 @@ const mock=send=>()=>({name:'deepseek',model:'deepseek-flash',eventSignals:send}
 const answer=()=>JSON.stringify({signals:[result]});
 const watch=options=>createWatch({load:async()=>[src()],now:()=>start,write:()=>{},provider:()=>null,...options});
 
+test('source checks survive restart and keep a failed retry separate from a recovered check',async()=>{
+  let time=start, state, next={...src(),retry:'timeout'};
+  const w=watch({now:()=>time,load:async()=>[next],write:s=>{state=structuredClone(s);}});
+  await w.refresh();
+  assert.deepEqual(w.view().sources[0],{ticker:'AAPL',name:'Company news',ok:true,
+    issue:null,retry:'timeout',success:start});
+  const prior=structuredClone(state);
+  time+=3600000;
+  next={...src(null),issue:'rate_limit',retry:'interrupted'};
+  await w.refresh();
+  const cached=watch({now:()=>time,initial:state}).view();
+  assert.deepEqual(cached.sources[0],{ticker:'AAPL',name:'Company news',ok:false,
+    issue:'rate_limit',retry:'interrupted',success:start});
+  assert.equal(cached.events[0].current,false);
+  assert.equal(cached.events[0].alert,false);
+  assert.equal(cached.events[0].seenAt,start);
+  const stale=watch({now:()=>start+3*3600000,initial:prior}).view();
+  assert.equal(stale.sources[0].issue,'expired');
+  assert.equal(stale.sources[0].retry,null);
+  next=src();
+  await w.refresh();
+  assert.deepEqual(w.view().sources[0],{ticker:'AAPL',name:'Company news',ok:true,
+    issue:null,retry:null,success:time});
+  assert.equal(w.view().events[0].seenAt,start);
+});
+
+test('diagnostics never publish or cache upstream error strings and support old snapshots',async()=>{
+  const unsafe={issue:'private diagnostic',retry:'private diagnostic'};
+  const initial={checked:start,sources:[{...src([]),ok:false,success:null,...unsafe},
+    {ticker:'TSLA',name:'Model Y',ok:false,rows:[],success:null}]};
+  let saved;
+  const w=watch({initial,load:async()=>[{...src(null),...unsafe}],write:s=>{saved=s;}});
+  for(const feed of w.view().sources){
+    assert.equal(feed.issue,'unavailable');
+    assert.equal(feed.retry,null);
+  }
+  await w.refresh();
+  assert.doesNotMatch(JSON.stringify([saved,w.view()]),/private diagnostic/);
+  const failed=watch({initial:saved,load:async()=>{throw Error('private diagnostic');}});
+  await failed.refresh();
+  assert.equal(failed.view().sources[0].issue,'collector');
+  assert.doesNotMatch(JSON.stringify(failed.view()),/private diagnostic/);
+});
+
 test('public GET snapshot has no side effects, overlapping workers share a single reservation, stale data cannot alert',async()=>{
   let time=start,calls=0,failed=false;
   const w=watch({now:()=>time,load:async()=>[src(failed?null:[row])],

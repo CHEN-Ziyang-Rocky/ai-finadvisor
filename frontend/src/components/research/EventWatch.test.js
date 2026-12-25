@@ -43,3 +43,30 @@ test('feed outage never appears as zero risk',async()=>{
   await screen.findByText(/Updates unavailable/);
   expect(screen.queryByText(/0 unread/)).toBeNull();
 });
+
+test('a delayed source and its last successful check are visible without expanding a panel',async()=>{
+  const success=Date.parse('2026-12-19T03:12:00Z');
+  const sources=[
+    {ticker:'TSLA',name:'NHTSA · 2026 Model Y',ok:false,issue:'interrupted',retry:'timeout',success},
+    {ticker:'TSLA',name:'NHTSA · 2026 Model 3',ok:true,issue:null,retry:'timeout',success},
+    {ticker:'AAPL',name:'SEC EDGAR',ok:false,issue:'rate_limit',success:null}
+  ];
+  global.fetch.mockResolvedValueOnce({ok:true,json:async()=>({...data,status:'partial',sources,events:[]})});
+  render(<EventWatch portfolio={{tickers:['TSLA'],weights:[1]}}/>);
+  await screen.findByText(/1\/2 sources up/);
+  const issue=screen.getAllByText(/Download interrupted on retry · Last success 2026-12-19 03:12 UTC/);
+  expect(issue.some(x=>!x.closest('details')&&x.textContent.includes('Model Y'))).toBe(true);
+  expect(screen.queryByText(/Source rate limit/)).toBeNull();
+  fireEvent.click(screen.getByText(/Sources, alert rules/));
+  expect(screen.getByText(/Recovered on retry · Last success 2026-12-19 03:12 UTC/)).toBeTruthy();
+  expect(screen.queryByText(/Mark as read/)).toBeNull();
+});
+
+test('unknown failure codes are not rendered and no previous success is invented',async()=>{
+  const sources=[{ticker:'AAPL',name:'SEC EDGAR',ok:false,issue:'private diagnostic',success:null}];
+  global.fetch.mockResolvedValueOnce({ok:true,json:async()=>({...data,status:'unavailable',sources,events:[]})});
+  render(<EventWatch/>);
+  await screen.findByText(/Updates unavailable/);
+  expect(screen.getAllByText(/Update unavailable · No successful check yet/).length).toBeGreaterThan(0);
+  expect(screen.queryByText(/private diagnostic/)).toBeNull();
+});

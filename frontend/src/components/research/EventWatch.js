@@ -16,6 +16,19 @@ const questions={
     other:'Check the original source for a measurable change in costs, cash flows or demand.'
 };
 const fmt=t=>t?new Date(t).toISOString().slice(0,16).replace('T',' ')+' UTC':'Never';
+const feedMessages=new Map([
+    ['timeout','Request timed out'],['interrupted','Download interrupted'],
+    ['temporary','Temporary service issue'],['rate_limit','Source rate limit'],
+    ['backoff','Source requested a pause'],['network','Connection failed'],
+    ['http','Source did not provide the feed'],['invalid','Data failed validation'],
+    ['collector','Refresh could not finish'],['expired','Snapshot is over three hours old']
+]);
+function feedStatus(feed){
+    const last=feed.success?'Last success '+fmt(feed.success):'No successful check yet';
+    if(feed.ok)return (feed.retry?'Recovered on retry · ':'')+last;
+    const issue=feedMessages.get(feed.issue)||'Update unavailable';
+    return issue+(feed.retry?' on retry':'')+' · '+last;
+}
 const percent=w=>(100*w).toFixed(2)+'%';
 const readKey=r=>r.id+'-'+r.seenAt;
 function readAlerts(){
@@ -88,6 +101,7 @@ export function EventWatch({portfolio,onResearch}){
     const symbols=portfolio?Array.from(matched?.covered.keys()||[]):Object.keys(companies);
     const include=r=>symbols.includes(r.ticker);
     const feeds=data?.sources.filter(include)||[];
+    const delayed=feeds.filter(s=>!s.ok);
     const events=(data?.events||[]).filter(include);
     const unread=r=>!failed&&r.alert&&!read.has(readKey(r));
     const count=events.filter(unread).length;
@@ -111,10 +125,14 @@ export function EventWatch({portfolio,onResearch}){
         {portfolio&&!symbols.length?<p>No matching positions. This watch covers the seven companies only.</p>:<>
         {matched&&<p><b>{percent([...matched.covered.values()].reduce((s,p)=>s+p.weight,0))} of this portfolio covered</b>
             {matched.outside.length>0?' · Outside coverage: '+matched.outside.join(', '):''}</p>}
-        <p role="status" className={offline||feeds.some(s=>!s.ok)?'ew-warn':''}>
+        <p role="status" className={offline||delayed.length?'ew-warn':''}>
             {offline?'Updates unavailable. Treat any displayed records as historical.':warming?'Checking public sources…':
-             (feeds.some(s=>!s.ok)?'Partial coverage · ':'')+count+' unread for review · '+feeds.filter(s=>s.ok).length+'/'+feeds.length+' sources up · Checked '+fmt(data.checked)}</p>
+             (delayed.length?'Partial coverage · ':'')+count+' unread for review · '+(feeds.length-delayed.length)+'/'+feeds.length+' sources up · Checked '+fmt(data.checked)}</p>
         {!warming&&<>
+          {!failed&&delayed.slice(0,2).map(s=><p key={s.ticker+s.name}>
+            <b className="ew-warn">{s.ticker} · {s.name}</b> — {feedStatus(s)}
+          </p>)}
+          {!failed&&delayed.length>2&&<p>{delayed.length-2} more delayed. See “Sources, alert rules &amp; limits” below.</p>}
           <div className="ew-controls">
             <label>Company<select value={filter} onChange={e=>{setFilter(e.target.value);setLimit(6);}}>
               <option value="">{portfolio?'All held companies':'All seven'}</option>
@@ -128,13 +146,15 @@ export function EventWatch({portfolio,onResearch}){
           {portfolio&&<p>One issuer at a time, all others flat. Weight × assumed move gives percentage points (pp). This is a scenario, not a prediction.</p>}
           <p>DeepSeek reviews selected public headlines and article passages. Sentiment is an interpretation of wording, not observed trading or investor opinion.</p>
           {rows.slice(0,limit).map(r=><Story key={r.id} onResearch={onResearch} row={failed?{...r,current:false}:r} position={matched?.covered.get(r.ticker)} shock={shock} unread={unread(r)} onRead={()=>mark(r)}/>)}
-          {!rows.length&&<p>{offline||feeds.some(s=>!s.ok)?'No matches in available records. Coverage is incomplete.':'No matching records in this view. Try another filter.'}</p>}
+          {!rows.length&&<p>{offline||delayed.length?'No matches in available records. Coverage is incomplete.':'No matching records in this view. Try another filter.'}</p>}
           {limit<rows.length&&<button className="ew-more" type="button" onClick={()=>setLimit(limit+6)}>Show more events ({rows.length-limit} left)</button>}
           <details><summary>Sources, alert rules &amp; limits</summary>
             <p>Checked hourly. SEC 8-K, 10-Q, 10-K and amendments cover 45 days. Tesla recall reports cover the current model year for US Model 3 and Y only, over 45 days. Other issuers have selected company posts from the last 14 days. Dates reflect SEC acceptance, recall receipt or feed publication/update.</p>
             <p>Review flags cover the last seven days of filings, recalls and company posts flagged by DeepSeek Flash for possible business impact. AI may miss events or misread promotional language. Questions below each assessment use a fixed checklist. Review original sources before drawing conclusions.</p>
             <p>Read status lasts for this browser tab. No email or push messages. Matching runs in your browser. No holdings are sent to the model.</p>
-            {feeds.map(s=><div className="ew-feed" key={s.ticker+s.name}><b>{s.ticker} · {s.name}</b><span>{s.ok?'Last success':'Delayed · last success'} {fmt(s.success)}</span></div>)}
+            {failed&&<p className="ew-warn">These checks are from the last available snapshot.</p>}
+            {feeds.map(s=><div className="ew-feed" key={s.ticker+s.name}><b>{s.ticker} · {s.name}</b>
+              <span className={s.ok?'':'ew-warn'}>{feedStatus(s)}</span></div>)}
           </details>
         </>}
         </>}

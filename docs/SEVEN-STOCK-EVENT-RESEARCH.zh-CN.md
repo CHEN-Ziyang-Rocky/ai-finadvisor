@@ -47,6 +47,22 @@
 
 服务启动后检查一次，再以一小时为间隔。无手动触发收费接口。15 个来源逐一获取，禁用重定向，限制响应大小和超时，SEC 请求间隔至少 350 毫秒。外链校验只允许指定 HTTPS 域名，隐藏跟踪参数。某一路失败则保留上次有效记录，标记延迟并停止该路的复核提醒。三小时没有刷新也停止提醒。页面打开时每五分钟检查快照。源端本身延迟、缺失、过期或撤回仍可能发生。相同链接与发行人去重，修订申报使用独立链接。公告、公司报道之间可能重复。
 
+### 数据源状态
+
+[事件页](https://finance.imrocky.com/events)会在数据覆盖率下方直接显示最多两个延迟来源及上次成功时间。展开 **Sources, alert rules & limits** 可看全部来源。持仓页只列出所持公司的来源。对失败的来源，旧记录只供查阅。缺少近期记录也可能是采集延迟。
+
+| 页面提示 | 怎样理解 |
+| --- | --- |
+| Recovered on retry | 本轮首次请求失败，第二次返回的数据通过了校验。 |
+| Request timed out / Download interrupted | 请求超时、连接中断，或实际收到的字节少于声明长度。失败不会抹掉上一次成功的记录。 |
+| Source rate limit / Source requested a pause | 来源限流或要求等待，本轮不重试该来源。 |
+| Data failed validation | 响应未通过校验。下轮重新检查，不把异常内容当作公告。 |
+| No successful check yet / Snapshot is over three hours old | 尚无成功记录，或上次成功已满三小时。两者都暂停该来源的提醒。 |
+
+正常每轮检查 15 路。仅超时、连接中断或暂时性服务错误可在两秒后重试。每个地址最多重试一次，整轮最多额外两次，执行已满 100 秒时停止追加请求。这个限制只涉及公开数据源，模型配额保持不变。若有时间余量，另轮查一份 8-K 或 8-K/A 的正文。全文轮查失败不构成撤回证据。
+
+`GET /api/events` 的 `sources[]` 用 `ok` 表示当前可用性、`success` 表示上次成功时刻（UTC 毫秒）。`retry` 是触发本轮重试的原因，`issue` 是仍不可用的原因。无对应情况则为 `null`。接口只公开预定义状态，旧缓存中缺少的失败原因显示为 `unavailable`。原始异常、响应正文和请求头不会作为错误信息展示。
+
 ### 如何解读
 
 - 七日内且对应来源可用的 SEC 披露和召回均进入复核列表。公司新闻须通过 DeepSeek Flash 的重要性分类。未覆盖的标题仍可查看。提示表示值得检查，不说明事件必然重大。
@@ -56,7 +72,7 @@
 
 ### 维护
 
-仅适用于当前单 API 进程。缓存和后台独立配额保存在未纳入版本管理的 backend/data/events-cache.json。每轮至多调用一次，每批至多六条，按 UTC 日最多四次。仅当已配置 DeepSeek Flash 时运行。先保存次数再发送，失败也计数。此公共批处理独立于登录用户用量。保留缓存文件以免重置计数，多进程部署前迁移到共享配额和任务锁。检查 GET /api/events 的 status、sources、checked 和 events，模型不可用时不影响来源链接。旧版本回滚需同步还原应用与前端，缓存可保留。
+仅适用于当前单 API 进程。缓存和后台独立配额保存在未纳入版本管理的 backend/data/events-cache.json。每轮标题分类和正文证据选择各最多调用一次，每批分别至多六条标题和四篇文章，两者合计每个 UTC 日最多四次。仅当已配置 DeepSeek Flash 时运行。先保存次数再发送，失败也计数。此公共批处理独立于登录用户用量。保留缓存文件以免重置计数，多进程部署前迁移到共享配额和任务锁。检查 GET /api/events 的 status、sources、checked 和 events，模型不可用时不影响来源链接。旧版本回滚需同步还原应用与前端，缓存可保留。
 
 本地复核可执行 python3 -m unittest discover -s evals/events、node --test backend/tests/events.test.js、CI=true npm test --prefix frontend -- --watchAll=false --runInBand EventWatch。直接运行 python3 backend/events/collect.py 只采集公开记录。离线演示服务器仅返回明确标记为不可用的示例，不调用模型。
 

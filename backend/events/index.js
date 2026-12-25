@@ -7,6 +7,12 @@ const tracking=require('./tracking');
 const {classify,eligible}=require('./signals');
 const HOUR=3600000,DAY=24*HOUR;
 const cache=path.resolve(__dirname,'../data/events-cache.json');
+const retryCodes=new Set(['timeout','interrupted','temporary']);
+const issueCodes=new Set([...retryCodes,'rate_limit','backoff','http','network','invalid','collector']);
+// Treat both old snapshots and collector output as untrusted for public diagnostics.
+function diagnostics({issue,retry},ok){
+  return {issue:ok?null:issueCodes.has(issue)?issue:'unavailable',retry:retryCodes.has(retry)?retry:null};
+}
 
 async function collect(){
   const {stdout}=await run('python3',[path.join(__dirname,'collect.py')],{
@@ -23,7 +29,7 @@ function save(state){
 function createWatch({load=collect,write=save,provider=createProvider,readArticles=null,now=Date.now,initial={}}={}){
   let state=initial,running=false;
   let guard=tracking.receipt(state.history,now()).guard;
-  const fresh=(s,t)=>s.ok&&t-s.success<3*HOUR;
+  const fresh=(s,t)=>s.ok===true&&Number.isFinite(s.success)&&s.success<=t&&t-s.success<3*HOUR;
   function view(){
     const t=now(),sources=state.sources||[],events=new Map();
     for(const source of sources){
@@ -38,7 +44,12 @@ function createWatch({load=collect,write=save,provider=createProvider,readArticl
         events.set(row.id,{...row,brief,signal,current,alert:current&&review&&age<=7*DAY});
       }
     }
-    const feeds=sources.map(({name,ticker,success,ok})=>({name,ticker,success,ok:fresh({ok,success},t)}));
+    const feeds=sources.map(source=>{
+      const {name,ticker,success}=source;
+      const ok=fresh(source,t);
+      const status=source.ok&&!ok?{issue:'expired',retry:null}:diagnostics(source,ok);
+      return {name,ticker,success,ok,...status};
+    });
     return {checked:state.checked||null,status:!state.checked?'warming':
       !feeds.some(s=>s.ok)?'unavailable':feeds.every(s=>s.ok)?'ready':'partial',
       sources:feeds,filingGuard:guard,events:[...events.values()].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))};
@@ -49,10 +60,10 @@ function createWatch({load=collect,write=save,provider=createProvider,readArticl
     try{
       let results;
       try{results=await load();if(!Array.isArray(results)||!results.length)throw Error();}
-      catch{results=(state.sources||[]).map(({ticker,name})=>({ticker,name,rows:null}));}
+      catch{results=(state.sources||[]).map(({ticker,name})=>({ticker,name,rows:null,issue:'collector'}));}
       const t=now(), previous=state.sources||[];
       const existing=new Map(previous.flatMap(s=>s.rows.map(r=>[r.id,r])));
-      const sources=results.map(({ticker,name,rows})=>{
+      const sources=results.map(({ticker,name,rows,issue,retry})=>{
         const old=previous.find(s=>s.name===name&&s.ticker===ticker);
         const ok=Array.isArray(rows);
         const records=ok?rows.map(row=>{
@@ -61,7 +72,7 @@ function createWatch({load=collect,write=save,provider=createProvider,readArticl
           return {...row,seenAt:unchanged?last.seenAt:t,signal:unchanged?last.signal:null,
             brief:unchanged?last.brief:null};
         }):old?.rows||[];
-        return {ticker,name,ok,success:ok?t:old?.success||null,rows:records};
+        return {ticker,name,ok,success:ok?t:old?.success||null,rows:records,...diagnostics({issue,retry},ok)};
       });
       const history=tracking.advance(state.history,results,t);
       const next={checked:t,sources,budget:state.budget,history};

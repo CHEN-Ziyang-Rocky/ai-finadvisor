@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import socket
 import time
 import unicodedata
 from http.client import IncompleteRead, RemoteDisconnected
@@ -39,18 +40,46 @@ class NoRedirect(HTTPRedirectHandler):
 def fetch(url, *, limit=3_000_000):
     req = Request(url, headers={'User-Agent':'Rocky Finance research (https://finance.imrocky.com)'})
     with build_opener(NoRedirect).open(req, timeout=6) as response:
-        data = response.read(limit+1)
-        if len(data) > limit or response.status != 200:
+        # A bounded read may return early at EOF without raising IncompleteRead.
+        # HTTPResponse.length changes during read and is None for chunked bodies.
+        expected = getattr(response, 'length', None)
+        if response.status != 200 or (expected is not None and expected > limit):
             raise ValueError('Invalid response')
+        data = response.read(limit+1)
+        if len(data) > limit:
+            raise ValueError('Invalid response')
+        if expected is not None and len(data) < expected:
+            raise IncompleteRead(b'', expected-len(data))
+        if not data:
+            raise ValueError('Empty response')
         return data
 
-def transient(error):
-    """Only retry interrupted reads, timeouts and temporary upstream errors."""
+def issue_for(error):
+    """Return a fixed public code. Exception text can include response bodies or URLs."""
     if isinstance(error, HTTPError):
-        return error.code in (408, 502, 503, 504) and not (error.headers or {}).get('Retry-After')
+        if error.code == 429:
+            return 'rate_limit'
+        if any(k.lower() == 'retry-after' for k in (error.headers or {})):
+            return 'backoff'
+        if error.code in (408, 500, 502, 503, 504):
+            return 'temporary'
+        return 'http'
     if isinstance(error, URLError):
         error = error.reason
-    return isinstance(error, (TimeoutError, ConnectionResetError, RemoteDisconnected, IncompleteRead))
+        if not isinstance(error, (OSError, IncompleteRead)):
+            return 'network'
+    if isinstance(error, TimeoutError):
+        return 'timeout'
+    if isinstance(error, (ConnectionResetError, ConnectionAbortedError, RemoteDisconnected, IncompleteRead)):
+        return 'interrupted'
+    if isinstance(error, socket.gaierror) and error.errno == socket.EAI_AGAIN:
+        return 'temporary'
+    if isinstance(error, OSError):
+        return 'network'
+    return 'invalid'
+
+def transient(error):
+    return issue_for(error) in ('timeout', 'interrupted', 'temporary')
 
 def clean(text):
     text = unicodedata.normalize('NFKC', unescape(text))
@@ -224,14 +253,16 @@ def collect():
             try:
                 data = fetch(url)
             except (OSError, IncompleteRead) as error:
-                if retries <= 0 or not transient(error):
+                if retries <= 0 or not transient(error) or time.monotonic() - started >= 100:
                     raise
                 retries -= 1
-                time.sleep(0.8)
+                src['retry'] = issue_for(error)
+                time.sleep(2)
                 data = fetch(url)
             now = datetime.now(UTC)
             src['rows'] = filings(data,ticker,now,src) if parse is filings else parse(data,now)
-        except Exception:
+        except Exception as error:
+            src['issue'] = issue_for(error)
             src['rows'] = None  # Partial outages must not erase previously verified rows.
         results.append(src)
     for ticker, cik in CIKS.items():
