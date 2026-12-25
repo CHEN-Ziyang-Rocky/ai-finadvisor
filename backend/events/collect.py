@@ -253,11 +253,16 @@ def collect():
             try:
                 data = fetch(url)
             except (OSError, IncompleteRead) as error:
-                if retries <= 0 or not transient(error) or time.monotonic() - started >= 100:
+                elapsed = time.monotonic() - started
+                if retries <= 0 or not transient(error) or elapsed >= 100:
                     raise
                 retries -= 1
                 src['retry'] = issue_for(error)
-                time.sleep(2)
+                # The two recall feeds run last. After a timeout, give the
+                # upstream a longer pause only if even a second model check
+                # and its short retry fit the 115 s worker budget.
+                pause = 15 if parse is recalls and src['retry'] == 'timeout' and elapsed <= 70 else 2
+                time.sleep(pause)
                 data = fetch(url)
             now = datetime.now(UTC)
             src['rows'] = filings(data,ticker,now,src) if parse is filings else parse(data,now)

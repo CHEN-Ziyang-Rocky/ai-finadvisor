@@ -12,6 +12,7 @@
 
 [候选与变更队列](https://finance.imrocky.com/events#history) · [相似事件评测](https://finance.imrocky.com/evaluation#matching) · [数据来源、准入与复现](../evals/events/continuous/README.md)
 
+- [x] **召回请求的重试间隔。** 02:36 UTC 新增的状态记录确认 Model Y 在短间隔内连续两次超时，稍后独立请求约 0.45 秒返回有效数据。仅对这两路召回接口的超时且整轮时间充足时延长等待，保留每轮最多两次额外请求。已覆盖两路均超时、第二路接近时限及不再重试等测试。个别测量不能证明长期可用率有所提高。
 - [x] **每小时刷新与单个来源中断。** 12 月 25 日 01:23 和 02:23 UTC 同一个线上进程连续刷新七家公司索引，281 个受理编号保持唯一，20 份后续文件关联保留，正文轮查从英伟达 000051 换到 000056。第二轮 Model Y 召回来源延迟，单独复查已恢复，旧记录没有具体错误原因。现已为[事件页](https://finance.imrocky.com/events)补上失败类别、重试恢复状态和上次成功时间。新增截断响应、退避、重启、过期、旧缓存与页面提示测试。详见[数据源状态说明](SEVEN-STOCK-EVENT-RESEARCH.zh-CN.md#数据源状态)。
 - [x] **按受理日期回放与线上验收。** [隔离回放测试](../backend/tests/filing-replay.test.js)从 22 份早期材料出发，在未加载已复核事件库时，将 259 份文件按 157 个 UTC 受理日逐批加入，每次模拟重启并重复处理。164 份 8-K 首次均进入队列。苹果 4 月原件在 9 月补充文件出现后暂停，加载复核版时保留首次发现时间。测试重建的是当前索引的到达顺序，无法还原当年每一天的网页版本。
 - [x] **原件与后续申报双向核验。** [浏览器检查](../evals/product/filing-timelines.cjs)在本地和正式站通过 20 次往返及 40 个 SEC 链接目标核对，覆盖 320 至 1440 像素的五种宽度。另行访问 SEC 核实 40 个网址可用，20 份后续文件的内容校验一致。2026-12-25 应用版本为 [0b73493](https://github.com/CHEN-Ziyang-Rocky/ai-finadvisor/commit/0b73493f53e7bddd750e588ee7e81c5421c161ff)，[两组持续集成检查通过](https://github.com/CHEN-Ziyang-Rocky/ai-finadvisor/actions/runs/51700777467)。

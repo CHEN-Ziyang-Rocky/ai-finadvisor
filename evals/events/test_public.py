@@ -74,8 +74,9 @@ class EventTests(unittest.TestCase):
                     raise URLError(TimeoutError())
                 return b'{"Count":0,"results":[]}'
             raise ValueError('Invalid format')
-        with patch.object(events,'fetch',side_effect=read) as fetch, patch.object(events.time,'sleep'):
+        with patch.object(events,'fetch',side_effect=read) as fetch, patch.object(events.time,'sleep') as pause:
             result = events.collect()
+        self.assertEqual([c.args[0] for c in pause.call_args_list if c.args[0] >= 1], [15])
         self.assertEqual(fetch.call_count, len(result) + 1)
         self.assertEqual(failed[0], failed[1])
         self.assertEqual([s['rows'] for s in result[-2:]], [[], []])
@@ -83,6 +84,25 @@ class EventTests(unittest.TestCase):
         self.assertNotIn('issue', result[-2])
         self.assertNotIn('retry', result[-1])
         self.assertTrue(all(s['rows'] is None for s in result[:-2]))
+
+    def test_only_early_recall_timeouts_get_longer_backoff_within_the_same_attempt_budget(self):
+        for first, second, error, expected in [
+            (12, 39, TimeoutError(), [15, 15]), (70, 97, TimeoutError(), [15, 2]),
+            (71, 85, TimeoutError(), [2, 2]), (10, 14, ConnectionResetError(), [2, 2]),
+            (100, 106, TimeoutError(), []),
+        ]:
+            def read(url):
+                if 'nhtsa.gov' in url:
+                    raise error
+                raise ValueError('No fixture')
+            with self.subTest(first=first, second=second, error=type(error)), \
+                    patch.object(events, 'fetch', side_effect=read) as fetch, \
+                    patch.object(events.time, 'monotonic', side_effect=[0, first, second, 108]), \
+                    patch.object(events.time, 'sleep') as pause:
+                result = events.collect()
+            self.assertEqual(fetch.call_count, len(result)+len(expected))
+            self.assertEqual([c.args[0] for c in pause.call_args_list if c.args[0] >= 1], expected)
+            self.assertEqual([s['issue'] for s in result[-2:]], [events.issue_for(error)]*2)
 
     def test_only_two_transient_retries_and_no_retry_on_rate_limits_or_bad_data(self):
         def count(error):
