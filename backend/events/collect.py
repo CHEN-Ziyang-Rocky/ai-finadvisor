@@ -183,6 +183,17 @@ def recalls(data, now):
             rows.append(record('TSLA','recall',date,url,'Recall '+campaign+' · '+clean(entry['Component'])[:100]))
     return rows
 
+# Two EDGAR deliveries of a byte-identical filing can have a different
+# local script address immediately before </body>. Match only this specific
+# empty, terminal tag. Keep every other byte, including all filing markup.
+FOOTER = re.compile(
+    rb'<script type="text/javascript"  src="(?=[A-Za-z0-9_/]{48,100}")'
+    rb'(?:/[A-Za-z0-9_]+){4,12}"></script>'
+    rb'(?=</body>\s*</html>\s*(?:</TEXT>\s*</DOCUMENT>\s*)?\Z)', re.I)
+
+def body_hash(data):
+    return hashlib.sha256(FOOTER.sub(b'', data, count=1)).hexdigest()
+
 def check_document(sources, now):
     """Rotate one 8-K body check per sweep within the existing worker budget."""
     candidates = sorted((r['id'], s['ticker'], r) for s in sources if s.get('index') and s.get('rows') is not None
@@ -196,6 +207,7 @@ def check_document(sources, now):
         data = fetch(url)
         if len(data) > 1000 and b'8-K' in data and b'<html' in data.lower():
             row['sha256'] = hashlib.sha256(data).hexdigest()
+            row['bodySha256'] = body_hash(data)
     except (OSError, IncompleteRead, ValueError):
         pass  # A failed download is not evidence of withdrawal.
 

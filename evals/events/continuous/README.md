@@ -9,7 +9,7 @@ Two separate checks answer two different questions. Is the source still usable? 
 1. The existing hourly worker in [backend/events](../../../backend/events/index.js) reuses the seven [SEC submissions indexes](https://www.sec.gov/search-filings/edgar-application-programming-interfaces). It checks issuer identity, accession, acceptance time, document name and column lengths. No second scheduler, broker upload or API key is required.
 2. A new 8-K, 10-Q or 10-K is recorded once by accession. The recent alerts only cover 45 days of filings. The review history persists across refreshes and restarts in the existing, atomically replaced application cache. A failed write leaves the last successful state visible. The public [history API](https://finance.imrocky.com/api/events/history) only reads the snapshot. It includes no portfolio and cannot trigger a model run.
 3. Only reviewed 8-Ks with documented event subjects may be used as historical examples. Each replay still needs a complete, non-overlapping price window. Financial reports are candidates for document review. Registrations supply context for withdrawal requests. New candidates cannot update the studied prices or release themselves.
-4. The worker compares covered index rows, logs changed fields and rotates one primary 8-K or 8-K/A body check per sweep when there is time. It stores a SHA-256 fingerprint, not the filing text. On an unchanged universe of 165 eligible documents, an uninterrupted hourly cycle takes about a week. Requests may fail or be skipped. Other forms, exhibits and changes between checks do not have continuous text coverage.
+4. The worker compares covered index rows, logs changed fields and rotates one primary 8-K or 8-K/A body check per sweep when there is time. It stores SHA-256 fingerprints. On an unchanged universe of 165 eligible documents, an uninterrupted hourly cycle takes about a week. Requests may fail or be skipped. Other forms, exhibits and changes between checks do not have continuous text coverage.
 5. A missing row within the covered interval prompts verification. A second absence at least 30 minutes later is recorded separately. The oldest potentially truncated day, empty results, malformed data and a failed issuer request cannot establish removal. A reappearance is recorded. A discrepancy, Item 4.02 or unresolved amendment places affected comparisons on hold in both the local assistant and server-side reviewer. A change to the shortlist while the model runs invalidates its response. See [SEC guidance on index corrections and deletions](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data).
 6. The service proposes amendment links by issuer, original form, report period and compatible file number. Registration amendments use the registration file number. A request to withdraw a registration (RW) or amendment (AW) can refer only to a relevant registration or amendment, respectively. A request to withdraw a request is its own notice. Confirmed links require reviewed evidence. A request alone leaves the final disposition unconfirmed. See [SEC withdrawal types](https://www.sec.gov/submit-filings/filer-support-resources/how-do-i-guides/withdraw-registration-or-certification-statement).
 
@@ -24,6 +24,16 @@ The [starting snapshot](../../../backend/events/tracking/seed.json) is dated 202
 ### Reviewing the queue
 
 Use the accession permalink to inspect the original and the proposed link in EDGAR. Check issuer, registrant file number, reporting period, acceptance date and the cited explanatory text. Record the amendment or withdrawal relationship in [build.py](build.py), with an excerpt locator and identifying phrase. Rebuild a **new dated edition** of the snapshot in a separate working tree or cache, inspect the differences and keep the earlier edition in Git. Include older SEC submission files if the recent index has rolled forward. Review the affected subject, related disclosures and independent market data before using the [catalog release procedure](../risk/README.md). Reconcile new fingerprints with actual documents before clearing a hold. A public browser has no write permission. Removing a record from an index does not remove the audit trail.
+
+## Checking the document independently of the delivery page
+
+An initial server preflight flagged [NVIDIA's May 2026 8-K](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/nvda-20260520.htm). Two downloads contained 26,908 and 26,915 bytes. Their entire difference was a path on a trailing script element. A raw comparison would have blocked a valid event.
+
+The archive retains the exact download SHA-256. [The collector](../../../backend/events/collect.py) computes a second digest after excluding only one empty terminal script tag matching the observed root-relative path pattern immediately before the closing body tag. Filing text, whitespace, tables, inline XBRL, other scripts and all other markup remain part of that comparison. The raw and content checks are visible in “Index and document checks”. The [content fingerprints](../../../backend/events/tracking/editions.json) were generated from originals that first had to match all raw checksums already recorded in the risk catalog. A future change in SEC page structure may require review.
+
+The offline tests replay a footer rotation and verify that a changed numeric amount, unit, extra content, different script or modified index field remains detectable. A recheck with no detected differences cannot prove that an unobserved edit never occurred.
+
+On 2026-12-25 the deployment host re-downloaded all 168 primary filings and eight exhibits from SEC Archives. All 176 file checksums differed from the original downloads. All 176 content fingerprints agreed. The [second capture](source-recheck.json) records sizes and both checksums for each accession. The offline tests compare it against the original risk catalog and reviewed content fingerprints. This is a single dated cross-check, not a guarantee about future downloads.
 
 ## How the comparison test was run
 
@@ -63,6 +73,9 @@ To verify primary sources from a clean, external cache, use a single process and
 cache_dir=$(mktemp -d)
 python3 -B evals/events/continuous/build.py "$cache_dir" --fetch --check
 python3 -B evals/events/continuous/verify_sources.py "$cache_dir" --fetch
+python3 -B evals/events/continuous/verify_sources.py "$cache_dir" --fetch --all
 ~~~
+
+The last command includes all 168 reviewed current reports and eight delivery exhibits. The output reports footer-only differences separately. To generate a new edition, “verify_sources.py CACHE --freeze” requires exact original bytes for **all** sources. A download with a different footer cannot replace those originals.
 
 For a separate paid operator rerun only, supply the existing approved provider configuration outside Git. Run “node evals/events/continuous/run.cjs --live /path/to/new-run.json” with a new private output path. A partial file with the same evidence digest and model can resume. Budget for 28 calls. The browser and CI never run this mode.

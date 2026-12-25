@@ -50,6 +50,7 @@ const titles = {
   period: 'Report period',
   items: 'SEC items',
   sha256: 'Document SHA-256',
+  bodySha256: 'Filing content SHA-256',
   form: 'Form',
 };
 const label = (r) =>
@@ -249,9 +250,17 @@ function Detail({ record: r, data }) {
             {r.bodyChecked ? 'Last observed' : 'Archive'} SHA-256 · <code>{r.digest}</code>
           </p>
         )}
-        {notice?.sha256 && r.digest !== notice.sha256 && (
+        {r.reviewedDigest && (
           <p>
-            Reviewed SHA-256 · <code>{notice.sha256}</code>
+            Reviewed file SHA-256 · <code>{r.reviewedDigest}</code>
+          </p>
+        )}
+        {r.bodyDigest && (
+          <p>
+            Filing content SHA-256 · <code>{r.bodyDigest}</code>
+            <br />
+            The file checksum includes the entire download. The content check ignores a rotating SEC script
+            address at the end of the page.
           </p>
         )}
       </details>

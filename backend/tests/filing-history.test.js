@@ -353,3 +353,34 @@ test('changed comparison evidence while the model is running discards the provis
   };
   await assert.rejects(reviewEvents({ body, mark() {}, provider, guard }), { status: 409 });
 });
+
+test('the raw SEC envelope may rotate but a changed filing body still pauses review', () => {
+  const id = '0001045810-26-000051';
+  const { sha256 } = require('../events/risk/match').anchorFor(id);
+  const digest = require('../events/tracking/editions.json')[id + '.html'];
+  const replacement = '1ebf13e404f948145da1b790b50251a94d89586fcb713bd14f3598acdd025866';
+  assert.notEqual(sha256, replacement);
+  const observation = (raw, body) =>
+    feed(
+      'NVDA',
+      rows('NVDA').map((r) => (r.id === id ? { ...r, sha256: raw, bodySha256: body } : r))
+    );
+  const s = advance(null, [observation(replacement, digest)], time);
+  const row = read(s, id);
+  assert.equal(row.state, 'studied');
+  assert.equal(row.bodyChecked, time);
+  assert.equal(row.digest, replacement);
+  assert.equal(row.reviewedDigest, sha256);
+  assert.equal(row.checks.length, 0);
+  assert(!receipt(s, time).guard.held.includes(id));
+  const next = advance(s, [observation('e'.repeat(64), 'd'.repeat(64))], time + hour);
+  assert.equal(read(next, id).state, 'check');
+  assert(receipt(next, time + hour).guard.held.includes(id));
+  assert.deepEqual(next.byId[id].checks[0].changes.bodySha256, [digest, 'd'.repeat(64)]);
+  const restored = advance(next, [observation(sha256, digest)], time + 2 * hour);
+  assert.equal(read(restored, id).state, 'studied');
+  assert.equal(restored.byId[id].checks.length, 2);
+  const torn = advance(s, [observation(sha256, 'x')], time + hour);
+  assert.equal(torn.issuers.NVDA.ok, false);
+  assert.deepEqual(torn.byId[id], s.byId[id]);
+});

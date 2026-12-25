@@ -127,3 +127,45 @@ class ContinuousTests(unittest.TestCase):
         for key, url, digest in inputs:
             self.assertRegex(digest, r"^[a-f0-9]{64}$")
             self.assertIn("/" + key.split(".")[0].replace("-", "") + "/", url)
+
+    def test_independent_server_check_matches_every_reviewed_filing_body(self):
+        report = json.loads((ROOT / "evals/events/continuous/source-recheck.json").read_text())[
+            "files"
+        ]
+        archived = json.loads(checks.EDITIONS.read_text())
+        originals = {name: digest for name, _, digest in checks.sources(full=True)}
+        self.assertEqual(len(originals), 176)
+        self.assertEqual(set(report), set(originals))
+        self.assertEqual(set(archived), set(originals))
+        for name, row in report.items():
+            self.assertGreater(row["bytes"], 1000)
+            self.assertRegex(row["sha256"], r"^[a-f0-9]{64}$")
+            self.assertNotEqual(row["sha256"], originals[name])
+            self.assertEqual(row["bodySha256"], archived[name])
+
+    def test_only_the_specific_edgar_footer_is_ignored(self):
+        official = b"<html><body>8-K Revenue 29.5 million"
+        end = b"</body>\n</html>\n</TEXT>\n</DOCUMENT>\n"
+
+        def tag(symbol):
+            return (
+                b'<script type="text/javascript"  src="' + (b"/" + symbol * 10) * 6 + b'"></script>'
+            )
+
+        rotated = tag(b"a")
+        original = official + rotated + end
+        variant = official + tag(b"b") + end
+        self.assertNotEqual(hashlib.sha256(original).digest(), hashlib.sha256(variant).digest())
+        self.assertEqual(collector.body_hash(original), collector.body_hash(variant))
+        self.assertEqual(collector.body_hash(original), collector.body_hash(official + end))
+        for changed in (
+            variant.replace(b"29.5", b"29.6"),
+            variant.replace(b"million", b"billion"),
+            official + rotated + b"New disclosure" + end,
+            official + rotated + rotated + end,
+            variant.replace(b"</script>", b"changed</script>"),
+            variant.replace(b'src="/', b'src="https://example.org/'),
+            official + b'<script type="text/javascript"  src="/real-reference.js"></script>' + end,
+        ):
+            self.assertNotEqual(collector.body_hash(changed), collector.body_hash(original))
+        self.assertEqual(collector.body_hash(official), hashlib.sha256(official).hexdigest())

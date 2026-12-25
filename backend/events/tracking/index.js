@@ -1,5 +1,6 @@
 // Public EDGAR metadata only. No account context, price paths or model calls.
 const seed = require('./seed.json');
+const editions = require('./editions.json');
 const { anchorFor } = require('../risk/match');
 const archive = new Map(seed.records.map((r) => [r.id, r]));
 const decisions = new Map(seed.links.map((r) => [r.id, r]));
@@ -56,18 +57,23 @@ function normalize(r, ticker, t) {
     !Array.isArray(r.items) ||
     r.items.length > 50 ||
     !r.items.every((x) => typeof x === 'string' && /^\d\.\d\d$/.test(x)) ||
-    (r.sha256 !== undefined && (typeof r.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(r.sha256)))
+    (r.sha256 !== undefined && (typeof r.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(r.sha256))) ||
+    (r.bodySha256 !== undefined &&
+      (!r.sha256 || typeof r.bodySha256 !== 'string' || !/^[a-f0-9]{64}$/.test(r.bodySha256)))
   )
     throw Error('Invalid index row');
   return { id: r.id, ticker, ...Object.fromEntries(editable.map((k) => [k, r[k]])) };
 }
+const rawHash = (id) => anchorFor(id)?.sha256 || decisions.get(id)?.sha256 || null;
+const bodyHash = (id) => editions[id + '.html'] || decisions.get(id)?.bodySha256 || rawHash(id);
 function freshRecord(row, first) {
   return {
     ...row,
     first,
     last: null,
     checks: [],
-    digest: anchorFor(row.id)?.sha256 || decisions.get(row.id)?.sha256 || null,
+    digest: rawHash(row.id),
+    bodyDigest: bodyHash(row.id),
   };
 }
 function initial() {
@@ -84,7 +90,8 @@ function advance(previous, results, t) {
   // Preserve locally observed changes and all discovery times across releases.
   for (const row of seed.records) {
     const entry = (next.byId[row.id] ||= freshRecord(row, null));
-    entry.digest ??= anchorFor(row.id)?.sha256 || decisions.get(row.id)?.sha256 || null;
+    entry.digest ??= rawHash(row.id);
+    entry.bodyDigest ??= entry.digest === rawHash(row.id) ? bodyHash(row.id) : entry.digest;
   }
   // A source returning no data, malformed results or a partial boundary cannot prove a deletion.
   for (const ticker of Object.keys(seed.issuers)) {
@@ -124,8 +131,10 @@ function advance(previous, results, t) {
       }
       const hash = records[i].sha256;
       if (hash) {
-        if (entry.digest && entry.digest !== hash) changes.sha256 = [entry.digest, hash];
+        const body = records[i].bodySha256 || (hash === rawHash(r.id) ? bodyHash(r.id) : hash);
+        if (entry.bodyDigest && entry.bodyDigest !== body) changes.bodySha256 = [entry.bodyDigest, body];
         entry.digest = hash;
+        entry.bodyDigest = body;
         entry.bodyChecked = t;
       }
       if (Object.keys(changes).length) entry.checks.push({ at: t, kind: 'changed', changes });
@@ -192,11 +201,11 @@ function candidates(row, rows) {
 function consistent(row) {
   const base = archive.get(row.id);
   if (!base) return true;
-  const hash = anchorFor(row.id)?.sha256 || decisions.get(row.id)?.sha256;
+  const hash = bodyHash(row.id);
   return (
     base.ticker === row.ticker &&
     editable.every((k) => correct(base[k], row[k])) &&
-    (!hash || row.digest === hash)
+    (!hash || row.bodyDigest === hash)
   );
 }
 function receipt(history, t) {
@@ -224,6 +233,7 @@ function receipt(history, t) {
     descriptions.set(row.id, {
       ...row,
       url: documentUrl(row),
+      ...(rawHash(row.id) && row.digest !== rawHash(row.id) ? { reviewedDigest: rawHash(row.id) } : {}),
       drift,
       change,
       archival: isOld,

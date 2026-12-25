@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 DEST = ROOT / "backend/events/tracking/seed.json"
 sys.path.insert(0, str(ROOT / "backend/events"))
-from collect import CIKS, fetch, filing_index, index_record
+from collect import CIKS, fetch, filing_index, index_record, body_hash
 
 AS_OF = "2026-12-24T17:58:00+00:00"
 # Manually reviewed relationships. Form, registrant, accession and source text
@@ -218,6 +218,7 @@ def build(cache, online=False):
                 locator=location,
                 note=note,
                 sha256=hashlib.sha256(raw).hexdigest(),
+                bodySha256=body_hash(raw),
                 **({"group": f"{t}-{child['filed']}-rollover"} if form == "S-8 POS" else {}),
             )
         )
@@ -240,7 +241,15 @@ if __name__ == "__main__":
     data = build(args.cache, args.fetch)
     raw = json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n"
     if args.check:
-        if raw != DEST.read_text():
+        prior = json.loads(DEST.read_text())
+        # Compare the reviewed filing and every index field. Preserve the
+        # original transport checksum in the snapshot on a footer-only shift.
+        expected = {l["id"]: l for l in prior["links"]}
+        for link in data["links"]:
+            original = expected.get(link["id"])
+            if original and original.get("bodySha256") == link["bodySha256"]:
+                link["sha256"] = original["sha256"]
+        if data != prior:
             raise SystemExit("Submission snapshot or evidence changed. Review before publishing.")
     else:
         DEST.parent.mkdir(exist_ok=True)
