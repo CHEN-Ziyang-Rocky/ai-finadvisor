@@ -12,6 +12,9 @@
 
 [候选与变更队列](https://finance.imrocky.com/events#history) · [相似事件评测](https://finance.imrocky.com/evaluation#matching) · [数据来源、准入与复现](../evals/events/continuous/README.md)
 
+- [x] **按受理日期回放与线上验收。** [隔离回放测试](../backend/tests/filing-replay.test.js)从 22 份早期材料出发，在未加载已复核事件库时，将 259 份文件按 157 个 UTC 受理日逐批加入，每次模拟重启并重复处理。164 份 8-K 首次均进入队列。苹果 4 月原件在 9 月补充文件出现后暂停，加载复核版时保留首次发现时间。测试重建的是当前索引的到达顺序，无法还原当年每一天的网页版本。
+- [x] **原件与后续申报双向核验。** [浏览器检查](../evals/product/filing-timelines.cjs)在本地和正式站通过 20 次往返及 40 个 SEC 链接目标核对，覆盖 320 至 1440 像素的五种宽度。另行访问 SEC 核实 40 个网址可用，20 份后续文件的内容校验一致。2026-12-25 应用版本为 [0b73493](https://github.com/CHEN-Ziyang-Rocky/ai-finadvisor/commit/0b73493f53e7bddd750e588ee7e81c5421c161ff)，[两组持续集成检查通过](https://github.com/CHEN-Ziyang-Rocky/ai-finadvisor/actions/runs/51700777467)。
+
 - [x] **上线前发现并修复真实误报。** [英伟达 2026 年 5 月 8-K](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/nvda-20260520.htm)两次下载相差 7 字节，变化仅来自网页尾部的动态脚本地址。保留下载原件的 SHA-256，并另算去掉指定页尾空脚本的内容校验值。12 月 25 日在服务器重新下载 168 份 8-K 和 8 份附件，[176 份传输文件校验值](../evals/events/continuous/source-recheck.json)均与原先不同，176 份内容校验均一致。数字、单位和正文修改仍会触发核验。
 
 - [x] **从新公告到候选队列。** 复用七家公司现有的每小时 SEC 检查。按受理编号去重，持久保留首次发现时间、最近检查时间和变更记录。队列独立于 45 天的近期提醒，读取时不触发采集或调用模型。新文件需要完成主题和行情核验，才能进入历史持仓重放。

@@ -60,12 +60,23 @@ From the repository root after installing the backend and frontend dependencies,
 
 ~~~sh
 node evals/events/continuous/run.cjs --check
-node --test backend/tests/filing-history.test.js
+node --test backend/tests/filing-history.test.js backend/tests/filing-replay.test.js
 python3 -B -m unittest discover -s evals/events -p test_continuous.py
 CI=true npm test --prefix frontend -- --watchAll=false --runInBand 'FilingHistory|Matching|EventRisk'
 ~~~
 
 The Node test recomputes each dashboard score, checks the digest binding the public evidence to the reference set, and compares the result with the committed [dashboard file](../../../frontend/src/pages/evaluation/matching.json). Use “--build” in place of “--check” to regenerate that file from the recorded labels. Retain a copy of the earlier evidence before changing either input.
+
+The [chronological test](../../../backend/tests/filing-replay.test.js) starts with just 22 older references in an isolated copy. It withholds the reviewed catalog and replays 259 submissions across 157 UTC acceptance dates. Each batch arrives twice with a simulated restart. All 164 current reports must first enter the queue, the Apple supplement must flag the original, and a later reviewed edition must retain discovery times. The dates reconstruct today's captured index. They cannot recover the exact state visible on an earlier EDGAR publication day.
+
+To check the browser after installing the dependencies in “evals/product”, run the first command against the local demo server or the second against the published site.
+
+~~~sh
+node evals/product/filing-timelines.cjs
+node evals/product/filing-timelines.cjs --live
+~~~
+
+The [browser check](../../product/filing-timelines.cjs) follows every reviewed pair from notice to original and back, compares 40 SEC link targets to the starting snapshot, and checks for layout overflow across five viewport widths. It uses a new anonymous context and expects no POST requests. It does not follow external links. Separately, on 2026-12-25, all 40 source URLs responded successfully and the 20 notice contents matched the reviewed fingerprints.
 
 To verify primary sources from a clean, external cache, use a single process and follow [SEC fair access guidance](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data). Omit “--fetch” for a fully offline recheck. A changed source or a rolling submission boundary requires reconciliation.
 
