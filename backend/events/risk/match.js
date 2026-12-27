@@ -1,6 +1,7 @@
 // Shared by the browser and the optional server-side evidence reviewer.
 // Keep the candidate order independent of prices, holdings and model output.
 const catalog = require('./catalog.json');
+const denominations = require('./denominations.json');
 const horizons = [1, 3, 5, 20];
 const { events, symbols, filingCutoff, lastClose, priceSha256, otherSymbols, aliases, version } = catalog;
 const topics = {
@@ -47,21 +48,41 @@ const example = {
 function anchorFor(id) {
   return id === example.id ? example : byId.get(id);
 }
-function planFor(id, horizon, guard) {
-  const anchor = anchorFor(id);
+// The checked-in currency sets are sorted and unique. Never infer a currency
+// from the issuer, company location, stock exchange, or a provider response.
+function currenciesFor(row, facts = denominations) {
+  return row?.topic === 'notes' && Object.hasOwn(facts, row.id) ? facts[row.id] : [];
+}
+function currencyRelation(anchor, row, facts = denominations) {
+  if (anchor.topic !== 'notes' || row.topic !== 'notes') return null;
+  const a = currenciesFor(anchor, facts);
+  const b = currenciesFor(row, facts);
+  if (!a.length || !b.length) return 'unknown';
+  if (a.length === b.length && a.every((x) => b.includes(x))) return 'exact';
+  return a.some((x) => b.includes(x)) ? 'partial' : 'different';
+}
+const priority = { exact: 2, partial: 1, different: 0, unknown: 0 };
+// Only trusted in-process callers can supply a corpus. The external panels
+// exercise this same function with no reference labels or price observations.
+function selectHistory(anchor, horizon, rows, guard, facts = denominations) {
   const held = new Set(guard?.held || []);
-  if (!anchor || !horizons.includes(horizon) || held.has(id)) return null;
+  if (!anchor || !horizons.includes(horizon) || held.has(anchor.id)) return null;
   const date = anchor.at?.slice(0, 10) || filingCutoff;
   const related = anchor.episode
-    ? events.filter((x) => x.id !== anchor.id && x.episode === anchor.episode && !held.has(x.id))
+    ? rows.filter((x) => x.id !== anchor.id && x.episode === anchor.episode && !held.has(x.id))
     : [];
-  const candidates = events.filter(
+  const candidates = rows.filter(
     (x) =>
       x.ticker === anchor.ticker && x.topic === anchor.topic && x.at.slice(0, 10) < date && x.id !== anchor.id
   );
+  // Sort BEFORE collapsing tranches of a single episode and limiting to three.
+  // Non-note topics keep the catalog's descending acceptance order.
+  if (anchor.topic === 'notes') {
+    const score = (r) => priority[currencyRelation(anchor, r, facts)];
+    candidates.sort((a, b) => score(b) - score(a) || b.at.localeCompare(a.at));
+  }
   const history = [];
   const episodes = new Set(anchor.episode ? [anchor.episode] : []);
-  let boundary = date;
   const skipped = { incomplete: 0, episode: 0, overlap: 0, older: 0, held: 0 };
   for (const row of candidates) {
     if (held.has(row.id)) {
@@ -70,7 +91,7 @@ function planFor(id, horizon, guard) {
     }
     // Do not admit a return that was still unknowable on the announcement date.
     const end = row.windows[horizon]?.end;
-    if (!end || end >= date) {
+    if (!row.base || !end || end <= row.base || end >= date) {
       skipped.incomplete++;
       continue;
     }
@@ -78,7 +99,9 @@ function planFor(id, horizon, guard) {
       skipped.episode++;
       continue;
     }
-    if (end > boundary) {
+    // A higher-ranked example may be older. Test both directions. Sharing
+    // a single endpoint is allowed because the daily returns are disjoint.
+    if (history.some((other) => end > other.base && other.windows[horizon].end > row.base)) {
       skipped.overlap++;
       continue;
     }
@@ -88,9 +111,11 @@ function planFor(id, horizon, guard) {
     }
     history.push(row);
     if (row.episode) episodes.add(row.episode);
-    boundary = row.base;
   }
   return { anchor, date, related, history, skipped, horizon };
+}
+function planFor(id, horizon, guard) {
+  return selectHistory(anchorFor(id), horizon, events, guard);
 }
 // A reviewed SEC row is identified by the exact issuer and EDGAR document.
 // Never upgrade a headline, filing item or similar-looking URL to a verified filing.
@@ -101,9 +126,20 @@ function verifiedFiling(row) {
 // A model cannot clear an independently checked combination of SEC subjects.
 function reviewedLabel(anchor, row, assessment) {
   if (anchor.additional || row.additional) return { id: row.id, assessment: 'mixed', basis: 'filing' };
+  const relation = currencyRelation(anchor, row);
+  if (assessment === 'similar' && relation && relation !== 'exact') {
+    return {
+      id: row.id,
+      assessment: relation === 'unknown' ? 'unclear' : 'different_scope',
+      basis: 'filing',
+    };
+  }
   return { id: row.id, assessment, basis: 'model' };
 }
 module.exports = {
+  currenciesFor,
+  currencyRelation,
+  selectHistory,
   reviewedLabel,
   events,
   topics,

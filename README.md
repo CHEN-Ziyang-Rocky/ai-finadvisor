@@ -12,7 +12,9 @@ Edit seven stock weights on the home page and choose **Check portfolio risk** fo
 
 [Explore 72 SEC disclosures](https://finance.imrocky.com/evaluation#events) and compare close-to-close excess returns with a market model. Open the [NVIDIA example](https://finance.imrocky.com/evaluation#events/0001045810-25-000082/20) or [inspect a model disagreement](https://finance.imrocky.com/evaluation#events/0001326801-25-000050/1). The [historical study](evals/events/study/README.md) includes independent calculations, primary sources and a later-period check on extracted financial values.
 
-[Follow new SEC filings and amendments](https://finance.imrocky.com/events#history) from seven issuers. Open [an Apple supplement](https://finance.imrocky.com/events#history/0001140361-26-035325) to trace the original or [inspect an NVIDIA registration withdrawal request](https://finance.imrocky.com/events#history/0001012870-00-005325). The [matching dashboard](https://finance.imrocky.com/evaluation#matching) separates model errors from retrieval misses on 84 internally labelled pairs. [Review policy and reproducibility](evals/events/continuous/README.md)
+[Follow new SEC filings and amendments](https://finance.imrocky.com/events#history) from seven issuers. Open [an Apple supplement](https://finance.imrocky.com/events#history/0001140361-26-035325) to trace the original or [inspect an NVIDIA registration withdrawal request](https://finance.imrocky.com/events#history/0001012870-00-005325). [Filing review policy](evals/events/continuous/README.md)
+
+[Compare similar filings](https://finance.imrocky.com/evaluation#matching) or try [Amazon USD bonds](https://finance.imrocky.com/tools/assistant?event=0001104659-26-082293&sessions=5). Currency-first ranking raised top-three hits from 24 to 32 across 33 eligible external issues under a stricter currency and floating-rate check. A separate DeepSeek prompt comparison found more missing evidence but five extra unnecessary abstentions. The original prompt remains active. [Frozen references, errors and reproduction](evals/events/similarity/README.md)
 
 ## Three-minute walkthrough
 

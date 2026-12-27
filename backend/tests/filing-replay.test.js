@@ -34,6 +34,7 @@ function beforeReview(t) {
   // No later download or footer resolutions were known at the replay cutoff.
   write('tracking/footer-rechecks.json', { files: {} });
   write('risk/catalog.json', { events: [] });
+  write('risk/denominations.json', {});
   return require(path.join(root, 'tracking'));
 }
 

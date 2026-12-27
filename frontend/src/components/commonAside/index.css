@@ -9,3 +9,16 @@
 
 .aside-container .ant-menu-dark .ant-menu-item .ant-menu-title-content { color:#c3d5dd; }
 .aside-container .ant-menu-dark .ant-menu-item-selected .ant-menu-title-content { color:#e2fff9; font-weight:650; }
+
+/* Reserve the collapsed width immediately while the breakpoint hook catches
+   up on rotation. A 224px transitioning sidebar can squeeze a mobile view. */
+@media (max-width: 767.98px) {
+  .research-shell .aside-container.ant-layout-sider {
+    flex: 0 0 56px !important;
+    width: 56px !important;
+    min-width: 56px !important;
+    max-width: 56px !important;
+    transition: none;
+    overflow-x: hidden;
+  }
+}

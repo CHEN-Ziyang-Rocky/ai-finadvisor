@@ -273,6 +273,37 @@
 .er-overlap a {
   text-decoration: underline;
 }
+.er-bond-reason {
+  margin: 12px 0;
+  padding: 14px 16px;
+  border-left: 3px solid #12807b;
+  background: #f2f9f8;
+  border-radius: 0 10px 10px 0;
+  color: #24485a;
+  line-height: 1.5;
+}
+.er-bond-reason a {
+  font-weight: 650;
+  color: #006561;
+}
+.er-currency {
+  display: inline-block;
+  max-width: 100%;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: #e4f6f1;
+  color: #055a56;
+  margin: 7px 0;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.er-currency-partial,
+.er-currency-unknown,
+.er-currency-different {
+  background: #fff2da;
+  color: #784609;
+}
 .er-flag {
   font-size: 13px;
   color: #744623;

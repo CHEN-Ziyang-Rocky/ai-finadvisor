@@ -7,6 +7,8 @@ import {
   priceSha256,
   lastClose,
   filingCutoff,
+  currenciesFor,
+  currencyRelation,
 } from './generated/match';
 
 export const priceSource =
@@ -122,6 +124,7 @@ export function eventRecord(plan, snapshot, panel, trial, reviews) {
     supplementSha256,
     additional,
     hypothetical,
+    ...(topic === 'notes' ? { note_currencies: currenciesFor({ id, topic }) } : {}),
   });
   const record = (row) => ({
     source: describe(row),
@@ -147,7 +150,11 @@ export function eventRecord(plan, snapshot, panel, trial, reviews) {
     },
     sessions: horizon,
     matching: {
-      rule: 'Same issuer and reviewed topic. Up to three recent non-overlapping completed episodes. No outcome ranking.',
+      rule: 'Same issuer and reviewed topic. Up to three completed episodes with non-overlapping windows. No outcome ranking.',
+      order:
+        anchor.topic === 'notes'
+          ? 'Full note currency set, partial overlap, then other or unverified. Most recent first within a group. Rank before collapsing episodes.'
+          : 'Most recent first.',
       ending_before: date,
       skipped,
       filing_cutoff: filingCutoff,
@@ -168,7 +175,11 @@ export function eventRecord(plan, snapshot, panel, trial, reviews) {
             copied_from: trial.origin && { id: trial.origin.row.id, sessions: trial.origin.n, rounded: true },
           }
         : null,
-    comparisons: history.map(record),
+    comparisons: history.map((r, i) => ({
+      ...record(r),
+      rank: i + 1,
+      ...(anchor.topic === 'notes' ? { currency_relation: currencyRelation(anchor, r) } : {}),
+    })),
     later_or_related: related.map(describe),
     used_outcome_for_matching: false,
     selected_outcome: anchor.hypothetical ? null : record(anchor),

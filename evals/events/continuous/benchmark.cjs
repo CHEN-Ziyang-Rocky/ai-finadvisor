@@ -2,7 +2,8 @@
 // This module is shared by the recorded-run check and the test suite.
 const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
-const { anchorFor, planFor, reviewedLabel } = require('../../../backend/events/risk/match');
+const { events, anchorFor } = require('../../../backend/events/risk/match');
+const { priorHistory, priorLabel } = require('../similarity/recency.cjs');
 const cases = require('./pairs.json');
 const labels = ['similar', 'different_scope', 'mixed', 'unclear'];
 const sha = (x) => createHash('sha256').update(JSON.stringify(x)).digest('hex');
@@ -77,7 +78,7 @@ function evaluate(run) {
   input.forEach(({ anchor, history }, i) => {
     const call = run.calls[i],
       ref = cases[i],
-      production = planFor(anchor.id, session);
+      historical = priorHistory(anchor, session, events);
     assert.equal(call.id, ref.id);
     assert(Number.isFinite(call.duration_ms) && call.duration_ms >= 0);
     assert.equal(call.usage?.calls, 1);
@@ -99,8 +100,8 @@ function evaluate(run) {
     const rows = history.map((candidate, j) => {
       source(candidate);
       const raw = call.labels?.[j] || null;
-      const decision = raw ? reviewedLabel(anchor, candidate, raw) : null;
-      const pick = production.history.some((x) => x.id === candidate.id);
+      const decision = raw ? priorLabel(anchor, candidate, raw) : null;
+      const pick = historical.some((x) => x.id === candidate.id);
       const result = {
         id: candidate.id,
         expected: ref.pairs[j].expected,

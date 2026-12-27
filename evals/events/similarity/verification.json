@@ -1,0 +1,10 @@
+{
+  "externalDocuments": 420,
+  "externalFilers": 27,
+  "issues": 102,
+  "productionNotes": 23,
+  "screened": 335,
+  "sessionCalendar": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2018-12-01&coed=2026-12-23",
+  "sessionCount": 2025,
+  "sessionDateDigest": "8841e3208c1cc68f72064149a8a88a442992cadd41ba45539cb8519911a97c7d"
+}

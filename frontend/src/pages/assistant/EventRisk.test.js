@@ -3,7 +3,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import EventResearch from './EventResearch';
 import ResearchAgent from './ResearchAgent';
 import { eventQuestion, searchEvents, availableSources } from './eventSearch';
-import { replay, scenario, snapshotFor } from './eventPortfolio';
+import { eventRecord, replay, scenario, snapshotFor } from './eventPortfolio';
 import { anchorFor, planFor, symbols, version, otherSymbols } from './generated/match';
 import panel from './panels/returns1.json';
 import api from '../../api';
@@ -342,22 +342,87 @@ test('only an explicit public review adds labels to the exact citations, keeping
   expect(api.post).toHaveBeenCalledTimes(1);
 });
 
-test('filing status blocks a flagged reference before portfolio or model review, and filters an earlier comparison',async()=>{
-  const filingGuard={held:[h20.id],related:{}};
-  global.fetch.mockResolvedValue({ok:true,json:async()=>({...publicData,filingGuard})});
-  const view=render(<EventResearch eventId={h20.id} capabilities={caps}/>);
+test('filing status blocks a flagged reference before portfolio or model review, and filters an earlier comparison', async () => {
+  const filingGuard = { held: [h20.id], related: {} };
+  global.fetch.mockResolvedValue({ ok: true, json: async () => ({ ...publicData, filingGuard }) });
+  const view = render(<EventResearch eventId={h20.id} capabilities={caps} />);
   expect(await screen.findByText(/Comparisons are paused/)).toBeVisible();
   expect(screen.queryAllByRole('article')).toHaveLength(0);
   view.unmount();
-  render(<EventResearch eventId={nvidia} capabilities={caps} requestedHorizon="5"/>);
-  await screen.findByText(/held for verification|pending verification|exclud.*verification|awaiting verification|under review/i);
-  expect(screen.getAllByRole('article',{name:/Prior event/})).toHaveLength(2);
+  render(<EventResearch eventId={nvidia} capabilities={caps} requestedHorizon="5" />);
+  await screen.findByText(
+    /held for verification|pending verification|exclud.*verification|awaiting verification|under review/i
+  );
+  expect(screen.getAllByRole('article', { name: /Prior event/ })).toHaveLength(2);
   expect(api.post).not.toHaveBeenCalled();
 });
-test('a reviewed supplement stays reachable from the original announcement',async()=>{
-  const id='0001140361-26-015711',notice='0001140361-26-035325';
-  global.fetch.mockResolvedValue({ok:true,json:async()=>({...publicData,filingGuard:{held:[],related:{[id]:[notice]}}})});
-  render(<EventResearch eventId={id}/>);
-  expect(await screen.findByRole('link',{name:/Review the original and update/})).toHaveAttribute('href','/events#history/'+notice);
+test('a reviewed supplement stays reachable from the original announcement', async () => {
+  const id = '0001140361-26-015711',
+    notice = '0001140361-26-035325';
+  global.fetch.mockResolvedValue({
+    ok: true,
+    json: async () => ({ ...publicData, filingGuard: { held: [], related: { [id]: [notice] } } }),
+  });
+  render(<EventResearch eventId={id} />);
+  expect(await screen.findByRole('link', { name: /Review the original and update/ })).toHaveAttribute(
+    'href',
+    '/events#history/' + notice
+  );
+  expect(api.post).not.toHaveBeenCalled();
+});
+test('currency filters bind typed searches to the whole verified issue and preserve the accession', () => {
+  for (const [q, id] of [
+    ['Amazon USD bonds', '0001104659-26-082293'],
+    ['Amazon US$ bonds', '0001104659-26-082293'],
+    ['亚马逊2026年7月美元计价票据', '0001104659-26-082293'],
+    ['All Alphabet euro-denominated notes', '0001193125-26-449835'],
+    ['亚马逊美元债券', '0001104659-26-082293'],
+    ['谷歌欧元发债', '0001193125-26-449835'],
+    ['Alphabet EUR bonds', '0001193125-26-449835'],
+    ['Alphabet EUR and CAD bonds', '0001193125-26-216986'],
+    ['Google JPY notes', '0001193125-26-234488'],
+    ['Amazon C$ bonds', '0001104659-26-073562'],
+  ]) {
+    expect(eventQuestion(q)).toBe(true);
+    expect(searchEvents(q, []).matches?.[0].id).toEqual(id);
+  }
+  for (const q of [
+    'Amazon CHF bonds',
+    'Apple KRW bonds',
+    'Amazon USD and SEK bonds',
+    '谷歌美元或欧元债券',
+    'Amazon dollar bonds',
+    'Amazon EUR bonds 0001104659-26-082293',
+    'Amazon EUR or USD bonds',
+    'Alphabet JPY bonds 2025',
+    'Apple EUR bonds',
+    '不要查谷歌欧元债券',
+  ]) {
+    expect(searchEvents(q, []).error).toBeTruthy();
+  }
+});
+test('one-click examples show the real SEC basis, partial overlap and an auditable export without a POST', async () => {
+  render(<EventResearch eventId={nvidia} />);
+  await screen.findByRole('button', { name: 'Amazon USD bonds' });
+  choose('Amazon USD bonds');
+  choose('5D');
+  expect(screen.getAllByRole('article', { name: /Prior event/ })[0]).toHaveAccessibleName(
+    'Prior event 2026-03-13'
+  );
+  expect(screen.getByText(/Different currencies · context only/)).toBeVisible();
+  choose('Alphabet EUR bonds');
+  const best = screen.getAllByRole('article', { name: /Prior event/ })[0];
+  expect(best).toHaveAccessibleName('Prior event 2025-05-06');
+  expect(within(best).getByText('EUR · Same currencies')).toBeVisible();
+  expect(screen.getAllByText(/Some currencies in common/)).toHaveLength(2);
+  const output = eventRecord(planFor('0001193125-26-449835', 5), null, null, { move: '-5' }, []);
+  expect(output.anchor.note_currencies).toEqual(['EUR']);
+  expect(output.comparisons.map((r) => [r.rank, r.currency_relation])).toEqual([
+    [1, 'exact'],
+    [2, 'partial'],
+    [3, 'partial'],
+  ]);
+  expect(output.used_outcome_for_matching).toBe(false);
+  expect(output.matching.order).toMatch(/Full note currency set/);
   expect(api.post).not.toHaveBeenCalled();
 });

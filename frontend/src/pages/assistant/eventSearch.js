@@ -1,4 +1,4 @@
-import { events, topics, verifiedFiling, anchorFor } from './generated/match';
+import { events, topics, verifiedFiling, anchorFor, currenciesFor } from './generated/match';
 
 const names = {
   AAPL: /\b(?:aapl|apple)\b|苹果/i,
@@ -18,15 +18,46 @@ const intents = [
   ],
   [/\b(?:ceo|huang|chief executive)\b|首席执行官|黄仁勋/i, ['ceo', 'ceo-return']],
   [/\b(?:antitrust|competition ruling)\b|反垄断/i, ['competition']],
-  [/\b(?:bonds?|senior notes|debt offering)\b|债券|发债/i, ['notes']],
+  [
+    /\b(?:bonds?|senior notes|note offering|debt offering|denominated notes|(?:usd|eur|cad|jpy|gbp|dollar|sterling|euro|yen) notes)\b|债券|发债|(?:美元|欧元|英镑|加元|加拿大元|日元)(?:计价)?(?:债|票据)/i,
+    ['notes'],
+  ],
   [/\b(?:acquisition|merger)\b|收购|并购/i, ['acquisition', 'talks-end']],
   [/\b(?:compensation|executive pay)\b|薪酬/i, ['pay']],
   [/\b(?:shareholder vote|annual meeting)\b|股东大会/i, ['vote']],
 ];
 const issuersFor = (q) => Object.keys(names).filter((t) => names[t].test(q));
+const bondCurrencies = {
+  USD: /\b(?:usd|u\.?s\.? dollars?)\b|\bus\$|美元/i,
+  EUR: /\b(?:eur|euros?)\b|欧元|€/i,
+  GBP: /\b(?:gbp|sterling|british pounds?)\b|英镑|£/i,
+  CAD: /\b(?:cad|canadian dollars?)\b|加元|加拿大元|\bc\$/i,
+  JPY: /\b(?:jpy|yen)\b|日元/i,
+};
+// Never drop an explicit out-of-scope currency and return the newest issue.
+// Some ISO codes are also ordinary English words in a search question.
+const currencyCodes = new Set(
+  (Intl.supportedValuesOf?.('currency') || []).map((value) => value.toLowerCase())
+);
+function unsupportedTerms(q) {
+  const words = q.match(/\b[a-z]{3}\b/g) || [];
+  if (
+    words.some(
+      (word) =>
+        currencyCodes.has(word) &&
+        !Object.hasOwn(bondCurrencies, word.toUpperCase()) &&
+        !['all', 'top', 'try', 'pen', 'gel', 'mad', 'cop'].includes(word)
+    )
+  )
+    return true;
+  return /\b(?:aud|chf|nzd|hkd|cny|rmb|sgd|inr|brl|mxn|krw|sek|nok|dkk|twd|francs?|yuan|won|rupees?|krona|kronor|australian|swiss|exclude|except|not|without|or)\b|[¥￥₹₩]|排除|不含|或/.test(
+    q
+  );
+}
 // The index can resolve a small set of bilingual prompts. Never drop a name
 // or an unfamiliar subject simply because the title index is in English.
 const knownChinese = [
+  /(?:美元|欧元|英镑|加拿大元|加元|日元)(?:计价)?(?:债券?|票据)?|发行/g,
   /[一二两三四五六七八九十]+(?:个)?(?:交易日|天|周|月)/g,
   /苹果|亚马逊|英伟达|黄仁勋|微软|脸书|谷歌|特斯拉|美光|无人机/g,
   /首席执行官|股东大会|季度业绩|财报|交付量?|产量|出口|限制|许可|管制|禁令|芯片|复职|回归|辞职|离职|踢出|免职|开除|反垄断|债券|发债|收购|并购|薪酬/g,
@@ -134,6 +165,16 @@ export function searchEvents(input, sources, positions) {
   if (error) return { error };
   const [ticker] = issuersFor(q);
   const filter = intents.filter(([re]) => re.test(q));
+  const notes = filter.some(([, tags]) => tags.includes('notes'));
+  const currency = Object.keys(bondCurrencies).filter((c) => bondCurrencies[c].test(q));
+  if (notes && (unsupportedTerms(q) || (!currency.length && /\bdollars?\b|\$/.test(q)))) {
+    return { error: 'Specify the exact issue currencies using USD, EUR, CAD, GBP or JPY.' };
+  }
+  const matchesCurrency = (row) => {
+    if (!notes || !currency.length) return true;
+    const codes = currenciesFor(row);
+    return codes.length === currency.length && currency.every((c) => codes.includes(c));
+  };
   const dates = q.match(/(?<!\d)20\d{2}(?:-\d{2}(?:-\d{2})?)?(?!\d)/g) || [];
   if (dates.length > 1 || /\b20\d{2}(?:-\d{2})?-\d(?!\d)|\b20\d{2}\/\d/.test(q))
     return { error: 'Choose one filing date (YYYY-MM-DD), month (YYYY-MM) or year.' };
@@ -152,6 +193,7 @@ export function searchEvents(input, sources, positions) {
     const row = anchorFor(reference);
     return row &&
       (!ticker || ticker === row.ticker) &&
+      matchesCurrency(row) &&
       (!date || row.at.startsWith(date)) &&
       filter.every(([, topics]) => topics.includes(row.topic))
       ? { matches: [row] }
@@ -177,6 +219,7 @@ export function searchEvents(input, sources, positions) {
       (r) =>
         r.ticker === ticker &&
         list.includes(r.topic) &&
+        matchesCurrency(r) &&
         (!date || r.at.startsWith(date)) &&
         (!feature || r.title.toLowerCase().includes(feature))
     );

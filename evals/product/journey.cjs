@@ -63,6 +63,19 @@ async function test(){
     checks.push('Withdrawal requests, related registrations and one amendment filed under eight SEC numbers');
     await page.getByRole('link',{name:/How reliable is matching/}).click();
     await page.waitForURL(origin+'/evaluation#matching');
+    await page.getByRole('heading',{name:'Did the right bond issue appear?'}).waitFor();
+    await page.getByLabel('What counts as a match?').selectOption('rates');
+    await page.getByText('24 → 32',{exact:true}).waitFor();
+    await page.getByRole('button',{name:'Show remaining miss'}).click();
+    await page.getByText(/A relevant filing is missing/).waitFor();
+    await page.getByRole('button',{name:'AI review',exact:true}).click();
+    await page.getByText('Kept the original prompt.',{exact:true}).waitFor();
+    await page.getByLabel('External decision filter').selectOption('natural');
+    const panel=page.getByRole('region',{name:'External decisions'});
+    assert.equal(await panel.locator('a[href^="https://www.sec.gov/Archives/edgar/data/"]').count(),2);
+    await panel.getByRole('button',{name:'Next'}).click();
+    await panel.getByText('2 of 8',{exact:true}).waitFor();
+    await page.getByRole('button',{name:'Original benchmark'}).click();
     const decisions=page.getByRole('region',{name:'Comparison evidence'});
     await page.getByText('81 of 84 pairs correct').waitFor();
     await decisions.getByText('3 of 84 pairs',{exact:true}).waitFor();
@@ -296,6 +309,14 @@ async function test(){
     await page.waitForFunction(()=>document.documentElement.scrollWidth<=window.innerWidth+1);
     await cards.first().scrollIntoViewIfNeeded();
     await shot('event-risk-mobile');
+    for(const [name,code,date] of [['Amazon USD bonds','USD','2026-03-13'],['Alphabet EUR bonds','EUR','2025-05-06']]){
+      await by(name).click();
+      await by('5D').click();
+      await cards.first().getByText(code+' · Same currencies',{exact:true}).waitFor();
+      assert.equal(await cards.first().getAttribute('aria-label'),'Prior event '+date);
+      assert(await fits());
+    }
+    checks.push('One-click USD and EUR comparisons recover earlier offerings on mobile');
     await by('NVIDIA CEO change').click();
     await page.getByText(/No comparable earlier NVDA/).waitFor();
     await page.getByText(/Later update/).waitFor();

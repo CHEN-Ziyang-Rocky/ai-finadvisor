@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import result from './matching.json';
+import Similarity from './Similarity';
 import './matching.css';
 
 const names = {
@@ -95,6 +96,13 @@ function Review({ r }) {
   );
 }
 export default function Matching() {
+  return (
+    <Similarity>
+      <Archive />
+    </Similarity>
+  );
+}
+function Archive() {
   const [mode, setMode] = useState('error');
   const [ticker, setTicker] = useState('');
   const rows = cases.filter(
@@ -111,7 +119,7 @@ export default function Matching() {
     <>
       <section aria-label="Matching accuracy">
         <div className="ev-heading">
-          <h2>Can these filings be compared?</h2>
+          <h2>Original benchmark · seven issuers</h2>
           <span>
             {result.model} · {result.checked.slice(0, 10)}
           </span>
@@ -178,21 +186,21 @@ export default function Matching() {
           {guarded.fp === raw.fp && guarded.fn === raw.fn
             ? 'The filing rules did not change binary accuracy in this run. '
             : ''}
-          The site selects historical windows by topic and timing. Optional AI labels annotate that list
-          without changing its order.
+          This archived run used a time-ordered shortlist. The newer ranking and external AI review are
+          reported separately above.
         </p>
         <p className="ev-note">
-          <b>What reaches the model?</b> The usual 5-day shortlist contains {shortlist.tp} of the{' '}
+          <b>Before the fix</b> · The original 5-day shortlist contained {shortlist.tp} of the{' '}
           {shortlist.tp + shortlist.fn} reference matches in these test pairs ({percent(shortlist.recall)}).
-          The other {shortlist.fn} were shown to the model only for this test. A reviewer cannot recover
-          evidence missing from its input. Inspect them under “Missed by shortlist”.
+          The other {shortlist.fn} were shown to the model only for this test. Both now appear in the updated
+          shortlist. Inspect the original misses under “Missed by shortlist”.
         </p>
         <details>
           <summary>How the test works, latency and cost</summary>
           <p>
             Each of {records.length} reference filings had three preselected candidates. Each candidate’s{' '}
             {result.session}-session price window ended before the reference date. Some are intentionally
-            outside the usual shortlist. The current selection rules would include {productionSubset.n} tested
+            outside the former shortlist. The original selection rules included {productionSubset.n} tested
             pairs. Of these, {productionSubset.tp + productionSubset.tn} were classified correctly in this
             replay.
           </p>

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { readExposure } from '../../utils/draft';
 import api from '../../api';
 import { useFeed } from '../../components/research/EventWatch';
-import { events, horizons, topics, filingCutoff, verifiedFiling } from './generated/match';
+import { events, horizons, topics, filingCutoff, verifiedFiling, currenciesFor } from './generated/match';
 import { snapshotFor } from './eventPortfolio';
 import { availableSources, searchEvents, sourceFor } from './eventSearch';
 import EventRisk from './EventRisk';
@@ -10,12 +10,17 @@ import './eventRisk.css';
 
 export { findBriefs, eventQuestion } from './eventSearch';
 
-const latest = (ticker, topic) => events.find((x) => x.ticker === ticker && x.topic === topic).id;
+const latest = (ticker, topic, currency) =>
+  events.find(
+    (x) => x.ticker === ticker && x.topic === topic && (!currency || currenciesFor(x).join() === currency)
+  )?.id;
 const examples = [
   ['nvda-export', 'NVIDIA export limits'],
   [latest('TSLA', 'deliveries'), 'Tesla deliveries'],
   [latest('AAPL', 'earnings'), 'Apple earnings'],
   [latest('NVDA', 'ceo'), 'NVIDIA CEO change'],
+  [latest('AMZN', 'notes', 'USD'), 'Amazon USD bonds'],
+  [latest('GOOGL', 'notes', 'EUR'), 'Alphabet EUR bonds'],
 ];
 function fromPortfolio(portfolio, label) {
   return { snapshot: snapshotFor(portfolio), label };
@@ -202,18 +207,20 @@ export default function EventResearch({
         <input
           aria-label="Search event evidence"
           value={input}
-          placeholder="Try “NVIDIA export limits” or “Apple news”"
+          placeholder="Try “NVIDIA export limits” or “Amazon USD bonds”"
           maxLength={200}
           onChange={(e) => setInput(e.target.value)}
         />
         <button type="submit">Find evidence</button>
       </form>
       <div className="eb-choices">
-        {examples.map(([id, title]) => (
-          <button type="button" key={id} aria-pressed={row?.id === id} onClick={() => choose(id)}>
-            {title}
-          </button>
-        ))}
+        {examples
+          .filter(([id]) => id)
+          .map(([id, title]) => (
+            <button type="button" key={id} aria-pressed={row?.id === id} onClick={() => choose(id)}>
+              {title}
+            </button>
+          ))}
         {positions?.size > 0 && (
           <button type="button" onClick={() => choose('', 'held')} aria-pressed={scope === 'held'}>
             My holdings

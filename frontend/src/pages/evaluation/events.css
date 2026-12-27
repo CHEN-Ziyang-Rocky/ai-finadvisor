@@ -181,9 +181,6 @@
     padding: 9px 1px;
     white-space: nowrap;
   }
-  .ev .ev-title nav a:nth-child(n + 4) {
-    grid-column: span 3;
-  }
   .es .es-days button {
     padding: 10px 12px;
   }

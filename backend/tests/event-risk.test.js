@@ -29,15 +29,18 @@ test('every filing and horizon uses only earlier complete non-overlapping same-t
       if (plan.history.length) withHistory++;
       assert.ok(plan.history.length <= 3);
       const episodes = new Set([row.episode ?? row.id]);
-      let boundary = plan.date;
+      const windows = [];
       for (const past of plan.history) {
         assert.equal(past.ticker, row.ticker);
         assert.equal(past.topic, row.topic);
         assert.ok(past.at.slice(0, 10) < plan.date);
-        assert.ok(past.windows[n].end < plan.date && past.windows[n].end <= boundary);
+        assert.ok(past.base && past.base < past.windows[n].end && past.windows[n].end < plan.date);
+        for (const [start,end] of windows) {
+          assert.ok(past.windows[n].end <= start || end <= past.base);
+        }
+        windows.push([past.base,past.windows[n].end]);
         assert.ok(!episodes.has(past.episode ?? past.id));
         episodes.add(past.episode ?? past.id);
-        boundary = past.base;
       }
     }
     assert.equal(withHistory, 96);

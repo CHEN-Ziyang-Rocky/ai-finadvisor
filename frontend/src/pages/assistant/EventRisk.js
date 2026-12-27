@@ -6,6 +6,8 @@ import {
   events,
   topics,
   planFor,
+  currenciesFor,
+  currencyRelation,
   horizons,
   filingCutoff,
   lastClose,
@@ -84,6 +86,9 @@ function Evidence({ row, plan, guard }) {
         {row.hypothetical ? 'Hypothetical' : stamp(row)}
       </div>
       <h3>{row.title}</h3>
+      {row.topic === 'notes' && (
+        <div className="er-currency">Issue currency · {currenciesFor(row).join(' + ') || 'Unverified'}</div>
+      )}
       <Changes row={row} guard={guard} />
       {!row.hypothetical && (
         <div className="er-links">
@@ -293,8 +298,8 @@ function ReviewButton({ plan, capabilities, onReviewed }) {
         <>
           <strong>{reply.model} · comparison review</strong>
           <p>
-            AI labels flag differences in public summaries. Verified multiple subjects take priority. Check
-            the filings yourself. All prior cases remain visible.
+            AI labels flag differences in public summaries. Verified subjects and currencies take priority.
+            Check the filings yourself. All prior cases remain visible.
           </p>
           <TraceLink data={reply} />
         </>
@@ -314,8 +319,9 @@ function ReviewButton({ plan, capabilities, onReviewed }) {
   );
 }
 
-function ReplayCard({ row, n, snapshot, panel, review, selected, onTest, guard }) {
+function ReplayCard({ row, anchor, n, snapshot, panel, review, selected, onTest, guard }) {
   const result = replay(snapshot, row, n, panel);
+  const relation = anchor && currencyRelation(anchor, row);
   const driver = result?.parts
     .filter((x) => x.change != null)
     .sort((a, b) => Math.abs(b.pp) - Math.abs(a.pp))[0];
@@ -342,6 +348,19 @@ function ReplayCard({ row, n, snapshot, panel, review, selected, onTest, guard }
           <Source row={row} />
         </div>
       </div>
+      {relation && (
+        <div className={'er-currency er-currency-' + relation}>
+          {currenciesFor(row).join(' + ') || 'Unverified'} ·{' '}
+          {
+            {
+              exact: 'Same currencies',
+              partial: 'Some currencies in common',
+              different: 'Different currencies · context only',
+              unknown: 'Missing terms · context only',
+            }[relation]
+          }
+        </div>
+      )}
       {!selected && <p>{row.title}</p>}
       {!selected && <Changes row={row} guard={guard} />}
       {!selected && row.additional && <p className="er-overlap">Also disclosed · {row.additional}</p>}
@@ -504,16 +523,32 @@ function Comparisons({ plan, snapshot, capabilities, onTest, trial, guard }) {
       )}
       {history.length > 0 ? (
         <>
-          <p>
-            Up to three earlier {anchor.ticker} announcements tagged “{topics[anchor.topic]}”, most recent
-            first. Each window ended before {date}.
-          </p>
+          {anchor.topic === 'notes' ? (
+            <div className="er-bond-reason">
+              <b>
+                {history.some((r) => currencyRelation(anchor, r) === 'exact')
+                  ? 'Same currencies first'
+                  : 'No earlier offering with the same verified currencies'}
+              </b>
+              <p>
+                We compare {anchor.ticker} offerings by currency, then by date. Each window ended before{' '}
+                {date}. Check rates and maturities before comparing stock moves.
+              </p>
+              <a href="/evaluation#matching">See how this rule was tested →</a>
+            </div>
+          ) : (
+            <p>
+              Up to three earlier {anchor.ticker} announcements tagged “{topics[anchor.topic]}”, most recent
+              first. Each window ended before {date}.
+            </p>
+          )}
           <div className="er-card-list">
             {history.map((r, i) => (
               <ReplayCard
                 key={r.id}
                 guard={guard}
                 row={r}
+                anchor={anchor}
                 n={n}
                 snapshot={snapshot}
                 panel={panel}
@@ -533,7 +568,7 @@ function Comparisons({ plan, snapshot, capabilities, onTest, trial, guard }) {
       {Object.values(skipped).some(Boolean) && (
         <small>
           Excluded earlier cases · {skipped.incomplete} incomplete at the time · {skipped.episode} same
-          episode · {skipped.overlap} overlapping · {skipped.older} beyond the latest three.
+          episode · {skipped.overlap} overlapping · {skipped.older} outside the first three.
           {skipped.held > 0 && (
             <>
               {' '}
@@ -633,6 +668,14 @@ export default function EventRisk({ row, snapshot, capabilities, initialHorizon 
               public news. If trading has started, the window begins at that day’s close and misses any
               earlier move.
             </p>
+            {row.topic === 'notes' && (
+              <p>
+                For notes, we read principal currencies in the SEC filing. The full currency set ranks first,
+                then partial overlap, then other or unverified terms. Within each group, newer filings come
+                first. We select up to three separate episodes after ranking. Prices and AI answers cannot
+                change this order. Matching currencies alone tell us little about the cost of borrowing.
+              </p>
+            )}
             <p>
               Return = (end close ÷ start close − 1) × 100. Replay uses fixed starting weights, with no
               rebalancing, taxes or fees. The issuer contribution is part of the total. For a direct test both

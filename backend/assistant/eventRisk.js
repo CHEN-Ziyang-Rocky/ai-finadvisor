@@ -1,5 +1,5 @@
 const { fail } = require('./safety');
-const { topics, planFor, reviewedLabel } = require('../events/risk/match');
+const { topics, planFor, reviewedLabel, currenciesFor } = require('../events/risk/match');
 
 // Only public references cross the boundary. A model can annotate an existing
 // comparison. It cannot supply text, alter the controls or select a price path.
@@ -33,10 +33,14 @@ function validateEventRisk(value, guard = require('../events').currentGuard()) {
 async function reviewEvidence({ anchor, history, provider, mark }) {
   if (!anchor || !history.length || history.length > 3 || history.some((x) => x.ticker !== anchor.ticker))
     throw fail('Invalid comparison set.');
-  const describe = (row) => ({
-    date: row.at?.slice(0, 10) || 'hypothetical',
-    summary: [row.title, row.additional].filter(Boolean).join(' '),
-  });
+  const describe = (row) => {
+    const codes = currenciesFor(row);
+    const terms = codes.length ? 'Note currencies: ' + codes.join(', ') + '.' : null;
+    return {
+      date: row.at?.slice(0, 10) || 'hypothetical',
+      summary: [row.title, row.additional, terms].filter(Boolean).join(' '),
+    };
+  };
   const references = Object.fromEntries(history.map((row, i) => ['ABC'[i], describe(row)]));
   mark('trusted_sources');
   const raw = await provider.eventSignals(instruction, {

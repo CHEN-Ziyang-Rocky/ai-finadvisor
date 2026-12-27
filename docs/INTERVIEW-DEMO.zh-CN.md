@@ -33,12 +33,12 @@
 ## 用 40 秒说清检索与模型的区别
 
 1. 打开[苹果补充公告](https://finance.imrocky.com/events#history/0001140361-26-035325)，沿 Filing timeline 回到 4 月原件。说明系统按 SEC 受理编号增量保存，9 月披露的薪酬信息不会提前写入 4 月的比较。
-2. 打开[匹配评测](https://finance.imrocky.com/evaluation#matching)，在 Incorrect decisions 里选 GOOGL。两条广告技术反垄断披露分别涉及美国裁决和欧盟罚款。给面试官看两份 SEC 原文，再解释为何同主题仍可能误配。
-3. 公司切回 All companies，选择 Missed by shortlist。解释 84 对预选样本里，DeepSeek 二分类正确 81 对。但检索只找到 28 个应当相似样本中的 26 个。模型无法弥补没有进入候选的证据。样本由项目内部标注，结论只适用于这组题。
+2. 打开[匹配评测](https://finance.imrocky.com/evaluation#matching)。过去按时间截断，亚马逊同一轮融资的欧元公告挤掉了美元公告。点 Replay AMZN 展示按币种排序、再合并融资批次后的第一条。原题找回 26/28→28/28。换成外部公司并加上未参与排序的浮息条件，前三命中 24/33→32/33。说明为什么还保留百事漏选。
+3. 点 AI review。新旧提示词对 84 对外部案例都答对 70 对。新版把证据不足识别从 13/22 提高到 21/22，同时多了 5 次不必要的弃答。点 Regressed 查看原件，说明为何暂缓替换。原七家公司 81/84 是另一批题的二分类成绩，可在 Original benchmark 查看。新题按公司隔离，仍是项目内部标签。
 
 可用于英文简历的表述
 
-- Built an hourly SEC filing review queue for seven issuers with revision tracking and evidence checks. Evaluated DeepSeek on 84 internally labelled event pairs, separating classification accuracy (81/84) from shortlist recall on the test set (26/28).
+- Improved top-three retrieval from 24/33 to 32/33 eligible bond queries on held-out issuers using a currency-first ranker and a stricter rate-type evaluation. Compared DeepSeek prompts on 84 separate SEC filing pairs and retained the original after measuring excess abstentions.
 
 ## 面试追问
 
