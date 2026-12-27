@@ -1,0 +1,2332 @@
+[
+  {
+    "id": "0001193125-26-273410",
+    "ticker": "VZ",
+    "at": "2026-06-17T08:07:15-04:00",
+    "filed": "2026-06-17",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312526273410/d15574d8k.htm",
+    "bodySha256": "6cf14f67e3d88001c63cfc03dab0f54ed7c4f0e8588e9610758e22025da9899a",
+    "excluded": "exhibit-reference"
+  },
+  {
+    "id": "0001193125-26-252577",
+    "ticker": "VZ",
+    "at": "2026-06-02T08:15:58-04:00",
+    "filed": "2026-06-02",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312526252577/d157846d8k.htm",
+    "bodySha256": "21c668e63a834571e55a3a732360dc0123a0521b64758841aa0a0a80f67c28a4",
+    "excluded": "exhibit-reference"
+  },
+  {
+    "id": "0001193125-26-215839",
+    "ticker": "VZ",
+    "at": "2026-05-11T08:52:08-04:00",
+    "filed": "2026-05-11",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312526215839/d114259d8k.htm",
+    "bodySha256": "aae0258b629a56ef0b3f5ea266fe56a4b4fcf28c82316d382ea6b37eafc63f8d",
+    "excluded": "exhibit-reference"
+  },
+  {
+    "id": "0001193125-26-016059",
+    "ticker": "VZ",
+    "at": "2026-01-20T09:21:04-05:00",
+    "filed": "2026-01-20",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312526016059/d198618d8k.htm",
+    "bodySha256": "63f185bd65b30086bd0b0de48ff1d893f689224b15ac70104f194aa245008e4b",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-25-144362",
+    "ticker": "VZ",
+    "at": "2025-06-23T11:03:55-04:00",
+    "filed": "2025-06-23",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312525144362/d74877d8k.htm",
+    "bodySha256": "887bac294da49e92186c2e93f1ff9ddf47742de21fba0bc336276a3bf4036123",
+    "excluded": "exhibit-reference"
+  },
+  {
+    "id": "0001193125-25-143513",
+    "ticker": "VZ",
+    "at": "2025-06-20T13:40:58-04:00",
+    "filed": "2025-06-20",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312525143513/d80997d8k.htm",
+    "bodySha256": "dc715790cfefc5ad0e365434733d12662f8ccd72ca64df5022539ea2c0a48110",
+    "excluded": "exhibit-reference"
+  },
+  {
+    "id": "0001193125-25-142781",
+    "ticker": "VZ",
+    "at": "2025-06-18T16:59:11-04:00",
+    "filed": "2025-06-18",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312525142781/d943238d8k.htm",
+    "bodySha256": "db3f0440bd98be4ca38ed485ca053cdfb44700ee8a76a767540fea1389b2e241",
+    "excluded": "exhibit-reference"
+  },
+  {
+    "id": "0001193125-25-139691",
+    "ticker": "VZ",
+    "at": "2025-06-12T10:29:44-04:00",
+    "filed": "2025-06-12",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312525139691/d903572d8k.htm",
+    "bodySha256": "6cc4cab244ee08f557c95c34f96bb212536c08d816ee3fb56b154c1040d04e2d",
+    "excluded": "exhibit-reference"
+  },
+  {
+    "id": "0000732712-24-000056",
+    "ticker": "VZ",
+    "at": "2024-09-12T10:00:32-04:00",
+    "filed": "2024-09-12",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732712/000073271224000056/vz-20240912.htm",
+    "bodySha256": "9b9e2c116f17f675ed7173a0b496803b3f6e6c90c035ada6506163dc528bdf6b",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-24-213664",
+    "ticker": "VZ",
+    "at": "2024-09-05T06:56:07-04:00",
+    "filed": "2024-09-05",
+    "items": "1.01,7.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312524213664/d828371d8k.htm",
+    "bodySha256": "1c6942a160c410821a11f271c4fa97fbebfed5732b73a7a329c542deebfc670b",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-24-203259",
+    "ticker": "VZ",
+    "at": "2024-08-20T08:32:55-04:00",
+    "filed": "2024-08-20",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312524203259/d885719d8k.htm",
+    "bodySha256": "ab611afa1a675315c0a3fd241a1dc7d2ec554c442d4b7f726107d83a1b367351",
+    "excluded": "exhibit-reference"
+  },
+  {
+    "id": "0001193125-24-193907",
+    "ticker": "VZ",
+    "at": "2024-08-05T16:10:58-04:00",
+    "filed": "2024-08-05",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312524193907/d859370d8k.htm",
+    "bodySha256": "c3ff1849a28aa5491403c77d71e204d99c72b2743c68b03e44d69416ff004d2e",
+    "excluded": "exhibit-reference"
+  },
+  {
+    "id": "0001193125-24-189129",
+    "ticker": "VZ",
+    "at": "2024-07-30T19:55:05-04:00",
+    "filed": "2024-07-31",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312524189129/d876375d8k.htm",
+    "bodySha256": "ef02bc8fc854b07a0338abb8add60a4c77f180d744579e005d67ca496d8fa02d",
+    "excluded": "exhibit-reference"
+  },
+  {
+    "id": "0001193125-24-182250",
+    "ticker": "VZ",
+    "at": "2024-07-22T16:38:56-04:00",
+    "filed": "2024-07-22",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312524182250/d810927d8k.htm",
+    "bodySha256": "b2be15ecbd02cad06298bef54543b6c94ca4f8b462e835a9855271e6fbb3e406",
+    "excluded": "exhibit-reference"
+  },
+  {
+    "id": "0001193125-26-321053",
+    "ticker": "T",
+    "at": "2026-07-28T16:23:38-04:00",
+    "filed": "2026-07-28",
+    "items": "2.03,7.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732717/000119312526321053/d142142d8k.htm",
+    "bodySha256": "257e87669c4a8ea86fbd54090fb9f2272af5a626b5d5a1efadc65989ee803290",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0000732717-26-000201",
+    "ticker": "T",
+    "at": "2026-04-22T06:27:07-04:00",
+    "filed": "2026-04-22",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732717/000073271726000201/t-20260422.htm",
+    "bodySha256": "e70aef58a6fc5be6100b2b3b02a9c4a0f518af109580c2597a61aa2047661d9b",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000732717-26-000046",
+    "ticker": "T",
+    "at": "2026-01-28T06:26:44-05:00",
+    "filed": "2026-01-28",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732717/000073271726000046/t-20260128.htm",
+    "bodySha256": "d9bac69c43c4ffe8ca0ae1a6150b3dbf0bf5e19745c837ee0c5e4a687299b7d3",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-25-262515",
+    "ticker": "T",
+    "at": "2025-11-03T16:03:25-05:00",
+    "filed": "2025-11-03",
+    "items": "1.01,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732717/000119312525262515/d935272d8k.htm",
+    "bodySha256": "297982365a2769a2e23351d1a99ec73c9b884666d4064f782c30504182a29393",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001193125-25-188074",
+    "ticker": "T",
+    "at": "2025-08-26T06:30:25-04:00",
+    "filed": "2025-08-26",
+    "items": "1.01,7.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732717/000119312525188074/d13570d8k.htm",
+    "bodySha256": "70f9a498002a6f1d43dfb2747b3d9007c3b3ae869af2578f5c1665bb2e2bdeb2",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-25-123971",
+    "ticker": "T",
+    "at": "2025-05-21T16:05:20-04:00",
+    "filed": "2025-05-21",
+    "items": "1.01,7.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732717/000119312525123971/d939113d8k.htm",
+    "bodySha256": "7afd1baf0742ef4d6cf4bb7608b81cd04e3ee593e5c6c1f33ee8e91ec1c04a21",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000732717-25-000005",
+    "ticker": "T",
+    "at": "2025-01-27T06:26:51-05:00",
+    "filed": "2025-01-27",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732717/000073271725000005/t-20250127.htm",
+    "bodySha256": "cf5f34ddb65243bb81e498a0bf7903c6dc7d3305fda98a3fdcb21f90f2251e03",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-24-228321",
+    "ticker": "T",
+    "at": "2024-09-30T06:06:33-04:00",
+    "filed": "2024-09-30",
+    "items": "1.01,7.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732717/000119312524228321/d35594d8k.htm",
+    "bodySha256": "3438eafcf6636a5e7da37349ba3a025f92a343f01e9b3d6e30e62f0f4b800436",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000732717-24-000016",
+    "ticker": "T",
+    "at": "2024-04-24T06:25:51-04:00",
+    "filed": "2024-04-24",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732717/000073271724000016/t-20240424.htm",
+    "bodySha256": "25a11a7bdf94ba7d063c761676f945a0e6549c9a5340f9797cd369ac2dc006ef",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000051143-26-000061",
+    "ticker": "IBM",
+    "at": "2026-06-23T16:18:27-04:00",
+    "filed": "2026-06-23",
+    "items": "1.01,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000061/ibm-20260622.htm",
+    "bodySha256": "af4bb11f479d1d1db4b6c46b14266a5b6ea7b3432c075173a6df1b120cc07041",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0000950157-25-000533",
+    "ticker": "IBM",
+    "at": "2025-06-20T17:00:06-04:00",
+    "filed": "2025-06-20",
+    "items": "1.01,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/51143/000095015725000533/form8-k.htm",
+    "bodySha256": "9ce5ba7dd5668412e2ff1b60179a33cde719477884a4c7870c745774982135cc",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0000051143-25-000035",
+    "ticker": "IBM",
+    "at": "2025-04-29T11:22:17-04:00",
+    "filed": "2025-04-29",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/51143/000005114325000035/ibm-20250429.htm",
+    "bodySha256": "08d9214d17420e2ae008892e30b531019dcacb4a74922711ec770d782721afb6",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001104659-24-098942",
+    "ticker": "IBM",
+    "at": "2024-09-11T16:30:29-04:00",
+    "filed": "2024-09-11",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/51143/000110465924098942/tm2423753d1_8k.htm",
+    "bodySha256": "c2ba5a2cc4c18823059d4a2eecd67ac3f55b17d20c34799ef89a3bc9881ec05d",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000950157-24-000918",
+    "ticker": "IBM",
+    "at": "2024-06-21T16:02:56-04:00",
+    "filed": "2024-06-21",
+    "items": "1.01,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/51143/000095015724000918/form8-k.htm",
+    "bodySha256": "8d12158749e7ead81de124566b16605fb809e30c441c3fb8f4a0dc36e6c85112",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001628280-26-048466",
+    "ticker": "KO",
+    "at": "2026-07-16T16:20:56-04:00",
+    "filed": "2026-07-16",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026048466/ko-20260716.htm",
+    "bodySha256": "dd4ff82dc9098f23401a1762f50078dc39ff134bf2477b56f58dfdc640c21527",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000021344-25-000047",
+    "ticker": "KO",
+    "at": "2025-06-26T11:33:16-04:00",
+    "filed": "2025-06-26",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000002134425000047/ko-20250626.htm",
+    "bodySha256": "61e220f71fec13b0545f6f923c875c86b58f8b34d4bf2b6746d7b48182953d59",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001552781-24-000465",
+    "ticker": "KO",
+    "at": "2024-08-09T16:24:49-04:00",
+    "filed": "2024-08-09",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278124000465/e24341_ko-8k.htm",
+    "bodySha256": "8287362b22a3e3be4c605c21e065d17e9cca84016c7649fb8c035f91bfb9edda",
+    "excluded": "agreement-only"
+  },
+  {
+    "id": "0001552781-24-000299",
+    "ticker": "KO",
+    "at": "2024-05-08T17:07:24-04:00",
+    "filed": "2024-05-08",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278124000299/e24235_ko-8k.htm",
+    "bodySha256": "9c346ea6d4429a86d2c3ea0348e1493134f61cf0aa8b5e9e59b92426263fd0c9",
+    "excluded": "agreement-only"
+  },
+  {
+    "id": "0001104659-26-065758",
+    "ticker": "PEP",
+    "at": "2026-05-22T16:30:39-04:00",
+    "filed": "2026-05-22",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/77476/000110465926065758/tm2615167d1_8k.htm",
+    "bodySha256": "a16baa4ab02175c15202e759e2e5441b7f6b2f4ffcefd5254484be61057f3630",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0000077476-25-000042",
+    "ticker": "PEP",
+    "at": "2025-07-16T17:57:33-04:00",
+    "filed": "2025-07-17",
+    "items": "7.01,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/77476/000007747625000042/pep-20250717.htm",
+    "bodySha256": "a428a3c0d2ae06cc6dca0dde497c4ff4bc8e86363e365d7f84a7d9f9a6ea98b4",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001104659-25-052457",
+    "ticker": "PEP",
+    "at": "2025-05-23T16:30:34-04:00",
+    "filed": "2025-05-23",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/77476/000110465925052457/tm2515785d1_8k.htm",
+    "bodySha256": "c4d992b70daba6675b7c3450d5305d7fad0c3e0134729ff74a4d6c88176548fa",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001104659-24-065151",
+    "ticker": "PEP",
+    "at": "2024-05-24T16:32:17-04:00",
+    "filed": "2024-05-24",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/77476/000110465924065151/tm2415384d1_8k.htm",
+    "bodySha256": "a2c99d1057ba62097bf552763d64a11d1b274577d41d367cbda3e650cba71d21",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001104659-26-135218",
+    "ticker": "PM",
+    "at": "2026-12-07T16:05:20-05:00",
+    "filed": "2026-12-07",
+    "items": "1.01,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000110465926135218/tm2631182d1_8k.htm",
+    "bodySha256": "ffe0ee8e631ecf53f5746232d9664972d0d5830777938e362814d7ef918ff797",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001104659-26-078814",
+    "ticker": "PM",
+    "at": "2026-06-29T16:05:25-04:00",
+    "filed": "2026-06-29",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000110465926078814/tm2618983d1_8k.htm",
+    "bodySha256": "ec465f06250c34a4214c31c5ca1755f9afd77376d30dc2d071c4b287d5efd80c",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001104659-25-120310",
+    "ticker": "PM",
+    "at": "2025-12-11T16:07:59-05:00",
+    "filed": "2025-12-11",
+    "items": "1.01,1.02,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000110465925120310/tm2532876d1_8k.htm",
+    "bodySha256": "9b4a4b522a592d30ce3704e8f35ea5311325a64372051171b6d5ae50225c058d",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001104659-25-113182",
+    "ticker": "PM",
+    "at": "2025-11-17T16:08:08-05:00",
+    "filed": "2025-11-17",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000110465925113182/tm2530842d1_8k.htm",
+    "bodySha256": "6651089ca5376bf3e0225b81c435259be5ff242d990877f2cbae509ca510d39f",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0001413329-25-000006",
+    "ticker": "PM",
+    "at": "2025-01-16T13:18:57-05:00",
+    "filed": "2025-01-16",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000141332925000006/pm-20250116.htm",
+    "bodySha256": "4fe0644af4da0a7052e75fbac6ca35b2828e12220abdd6a034185b0317df6717",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001413329-25-000002",
+    "ticker": "PM",
+    "at": "2025-01-02T07:08:15-05:00",
+    "filed": "2025-01-02",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000141332925000002/pm-20241231.htm",
+    "bodySha256": "f50c50aad50d0b94d6fe1bd3b288bbced561127dc35d26a2b53f46caf9e76d27",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001104659-24-129362",
+    "ticker": "PM",
+    "at": "2024-12-17T16:07:05-05:00",
+    "filed": "2024-12-17",
+    "items": "1.01,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000110465924129362/tm2430819d1_8k.htm",
+    "bodySha256": "c318b1ae8685ebe3c9ed4562615fdb2528411598deb4879eeaa7d6414b278384",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001104659-24-121514",
+    "ticker": "PM",
+    "at": "2024-11-21T16:05:41-05:00",
+    "filed": "2024-11-21",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000110465924121514/tm2429026d1_8k.htm",
+    "bodySha256": "323c0c29b4d272b7c48c59d533c898ec507bfa03e08fb1244ca54b33fc7c3333",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001413329-24-000163",
+    "ticker": "PM",
+    "at": "2024-10-18T06:03:15-04:00",
+    "filed": "2024-10-18",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000141332924000163/pm-20241018.htm",
+    "bodySha256": "49859a28059eac901e860df56f8d0a4dcf876c7aab1158d85c59f93a3c61fe63",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001413329-24-000160",
+    "ticker": "PM",
+    "at": "2024-09-17T09:10:01-04:00",
+    "filed": "2024-09-17",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000141332924000160/pm-20240917.htm",
+    "bodySha256": "5e6b1350b01cf5fa981129c54f6de440b0de5fcc08bbc2d961a7db6a2fbea053",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001413329-24-000131",
+    "ticker": "PM",
+    "at": "2024-06-17T17:16:13-04:00",
+    "filed": "2024-06-17",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000141332924000131/pm-20240617.htm",
+    "bodySha256": "57ea421d94150270704894d17e40d96ce925913757b910ef6e4f9b1dd8baf511",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000200406-26-000076",
+    "ticker": "JNJ",
+    "at": "2026-04-14T07:35:25-04:00",
+    "filed": "2026-04-14",
+    "items": "2.02,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000076/jnj-20260414.htm",
+    "bodySha256": "4133c9ba0065dac2e123ccb73a79c4c6e1f565d2533b10b41d91cca1b27046c0",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000200406-25-000201",
+    "ticker": "JNJ",
+    "at": "2025-10-14T07:22:58-04:00",
+    "filed": "2025-10-14",
+    "items": "2.02,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040625000201/jnj-20251014.htm",
+    "bodySha256": "e59dead8a85d29f8978b3da62222d1ab9bc920a8bf3dc1375e13b9394be908c8",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000200406-25-000110",
+    "ticker": "JNJ",
+    "at": "2025-04-15T08:14:19-04:00",
+    "filed": "2025-04-15",
+    "items": "2.02,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040625000110/jnj-20250415.htm",
+    "bodySha256": "d68f234a36d9a5aea58de724910e9dabaa00ea32afa40a1a7f8c404186ec5276",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000200406-24-000053",
+    "ticker": "JNJ",
+    "at": "2024-05-17T11:21:36-04:00",
+    "filed": "2024-05-17",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040624000053/jnj-20240517.htm",
+    "bodySha256": "22f2c9bdac95df2ec67ce07e39b0ec626dea95723fcc211f207f917f154a8939",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000200406-24-000031",
+    "ticker": "JNJ",
+    "at": "2024-04-16T07:06:41-04:00",
+    "filed": "2024-04-16",
+    "items": "2.02,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040624000031/jnj-20240416.htm",
+    "bodySha256": "7c21d09ada0fbeae16ab986e72830f44e26cf7372a6fd52bc39883539f06571f",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001628280-24-025800",
+    "ticker": "MRK",
+    "at": "2024-05-30T16:14:21-04:00",
+    "filed": "2024-05-30",
+    "items": "5.07,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000162828024025800/mrk-20240528.htm",
+    "bodySha256": "c409a4d51a7b97c805771d2c23531bf4bc7d20ffce546ebdd57bd7341a5bbda7",
+    "excluded": "subsidiary-or-nonparent"
+  },
+  {
+    "id": "0001140361-25-042607",
+    "ticker": "BMY",
+    "at": "2025-11-18T16:41:56-05:00",
+    "filed": "2025-11-18",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000114036125042607/ef20059419_8k.htm",
+    "bodySha256": "82484ed1c2dcaa7ea5cf38eef391d6373679c18cda42106f96b24378af48821e",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0001140361-25-041380",
+    "ticker": "BMY",
+    "at": "2025-11-10T16:06:36-05:00",
+    "filed": "2025-11-10",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000114036125041380/ny20057651x6_8k.htm",
+    "bodySha256": "e0d0b7a78080f73d9bbe342c0277fd7ae2748433d5b0959f8ebe6b6b2ea302a8",
+    "excluded": "subsidiary-or-nonparent"
+  },
+  {
+    "id": "0001140361-25-040066",
+    "ticker": "BMY",
+    "at": "2025-11-03T06:09:11-05:00",
+    "filed": "2025-11-03",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000114036125040066/ef20058056_8k.htm",
+    "bodySha256": "a2df99f08f2633a815f3a00e0e608b8576d26f5406009a15aabf337034ac9124",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0001140361-24-013726",
+    "ticker": "BMY",
+    "at": "2024-03-18T08:56:42-04:00",
+    "filed": "2024-03-18",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000114036124013726/ef20024275_8k.htm",
+    "bodySha256": "7c04c4a90f53c0234784a2be7f69a93c62b7e5af3c7b4f1c89f1b2e6bf469c4a",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000078003-25-000159",
+    "ticker": "PFE",
+    "at": "2025-11-13T15:33:11-05:00",
+    "filed": "2025-11-13",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800325000159/pfe-20251113.htm",
+    "bodySha256": "7c006c40f40cafebc70a0b397d2da2603a1cb3fb5fe2a31a27fb0eca96296f2e",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-25-122480",
+    "ticker": "PFE",
+    "at": "2025-05-19T16:29:15-04:00",
+    "filed": "2025-05-19",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/78003/000119312525122480/d60311d8k.htm",
+    "bodySha256": "45dbea60e433c9a65fd49935d4dfc6c38b6e8d215d43a57f0ec3274064fd8662",
+    "excluded": "subsidiary-or-nonparent"
+  },
+  {
+    "id": "0000078003-24-000144",
+    "ticker": "PFE",
+    "at": "2024-07-26T11:09:20-04:00",
+    "filed": "2024-07-26",
+    "items": "5.02,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800324000144/pfe-20240724.htm",
+    "bodySha256": "e49be739f3ce84fcc7fa144265f583e9e13233758846a15d213ff761e7281cc4",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000950103-26-009591",
+    "ticker": "CMCSA",
+    "at": "2026-06-29T09:03:51-04:00",
+    "filed": "2026-06-29",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010326009591/dp249094_8k.htm",
+    "bodySha256": "110fc0344c0e1a86ec4fed78f42e890de363c05b3f0f950443d7df50707d83dd",
+    "excluded": "exhibit-reference"
+  },
+  {
+    "id": "0000950103-26-008429",
+    "ticker": "CMCSA",
+    "at": "2026-06-03T08:40:40-04:00",
+    "filed": "2026-06-03",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010326008429/dp247907_8k.htm",
+    "bodySha256": "6a3cf4e58096ff933b2c50aef25351bd42e55d55ed37d56eaa4ef1c0a0aa6ce3",
+    "excluded": "exhibit-reference"
+  },
+  {
+    "id": "0000950103-26-008329",
+    "ticker": "CMCSA",
+    "at": "2026-06-02T16:23:51-04:00",
+    "filed": "2026-06-02",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010326008329/dp247761_8k.htm",
+    "bodySha256": "9b695ad2c7f7a6a4feac35d711b7eb547f2204ec49990cf15541d720036abaf9",
+    "excluded": "exhibit-reference"
+  },
+  {
+    "id": "0000950103-26-007759",
+    "ticker": "CMCSA",
+    "at": "2026-05-27T08:55:27-04:00",
+    "filed": "2026-05-27",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010326007759/dp247217_8k.htm",
+    "bodySha256": "58c5e9ba0d95a9abbf658a4205db31a7f0304253dcd372fd6a65ed6c554278e1",
+    "excluded": "exhibit-reference"
+  },
+  {
+    "id": "0000950103-26-000079",
+    "ticker": "CMCSA",
+    "at": "2026-01-05T08:00:44-05:00",
+    "filed": "2026-01-05",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010326000079/dp239108_8k.htm",
+    "bodySha256": "59aa3c79623f3d9a4d41d02eeb37c35f6939421b061aaf0f45028685763dcd5b",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000950103-25-015694",
+    "ticker": "CMCSA",
+    "at": "2025-12-03T16:22:27-05:00",
+    "filed": "2025-12-03",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010325015694/dp238252_8k.htm",
+    "bodySha256": "5afe8afc0460a5face2325e0d0d2638cf0546cbae8209f8189870dd4ae0ba341",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000950103-25-013042",
+    "ticker": "CMCSA",
+    "at": "2025-10-09T16:54:55-04:00",
+    "filed": "2025-10-09",
+    "items": "2.03,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010325013042/dp235696_8k.htm",
+    "bodySha256": "092971ac863985f00ad459c11a8f2a34c98b20c5f4c0300d6ccfde1c45f97ce7",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0000950103-25-012953",
+    "ticker": "CMCSA",
+    "at": "2025-10-08T08:14:27-04:00",
+    "filed": "2025-10-08",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010325012953/dp235635_8k.htm",
+    "bodySha256": "30ea4afdbc73d8f1a1d52ca6021f6c24b738c57c54aaeed52030f2b0c14d0b26",
+    "excluded": "exhibit-reference"
+  },
+  {
+    "id": "0000950103-25-012851",
+    "ticker": "CMCSA",
+    "at": "2025-10-06T08:12:45-04:00",
+    "filed": "2025-10-06",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010325012851/dp235537_8k.htm",
+    "bodySha256": "2f42f355b7892cc5836de34175b4d18592885a759442c2b532b6cded5c775f08",
+    "excluded": "exhibit-reference"
+  },
+  {
+    "id": "0000950103-25-012777",
+    "ticker": "CMCSA",
+    "at": "2025-10-02T16:42:39-04:00",
+    "filed": "2025-10-02",
+    "items": "2.03,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010325012777/dp235423_8k.htm",
+    "bodySha256": "70c3a22b544a19c2d792e1d2fd9964a70482b29c9169bdf0ee1d24a520524e46",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0000950103-25-012613",
+    "ticker": "CMCSA",
+    "at": "2025-10-01T08:15:41-04:00",
+    "filed": "2025-10-01",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010325012613/dp235326_8k.htm",
+    "bodySha256": "fa728bfca128c6fa815cd6a4de07a3a8c43430fbf49d0dd7e0c414db0c29fe3b",
+    "excluded": "exhibit-reference"
+  },
+  {
+    "id": "0000950103-25-012356",
+    "ticker": "CMCSA",
+    "at": "2025-09-29T08:10:57-04:00",
+    "filed": "2025-09-29",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010325012356/dp235087_8k.htm",
+    "bodySha256": "2e991bf6e87e412e362fd95a65387a86a9e1f86783f8203b7489334e95c9213c",
+    "excluded": "exhibit-reference"
+  },
+  {
+    "id": "0000950103-25-012296",
+    "ticker": "CMCSA",
+    "at": "2025-09-26T16:17:28-04:00",
+    "filed": "2025-09-26",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010325012296/dp234965_8k.htm",
+    "bodySha256": "c3ebdb351e2bc377bbed3bb370ee0a9aff7f421cc37e11f53f7009dc018e9931",
+    "excluded": "exhibit-reference"
+  },
+  {
+    "id": "0000950103-25-011924",
+    "ticker": "CMCSA",
+    "at": "2025-09-22T08:12:48-04:00",
+    "filed": "2025-09-22",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010325011924/dp234623_8k.htm",
+    "bodySha256": "a6348702de617e8f4e105b276b15068df99f6808451f31cc77f0b5f0783b1248",
+    "excluded": "exhibit-reference"
+  },
+  {
+    "id": "0000950103-24-006839",
+    "ticker": "CMCSA",
+    "at": "2024-05-17T16:48:53-04:00",
+    "filed": "2024-05-17",
+    "items": "1.01,1.02,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010324006839/dp211362_8k.htm",
+    "bodySha256": "2a64553a2675eba290548c7ca7dbf58a0f7c3c99af716b5e6df145cff3a255f8",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0000093410-26-000192",
+    "ticker": "CVX",
+    "at": "2026-10-06T17:16:59-04:00",
+    "filed": "2026-10-06",
+    "items": "7.01,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000192/cvx-20261006.htm",
+    "bodySha256": "7296ed5a4184a46f5e72944758c7e015a905fc32573c87ac46590a95b2567f5c",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-25-312771",
+    "ticker": "CVX",
+    "at": "2025-12-09T16:18:53-05:00",
+    "filed": "2025-12-09",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/93410/000119312525312771/d47665d8k.htm",
+    "bodySha256": "81f48efc35a88165ebc4cb5381efcad98f355ed88e60b7aaea2692024b218fc3",
+    "excluded": "subsidiary-or-nonparent"
+  },
+  {
+    "id": "0000093410-25-000122",
+    "ticker": "CVX",
+    "at": "2025-12-05T16:21:15-05:00",
+    "filed": "2025-12-05",
+    "items": "5.03,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341025000122/cvx-20251203.htm",
+    "bodySha256": "b055e55635a555238879d8bc6f50be0afe093060b9af6c51102ed1b9877ff07f",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-25-179846",
+    "ticker": "CVX",
+    "at": "2025-08-13T16:16:58-04:00",
+    "filed": "2025-08-13",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/93410/000119312525179846/d949372d8k.htm",
+    "bodySha256": "fb3ce3a479a47f51f984da03368f786d62ba91d175856be85be78ce987446d6e",
+    "excluded": "subsidiary-or-nonparent"
+  },
+  {
+    "id": "0000950142-25-001949",
+    "ticker": "CVX",
+    "at": "2025-07-18T08:40:31-04:00",
+    "filed": "2025-07-18",
+    "items": "7.01,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/93410/000095014225001949/eh250652625_8k.htm",
+    "bodySha256": "92debaf3e12e9c206b2252391124d4b14314eaf667d46b7c036ed0701108ec2d",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000950142-25-000756",
+    "ticker": "CVX",
+    "at": "2025-03-17T08:55:10-04:00",
+    "filed": "2025-03-17",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/93410/000095014225000756/eh250599067_8k.htm",
+    "bodySha256": "cd3ef5db93431fa3f9a911abf89ac36bf913040c50a8c84c3926fd5fc79e0474",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-25-036821",
+    "ticker": "CVX",
+    "at": "2025-02-26T16:41:48-05:00",
+    "filed": "2025-02-26",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/93410/000119312525036821/d934959d8k.htm",
+    "bodySha256": "d2c530c6a6987606a32a1655455daa9039c1fe124053f1f4b06e18b70acf7e0e",
+    "excluded": "subsidiary-or-nonparent"
+  },
+  {
+    "id": "0000093410-24-000052",
+    "ticker": "CVX",
+    "at": "2024-10-07T06:03:22-04:00",
+    "filed": "2024-10-07",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341024000052/cvx-20241004.htm",
+    "bodySha256": "53e8d2fa405eaa8f360a61912b56d2d66e99ecf9b03302ad46b3a2f1f7f25d00",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000950142-24-002464",
+    "ticker": "CVX",
+    "at": "2024-09-30T11:56:59-04:00",
+    "filed": "2024-09-30",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/93410/000095014224002464/eh240536247_8k.htm",
+    "bodySha256": "1b0c15e1464fbf4d8326516151ca483d3f72b59709df37d967807f13c9a57c8c",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000950142-24-002067",
+    "ticker": "CVX",
+    "at": "2024-07-31T17:24:45-04:00",
+    "filed": "2024-07-31",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/93410/000095014224002067/eh240514687_8k.htm",
+    "bodySha256": "f41faf5c61d5ce68311e202c07e6d241e4e710d0f16abf4fbb4575dfd19c6e02",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001104659-26-098351",
+    "ticker": "UPS",
+    "at": "2026-08-18T16:15:33-04:00",
+    "filed": "2026-08-18",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1090727/000110465926098351/tm2622353d8_8k.htm",
+    "bodySha256": "40d0861bfe4df8c337ba90f82aa5391870b2fbd0cd2d9c2dcd36b11358a84239",
+    "excluded": "agreement-only"
+  },
+  {
+    "id": "0001104659-26-094502",
+    "ticker": "UPS",
+    "at": "2026-08-12T07:45:32-04:00",
+    "filed": "2026-08-12",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1090727/000110465926094502/tm2622353d5_8k.htm",
+    "bodySha256": "1056ea327afd665475cd59634860edc58c521aa93368bb81a1eff61fe564ed26",
+    "excluded": "agreement-only"
+  },
+  {
+    "id": "0001104659-25-050984",
+    "ticker": "UPS",
+    "at": "2025-05-20T16:05:32-04:00",
+    "filed": "2025-05-20",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1090727/000110465925050984/tm2514602d7_8k.htm",
+    "bodySha256": "a2c5eba7fa6367a5afe049d2a3c0a8210daad5ea7b028c70969827daea5fdf94",
+    "excluded": "agreement-only"
+  },
+  {
+    "id": "0001104659-25-048497",
+    "ticker": "UPS",
+    "at": "2025-05-14T16:05:32-04:00",
+    "filed": "2025-05-14",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1090727/000110465925048497/tm2514602d6_8k.htm",
+    "bodySha256": "7c5a5dd8cab69265cf582380647c6c037f854f11684ce9ee12e611197f6a885e",
+    "excluded": "agreement-only"
+  },
+  {
+    "id": "0001104659-24-065573",
+    "ticker": "UPS",
+    "at": "2024-05-28T16:05:40-04:00",
+    "filed": "2024-05-28",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1090727/000110465924065573/tm2414806d8_8k.htm",
+    "bodySha256": "3432479e0d5d7fbc559165fb1d3b7d40da00571c9fdff75d6638ab2c1af75d02",
+    "excluded": "agreement-only"
+  },
+  {
+    "id": "0001104659-24-064258",
+    "ticker": "UPS",
+    "at": "2024-05-22T16:10:38-04:00",
+    "filed": "2024-05-22",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1090727/000110465924064258/tm2414806d7_8k.htm",
+    "bodySha256": "b3ba360c3883da7c428ea261c44a2839fd10eb75c6d609977812e3f141d071cc",
+    "excluded": "agreement-only"
+  },
+  {
+    "id": "0001104659-26-116198",
+    "ticker": "CAT",
+    "at": "2026-10-15T15:31:00-04:00",
+    "filed": "2026-10-15",
+    "items": "5.02,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/18230/000110465926116198/tm2627668d1_8k.htm",
+    "bodySha256": "2e9073a4df7c0423c10377cbf98d22bc692b292a4ad405e07e35385e24beebf2",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001104659-26-104197",
+    "ticker": "CAT",
+    "at": "2026-09-01T12:10:12-04:00",
+    "filed": "2026-09-01",
+    "items": "1.01,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/18230/000110465926104197/tm2624321d1_8k.htm",
+    "bodySha256": "49ab33ce58a80ebda69278fb9d76558e9791c82b02b78a9a71b3475dd3a18366",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001104659-26-042621",
+    "ticker": "CAT",
+    "at": "2026-04-13T16:09:57-04:00",
+    "filed": "2026-04-13",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/18230/000110465926042621/tm2611571d2_8k.htm",
+    "bodySha256": "97a772bbee70ef07a4ad6a8c1e0dfa6690f4c73b6e1167c6da134995a89ed19f",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000018230-26-000013",
+    "ticker": "CAT",
+    "at": "2026-03-26T17:09:11-04:00",
+    "filed": "2026-03-26",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000013/cat-20260326.htm",
+    "bodySha256": "9584d0c18ec4d2dc08018389395484416f5948e1eae0bbda012b4f9882abc778",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001104659-25-087011",
+    "ticker": "CAT",
+    "at": "2025-09-03T16:06:11-04:00",
+    "filed": "2025-09-03",
+    "items": "1.01,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/18230/000110465925087011/tm2524597d2_8k.htm",
+    "bodySha256": "4d5b0660fab07a818806ff320be4f560e806757e70841dc4186c3d1c515b07e8",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001104659-25-084800",
+    "ticker": "CAT",
+    "at": "2025-08-28T16:37:57-04:00",
+    "filed": "2025-08-28",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/18230/000110465925084800/tm2524597d1_8k.htm",
+    "bodySha256": "4a4a03e1bb5362a1199271f37777d36233bb1221510431d0ffe65615599b0862",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001104659-25-049132",
+    "ticker": "CAT",
+    "at": "2025-05-15T10:49:58-04:00",
+    "filed": "2025-05-15",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/18230/000110465925049132/tm2515084d1_8k.htm",
+    "bodySha256": "48588d50788fa4130f26109460d37312c8820a1a3666db39d5d106fa9e930c41",
+    "excluded": "date-conflict"
+  },
+  {
+    "id": "0001104659-24-096572",
+    "ticker": "CAT",
+    "at": "2024-09-04T06:07:48-04:00",
+    "filed": "2024-09-04",
+    "items": "1.01,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/18230/000110465924096572/tm2423020d1_8k.htm",
+    "bodySha256": "9f48bdf72f80ecf6e093ff3cc109953b88d1a5f9cca61f54882858af1b711bde",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0000773840-26-000084",
+    "ticker": "HON",
+    "at": "2026-06-29T06:41:22-04:00",
+    "filed": "2026-06-29",
+    "items": "1.01,2.01,2.02,3.03,5.02,5.03,7.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384026000084/hon-20260625.htm",
+    "bodySha256": "b5a195314fa5a0be04873c05755d2ede1aef87d04d41bff20377fddb281c1aa0",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000773840-26-000080",
+    "ticker": "HON",
+    "at": "2026-06-15T07:04:28-04:00",
+    "filed": "2026-06-15",
+    "items": "5.02,7.01,8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384026000080/hon-20260615.htm",
+    "bodySha256": "43404cce0680582b8a28de5aebfc318db5f463501eecb7ad06a7ad14374d6b24",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000773840-26-000072",
+    "ticker": "HON",
+    "at": "2026-06-05T16:31:39-04:00",
+    "filed": "2026-06-05",
+    "items": "7.01,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384026000072/hon-20260605.htm",
+    "bodySha256": "69d51a5e602db202d05845deb424c0ff04cbd448c6a1bde008183bd03d79baa6",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000773840-26-000058",
+    "ticker": "HON",
+    "at": "2026-04-23T09:59:08-04:00",
+    "filed": "2026-04-23",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384026000058/hon-20260423_d2.htm",
+    "bodySha256": "b546bf167335b333a825391ef869c63b0f28cbb82c7581f88517a67a3013202c",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-26-118101",
+    "ticker": "HON",
+    "at": "2026-03-20T20:04:06-04:00",
+    "filed": "2026-03-23",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000119312526118101/d118295d8k.htm",
+    "bodySha256": "89bb399a1cd64420d4026ee54059ce2f10f06a9d43710de16e2c05ecae197d0c",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0001193125-26-108366",
+    "ticker": "HON",
+    "at": "2026-03-16T16:15:22-04:00",
+    "filed": "2026-03-16",
+    "items": "1.02,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000119312526108366/d107386d8k.htm",
+    "bodySha256": "470062a400a91035a92219d1e690f33295444fa4d1c1601462134096c09fe704",
+    "excluded": "subsidiary-or-nonparent"
+  },
+  {
+    "id": "0001193125-26-095179",
+    "ticker": "HON",
+    "at": "2026-03-06T08:59:59-05:00",
+    "filed": "2026-03-06",
+    "items": "1.01,1.02,2.03,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000119312526095179/d71810d8k.htm",
+    "bodySha256": "0c07b884254b9ccaa5087fe694ac2e916f164ef29f070b73e1f55923a499d0b3",
+    "excluded": "subsidiary-or-nonparent"
+  },
+  {
+    "id": "0000773840-25-000125",
+    "ticker": "HON",
+    "at": "2025-12-22T06:05:39-05:00",
+    "filed": "2025-12-22",
+    "items": "2.02,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384025000125/hon-20251222.htm",
+    "bodySha256": "c11c476060309a5f1dfb8c2e34b7c8d193ad556e635f2c699a19ba327cd60e5a",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000773840-25-000109",
+    "ticker": "HON",
+    "at": "2025-10-30T07:03:17-04:00",
+    "filed": "2025-10-30",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384025000109/hon-20251030.htm",
+    "bodySha256": "f78346102ea41f0941e32136b046c160af81b9c55e2b366bd05ee753d16d2d87",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000773840-25-000099",
+    "ticker": "HON",
+    "at": "2025-10-22T16:16:51-04:00",
+    "filed": "2025-10-22",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384025000099/hon-20251022.htm",
+    "bodySha256": "0518cfd086d63542dafe16c8bb89c5d821e9b3f49df7a4f796098a47f7089134",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000773840-25-000090",
+    "ticker": "HON",
+    "at": "2025-10-01T07:04:17-04:00",
+    "filed": "2025-10-01",
+    "items": "7.01,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384025000090/hon-20250926.htm",
+    "bodySha256": "2f00d5d7b34f048aea25ca3bb0af018c22330fc8321e6b76f44e7fd5b6d5a650",
+    "excluded": "subsidiary-or-nonparent"
+  },
+  {
+    "id": "0001193125-25-128673",
+    "ticker": "HON",
+    "at": "2025-05-28T07:04:24-04:00",
+    "filed": "2025-05-28",
+    "items": "1.01,5.02,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000119312525128673/d923884d8k.htm",
+    "bodySha256": "f0e90e15ad352713b78b2347736762fd11c2875a18f99d2bf3b131cc5df2bea0",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-25-115181",
+    "ticker": "HON",
+    "at": "2025-05-07T19:49:05-04:00",
+    "filed": "2025-05-08",
+    "items": "1.01,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000119312525115181/d901112d8k.htm",
+    "bodySha256": "cf95f8e6d1a3f96d43cc64c45c50b9eee170f0e376d7b2826bccbb08615f6388",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001193125-25-055636",
+    "ticker": "HON",
+    "at": "2025-03-17T16:22:58-04:00",
+    "filed": "2025-03-17",
+    "items": "1.01,1.02,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000119312525055636/d915924d8k.htm",
+    "bodySha256": "61508e7088be8148ae94d8e898187b651cf80b0e95a5cd6f271973e8b71d449d",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0000773840-25-000005",
+    "ticker": "HON",
+    "at": "2025-02-06T06:04:00-05:00",
+    "filed": "2025-02-06",
+    "items": "2.02,7.01,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384025000005/hon-20250206.htm",
+    "bodySha256": "576f26af7cf36e801ed8a08d23cafe5d91381891467f3308d1f174782d879e17",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-24-199003",
+    "ticker": "HON",
+    "at": "2024-08-12T17:16:55-04:00",
+    "filed": "2024-08-12",
+    "items": "1.01,1.02,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000119312524199003/d743374d8k.htm",
+    "bodySha256": "a687451f658da1fce66acea884347bba649194d37030b98ec8018b5e9ce3a0a3",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001193125-24-174346",
+    "ticker": "HON",
+    "at": "2024-07-02T16:20:03-04:00",
+    "filed": "2024-07-02",
+    "items": "1.01,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000119312524174346/d447517d8k.htm",
+    "bodySha256": "f568662c7c843ee1187bbe6eccf1fd0991824f6ce8451f94f3b306b5ec7e1d1f",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0000773840-24-000069",
+    "ticker": "HON",
+    "at": "2024-06-11T16:19:36-04:00",
+    "filed": "2024-06-11",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384024000069/hon-20240607.htm",
+    "bodySha256": "e470b4e91ed86f2af26efc38781bfa367ecb72158171e5657b6a37730be318c0",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000773840-24-000054",
+    "ticker": "HON",
+    "at": "2024-04-25T15:11:59-04:00",
+    "filed": "2024-04-25",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384024000054/hon-20240425_d2.htm",
+    "bodySha256": "49a64f89c776e8b99f1a657c5239372a607204b97179d0db6a173f2884775d8b",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-24-071322",
+    "ticker": "HON",
+    "at": "2024-03-19T16:17:40-04:00",
+    "filed": "2024-03-19",
+    "items": "1.01,1.02,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000119312524071322/d785317d8k.htm",
+    "bodySha256": "61395e34274427dfae2098ec740997657c28bcb8e0cd6d9c8a3ee5bfbb65a8af",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001104659-26-091269",
+    "ticker": "ABBV",
+    "at": "2026-08-05T17:17:20-04:00",
+    "filed": "2026-08-05",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1551152/000110465926091269/tm2621452d4_8k.htm",
+    "bodySha256": "6d006498779682627b409c92d29c895c36d2bff20609d96906e6e8fc0a7a10d4",
+    "excluded": "agreement-only"
+  },
+  {
+    "id": "0001104659-26-020643",
+    "ticker": "ABBV",
+    "at": "2026-02-26T17:14:40-05:00",
+    "filed": "2026-02-26",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1551152/000110465926020643/tm266774d4_8k.htm",
+    "bodySha256": "99dd2bd11b57c8d02ee5899e8cc5a6cc9683355ea05db38bf9e65d65be557187",
+    "excluded": "agreement-only"
+  },
+  {
+    "id": "0001104659-25-015015",
+    "ticker": "ABBV",
+    "at": "2025-02-19T09:22:24-05:00",
+    "filed": "2025-02-19",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1551152/000110465925015015/tm255723d4_8k.htm",
+    "bodySha256": "d7279d04d80b25008c27ee6a38519573487909f334aa8671298704194c496219",
+    "excluded": "agreement-only"
+  },
+  {
+    "id": "0001104659-25-009673",
+    "ticker": "ABBV",
+    "at": "2025-02-05T16:15:17-05:00",
+    "filed": "2025-02-05",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1551152/000110465925009673/tm255474d1_8k.htm",
+    "bodySha256": "fe7b598d7e14dc560c9ee06c7c33c41f18935e044f3268f9f03e1c04c4b2d5ff",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001193125-26-504465",
+    "ticker": "AMGN",
+    "at": "2026-12-21T09:04:48-05:00",
+    "filed": "2026-12-21",
+    "items": "1.01,7.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/318154/000119312526504465/amgn-20261219.htm",
+    "bodySha256": "f686cbb5df86c679c9529a04ef7d245bb0d27921f4a21c6789139d9e064b0bba",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000732717-24-000004",
+    "ticker": "T",
+    "at": "2024-01-24T06:27:27-05:00",
+    "filed": "2024-01-24",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732717/000073271724000004/t-20240124.htm",
+    "bodySha256": "9c820d370edb310d3aa8b62dbec78903cff42b82c85bbb6a5f02d40d6c13e8a8",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000732717-23-000053",
+    "ticker": "T",
+    "at": "2023-10-19T06:25:59-04:00",
+    "filed": "2023-10-19",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732717/000073271723000053/t-20231019.htm",
+    "bodySha256": "982be136f55145bcf8435cbbf3018c2ce0d649d6f8202575e00f07eeee147a44",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000732717-23-000042",
+    "ticker": "T",
+    "at": "2023-07-26T06:25:44-04:00",
+    "filed": "2023-07-26",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732717/000073271723000042/t-20230726.htm",
+    "bodySha256": "43d3e5c9b2cb4ae78bd4b500fd12a485185578eacdccf4f9a392e4f46cd0543a",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000732717-23-000026",
+    "ticker": "T",
+    "at": "2023-05-03T16:15:58-04:00",
+    "filed": "2023-05-03",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732717/000073271723000026/t-20230503.htm",
+    "bodySha256": "77d59ee91130757661151eccfe87eb58e7039dba2bd850ce76927b6cc92ac039",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000732717-23-000018",
+    "ticker": "T",
+    "at": "2023-04-20T06:29:02-04:00",
+    "filed": "2023-04-20",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732717/000073271723000018/t-20230420.htm",
+    "bodySha256": "9f4f98923d1b20a7cc7ae3b9b83c071915764dda478daaa22f51911058069b23",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-23-094975",
+    "ticker": "T",
+    "at": "2023-04-07T13:21:06-04:00",
+    "filed": "2023-04-07",
+    "items": "1.01,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732717/000119312523094975/d211285d8k.htm",
+    "bodySha256": "dffd59f514fa7f58112eb8f65a262175edf69b9d8bbb8c061a5d5b77deae4c72",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000732717-23-000006",
+    "ticker": "T",
+    "at": "2023-01-25T06:26:05-05:00",
+    "filed": "2023-01-25",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732717/000073271723000006/t-20230125.htm",
+    "bodySha256": "bb760d14aa1ecf9cddb830c9c82499e6e65c5cf6a67307b545356cd6176b4cad",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-22-288947",
+    "ticker": "T",
+    "at": "2022-11-18T16:06:04-05:00",
+    "filed": "2022-11-18",
+    "items": "1.01,1.02,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732717/000119312522288947/d385545d8k.htm",
+    "bodySha256": "5f86c50b8a1e7483a611579aebe6502fab862a152ce341de20fa86a110f7bbf9",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0000732717-22-000098",
+    "ticker": "T",
+    "at": "2022-10-20T06:24:37-04:00",
+    "filed": "2022-10-20",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/732717/000073271722000098/t-20221020.htm",
+    "bodySha256": "3f3736e20399c54252abbf88a761d97bb52b9128a520c29dcea93ca1b8221657",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001552781-21-000502",
+    "ticker": "KO",
+    "at": "2021-06-04T16:06:14-04:00",
+    "filed": "2021-06-04",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278121000502/e21423_ko-8k.htm",
+    "bodySha256": "e10c85fcaec3b159fc407ea6f4da54be2b3581c380080a312143f48dd797fdcc",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0001552781-21-000451",
+    "ticker": "KO",
+    "at": "2021-05-20T16:05:37-04:00",
+    "filed": "2021-05-20",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278121000451/e21398_ko-8k.htm",
+    "bodySha256": "954831c1a661f04f317fc1b831743e3587e09d5a089c9e428a39977063f8dc70",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0001552781-21-000415",
+    "ticker": "KO",
+    "at": "2021-05-12T17:08:08-04:00",
+    "filed": "2021-05-12",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278121000415/e21384_ko-8k.htm",
+    "bodySha256": "06d2a9984630d4a947fb693ebdc86f60774ce216715a0a20889b489f508ae4b2",
+    "excluded": "agreement-only"
+  },
+  {
+    "id": "0001552781-21-000269",
+    "ticker": "KO",
+    "at": "2021-04-30T16:07:46-04:00",
+    "filed": "2021-04-30",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278121000269/e21263_ko-8k.htm",
+    "bodySha256": "fa9017a5d4b7121ff513c129d7a0efd5dc49e2ba396daf544c1b0896d910c4e5",
+    "excluded": "agreement-only"
+  },
+  {
+    "id": "0001552781-21-000255",
+    "ticker": "KO",
+    "at": "2021-04-28T06:07:03-04:00",
+    "filed": "2021-04-28",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278121000255/e21260_ko-8k.htm",
+    "bodySha256": "6a09bbe2b08ea266cf066e370e10aef893e1cb592b196946c7b65eaa7cf4f81c",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0001552781-21-000235",
+    "ticker": "KO",
+    "at": "2021-04-21T14:00:35-04:00",
+    "filed": "2021-04-21",
+    "items": "5.02,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278121000235/e21249_ko-8k.htm",
+    "bodySha256": "8efb36739a13df35ef16ee0bd3e24d3e82f701edf066ec8e2a6af076b78bf09b",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001552781-21-000188",
+    "ticker": "KO",
+    "at": "2021-04-08T16:05:29-04:00",
+    "filed": "2021-04-08",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278121000188/e21191_ko-8k.htm",
+    "bodySha256": "d459d28b2df646b423e75b2dac51f60bc92b48517bde806027cf5e37c0a00824",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0001552781-21-000082",
+    "ticker": "KO",
+    "at": "2021-03-08T16:05:22-05:00",
+    "filed": "2021-03-08",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278121000082/e21103_ko-8k.htm",
+    "bodySha256": "b56df024c1d52fa8a58eff80a28fd03e52bb3b4afa51b59c7b026bd4c4949cc1",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0001552781-21-000076",
+    "ticker": "KO",
+    "at": "2021-03-05T16:08:36-05:00",
+    "filed": "2021-03-05",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278121000076/e21091_ko-8k.htm",
+    "bodySha256": "4fc36ca8d053dccb4e5e008e3f72bf733636fa23c16232352e78fc2bf7b64976",
+    "excluded": "mixed-stages"
+  },
+  {
+    "id": "0001552781-21-000052",
+    "ticker": "KO",
+    "at": "2021-03-01T06:05:47-05:00",
+    "filed": "2021-03-01",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278121000052/e21074_ko-8k.htm",
+    "bodySha256": "6cf58c18c4655bdd8bf0d4097a122b9c9072f0ce9d6c57a10ac5502d60e880fb",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0000021344-21-000003",
+    "ticker": "KO",
+    "at": "2021-02-10T06:58:03-05:00",
+    "filed": "2021-02-10",
+    "items": "2.02,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000002134421000003/ko-20210210.htm",
+    "bodySha256": "8885caaf92513e6de1cd5b599e9869ae7ce57d299fda7ce78ac41de2282e5054",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001552781-20-000530",
+    "ticker": "KO",
+    "at": "2020-10-20T16:05:47-04:00",
+    "filed": "2020-10-20",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278120000530/e20543_ko-8k.htm",
+    "bodySha256": "df267f7ceb509c860ac7f720f9ecaed00fdc7eebc79a87b39d5e0f455d776509",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0001552781-20-000505",
+    "ticker": "KO",
+    "at": "2020-10-05T16:22:46-04:00",
+    "filed": "2020-10-05",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278120000505/e20529_ko-8k.htm",
+    "bodySha256": "a59948a108f68637303740863a0b9fe741ed3dc1186acda4ea4bdd2cd955b861",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0001552781-20-000492",
+    "ticker": "KO",
+    "at": "2020-09-21T16:12:49-04:00",
+    "filed": "2020-09-21",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278120000492/e20515_ko-8k.htm",
+    "bodySha256": "0699eb2f50ffa306a417d55b8451834b2750488266c3a2dc0563e21b2e3f4e2a",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0001552781-20-000475",
+    "ticker": "KO",
+    "at": "2020-09-14T06:09:11-04:00",
+    "filed": "2020-09-14",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278120000475/e20503_ko-8k.htm",
+    "bodySha256": "bda4de89ed40d3bf951c67f897616a1aa7bec386b2d7233312da75a46766d348",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0001552781-20-000463",
+    "ticker": "KO",
+    "at": "2020-08-28T12:50:09-04:00",
+    "filed": "2020-08-28",
+    "items": "2.05,5.02,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278120000463/e20478_ko-8k.htm",
+    "bodySha256": "115ef5584e9522f4eafe11c6a49e1eb065dc3e4cb9a057fe85207d6453b2746c",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001552781-20-000461",
+    "ticker": "KO",
+    "at": "2020-08-24T09:44:11-04:00",
+    "filed": "2020-08-24",
+    "items": "5.02,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278120000461/e20471_ko-8k.htm",
+    "bodySha256": "cc344395d83940bae877e3aab29595e6318aeb19c13d13b9163c9c45ad9b99c2",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001104659-20-036458",
+    "ticker": "KO",
+    "at": "2020-03-20T08:48:21-04:00",
+    "filed": "2020-03-20",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000110465920036458/tm2013248-1_8k.htm",
+    "bodySha256": "1b4ae25b24c919c54e9d4c9c0f70319f9213bcd5f9a0dd3ecefb779cd22c28f4",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000021344-19-000039",
+    "ticker": "KO",
+    "at": "2019-09-20T12:18:57-04:00",
+    "filed": "2019-09-20",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000002134419000039/a201909208-kupdated201.htm",
+    "bodySha256": "a729df4904e7abf816d27368089bf488b38408ab145687f2e0f6a48661ab5a7a",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001104659-19-011570",
+    "ticker": "KO",
+    "at": "2019-02-28T16:34:48-05:00",
+    "filed": "2019-02-28",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/21344/000110465919011570/a19-5248_58k.htm",
+    "bodySha256": "4777f25bbd3b3f543b3ef55cfad44b3f2db0acd321b00f9adf3a5d9d9eec8250",
+    "excluded": "agreement-only"
+  },
+  {
+    "id": "0001104659-23-066134",
+    "ticker": "PEP",
+    "at": "2023-05-30T17:00:41-04:00",
+    "filed": "2023-05-30",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/77476/000110465923066134/tm2317115d1_8k.htm",
+    "bodySha256": "edc85c0457727b9dea9c15a0ef30bbf6a930a941ea10aafa2d49484f579923a3",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001104659-22-065944",
+    "ticker": "PEP",
+    "at": "2022-05-27T16:31:08-04:00",
+    "filed": "2022-05-27",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/77476/000110465922065944/tm2216910d1_8k.htm",
+    "bodySha256": "ae79f42669b37e3fa20c6f817ecad8da7f97eab3f6f7986268bd7e1a50dbdec1",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001104659-21-128512",
+    "ticker": "PEP",
+    "at": "2021-10-21T16:52:25-04:00",
+    "filed": "2021-10-21",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/77476/000110465921128512/tm2126857d12_8k.htm",
+    "bodySha256": "d2f8a7992ccf0644aea09b35e48fbaea806a519492bb40a9d956b7b158f096f2",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0001104659-21-128297",
+    "ticker": "PEP",
+    "at": "2021-10-21T08:02:16-04:00",
+    "filed": "2021-10-21",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/77476/000110465921128297/tm2126857d11_8k.htm",
+    "bodySha256": "1e31b4edaa9af693bdb238aee8c01584bfa494a604690df13f553bc3bdc760b6",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0001104659-21-123508",
+    "ticker": "PEP",
+    "at": "2021-10-06T08:45:52-04:00",
+    "filed": "2021-10-06",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/77476/000110465921123508/tm2126857d3_8k.htm",
+    "bodySha256": "fe10370b4a45ed59c570979e8ff7769e655994a68274b6fe729a1ef723cdbfef",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0001104659-21-074203",
+    "ticker": "PEP",
+    "at": "2021-05-28T16:30:43-04:00",
+    "filed": "2021-05-28",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/77476/000110465921074203/tm2117442d1_8k.htm",
+    "bodySha256": "41d356adf58926e0446a8360e9ad03cedb0e932abcc8d2868af5ac609605abbe",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001104659-20-069458",
+    "ticker": "PEP",
+    "at": "2020-06-03T16:31:11-04:00",
+    "filed": "2020-06-03",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/77476/000110465920069458/tm2021198-1_8k.htm",
+    "bodySha256": "3dac0fef78b45b9e1108d73d431d73fd2059017456920f54cfcbda6f5f42ff66",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001413329-24-000007",
+    "ticker": "PM",
+    "at": "2024-02-02T07:02:33-05:00",
+    "filed": "2024-02-02",
+    "items": "1.01,7.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000141332924000007/pm-20240201.htm",
+    "bodySha256": "05da5562cc8a6e548fe00080213aa3bd06037154274cff44f918920927d5a864",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001104659-24-006244",
+    "ticker": "PM",
+    "at": "2024-01-24T16:06:38-05:00",
+    "filed": "2024-01-24",
+    "items": "1.01,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000110465924006244/tm243707d1_8k.htm",
+    "bodySha256": "3d5a6782fd73f607f199bcd70afda9b5605c66d22fa58c56bc4ff5e5194afaf5",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001104659-23-102292",
+    "ticker": "PM",
+    "at": "2023-09-20T16:05:27-04:00",
+    "filed": "2023-09-20",
+    "items": "1.01,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000110465923102292/tm2326362d1_8k.htm",
+    "bodySha256": "74a763cbda3d699996d9948d256b07fabb087ef8cec414b15a01280a42275298",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001413329-23-000178",
+    "ticker": "PM",
+    "at": "2023-07-28T08:03:14-04:00",
+    "filed": "2023-07-28",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000141332923000178/pm-20230728.htm",
+    "bodySha256": "cafa494ae109f467a6e809f38c3318bb76097c0c64daac3ebe954c67c07d3862",
+    "excluded": "subsidiary-or-nonparent"
+  },
+  {
+    "id": "0001413329-23-000016",
+    "ticker": "PM",
+    "at": "2023-01-30T06:02:36-05:00",
+    "filed": "2023-01-30",
+    "items": "1.01,7.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000141332923000016/pm-20230125.htm",
+    "bodySha256": "abfc0648f63f9256b76ac61bfe930692b7356e2fa297af35774526e36d688769",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001413329-22-000129",
+    "ticker": "PM",
+    "at": "2022-11-25T13:12:53-05:00",
+    "filed": "2022-11-25",
+    "items": "5.02,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000141332922000129/pm-20221125.htm",
+    "bodySha256": "426d95e4ebf23b5b409e29cda6ea609972924e2ebe4c6a11fd632dfed9f09cef",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001413329-22-000125",
+    "ticker": "PM",
+    "at": "2022-11-14T06:05:50-05:00",
+    "filed": "2022-11-14",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000141332922000125/pm-20221110.htm",
+    "bodySha256": "5915d3029a1d5bfe5849377a43e63c674ccecdd27c3dc1cafa56734a55b74ce5",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001413329-22-000119",
+    "ticker": "PM",
+    "at": "2022-11-07T06:03:44-05:00",
+    "filed": "2022-11-07",
+    "items": "2.03,7.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000141332922000119/pm-20221107.htm",
+    "bodySha256": "6bf5e4185adb12c2fdd76ee87d8fab161b9efb67ca3c69f27f173c0d23c767b5",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001413329-22-000105",
+    "ticker": "PM",
+    "at": "2022-10-20T06:01:45-04:00",
+    "filed": "2022-10-20",
+    "items": "1.01,7.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000141332922000105/pm-20221019.htm",
+    "bodySha256": "a0ef09e7f848f4cb1c70f3f537b7ff907df0f44a070f034b20541078e8f2cb65",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001413329-22-000095",
+    "ticker": "PM",
+    "at": "2022-09-23T08:27:40-04:00",
+    "filed": "2022-09-23",
+    "items": "1.01,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000141332922000095/pm-20220920.htm",
+    "bodySha256": "4461d0da6898dd95887ab34f4648f6fc60e5d0de652fa7feb2a8a9ff4e9756ff",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001413329-22-000081",
+    "ticker": "PM",
+    "at": "2022-09-02T16:05:47-04:00",
+    "filed": "2022-09-02",
+    "items": "1.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000141332922000081/pm-20220902.htm",
+    "bodySha256": "105833b5235b91f3c48cbeadc759c3be118828028a69f60f9e1033f5c2a129c8",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001413329-22-000065",
+    "ticker": "PM",
+    "at": "2022-06-28T16:06:09-04:00",
+    "filed": "2022-06-28",
+    "items": "1.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000141332922000065/pm-20220623.htm",
+    "bodySha256": "bee0b5e3ecfbd3b41ccfa4ba879810bb070e1d375fc808866b30b18a6c5236c7",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001413329-22-000047",
+    "ticker": "PM",
+    "at": "2022-05-11T08:50:41-04:00",
+    "filed": "2022-05-11",
+    "items": "1.01,2.03,7.01,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000141332922000047/pm-20220511.htm",
+    "bodySha256": "a9978b0e8840f7b9f94aacc9f6b73b5be4189ad3f64ae628dec41c442f7b0ad2",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001413329-22-000003",
+    "ticker": "PM",
+    "at": "2022-02-01T08:27:57-05:00",
+    "filed": "2022-02-01",
+    "items": "1.01,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000141332922000003/pm-20220128.htm",
+    "bodySha256": "295890392e2b53075e62b678b61980d3256fd39a9b4edde393b225a461200f07",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001413329-21-000098",
+    "ticker": "PM",
+    "at": "2021-12-13T06:35:33-05:00",
+    "filed": "2021-12-13",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000141332921000098/pm-20211213.htm",
+    "bodySha256": "8a3e3aaf4f8eaa9d90046f5864c04ace5faab4fa328668c4b743dd2176c1a624",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0001413329-21-000086",
+    "ticker": "PM",
+    "at": "2021-10-19T09:03:57-04:00",
+    "filed": "2021-10-19",
+    "items": "2.02,7.01,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000141332921000086/pm-20211019.htm",
+    "bodySha256": "46193108e54e104a4f2ba7d1cb45e03c4420986ceb3faa7144981a6369c66714",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-21-287277",
+    "ticker": "PM",
+    "at": "2021-09-30T06:26:07-04:00",
+    "filed": "2021-09-30",
+    "items": "1.01,1.02,2.03,7.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000119312521287277/d207680d8k.htm",
+    "bodySha256": "bff34f0ecbc80fccd7df9715553ff8668fc6b92204f121c36df22b4b1e7f0706",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001413329-21-000051",
+    "ticker": "PM",
+    "at": "2021-07-07T07:41:59-04:00",
+    "filed": "2021-07-07",
+    "items": "1.01,7.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000141332921000051/pm-20210630.htm",
+    "bodySha256": "f7966f84bd53db49d30a6fe802e28670f2a024a97ca9e8ee58ecf8d2d70b0ffe",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001413329-21-000048",
+    "ticker": "PM",
+    "at": "2021-06-22T07:38:32-04:00",
+    "filed": "2021-06-22",
+    "items": "7.01,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000141332921000048/pm-20210622.htm",
+    "bodySha256": "91904574eae8498eb82a8d8ebdceb19d4941b5ab183d799b3267f0fa79cb1354",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001413329-21-000039",
+    "ticker": "PM",
+    "at": "2021-06-11T09:31:18-04:00",
+    "filed": "2021-06-11",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000141332921000039/pm-20210611.htm",
+    "bodySha256": "74460e2d33fd89fcb8c13cfea22f711ffc0febab10a6b8b21703618343556923",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001413329-21-000027",
+    "ticker": "PM",
+    "at": "2021-05-10T06:47:57-04:00",
+    "filed": "2021-05-10",
+    "items": "5.07,7.01,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000141332921000027/pm-20210505.htm",
+    "bodySha256": "013a7f34f0297827c9c0b9403bb2332e52894e7e6dd9d1accdd3365c663fcc8a",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-21-025605",
+    "ticker": "PM",
+    "at": "2021-02-02T12:34:03-05:00",
+    "filed": "2021-02-02",
+    "items": "1.01,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000119312521025605/d38077d8k.htm",
+    "bodySha256": "9605e161cfc83931a0db0c264ee7e7503c09d8a0b065a98f955a7581ccb8a9e2",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001193125-20-317646",
+    "ticker": "PM",
+    "at": "2020-12-15T09:31:04-05:00",
+    "filed": "2020-12-15",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000119312520317646/d106196d8k.htm",
+    "bodySha256": "ab729792f2c5eebe4f9908775c09936191b959fd79ad1d0fa410985bb4938cd0",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0001193125-20-030787",
+    "ticker": "PM",
+    "at": "2020-02-11T09:42:23-05:00",
+    "filed": "2020-02-11",
+    "items": "1.01,1.02,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000119312520030787/d881682d8k.htm",
+    "bodySha256": "834646aa49300c2430475a2061481be1942624456079426f813feb4daa18c607",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001193125-20-022719",
+    "ticker": "PM",
+    "at": "2020-02-03T14:07:22-05:00",
+    "filed": "2020-02-03",
+    "items": "1.01,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000119312520022719/d881234d8k.htm",
+    "bodySha256": "1e95e32df3544dae0143387ce16bf240589aa2bf708083566de59c829081f3bd",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001193125-19-020088",
+    "ticker": "PM",
+    "at": "2019-01-29T10:34:05-05:00",
+    "filed": "2019-01-29",
+    "items": "1.01,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413329/000119312519020088/d688098d8k.htm",
+    "bodySha256": "8936162baa95a16ab5f9f397363a335247e0997c20a117bb6ba7fad9fbe957b1",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0000200406-23-000112",
+    "ticker": "JNJ",
+    "at": "2023-12-05T07:52:19-05:00",
+    "filed": "2023-12-05",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040623000112/jnj-20231205.htm",
+    "bodySha256": "7bbfadab932fa268a87bc489a5b4700d36558a9d8e56b61385edb5affb1eeb54",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000200406-23-000109",
+    "ticker": "JNJ",
+    "at": "2023-11-30T16:30:38-05:00",
+    "filed": "2023-11-30",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040623000109/jnj-20231130.htm",
+    "bodySha256": "ad23f9cfa95606556edeed6037724c7b48e12016c89d0d71f64fb8a13da0cc05",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001628280-23-025388",
+    "ticker": "JNJ",
+    "at": "2023-07-24T06:20:54-04:00",
+    "filed": "2023-07-24",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000162828023025388/jnj-20230724.htm",
+    "bodySha256": "9e8fb407f98f98fbbe991d78a11fabf791150431f823885d4f18216ec1460bed",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-23-138287",
+    "ticker": "JNJ",
+    "at": "2023-05-08T16:23:05-04:00",
+    "filed": "2023-05-08",
+    "items": "1.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000119312523138287/d301195d8k.htm",
+    "bodySha256": "2a115c18da348a156ce18e2a3e452f07a964bfa518b1c150ce2b5596a8489b2a",
+    "excluded": "subsidiary-or-nonparent"
+  },
+  {
+    "id": "0000200406-23-000043",
+    "ticker": "JNJ",
+    "at": "2023-04-18T07:29:50-04:00",
+    "filed": "2023-04-18",
+    "items": "2.02,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040623000043/jnj-20230418.htm",
+    "bodySha256": "ada22b446ee2295ce6af66d567997525e95d94f1ab0a00ed42306eef4362c2cf",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-22-311072",
+    "ticker": "JNJ",
+    "at": "2022-12-22T16:31:43-05:00",
+    "filed": "2022-12-22",
+    "items": "1.01,2.01,7.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000119312522311072/d428734d8k.htm",
+    "bodySha256": "ec9039da99a4552c747e1fdd8e16cc91ef5e663bad174cfd3c247a8ee90d42d0",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-22-274491",
+    "ticker": "JNJ",
+    "at": "2022-11-01T07:30:37-04:00",
+    "filed": "2022-11-01",
+    "items": "1.01,7.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000119312522274491/d395813d8k.htm",
+    "bodySha256": "77ce4ca7478492c4a2ce88755e44b9ba9f0ba4740ec40861d928738c4b2fee14",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000200406-22-000076",
+    "ticker": "JNJ",
+    "at": "2022-09-14T07:10:20-04:00",
+    "filed": "2022-09-14",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040622000076/jnj-20220914.htm",
+    "bodySha256": "5806af3f4b2b1aaef2c250182e399fdfe0c774ce94036133be56767beb0635cc",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000200406-22-000015",
+    "ticker": "JNJ",
+    "at": "2022-02-02T16:35:08-05:00",
+    "filed": "2022-02-02",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040622000015/jnj-20220128.htm",
+    "bodySha256": "4848214c8f8e51816ba0ceb75cd5af875d3219708b0a2264dbd2c1fd53ce3d83",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000200406-21-000072",
+    "ticker": "JNJ",
+    "at": "2021-11-15T16:57:48-05:00",
+    "filed": "2021-11-15",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040621000072/jnj-20211115.htm",
+    "bodySha256": "99274461758106223dc335d3bd494c4bd7e90941bfd1b669e588c21887b22733",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000200406-21-000040",
+    "ticker": "JNJ",
+    "at": "2021-06-01T17:16:39-04:00",
+    "filed": "2021-06-01",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040621000040/jnj-20210601.htm",
+    "bodySha256": "8e817b5eb761fef87fb6fc24d562f43df1b324cf4e9e8571f9beab8a6abf5cd3",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000200406-20-000059",
+    "ticker": "JNJ",
+    "at": "2020-11-03T16:45:29-05:00",
+    "filed": "2020-11-03",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040620000059/jnj-20201103.htm",
+    "bodySha256": "ddb92bff2a68d9b6abc270e7e71af1a8ec4ebae51cbaefb86443ff55775ca0f8",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-20-261326",
+    "ticker": "JNJ",
+    "at": "2020-10-01T16:22:33-04:00",
+    "filed": "2020-10-01",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000119312520261326/d22531d8k.htm",
+    "bodySha256": "da11de11b13b37a6818710098e80488bb24c79b821ee35c064350d2ce4144929",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000200406-20-000052",
+    "ticker": "JNJ",
+    "at": "2020-08-12T16:23:47-04:00",
+    "filed": "2020-08-12",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040620000052/jnj-20200812.htm",
+    "bodySha256": "00851246dfe00c3a44ec8051468b56bc9b82dc98a6e3361fffdcbdb23643979e",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000200406-19-000071",
+    "ticker": "JNJ",
+    "at": "2019-12-30T17:13:33-05:00",
+    "filed": "2019-12-30",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040619000071/a20191230form8-k.htm",
+    "bodySha256": "39446d5552a149020b71ec6a596e746a72318c39a6101a94ba72bd331043d161",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000200406-19-000057",
+    "ticker": "JNJ",
+    "at": "2019-08-26T17:10:22-04:00",
+    "filed": "2019-08-26",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040619000057/coveraugust262019.htm",
+    "bodySha256": "05e09810dc212c34109f277258209031982969584e3fa751ccb4bdd6aeefa355",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000200406-19-000028",
+    "ticker": "JNJ",
+    "at": "2019-04-26T16:51:06-04:00",
+    "filed": "2019-04-26",
+    "items": "5.07,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040619000028/a201904268-kasmvoteanddivi.htm",
+    "bodySha256": "19a3d3948881fa79b5281d49d476dfbfa2ec7124e24a6d8a85562328857b4314",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000200406-19-000020",
+    "ticker": "JNJ",
+    "at": "2019-04-01T17:21:54-04:00",
+    "filed": "2019-04-01",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040619000020/a20190401aspdivestiture.htm",
+    "bodySha256": "eeb53d4a26b4c72c4b374999ce0a4b9e85b8febc83b8701fed3c0168e17111e7",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000200406-19-000019",
+    "ticker": "JNJ",
+    "at": "2019-04-01T17:19:38-04:00",
+    "filed": "2019-04-01",
+    "items": "1.02,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040619000019/a201804018-kauris.htm",
+    "bodySha256": "faa73fddb02f67ceec7b6187f68d6fc2c2dc16f69114a472162e7b8d62e33613",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000200406-19-000016",
+    "ticker": "JNJ",
+    "at": "2019-03-21T17:16:53-04:00",
+    "filed": "2019-03-21",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040619000016/a20190321alios8-k.htm",
+    "bodySha256": "19f7ecdab12a1a5c0b3a34b50dbf7f2386aef45a88fae5b43fd095f7405462e0",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000200406-19-000002",
+    "ticker": "JNJ",
+    "at": "2019-01-17T08:40:11-05:00",
+    "filed": "2019-01-17",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040619000002/a20190117ciz.htm",
+    "bodySha256": "7699570d0b3b80e4240eaa23d3a13ad234e382f942b1ca0e4769e5535bd93af2",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000950103-23-013446",
+    "ticker": "CMCSA",
+    "at": "2023-09-11T06:07:18-04:00",
+    "filed": "2023-09-11",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010323013446/dp199910_8k.htm",
+    "bodySha256": "84fbdb655b56c2a0d7f8b4804d84091f65c743861e9b1163c7bed4f6dbbd03bd",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000950103-23-006958",
+    "ticker": "CMCSA",
+    "at": "2023-05-08T08:07:59-04:00",
+    "filed": "2023-05-08",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010323006958/dp193468_8k.htm",
+    "bodySha256": "80bdb992b2df595901351e086be50f4c89b016bd676d16ecc1fd3e16d167d666",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0000950103-23-006594",
+    "ticker": "CMCSA",
+    "at": "2023-05-01T08:21:29-04:00",
+    "filed": "2023-05-01",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010323006594/dp193091_8k.htm",
+    "bodySha256": "bea3590510dd7626bf47798a539ecae5afac5217d9919ae7e4de3c2cfd6c665a",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0000950103-23-006033",
+    "ticker": "CMCSA",
+    "at": "2023-04-21T16:05:33-04:00",
+    "filed": "2023-04-21",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010323006033/dp190706_8k.htm",
+    "bodySha256": "d869d7a61b99f5ffe1074ad5aa7ef55f469edcccada001a925f8c8137803670b",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000950103-21-012610",
+    "ticker": "CMCSA",
+    "at": "2021-08-19T17:04:19-04:00",
+    "filed": "2021-08-19",
+    "items": "2.03,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010321012610/dp156478_8k.htm",
+    "bodySha256": "e2b4bfdd42629807142f941c45151a6f5d33e751e16aec3371b7e5c406118e53",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0000950103-21-012399",
+    "ticker": "CMCSA",
+    "at": "2021-08-16T19:47:44-04:00",
+    "filed": "2021-08-17",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010321012399/dp156195_8k.htm",
+    "bodySha256": "9a0a3cc6c16db78eb45f8c749b3eb83a66c0cbb589959bb5667263b2975fced2",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0000950103-21-011713",
+    "ticker": "CMCSA",
+    "at": "2021-08-02T16:20:36-04:00",
+    "filed": "2021-08-02",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010321011713/dp155589_8k.htm",
+    "bodySha256": "84e452668afbade306270e23f3c0c211a36d678737bfc066cab4e8d8c136e54c",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0000950103-21-005001",
+    "ticker": "CMCSA",
+    "at": "2021-03-31T17:02:19-04:00",
+    "filed": "2021-03-31",
+    "items": "1.01,1.02,2.03,7.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010321005001/dp148717_8k.htm",
+    "bodySha256": "23a0502f11336a3db2e2935f4dddfa7f8a31ec368f237a107a6ac7696e9f3d95",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0000950103-20-011430",
+    "ticker": "CMCSA",
+    "at": "2020-06-11T08:14:41-04:00",
+    "filed": "2020-06-11",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010320011430/dp130021_8k.htm",
+    "bodySha256": "11bc1107f791215532a868a1402728e19d2cd12d269d6d2659b3069c4bf14a2b",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0001193125-20-083230",
+    "ticker": "CMCSA",
+    "at": "2020-03-24T08:30:20-04:00",
+    "filed": "2020-03-24",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000119312520083230/d905896d8k.htm",
+    "bodySha256": "13c6b1bc9a7244833b73ec6e223de830a0f597f3c62966cbd264d1dac8c3e563",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000950103-19-008213",
+    "ticker": "CMCSA",
+    "at": "2019-06-19T17:37:30-04:00",
+    "filed": "2019-06-20",
+    "items": "1.01,7.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010319008213/dp108508_8k.htm",
+    "bodySha256": "0dd0cec7acf0d1d4de292870f3fe2d73bebc997dbb9fd28538f783f006a36e14",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0000950103-19-006331",
+    "ticker": "CMCSA",
+    "at": "2019-05-14T10:16:53-04:00",
+    "filed": "2019-05-14",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010319006331/dp106765_8k.htm",
+    "bodySha256": "44bd51ee1b4479e69b3168ed871ce219b4edad0c0db6ce963c5d01606f3df9a4",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000773840-23-000076",
+    "ticker": "HON",
+    "at": "2023-10-10T06:07:08-04:00",
+    "filed": "2023-10-10",
+    "items": "2.02,5.02,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384023000076/hon-20231010.htm",
+    "bodySha256": "9ee5b50294df0772d63ce7ccf705ef7dd8ee9430b336eb38acab550a503e42d2",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000773840-23-000029",
+    "ticker": "HON",
+    "at": "2023-04-24T16:25:37-04:00",
+    "filed": "2023-04-24",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384023000029/hon-20230424.htm",
+    "bodySha256": "e3148085b48fcad208975fb53adbc58848e6ca787a1e0706371b890c6ee0b87f",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-23-075746",
+    "ticker": "HON",
+    "at": "2023-03-21T16:13:58-04:00",
+    "filed": "2023-03-21",
+    "items": "1.01,1.02,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000119312523075746/d426861d8k.htm",
+    "bodySha256": "018b6eee2d1d5833657f019857f03ed1fa627527c290a7677a6e6847882f9bfd",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001193125-23-069598",
+    "ticker": "HON",
+    "at": "2023-03-14T07:11:33-04:00",
+    "filed": "2023-03-14",
+    "items": "5.02,7.01,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000119312523069598/d780318d8k.htm",
+    "bodySha256": "cf6498ec9cdd8c55171bcbadf4728e6cc8b036a1d773859a3435ab1aca882345",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-22-304797",
+    "ticker": "HON",
+    "at": "2022-12-14T16:07:58-05:00",
+    "filed": "2022-12-14",
+    "items": "1.01,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000119312522304797/d400825d8k.htm",
+    "bodySha256": "382af997a9fd3d2c0d6fbdf28aab44ce6be8122a4a12af30d5b52b66bac51bce",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-22-290052",
+    "ticker": "HON",
+    "at": "2022-11-21T17:14:07-05:00",
+    "filed": "2022-11-21",
+    "items": "1.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000119312522290052/d424061d8k.htm",
+    "bodySha256": "e262268287128e6ef587c59eb8d4d375558b4d0f78498ad7d46b65ec374387ec",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-22-288789",
+    "ticker": "HON",
+    "at": "2022-11-18T14:37:07-05:00",
+    "filed": "2022-11-18",
+    "items": "1.01,8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000119312522288789/d110759d8k.htm",
+    "bodySha256": "9a8a5f46c5db777701b2f4b1154ea27c701160b5fb452900e4c435045ad728a9",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0001193125-22-086968",
+    "ticker": "HON",
+    "at": "2022-03-28T18:53:11-04:00",
+    "filed": "2022-03-29",
+    "items": "1.01,1.02,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000119312522086968/d340028d8k.htm",
+    "bodySha256": "a673eb3885644618863032b0b811c6f03cda27cf448c1cc932dc506fdc949809",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0000773840-21-000070",
+    "ticker": "HON",
+    "at": "2021-11-23T16:13:47-05:00",
+    "filed": "2021-11-23",
+    "items": "1.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384021000070/hon-20211118.htm",
+    "bodySha256": "33b9f544f51404962fad6d542bb0c02c9780f7481faba094f5a95bb33ae199b3",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0001193125-21-236429",
+    "ticker": "HON",
+    "at": "2021-08-04T17:24:07-04:00",
+    "filed": "2021-08-04",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000119312521236429/d114254d8k.htm",
+    "bodySha256": "1c2e00e7872754837b032fc9e01f6b7a465b9e6d56b8ea904ebf0ea7e92568a5",
+    "excluded": "agreement-only"
+  },
+  {
+    "id": "0001193125-21-232326",
+    "ticker": "HON",
+    "at": "2021-08-02T08:09:07-04:00",
+    "filed": "2021-08-02",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000119312521232326/d154174d8k.htm",
+    "bodySha256": "e14e1367b411a890908e11ad770fa2146265e5fbb0aea65a3363ccb52221fb4d",
+    "excluded": "redemption-tender-or-exchange"
+  },
+  {
+    "id": "0000773840-21-000023",
+    "ticker": "HON",
+    "at": "2021-04-02T08:57:30-04:00",
+    "filed": "2021-04-02",
+    "items": "1.01,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384021000023/hon-20210331.htm",
+    "bodySha256": "0a7a8e831ff2c5678220d69cfcb7c885cb1b626e77387d3c78475a0b874ae526",
+    "excluded": "credit-or-loan"
+  },
+  {
+    "id": "0000773840-21-000019",
+    "ticker": "HON",
+    "at": "2021-02-16T08:56:37-05:00",
+    "filed": "2021-02-16",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384021000019/hon-20210212.htm",
+    "bodySha256": "b2b16f559c439dae9d5235131de7ec5f1a5f085cd792cf28ec5e535411b4dc05",
+    "excluded": "other-no-qualifying-issue"
+  },
+  {
+    "id": "0000773840-20-000041",
+    "ticker": "HON",
+    "at": "2020-10-23T17:22:59-04:00",
+    "filed": "2020-10-23",
+    "items": "2.02,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384020000041/hon-20201023.htm",
+    "bodySha256": "ee462af13976fa15e1ffd85ac7a18b783107467f07e6f8c341036eb96a5e8706",
+    "excluded": "other-no-qualifying-issue"
+  }
+]

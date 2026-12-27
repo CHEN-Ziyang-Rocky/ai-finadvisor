@@ -1,0 +1,41 @@
+# Similar filing study · frozen design
+
+Baseline code [ac3a468](https://github.com/CHEN-Ziyang-Rocky/ai-finadvisor/tree/ac3a468).
+Freeze the public references and labels before changing the selector, generating predictions or opening any results on these panels. Do not fit to the resulting errors. A new iteration requires new data. Dates are US Eastern. The source cutoff is 23 December 2026.
+
+## Three different questions
+
+1. **Known regression.** Keep all 28 anchors and 84 pairs from ../continuous/pairs.json. Score historical inclusion at five trading sessions for each of the 28 reference positives, losses as well as recoveries. Check the two known failures at 1, 3, 5 and 20 sessions. The defect report already identified Amazon USD and Alphabet EUR. These examples are development cases.
+2. **External retrieval.** Screen the primary 8-K bodies of 19 other filers across financing and other-event items 1.01, 2.03 or 8.01 from 1 March 2024 to the cutoff. Include a completed, dated issue or sale of nonconvertible notes by the named parent, with explicit denomination. Exclude agreement-only notices, exchanges, repurchases, redemptions, credit facilities, subsidiary issues, inconsistent closing dates, announcements lacking terms and unrelated matters. Keep an exclusion ledger. A holding company and its finance subsidiary are separate borrowers. The scope does not imply completeness across forms, exhibits or the whole market.
+3. **External reviewer.** Read 28 fixed groups of three pairs on nine external companies (95 unique primary documents). Test raw model classification without the separate production mixed-subject override. This panel deliberately includes difficult contrasts. It is unrelated to a natural prevalence estimate. The retrieval and reviewer panels can share external sources, so never pool their scores.
+
+Both external panels exclude every issuer and accession in the original library. References are in-project judgments made from the SEC documents before seeing predictions. No independent human second reader or endorsement. This tests issuer transfer on historical data. The reviewer may know public facts from pretraining. No user portfolios, filings supplied by visitors, prices or model-generated events are inputs.
+
+## Retrieval target
+
+Select at most three earlier disclosures. A five-session observation window must finish strictly before the anchor date. Collapse financing episodes and enforce pairwise non-overlapping return intervals. Keep all guard exclusions. Compare the same candidate pool using the frozen recency procedure and a rule ordering exact currency sets first, partial overlap next, then other or undisclosed sets. Use the same time ordering within each level. Sort before removing duplicates. Read principal-denomination facts from the filing independently of the evaluation label table. Never rank using returns, labels, weights or model output.
+
+Primary external proxy for a relevant precedent is the same issuer, note family and **entire currency set**, irrespective of different coupons, dates or maturities. A secondary stricter proxy additionally requires agreement on whether a floating-rate tranche is present. The latter does not participate in ranking. Neither proxy establishes economic equivalence. Two adjacent filings for tranches of the same funding round count as one episode. The external ledger specifies any such groups explicitly.
+
+Report both a bounded panel (candidates since March 2024) and an extended-history check using the same anchors. For the seven issuers with multiple currencies across the qualifying sales (T, KO, PEP, PM, JNJ, CMCSA and HON), include older candidates back to January 2019, June 2020 for HON and September 2022 for T, limited by available submissions. Earlier rows are support only. Session dates use nonempty [FRED SP500](https://fred.stlouisfed.org/series/SP500) observations and the existing 09:30 convention. Only dates enter this test. No price series is published or used to score relevance.
+
+Report top-one hit rate, at-least-one relevant result in the first three, and mean reciprocal rank truncated at three, conditional on at least one eligible positive. Include zero-positive and no-history counts, additions and losses. A different-denomination fallback is context, never described as an exact match. Count every query including repeated issuers and expose case-level outputs. No inferential claims from clustered observations. Release only if both regressions are fixed at five sessions, with no loss of original positives, no loss of primary hit rate on either external panel, all non-bond plans unchanged and temporal, episode, guard and UI checks passing.
+
+## Reviewer target
+
+The question is whether two supplied **summaries** describe comparable events. The labels are defined in this order.
+
+- Mixed subjects if either description expressly combines distinct decisions, for example results with a dividend. Periods within results, guidance accompanying results, tranches of one issue or committee duties within a director appointment count as one subject.
+- Unclear if a subject or essential action is missing. Eight cases genuinely lack a subject in at least one primary 8-K body (an exhibit pointer). Exhibits are outside this experiment. Fourteen deliberately shortened views of real notices stress missing evidence. The complete source may resolve them. A general heading, meeting material or unspecified officer notification is insufficient.
+- Different scope if two definite actions, instruments, currency sets or role functions differ.
+- Comparable for the same type and scope despite different dates, people in equivalent roles, amounts or reporting periods.
+
+Use the identical public summary text and ordering for both conditions. Never send expected labels, masking indicators, reasons, full hidden text, asset returns, account data or identifiers beyond the public issuer and dates. The old condition uses the unchanged review instruction from the baseline. A candidate clarifies material action, roles, instruments and missing evidence. Interleave the old and candidate calls, alternating which goes first per group. Use one configured DeepSeek Flash model and provider settings, 56 sequential calls, no retries or cherry-picking. Invalid responses score as failures. Stop on repeated failures. Keep only validated labels and aggregate per-call telemetry. Offline replays make no paid calls.
+
+Report exact four-way accuracy, per-class counts, binary false matches and missed matches, unnecessary abstentions on the other three labels, paired wins/losses, invalid responses, latency, recorded tokens and estimated cost. Report natural and shortened uncertainty separately. Promote the candidate instruction only if it strictly improves exact agreement, has no invalid calls, does not lower recall of comparable, mixed or unclear examples, and does not increase false matches or excess abstentions. Otherwise keep the original instruction. Never permit either reviewer to add, delete or reorder a disclosure. This gate is an engineering decision on one evaluation run, not a statistical guarantee.
+
+## Source integrity
+
+Use [SEC submissions](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) for accession, issuer, acceptance time and form items. Bind each primary document to its archive URL and canonical body digest using the existing EDGAR transport-footer normalization. Keep short original summaries, source metadata and human-readable reasons. Do not redistribute archive bodies. CI must verify digest bindings, counts, disjointness, chronology, scope, generated outputs and the release decision offline.
+
+The frozen screen contains 335 rows, including 49 evaluation issues and 53 earlier candidates. Reject filings mixing distinct closed and unclosed currency offerings when the denominations cannot be assigned to a single stage by this screen. A floating-rate note being redeemed with proceeds does not make a new fixed-rate tranche floating. Record disagreement rather than silently adjusting labels. Group coordinated closings of related tranches, not every filing in a month. The independent sources number 420 unique accession IDs including the excluded rows. Ten IDs occur in both external screens. No prices or downloaded HTML are checked in.

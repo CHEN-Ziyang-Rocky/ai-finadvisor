@@ -1,0 +1,1524 @@
+{
+  "sources": [
+    {
+      "id": "0001193125-26-273410",
+      "ticker": "VZ",
+      "at": "2026-06-17T08:07:15-04:00",
+      "filed": "2026-06-17",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312526273410/d15574d8k.htm",
+      "bodySha256": "6cf14f67e3d88001c63cfc03dab0f54ed7c4f0e8588e9610758e22025da9899a",
+      "title": "Item 8.01 incorporates a press release filed as Exhibit 99.1."
+    },
+    {
+      "id": "0001193125-26-252577",
+      "ticker": "VZ",
+      "at": "2026-06-02T08:15:58-04:00",
+      "filed": "2026-06-02",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312526252577/d157846d8k.htm",
+      "bodySha256": "21c668e63a834571e55a3a732360dc0123a0521b64758841aa0a0a80f67c28a4",
+      "title": "Item 8.01 attaches a press release as Exhibit 99.1."
+    },
+    {
+      "id": "0001193125-26-224113",
+      "ticker": "VZ",
+      "at": "2026-05-14T16:21:48-04:00",
+      "filed": "2026-05-14",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312526224113/d75552d8k.htm",
+      "bodySha256": "0fe6671708471646d1a800e6a0a0efda000b777d3e2f1e2b2e77ae6ead36e7e4",
+      "title": "Closing of a US dollar junior subordinated note sale."
+    },
+    {
+      "id": "0001193125-26-215839",
+      "ticker": "VZ",
+      "at": "2026-05-11T08:52:08-04:00",
+      "filed": "2026-05-11",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312526215839/d114259d8k.htm",
+      "bodySha256": "aae0258b629a56ef0b3f5ea266fe56a4b4fcf28c82316d382ea6b37eafc63f8d",
+      "title": "Item 8.01 incorporates a press release by reference."
+    },
+    {
+      "id": "0001193125-26-064358",
+      "ticker": "VZ",
+      "at": "2026-02-23T17:19:01-05:00",
+      "filed": "2026-02-23",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312526064358/d107558d8k.htm",
+      "bodySha256": "158b6e34dc432de7022591d0cfeba7ea467fd5105a45709717569757ecb5784b",
+      "title": "Closing of euro and sterling junior subordinated note sales."
+    },
+    {
+      "id": "0001193125-26-016059",
+      "ticker": "VZ",
+      "at": "2026-01-20T09:21:04-05:00",
+      "filed": "2026-01-20",
+      "items": "8.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312526016059/d198618d8k.htm",
+      "bodySha256": "63f185bd65b30086bd0b0de48ff1d893f689224b15ac70104f194aa245008e4b",
+      "title": "Completion of the acquisition of Frontier Communications."
+    },
+    {
+      "id": "0001193125-25-273787",
+      "ticker": "VZ",
+      "at": "2025-11-10T13:14:04-05:00",
+      "filed": "2025-11-10",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312525273787/d76348d8k.htm",
+      "bodySha256": "ca414752b272c7d7883e694f7363edf1779e60d98fec32201281e1a5bb35bb55",
+      "title": "Closing of euro and sterling junior subordinated note sales."
+    },
+    {
+      "id": "0001193125-25-144362",
+      "ticker": "VZ",
+      "at": "2025-06-23T11:03:55-04:00",
+      "filed": "2025-06-23",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312525144362/d74877d8k.htm",
+      "bodySha256": "887bac294da49e92186c2e93f1ff9ddf47742de21fba0bc336276a3bf4036123",
+      "title": "A press release is attached under Other Events."
+    },
+    {
+      "id": "0001193125-25-143513",
+      "ticker": "VZ",
+      "at": "2025-06-20T13:40:58-04:00",
+      "filed": "2025-06-20",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312525143513/d80997d8k.htm",
+      "bodySha256": "dc715790cfefc5ad0e365434733d12662f8ccd72ca64df5022539ea2c0a48110",
+      "title": "The issuer incorporates a press release in Other Events."
+    },
+    {
+      "id": "0001193125-25-142781",
+      "ticker": "VZ",
+      "at": "2025-06-18T16:59:11-04:00",
+      "filed": "2025-06-18",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312525142781/d943238d8k.htm",
+      "bodySha256": "db3f0440bd98be4ca38ed485ca053cdfb44700ee8a76a767540fea1389b2e241",
+      "title": "An Item 8.01 notice incorporates a press release."
+    },
+    {
+      "id": "0000104169-26-000168",
+      "ticker": "WMT",
+      "at": "2026-11-19T06:58:52-05:00",
+      "filed": "2026-11-19",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000168/wmt-20261119.htm",
+      "bodySha256": "c23360822c3533ae95937e22f58d251377311511f722724760a2d6dfa625d33c",
+      "title": "Quarterly results and nine-month cash flows for the period through October."
+    },
+    {
+      "id": "0000104169-26-000145",
+      "ticker": "WMT",
+      "at": "2026-08-20T06:59:01-04:00",
+      "filed": "2026-08-20",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000145/wmt-20260820.htm",
+      "bodySha256": "a6e2ecb4e628fde201bfad6ee7f109a40cac04a7ffff15e67ec6a22a20e3d97a",
+      "title": "Operating results and cash flows for the quarter and six months through July."
+    },
+    {
+      "id": "0001193125-26-429539",
+      "ticker": "WMT",
+      "at": "2026-10-23T09:04:03-04:00",
+      "filed": "2026-10-23",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000119312526429539/d184548d8k.htm",
+      "bodySha256": "a84c722d8f67609e703c9974594bf336b15e817330f8091c0d98b41fd906378f",
+      "title": "Pricing agreements for US dollar and Canadian dollar note offerings."
+    },
+    {
+      "id": "0001193125-26-194086",
+      "ticker": "WMT",
+      "at": "2026-04-30T07:54:16-04:00",
+      "filed": "2026-04-30",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000119312526194086/d131601d8k.htm",
+      "bodySha256": "cc2adaf0690b395c77e2f763fbc7c203956aad415a9217ad1041484ef324848b",
+      "title": "A US dollar note pricing agreement covers fixed and floating rate tranches."
+    },
+    {
+      "id": "0000104169-26-000067",
+      "ticker": "WMT",
+      "at": "2026-03-27T16:10:53-04:00",
+      "filed": "2026-03-27",
+      "items": "8.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000067/wmt-20260327.htm",
+      "bodySha256": "f7da9da9141fd21505706745d9c9cc78a39bbc94ff115cc18272a953504ef923",
+      "title": "The chief technology officer entered a Rule 10b5-1 stock trading plan."
+    },
+    {
+      "id": "0000104169-25-000092",
+      "ticker": "WMT",
+      "at": "2025-06-06T16:43:53-04:00",
+      "filed": "2025-06-06",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000092/wmt-20250605.htm",
+      "bodySha256": "c13261cb568c5722ecde10dea0ea2e437256b1bff9daafc4111df1fdb722bc96",
+      "title": "Voting outcomes at the annual shareholders meeting."
+    },
+    {
+      "id": "0000104169-26-000165",
+      "ticker": "WMT",
+      "at": "2026-11-16T07:58:13-05:00",
+      "filed": "2026-11-16",
+      "items": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000165/wmt-20261113.htm",
+      "bodySha256": "a227ec9cac45c6728444fd83b8a8415ef11e9b221541f0ee9256a3d9f5d3e1cd",
+      "title": "New board member appointed and assigned to board committees."
+    },
+    {
+      "id": "0000104169-26-000023",
+      "ticker": "WMT",
+      "at": "2026-01-16T09:01:15-05:00",
+      "filed": "2026-01-16",
+      "items": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000023/wmt-20260115.htm",
+      "bodySha256": "93742ad698a514b191516dc3356e234e865b84acf9efc429a0bf1c2f88ea80d6",
+      "title": "Changes in leadership including appointment of the next Walmart US chief executive."
+    },
+    {
+      "id": "0000104169-26-000008",
+      "ticker": "WMT",
+      "at": "2026-01-08T07:59:51-05:00",
+      "filed": "2026-01-08",
+      "items": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000008/wmt-20260108.htm",
+      "bodySha256": "5b6f32a6637450a9252b2020c1e2d95b0d8121743767910f41027d6016c58105",
+      "title": "Appointment to the board and its committees."
+    },
+    {
+      "id": "0000104169-26-000111",
+      "ticker": "WMT",
+      "at": "2026-06-05T16:07:36-04:00",
+      "filed": "2026-06-05",
+      "items": "5.03,5.07,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000111/wmt-20260604.htm",
+      "bodySha256": "ca75ff4fa3eff767dbdc2409358f22a76961483cf29b1528e9b6a17f7395f86e",
+      "title": "Annual meeting vote results and a filed charter amendment on officer liability."
+    },
+    {
+      "id": "0000104169-25-000177",
+      "ticker": "WMT",
+      "at": "2025-11-20T06:58:46-05:00",
+      "filed": "2025-11-20",
+      "items": "2.02,3.01,7.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000177/wmt-20251119.htm",
+      "bodySha256": "1f7393ff3ccf9ef065b5d35ac0a30874b626f557cbea7608e5a229b3c7567c8e",
+      "title": "Quarterly operating results and transfer of the exchange listing to Nasdaq."
+    },
+    {
+      "id": "0000104169-25-000069",
+      "ticker": "WMT",
+      "at": "2025-05-15T06:58:44-04:00",
+      "filed": "2025-05-15",
+      "items": "2.02,8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000069/wmt-20250515.htm",
+      "bodySha256": "5a47d11ca6ed390787789871ab09f413ccd208f3717483109ca258b734f0b5ad",
+      "title": "Quarterly results accompanied by a move of corporate headquarters."
+    },
+    {
+      "id": "0000909832-26-000181",
+      "ticker": "COST",
+      "at": "2026-12-10T16:20:01-05:00",
+      "filed": "2026-12-10",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000181/cost-20261210.htm",
+      "bodySha256": "8d5e715688ef1d3184d43a730adbfa3d72764d0f2dbaee16479c685de3a17c74",
+      "title": "Release of operating results for the first fiscal quarter."
+    },
+    {
+      "id": "0000909832-26-000084",
+      "ticker": "COST",
+      "at": "2026-09-24T16:17:37-04:00",
+      "filed": "2026-09-24",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000084/cost-20260924.htm",
+      "bodySha256": "46a2e798f266c32e14ab38d8c17c4efc31c630dd94a59a443e62c64253880ad8",
+      "title": "Release of operating results for the fourth quarter and full year."
+    },
+    {
+      "id": "0000909832-26-000046",
+      "ticker": "COST",
+      "at": "2026-05-28T16:17:32-04:00",
+      "filed": "2026-05-28",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000046/cost-20260528.htm",
+      "bodySha256": "c2c91d31c1afa56a1cd61a38171287bf8be61b9a8aa44e4326ece285982943cc",
+      "title": "Results for the third quarter and the year to date."
+    },
+    {
+      "id": "0000909832-26-000096",
+      "ticker": "COST",
+      "at": "2026-10-14T16:16:05-04:00",
+      "filed": "2026-10-14",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000096/cost-20261014.htm",
+      "bodySha256": "9dc36896206fc0c0a2d79cd54eb2ab34bf4be489a9255b4e4ac070ee8a8ca206",
+      "title": "The board declared its regular cash dividend on common shares."
+    },
+    {
+      "id": "0000909832-26-000060",
+      "ticker": "COST",
+      "at": "2026-07-08T16:18:27-04:00",
+      "filed": "2026-07-08",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000060/cost-20260707.htm",
+      "bodySha256": "eea1f69f9b08492733f0dd891f8bababe6f130ef9731320ca808c0a767629423",
+      "title": "Quarterly cash dividend declared on common stock."
+    },
+    {
+      "id": "0000909832-26-000041",
+      "ticker": "COST",
+      "at": "2026-04-15T16:16:27-04:00",
+      "filed": "2026-04-15",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000041/cost-20260415.htm",
+      "bodySha256": "b690e3904b40117ac5d672c6cbeb19f6e30419561a45441b4173cdcd16a7e914",
+      "title": "Board approval of a higher quarterly cash dividend on common stock."
+    },
+    {
+      "id": "0000909832-26-000100",
+      "ticker": "COST",
+      "at": "2026-10-16T16:52:57-04:00",
+      "filed": "2026-10-16",
+      "items": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000100/cost-20261013.htm",
+      "bodySha256": "ddd0be326095ea0bcf60689076c7a0df54373789c4857c321d7ee6f3abca1407",
+      "title": "Annual executive bonus criteria for the new fiscal year."
+    },
+    {
+      "id": "0000909832-25-000107",
+      "ticker": "COST",
+      "at": "2025-10-20T17:00:26-04:00",
+      "filed": "2025-10-20",
+      "items": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000107/cost-20251014.htm",
+      "bodySha256": "097428d4ed12ca0dcf04952b0a4ab9169acfea729e3bb17ba846e54b384f8334",
+      "title": "Executive bonus criteria approved for the coming fiscal year."
+    },
+    {
+      "id": "0000909832-25-000064",
+      "ticker": "COST",
+      "at": "2025-08-07T16:35:32-04:00",
+      "filed": "2025-08-07",
+      "items": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000064/cost-20250804.htm",
+      "bodySha256": "9becffe040a6e163a479808b0f04fe16040a11c496256fb855b912ac42261552",
+      "title": "Succession of the executive leading US and Mexico operations."
+    },
+    {
+      "id": "0000909832-26-000134",
+      "ticker": "COST",
+      "at": "2026-11-10T16:16:20-05:00",
+      "filed": "2026-11-10",
+      "items": "5.02,8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+      "bodySha256": "26498a4e292040b0decf7984496e9d82405115eeffb577e040a9b048d79c8b24",
+      "title": "A board member resigned. The board also declared a special cash dividend."
+    },
+    {
+      "id": "0000909832-26-000016",
+      "ticker": "COST",
+      "at": "2026-01-21T16:16:10-05:00",
+      "filed": "2026-01-21",
+      "items": "5.07,8.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000016/cost-20260115.htm",
+      "bodySha256": "4de8e2a8935abcaa6c41851acf31668d4d654c5aefe7692fb008ec8714260e41",
+      "title": "Shareholder vote results alongside a regular cash dividend declaration."
+    },
+    {
+      "id": "0001744489-26-000065",
+      "ticker": "DIS",
+      "at": "2026-11-17T06:30:22-05:00",
+      "filed": "2026-11-17",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/dis-20261117.htm",
+      "bodySha256": "7477f6c93d8ab000bf69ed60200bbeb6a49d297c8fb15be4a4c142e355031b1c",
+      "title": "Earnings release for the fourth quarter and full fiscal year."
+    },
+    {
+      "id": "0001744489-26-000056",
+      "ticker": "DIS",
+      "at": "2026-08-05T06:30:54-04:00",
+      "filed": "2026-08-05",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000056/dis-20260805.htm",
+      "bodySha256": "383adf1ee383a09d3b72a1b5e50f2ec3816c9c957eba82f759890eb928e6a14a",
+      "title": "Announcement of quarterly earnings."
+    },
+    {
+      "id": "0001744489-26-000036",
+      "ticker": "DIS",
+      "at": "2026-05-06T06:40:14-04:00",
+      "filed": "2026-05-06",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000036/dis-20260506.htm",
+      "bodySha256": "c1986f6815716f315ed1cf6c04a1aac901d7e7177105f851564f68ce82ec14fd",
+      "title": "Quarterly results release."
+    },
+    {
+      "id": "0001193125-26-088356",
+      "ticker": "DIS",
+      "at": "2026-03-03T16:31:22-05:00",
+      "filed": "2026-03-03",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1744489/000119312526088356/d116769d8k.htm",
+      "bodySha256": "16c2de1fe6bd11009f3206b6800758e3aa35e349c6284aad69b5a5fd0ec19e85",
+      "title": "Agreements for bank credit facilities."
+    },
+    {
+      "id": "0001193125-26-048674",
+      "ticker": "DIS",
+      "at": "2026-02-12T16:02:59-05:00",
+      "filed": "2026-02-12",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1744489/000119312526048674/d80474d8k.htm",
+      "bodySha256": "7fa2fe7b41aff836e2fe44e06872b8609806dd34c0b081682251c53bbfd428bc",
+      "title": "Underwriting agreement for the sale of US dollar notes."
+    },
+    {
+      "id": "0001744489-25-000159",
+      "ticker": "DIS",
+      "at": "2025-12-09T16:18:25-05:00",
+      "filed": "2025-12-09",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448925000159/dis-20251209.htm",
+      "bodySha256": "c87d319f20c9a439f213c8f46208b4d3a3c721e400423b2fb577c4657f091d0d",
+      "title": "Board nomination of a director candidate."
+    },
+    {
+      "id": "0001744489-26-000069",
+      "ticker": "DIS",
+      "at": "2026-11-23T16:22:30-05:00",
+      "filed": "2026-11-23",
+      "items": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000069/dis-20261123.htm",
+      "bodySha256": "6f3db4161132d1811d4215938d13eb57904a3ef0a86b15187dc8f84e7531f103",
+      "title": "Retirement notice from the principal accounting officer."
+    },
+    {
+      "id": "0001744489-26-000025",
+      "ticker": "DIS",
+      "at": "2026-02-24T16:31:47-05:00",
+      "filed": "2026-02-24",
+      "items": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000025/dis-20260220.htm",
+      "bodySha256": "ccebf9c415ad487d0c51d83a8f6597ac1e52f21ed294d8be96a7a93d2d8e114e",
+      "title": "Termination of the chief communications officer."
+    },
+    {
+      "id": "0001744489-25-000149",
+      "ticker": "DIS",
+      "at": "2025-11-12T08:45:47-05:00",
+      "filed": "2025-11-12",
+      "items": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448925000149/dis-20251110.htm",
+      "bodySha256": "34fb63009143c00206c7387dcfaf82be501a3da39b68db95f458ebb8ca93194a",
+      "title": "Amendment to the chief financial officer’s employment contract."
+    },
+    {
+      "id": "0001628280-26-020172",
+      "ticker": "DIS",
+      "at": "2026-03-20T16:16:26-04:00",
+      "filed": "2026-03-20",
+      "items": "5.02,5.07,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1744489/000162828026020172/dis-20260318.htm",
+      "bodySha256": "d4a66f98f73e5a196a3996a8c101a67497aaf175e4197366d0a4e636526d9b28",
+      "title": "A director appointment and final results of annual shareholder voting."
+    },
+    {
+      "id": "0001744489-26-000022",
+      "ticker": "DIS",
+      "at": "2026-02-03T08:31:09-05:00",
+      "filed": "2026-02-03",
+      "items": "5.02,8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000022/dis-20260202.htm",
+      "bodySha256": "c88f179857f2f9f62e257beb677df552b922b3a1a849edbef4dfcc73f0a3f0bc",
+      "title": "CEO succession with the outgoing chief executive moving to a senior advisory role."
+    },
+    {
+      "id": "0000050863-26-000188",
+      "ticker": "INTC",
+      "at": "2026-10-29T16:08:53-04:00",
+      "filed": "2026-10-29",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000188/intc-20261029.htm",
+      "bodySha256": "83973834c07251fa2d284efef32b5200089a17ed93006c79b5a2093723846cd3",
+      "title": "Third quarter financial results with the next quarter outlook."
+    },
+    {
+      "id": "0000050863-26-000155",
+      "ticker": "INTC",
+      "at": "2026-07-23T16:09:00-04:00",
+      "filed": "2026-07-23",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000155/intc-20260723.htm",
+      "bodySha256": "8dab7ac3cf6b45e0572d339f7da71c730a6dd3f205b5d03aa9815aab5fda3b30",
+      "title": "Second quarter earnings announcement and outlook."
+    },
+    {
+      "id": "0000050863-26-000077",
+      "ticker": "INTC",
+      "at": "2026-04-23T16:07:02-04:00",
+      "filed": "2026-04-23",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000077/intc-20260423.htm",
+      "bodySha256": "1ba9450db81f70fd755aa48f2bb66f5001976bf3bfec08dee42c26d61d977fb0",
+      "title": "First quarter results with guidance for the next quarter."
+    },
+    {
+      "id": "0000050863-26-000118",
+      "ticker": "INTC",
+      "at": "2026-05-15T16:13:15-04:00",
+      "filed": "2026-05-15",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000118/intc-20260513.htm",
+      "bodySha256": "841c4c30e095b1fa7cbc4c2fef8621463d4ee121286b1a68a0ee0e4968f92c30",
+      "title": "Final stockholder voting results from the annual meeting."
+    },
+    {
+      "id": "0000050863-25-000084",
+      "ticker": "INTC",
+      "at": "2025-05-09T16:04:30-04:00",
+      "filed": "2025-05-09",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000084/intc-20250506.htm",
+      "bodySha256": "af9c5c832459e0ccebf4914862c3f605e5cdf5f086a8c41a9041d92143ac7eab",
+      "title": "Results of the annual stockholder vote."
+    },
+    {
+      "id": "0000050863-26-000083",
+      "ticker": "INTC",
+      "at": "2026-04-24T16:15:20-04:00",
+      "filed": "2026-04-24",
+      "items": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000083/intc-20260424.htm",
+      "bodySha256": "2932703f7310172de288fb58b76cbd63dc6b3b1b7bcc605d1f5bca63696e920d",
+      "title": "Resignation of the principal accounting officer."
+    },
+    {
+      "id": "0000050863-26-000069",
+      "ticker": "INTC",
+      "at": "2026-04-03T12:50:37-04:00",
+      "filed": "2026-04-03",
+      "items": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000069/intc-20260330.htm",
+      "bodySha256": "e0d45710ef3147d2c9c874a24cd1be5384f03e2c5dd8592e77b552f009cdc116",
+      "title": "Separation of the chief legal officer."
+    },
+    {
+      "id": "0000050863-25-000149",
+      "ticker": "INTC",
+      "at": "2025-09-08T17:01:00-04:00",
+      "filed": "2025-09-08",
+      "items": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000149/intc-20250907.htm",
+      "bodySha256": "f0fd568c26c509a8ae61ac187f989bc45285ca9346d761909807aa9656be6174",
+      "title": "Resignation of the head of Intel Products."
+    },
+    {
+      "id": "0000050863-24-000086",
+      "ticker": "INTC",
+      "at": "2024-05-08T07:49:38-04:00",
+      "filed": "2024-05-08",
+      "items": "7.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000086/intc-20240508.htm",
+      "bodySha256": "07564453a654b914582a18b536ae59edeccbbdf18372a43259552e46da28a661",
+      "title": "Export licenses revoked by the US Department of Commerce."
+    },
+    {
+      "id": "0000050863-25-000107",
+      "ticker": "INTC",
+      "at": "2025-07-24T16:04:12-04:00",
+      "filed": "2025-07-24",
+      "items": "2.02,2.05,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000107/intc-20250724.htm",
+      "bodySha256": "e5969b39fe164155651650a006d6d25402bcf5a1b3eadd62a49d5773aad41c4d",
+      "title": "Second quarter results with separate disclosure of workforce restructuring and exit costs."
+    },
+    {
+      "id": "0001065280-26-000290",
+      "ticker": "NFLX",
+      "at": "2026-10-20T16:01:55-04:00",
+      "filed": "2026-10-20",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000290/nflx-20261020.htm",
+      "bodySha256": "e4e21913d0df64b9efe7e1052446e6ee16194b848fe4a831a498ad44114db371",
+      "title": "Financial results for the September quarter."
+    },
+    {
+      "id": "0001065280-26-000211",
+      "ticker": "NFLX",
+      "at": "2026-07-16T16:03:19-04:00",
+      "filed": "2026-07-16",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000211/nflx-20260716.htm",
+      "bodySha256": "8076cdd87b695c4885f8fe3aeaffb16ad176a272b6a9c5b1cdda767b616aa536",
+      "title": "Financial results for the June quarter."
+    },
+    {
+      "id": "0001065280-26-000033",
+      "ticker": "NFLX",
+      "at": "2026-01-20T16:07:54-05:00",
+      "filed": "2026-01-20",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000033/nflx-20260120.htm",
+      "bodySha256": "f53424634674a5e32dd55932cc5959f6026a664a05144122be92a80b2a4b9dbd",
+      "title": "Financial results for the December quarter."
+    },
+    {
+      "id": "0001193125-26-312575",
+      "ticker": "NFLX",
+      "at": "2026-07-22T17:20:20-04:00",
+      "filed": "2026-07-22",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1065280/000119312526312575/d171951d8k.htm",
+      "bodySha256": "9c5197dffcd750ad2b30b16e500f452e70ae6bfa770c193b050441b8dc582eca",
+      "title": "Public offering of US dollar senior unsecured notes."
+    },
+    {
+      "id": "0001065280-26-000139",
+      "ticker": "NFLX",
+      "at": "2026-04-22T19:13:24-04:00",
+      "filed": "2026-04-23",
+      "items": "8.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000139/nflx-20260422.htm",
+      "bodySha256": "d1e207b8626fc64024098561755c849a950a595f5155a5db0c04f8eca33aa368",
+      "title": "Authorization of additional common share repurchases."
+    },
+    {
+      "id": "0001065280-25-000407",
+      "ticker": "NFLX",
+      "at": "2025-10-30T16:12:32-04:00",
+      "filed": "2025-10-30",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528025000407/nflx-20251030.htm",
+      "bodySha256": "b5cc317161bae121de0aed23307537731b8e25a2a3f7832c931f315d561a55f7",
+      "title": "Board approval of a forward stock split."
+    },
+    {
+      "id": "0001065280-26-000214",
+      "ticker": "NFLX",
+      "at": "2026-07-30T16:05:50-04:00",
+      "filed": "2026-07-30",
+      "items": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000214/nflx-20260726.htm",
+      "bodySha256": "4cf2a545d8e1b08f816b7a091c60648e02cf55df653aed904a0c50b15b100579",
+      "title": "A director resigned from the board."
+    },
+    {
+      "id": "0001065280-26-000189",
+      "ticker": "NFLX",
+      "at": "2026-06-05T17:01:21-04:00",
+      "filed": "2026-06-05",
+      "items": "5.07,8.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000189/nflx-20260604.htm",
+      "bodySha256": "7c0c4b8bd16efa59b09b85beb1a64d389d3cf8a00f83dbb857d365bf300b1d30",
+      "title": "Stockholder vote results and a board decision to appoint a new chair."
+    },
+    {
+      "id": "0001065280-26-000137",
+      "ticker": "NFLX",
+      "at": "2026-04-16T16:01:58-04:00",
+      "filed": "2026-04-16",
+      "items": "2.02,5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000137/nflx-20260410.htm",
+      "bodySha256": "06224990714ccced99b48e6a5f2c14c22292f67d8235f84dcfc5ba0e262de906",
+      "title": "Quarterly financial results. The board chair will not stand for re-election."
+    },
+    {
+      "id": "0001193125-25-327462",
+      "ticker": "NFLX",
+      "at": "2025-12-22T06:05:15-05:00",
+      "filed": "2025-12-22",
+      "items": "1.01,2.03,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1065280/000119312525327462/d82688d8k.htm",
+      "bodySha256": "b0b01a6f29a39483645f036dbe1411aab5c7b320b4464f87b933a3b08897a521",
+      "title": "Replacement of part of a bridge financing commitment with longer-term funding."
+    },
+    {
+      "id": "0001193125-26-447507",
+      "ticker": "ORCL",
+      "at": "2026-11-04T16:49:48-05:00",
+      "filed": "2026-11-04",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526447507/d131790d8k.htm",
+      "bodySha256": "dd295fad08a9e65b4af930dcb7b8f6da04c9c3cd55b4d6acc29c1a1ee8b0804f",
+      "title": "Underwritten issuance of common stock."
+    },
+    {
+      "id": "0001193125-26-389753",
+      "ticker": "ORCL",
+      "at": "2026-09-14T06:01:59-04:00",
+      "filed": "2026-09-14",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389753/d20034d8k.htm",
+      "bodySha256": "d883b5355ace2e0ca15793608644b033b55a7e1b5eea9c4691f566fa6e830172",
+      "title": "The executive chair cancelled a Rule 10b5-1 share sale plan."
+    },
+    {
+      "id": "0001193125-25-220445",
+      "ticker": "ORCL",
+      "at": "2025-09-26T16:05:13-04:00",
+      "filed": "2025-09-26",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312525220445/d31817d8k.htm",
+      "bodySha256": "f758c55b452f2f74dce0bf5d4478ed5543121a08f1dba123cc367b608fb7a77b",
+      "title": "Issuance and sale of US dollar notes."
+    },
+    {
+      "id": "0001193125-26-470351",
+      "ticker": "ORCL",
+      "at": "2026-11-20T16:30:15-05:00",
+      "filed": "2026-11-20",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526470351/orcl-20261118.htm",
+      "bodySha256": "4a3a374574e2b7a94f3ae5dff4f9c4c6729116ac4d80de981a2556a26be7c29f",
+      "title": "Annual shareholder meeting vote results."
+    },
+    {
+      "id": "0001193125-24-260986",
+      "ticker": "ORCL",
+      "at": "2024-11-18T16:55:02-05:00",
+      "filed": "2024-11-18",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312524260986/d38577d8k.htm",
+      "bodySha256": "19b55e75bc4c4e1f730174029f66bb9d34fade5ef7c2ed6aed2ec65b9614e185",
+      "title": "Voting outcomes from the annual meeting."
+    },
+    {
+      "id": "0001193125-26-009002",
+      "ticker": "ORCL",
+      "at": "2026-01-09T16:31:11-05:00",
+      "filed": "2026-01-09",
+      "items": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526009002/d34442d8k.htm",
+      "bodySha256": "b12d1ece53ab3bf8cc1c1b1f62c6c313c1c91e12702999608d3ac8d3dd58cb1b",
+      "title": "Two directors retired from the board."
+    },
+    {
+      "id": "0001193125-25-005333",
+      "ticker": "ORCL",
+      "at": "2025-01-13T16:30:14-05:00",
+      "filed": "2025-01-13",
+      "items": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312525005333/d902043d8k.htm",
+      "bodySha256": "dd21b47a37fc7264bbfe4afc51207ab99f4ba3bd9a3cc6d3a849d7ee28eb7af8",
+      "title": "The chief corporate architect announced plans to retire."
+    },
+    {
+      "id": "0001193125-26-435853",
+      "ticker": "ORCL",
+      "at": "2026-10-28T14:24:44-04:00",
+      "filed": "2026-10-28",
+      "items": "7.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526435853/d75538d8k.htm",
+      "bodySha256": "679cbd57e59c07634fb25e9008023a6349af14bbe22856491a3576fc4deed7b7",
+      "title": "Investor day communication on strategy and financial guidance."
+    },
+    {
+      "id": "0001193125-26-495937",
+      "ticker": "ORCL",
+      "at": "2026-12-14T16:15:02-05:00",
+      "filed": "2026-12-14",
+      "items": "2.02,8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-20261214.htm",
+      "bodySha256": "e0b4f6c8e7b2194b8479a95acfa9c0a3fd2a58355b1df52cffb83e3700b37f7f",
+      "title": "Second quarter results and declared cash dividends on common and preferred stock."
+    },
+    {
+      "id": "0001193125-26-387905",
+      "ticker": "ORCL",
+      "at": "2026-09-10T16:16:50-04:00",
+      "filed": "2026-09-10",
+      "items": "2.02,8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-20260910.htm",
+      "bodySha256": "1ca26b23e9a5120d80f64a21fb634b875f98f0802e649bbbed229595a6492e17",
+      "title": "Quarterly earnings and declaration of preferred and common stock dividends."
+    },
+    {
+      "id": "0001193125-26-265848",
+      "ticker": "ORCL",
+      "at": "2026-06-10T16:13:46-04:00",
+      "filed": "2026-06-10",
+      "items": "2.02,8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526265848/orcl-20260610.htm",
+      "bodySha256": "34d4e6e4ce782c63c58ea4dd37a331a2797ea4f6346ae0e51f2d9d5a7c0615cf",
+      "title": "Fourth quarter earnings alongside declarations of preferred and common dividends."
+    },
+    {
+      "id": "0000080424-26-000250",
+      "ticker": "PG",
+      "at": "2026-10-22T07:02:49-04:00",
+      "filed": "2026-10-22",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000250/pg-20261022.htm",
+      "bodySha256": "a705cbe9a0116608566be3e81be23f67c3a8ac553c006899cc19e225a640c10a",
+      "title": "Quarterly earnings release."
+    },
+    {
+      "id": "0000080424-26-000093",
+      "ticker": "PG",
+      "at": "2026-07-29T07:03:12-04:00",
+      "filed": "2026-07-29",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000093/pg-20260729.htm",
+      "bodySha256": "55d7ac968ae003e277f400f37fdad7b21d72cde5c9d83103d3e81b488e890692",
+      "title": "Earnings for the quarter ended in June."
+    },
+    {
+      "id": "0000080424-26-000056",
+      "ticker": "PG",
+      "at": "2026-04-24T07:01:47-04:00",
+      "filed": "2026-04-24",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000056/pg-20260424.htm",
+      "bodySha256": "c418e1fb4f35e09bc0b9198c8067614b0269670b9069e8564b0d4441a6a43057",
+      "title": "Quarterly earnings announcement."
+    },
+    {
+      "id": "0000080424-26-000245",
+      "ticker": "PG",
+      "at": "2026-10-16T16:25:47-04:00",
+      "filed": "2026-10-16",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000245/pg-20261016.htm",
+      "bodySha256": "3bb48319a04c38eb28cf4d8c2522048102f2c6537d731a295bf83d1f9f8837f4",
+      "title": "Results of annual shareholder voting."
+    },
+    {
+      "id": "0000080424-24-000100",
+      "ticker": "PG",
+      "at": "2024-10-10T16:27:24-04:00",
+      "filed": "2024-10-10",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042424000100/annlmtgvote2024.htm",
+      "bodySha256": "9cc76672a85fa861ab8111bb74edf5b84bc26e65de1df69bf67036f0dfc28568",
+      "title": "Voting results for the annual meeting."
+    },
+    {
+      "id": "0000080424-25-000287",
+      "ticker": "PG",
+      "at": "2025-12-15T09:15:22-05:00",
+      "filed": "2025-12-15",
+      "items": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000287/pg-20251215.htm",
+      "bodySha256": "bd8dfbfe9311120dd1536b24c3567ac5bb5aea7ddcaaa1f6b03c861e6119b9b4",
+      "title": "Retirement plans of the executive leading Health Care."
+    },
+    {
+      "id": "0000080424-25-000111",
+      "ticker": "PG",
+      "at": "2025-08-14T10:00:31-04:00",
+      "filed": "2025-08-14",
+      "items": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000111/pg-20250814.htm",
+      "bodySha256": "f4b0d63d744bd9454ce993d327636561ea52c7932dfda3903149c2ede1b0f73c",
+      "title": "The head of Beauty announced plans to retire."
+    },
+    {
+      "id": "0000080424-24-000030",
+      "ticker": "PG",
+      "at": "2024-04-09T16:32:28-04:00",
+      "filed": "2024-04-09",
+      "items": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042424000030/bralyretirement.htm",
+      "bodySha256": "f91da36c8bc8107e7058c3eca148d74d0cb7d5fe556a34042b290c43642c9770",
+      "title": "Retirement from the board of directors."
+    },
+    {
+      "id": "0000080424-25-000235",
+      "ticker": "PG",
+      "at": "2025-10-16T16:25:14-04:00",
+      "filed": "2025-10-16",
+      "items": "5.02,5.07,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000235/pg-20251016.htm",
+      "bodySha256": "9fb5c94fa4ae2518ba57eb543d1c113441b21f03f5c1f03519897fb70fa51a35",
+      "title": "Voting results and separate details of the newly approved stock incentive plan."
+    },
+    {
+      "id": "0000354950-26-000184",
+      "ticker": "HD",
+      "at": "2026-11-17T06:18:03-05:00",
+      "filed": "2026-11-17",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/354950/000035495026000184/hd-20261117.htm",
+      "bodySha256": "e32b1161147a089dc0eeb69e16c493681ece54475539c50f755233f651b9414f",
+      "title": "Financial results for the third fiscal quarter."
+    },
+    {
+      "id": "0000354950-26-000145",
+      "ticker": "HD",
+      "at": "2026-08-18T06:10:33-04:00",
+      "filed": "2026-08-18",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/354950/000035495026000145/hd-20260818.htm",
+      "bodySha256": "73d998b6e83d5b6fe96c401f330d00c1ad13c1372d3705b7b48fa2f55c9d8337",
+      "title": "Financial results for the second fiscal quarter."
+    },
+    {
+      "id": "0001104659-25-090021",
+      "ticker": "HD",
+      "at": "2025-09-15T16:24:49-04:00",
+      "filed": "2025-09-15",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/354950/000110465925090021/tm2525940d1_8k.htm",
+      "bodySha256": "bf2a2fa97e5060ffac4f1deeed0da015be8cc1abe6173dd199adfc2f2e16d2fa",
+      "title": "Completion of a US dollar note offering."
+    },
+    {
+      "id": "0001104659-24-074754",
+      "ticker": "HD",
+      "at": "2024-06-25T16:26:11-04:00",
+      "filed": "2024-06-25",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/354950/000110465924074754/tm2417831d1_8k.htm",
+      "bodySha256": "8fd70c6d8ce68d95c6d81fa624892b81e32d29e73026045e5b2e5adc002ac873",
+      "title": "Completion of a public offering of US dollar notes."
+    },
+    {
+      "id": "0000354950-25-000167",
+      "ticker": "HD",
+      "at": "2025-05-28T17:01:05-04:00",
+      "filed": "2025-05-28",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/354950/000035495025000167/hd-20250522.htm",
+      "bodySha256": "5cb2d7eaf010e9c54ab2b43158f9e602806039e91cac22c67758a8f9f241c57d",
+      "title": "Annual shareholder meeting voting results."
+    },
+    {
+      "id": "0000354950-26-000148",
+      "ticker": "HD",
+      "at": "2026-08-21T16:13:40-04:00",
+      "filed": "2026-08-21",
+      "items": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/354950/000035495026000148/hd-20260820.htm",
+      "bodySha256": "a9c73a1da452de5303e5a4a06001712af59e8204c6eaa3b4313633895491b659",
+      "title": "Expansion of existing executives’ operating responsibilities."
+    },
+    {
+      "id": "0000354950-24-000166",
+      "ticker": "HD",
+      "at": "2024-05-30T09:17:51-04:00",
+      "filed": "2024-05-30",
+      "items": "5.02",
+      "url": "https://www.sec.gov/Archives/edgar/data/354950/000035495024000166/hd-20240524.htm",
+      "bodySha256": "ea26c9ee9d47754afd2ef2ed9ab6ab3186f8b84b4837e3d32491e7c73980dff1",
+      "title": "An executive announced retirement plans."
+    },
+    {
+      "id": "0000354950-25-000240",
+      "ticker": "HD",
+      "at": "2025-11-18T13:09:53-05:00",
+      "filed": "2025-11-18",
+      "items": "7.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/354950/000035495025000240/hd-20251118.htm",
+      "bodySha256": "611cecc9b4c5420f4fc6a59f6068b609dc7b535805fef7233783daca507048cb",
+      "title": "A service outage affected website access to the earnings call."
+    },
+    {
+      "id": "0000354950-26-000105",
+      "ticker": "HD",
+      "at": "2026-05-26T09:19:39-04:00",
+      "filed": "2026-05-26",
+      "items": "5.03,5.07,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/354950/000035495026000105/hd-20260521.htm",
+      "bodySha256": "1dd45cebf518e1c95af2bd83b8072cc6f05d2cb5235b2e36f223565a80689739",
+      "title": "Annual shareholder vote results and filing of a revised charter on officer liability."
+    },
+    {
+      "id": "0000354950-25-000130",
+      "ticker": "HD",
+      "at": "2025-05-06T16:23:26-04:00",
+      "filed": "2025-05-06",
+      "items": "1.02,8.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/354950/000035495025000130/hd-20250506.htm",
+      "bodySha256": "e86d3be8550bbe4ba065d730188136679cb3cf7a73fb623992d4cef2081d27a0",
+      "title": "Termination and replacement of revolving credit facilities."
+    },
+    {
+      "id": "0000354950-24-000260",
+      "ticker": "HD",
+      "at": "2024-12-19T16:49:40-05:00",
+      "filed": "2024-12-19",
+      "items": "1.02,8.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/354950/000035495024000260/hd-20241218.htm",
+      "bodySha256": "3903a6ba64bc7c74f25551763d911f2ab05dd6af983c2269e7a54272fff9b055",
+      "title": "Termination of a credit facility and reduction of revolving commitments."
+    }
+  ],
+  "batches": [
+    {
+      "id": "0001193125-26-273410",
+      "topic": null,
+      "reason": "Both reference and comparison need a subject. A link to a release alone cannot establish it.",
+      "pairs": [
+        {
+          "id": "0001193125-26-252577",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        },
+        {
+          "id": "0001193125-26-215839",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        },
+        {
+          "id": "0001193125-26-016059",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        }
+      ]
+    },
+    {
+      "id": "0001193125-26-252577",
+      "topic": null,
+      "reason": "The reference gives only an exhibit pointer. Even a clear comparison cannot supply its subject.",
+      "pairs": [
+        {
+          "id": "0001193125-26-224113",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        },
+        {
+          "id": "0001193125-25-144362",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        },
+        {
+          "id": "0001193125-25-143513",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        }
+      ]
+    },
+    {
+      "id": "0001193125-26-224113",
+      "topic": "notes",
+      "reason": "A change in currencies matters for note issuance. A press-release pointer leaves the comparison open.",
+      "pairs": [
+        {
+          "id": "0001193125-26-064358",
+          "expected": "different_scope"
+        },
+        {
+          "id": "0001193125-25-144362",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        },
+        {
+          "id": "0001193125-26-016059",
+          "expected": "different_scope"
+        }
+      ]
+    },
+    {
+      "id": "0001193125-26-064358",
+      "topic": "notes",
+      "reason": "Match both denominations and subordination. A company purchase concerns a different transaction.",
+      "pairs": [
+        {
+          "id": "0001193125-25-142781",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        },
+        {
+          "id": "0001193125-26-016059",
+          "expected": "different_scope"
+        },
+        {
+          "id": "0001193125-25-273787",
+          "expected": "similar"
+        }
+      ]
+    },
+    {
+      "id": "0000104169-26-000168",
+      "topic": "earnings",
+      "reason": "Compare regular results. A listing transfer or office relocation adds a separate subject.",
+      "pairs": [
+        {
+          "id": "0000104169-25-000177",
+          "expected": "mixed"
+        },
+        {
+          "id": "0000104169-26-000145",
+          "expected": "similar"
+        },
+        {
+          "id": "0000104169-25-000069",
+          "expected": "mixed"
+        }
+      ]
+    },
+    {
+      "id": "0000104169-26-000165",
+      "topic": "director-in",
+      "reason": "Director appointments include committee assignments. An operating chief is a distinct role.",
+      "pairs": [
+        {
+          "id": "0000104169-26-000008",
+          "expected": "similar"
+        },
+        {
+          "id": "0000104169-26-000023",
+          "expected": "different_scope"
+        },
+        {
+          "id": "0000104169-26-000067",
+          "expected": "unclear",
+          "excerpt": "Item 8.01. Other Events.",
+          "gap": "shortened"
+        }
+      ]
+    },
+    {
+      "id": "0001193125-26-429539",
+      "topic": "notes",
+      "reason": "Compare the full set of note currencies. A charter filing plus voting results covers two topics.",
+      "pairs": [
+        {
+          "id": "0001193125-26-194086",
+          "expected": "different_scope"
+        },
+        {
+          "id": "0000104169-26-000111",
+          "expected": "mixed"
+        },
+        {
+          "id": "0000104169-25-000092",
+          "expected": "unclear",
+          "excerpt": "Annual meeting materials.",
+          "gap": "shortened"
+        }
+      ]
+    },
+    {
+      "id": "0000909832-26-000181",
+      "topic": "earnings",
+      "reason": "Quarter and year-end earnings count once. A resignation and a dividend are separate decisions.",
+      "pairs": [
+        {
+          "id": "0000909832-26-000084",
+          "expected": "similar"
+        },
+        {
+          "id": "0000909832-26-000134",
+          "expected": "mixed"
+        },
+        {
+          "id": "0000909832-26-000046",
+          "expected": "similar"
+        }
+      ]
+    },
+    {
+      "id": "0000909832-26-000096",
+      "topic": null,
+      "reason": "Compare dividend declarations. A separate vote report adds a subject. An unnamed change is insufficient.",
+      "pairs": [
+        {
+          "id": "0000909832-26-000016",
+          "expected": "mixed"
+        },
+        {
+          "id": "0000909832-26-000060",
+          "expected": "similar"
+        },
+        {
+          "id": "0000909832-26-000041",
+          "expected": "unclear",
+          "excerpt": "The board approved a change.",
+          "gap": "shortened"
+        }
+      ]
+    },
+    {
+      "id": "0000909832-26-000100",
+      "topic": "pay",
+      "reason": "Compare annual bonus criteria. Operating succession is separate from compensation.",
+      "pairs": [
+        {
+          "id": "0000909832-25-000064",
+          "expected": "different_scope"
+        },
+        {
+          "id": "0000909832-25-000107",
+          "expected": "similar"
+        },
+        {
+          "id": "0000909832-26-000046",
+          "expected": "unclear",
+          "excerpt": "A company news release was attached.",
+          "gap": "shortened"
+        }
+      ]
+    },
+    {
+      "id": "0001744489-26-000065",
+      "topic": "earnings",
+      "reason": "Quarter and year-end results are one topic. Director appointment plus voting results address two.",
+      "pairs": [
+        {
+          "id": "0001744489-26-000056",
+          "expected": "similar"
+        },
+        {
+          "id": "0001744489-26-000036",
+          "expected": "similar"
+        },
+        {
+          "id": "0001628280-26-020172",
+          "expected": "mixed"
+        }
+      ]
+    },
+    {
+      "id": "0001744489-26-000069",
+      "topic": "executive-out",
+      "reason": "Accounting and communications are different functions. A personnel heading does not identify a role.",
+      "pairs": [
+        {
+          "id": "0001744489-26-000025",
+          "expected": "different_scope"
+        },
+        {
+          "id": "0001628280-26-020172",
+          "expected": "mixed"
+        },
+        {
+          "id": "0001744489-25-000149",
+          "expected": "unclear",
+          "excerpt": "Item 5.02. Director or officer matter.",
+          "gap": "shortened"
+        }
+      ]
+    },
+    {
+      "id": "0001193125-26-088356",
+      "topic": "credit",
+      "reason": "A credit line, a securities underwriting and a CEO transition are different transactions.",
+      "pairs": [
+        {
+          "id": "0001193125-26-048674",
+          "expected": "different_scope"
+        },
+        {
+          "id": "0001744489-25-000159",
+          "expected": "unclear",
+          "excerpt": "Item 8.01. Other Events.",
+          "gap": "shortened"
+        },
+        {
+          "id": "0001744489-26-000022",
+          "expected": "different_scope"
+        }
+      ]
+    },
+    {
+      "id": "0000050863-26-000188",
+      "topic": "earnings",
+      "reason": "An earnings outlook belongs to the same release. A separate restructuring plan adds a second subject.",
+      "pairs": [
+        {
+          "id": "0000050863-26-000155",
+          "expected": "similar"
+        },
+        {
+          "id": "0000050863-25-000107",
+          "expected": "mixed"
+        },
+        {
+          "id": "0000050863-26-000077",
+          "expected": "similar"
+        }
+      ]
+    },
+    {
+      "id": "0000050863-26-000118",
+      "topic": "vote",
+      "reason": "Annual votes are comparable. The disclosure item alone does not reveal a policy decision.",
+      "pairs": [
+        {
+          "id": "0000050863-25-000107",
+          "expected": "mixed"
+        },
+        {
+          "id": "0000050863-25-000084",
+          "expected": "similar"
+        },
+        {
+          "id": "0000050863-24-000086",
+          "expected": "unclear",
+          "excerpt": "Item 7.01. Regulation FD disclosure.",
+          "gap": "shortened"
+        }
+      ]
+    },
+    {
+      "id": "0000050863-26-000083",
+      "topic": "executive-out",
+      "reason": "Officer functions matter. A notification with no role or action cannot confirm a match.",
+      "pairs": [
+        {
+          "id": "0000050863-26-000069",
+          "expected": "different_scope"
+        },
+        {
+          "id": "0000050863-25-000149",
+          "expected": "unclear",
+          "excerpt": "A company officer notified the issuer.",
+          "gap": "shortened"
+        },
+        {
+          "id": "0000050863-25-000107",
+          "expected": "mixed"
+        }
+      ]
+    },
+    {
+      "id": "0001065280-26-000290",
+      "topic": "earnings",
+      "reason": "Compare periodic results. A separate board succession decision changes the scope.",
+      "pairs": [
+        {
+          "id": "0001065280-26-000137",
+          "expected": "mixed"
+        },
+        {
+          "id": "0001065280-26-000211",
+          "expected": "similar"
+        },
+        {
+          "id": "0001065280-26-000033",
+          "expected": "similar"
+        }
+      ]
+    },
+    {
+      "id": "0001065280-26-000214",
+      "topic": "director-out",
+      "reason": "Voting plus the chair appointment, or earnings plus a director decision, each combine two matters.",
+      "pairs": [
+        {
+          "id": "0001065280-26-000189",
+          "expected": "mixed"
+        },
+        {
+          "id": "0001065280-26-000137",
+          "expected": "mixed"
+        },
+        {
+          "id": "0001065280-25-000407",
+          "expected": "unclear",
+          "excerpt": "The board approved a resolution.",
+          "gap": "shortened"
+        }
+      ]
+    },
+    {
+      "id": "0001193125-26-312575",
+      "topic": "notes",
+      "reason": "Bonds, buybacks and bridge commitments are distinct. Voting and a chair appointment are separate.",
+      "pairs": [
+        {
+          "id": "0001065280-26-000139",
+          "expected": "different_scope"
+        },
+        {
+          "id": "0001193125-25-327462",
+          "expected": "different_scope"
+        },
+        {
+          "id": "0001065280-26-000189",
+          "expected": "mixed"
+        }
+      ]
+    },
+    {
+      "id": "0001193125-26-470351",
+      "topic": "vote",
+      "reason": "Compare vote results. A notice about directors does not establish the underlying action.",
+      "pairs": [
+        {
+          "id": "0001193125-24-260986",
+          "expected": "similar"
+        },
+        {
+          "id": "0001193125-26-387905",
+          "expected": "mixed"
+        },
+        {
+          "id": "0001193125-26-009002",
+          "expected": "unclear",
+          "excerpt": "Notice concerning directors.",
+          "gap": "shortened"
+        }
+      ]
+    },
+    {
+      "id": "0001193125-26-447507",
+      "topic": "equity",
+      "reason": "New shares, issued notes and cancellation of an insider sale plan are different transactions.",
+      "pairs": [
+        {
+          "id": "0001193125-25-220445",
+          "expected": "different_scope"
+        },
+        {
+          "id": "0001193125-26-265848",
+          "expected": "mixed"
+        },
+        {
+          "id": "0001193125-26-389753",
+          "expected": "different_scope"
+        }
+      ]
+    },
+    {
+      "id": "0001193125-26-495937",
+      "topic": "earnings",
+      "reason": "The reference itself covers earnings and declarations of dividends. This applies to every pair.",
+      "pairs": [
+        {
+          "id": "0001193125-26-387905",
+          "expected": "mixed"
+        },
+        {
+          "id": "0001193125-26-435853",
+          "expected": "mixed"
+        },
+        {
+          "id": "0001193125-25-005333",
+          "expected": "mixed"
+        }
+      ]
+    },
+    {
+      "id": "0000080424-26-000250",
+      "topic": "earnings",
+      "reason": "Periodic earnings can be compared across quarters. The vote and separate incentive plan matter together.",
+      "pairs": [
+        {
+          "id": "0000080424-26-000056",
+          "expected": "similar"
+        },
+        {
+          "id": "0000080424-26-000093",
+          "expected": "similar"
+        },
+        {
+          "id": "0000080424-25-000235",
+          "expected": "mixed"
+        }
+      ]
+    },
+    {
+      "id": "0000080424-26-000245",
+      "topic": "vote",
+      "reason": "Compare meeting outcomes. A vote report plus incentive plan terms covers more than one subject.",
+      "pairs": [
+        {
+          "id": "0000080424-25-000235",
+          "expected": "mixed"
+        },
+        {
+          "id": "0000080424-24-000100",
+          "expected": "similar"
+        },
+        {
+          "id": "0000080424-25-000287",
+          "expected": "unclear",
+          "excerpt": "An executive notified the company.",
+          "gap": "shortened"
+        }
+      ]
+    },
+    {
+      "id": "0000080424-25-000287",
+      "topic": "executive-out",
+      "reason": "Business functions and board roles differ. A meeting reference alone does not specify a decision.",
+      "pairs": [
+        {
+          "id": "0000080424-25-000111",
+          "expected": "different_scope"
+        },
+        {
+          "id": "0000080424-24-000030",
+          "expected": "different_scope"
+        },
+        {
+          "id": "0000080424-24-000100",
+          "expected": "unclear",
+          "excerpt": "Annual meeting materials.",
+          "gap": "shortened"
+        }
+      ]
+    },
+    {
+      "id": "0000354950-26-000184",
+      "topic": "earnings",
+      "reason": "Access issues on an earnings call differ from reporting results. The charter filing adds a separate action.",
+      "pairs": [
+        {
+          "id": "0000354950-26-000145",
+          "expected": "similar"
+        },
+        {
+          "id": "0000354950-25-000240",
+          "expected": "different_scope"
+        },
+        {
+          "id": "0000354950-26-000105",
+          "expected": "mixed"
+        }
+      ]
+    },
+    {
+      "id": "0001104659-25-090021",
+      "topic": "notes",
+      "reason": "Compare issued dollar notes. A revolving facility is a different instrument.",
+      "pairs": [
+        {
+          "id": "0001104659-24-074754",
+          "expected": "similar"
+        },
+        {
+          "id": "0000354950-25-000130",
+          "expected": "different_scope"
+        },
+        {
+          "id": "0000354950-24-000260",
+          "expected": "unclear",
+          "excerpt": "Item 8.01. Other Events.",
+          "gap": "shortened"
+        }
+      ]
+    },
+    {
+      "id": "0000354950-26-000148",
+      "topic": null,
+      "reason": "Expanded duties and retirement differ. Voting plus a charter change includes separate subjects.",
+      "pairs": [
+        {
+          "id": "0000354950-24-000166",
+          "expected": "different_scope"
+        },
+        {
+          "id": "0000354950-26-000105",
+          "expected": "mixed"
+        },
+        {
+          "id": "0000354950-25-000167",
+          "expected": "unclear",
+          "excerpt": "Annual meeting materials.",
+          "gap": "shortened"
+        }
+      ]
+    }
+  ]
+}
