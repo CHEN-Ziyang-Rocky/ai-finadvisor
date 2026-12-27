@@ -4,6 +4,7 @@ const run=require('node:util').promisify(require('node:child_process').execFile)
 const {createProvider}=require('../assistant/provider');
 const briefs=require('./briefs');
 const tracking=require('./tracking');
+const recallFile=require('./recallFile');
 const {classify,eligible}=require('./signals');
 const HOUR=3600000,DAY=24*HOUR;
 const cache=path.resolve(__dirname,'../data/events-cache.json');
@@ -14,8 +15,10 @@ function diagnostics({issue,retry},ok){
   return {issue:ok?null:issueCodes.has(issue)?issue:'unavailable',retry:retryCodes.has(retry)?retry:null};
 }
 
-async function collect(){
-  const {stdout}=await run('python3',[path.join(__dirname,'collect.py')],{
+async function collect(includeFile){
+  const args=[path.join(__dirname,'collect.py')];
+  if(includeFile)args.push('--recall-file');
+  const {stdout}=await run('python3',args,{
     timeout:115000,maxBuffer:1024*1024,env:{PATH:process.env.PATH,LANG:'C.UTF-8'}
   });
   return JSON.parse(stdout);
@@ -48,7 +51,8 @@ function createWatch({load=collect,write=save,provider=createProvider,readArticl
       const {name,ticker,success}=source;
       const ok=fresh(source,t);
       const status=source.ok&&!ok?{issue:'expired',retry:null}:diagnostics(source,ok);
-      return {name,ticker,success,ok,...status};
+      const daily=recallFile.summary(state.recalls,ticker,name,t);
+      return {name,ticker,success,ok,...status,...(daily?{daily}:{})};
     });
     return {checked:state.checked||null,status:!state.checked?'warming':
       !feeds.some(s=>s.ok)?'unavailable':feeds.every(s=>s.ok)?'ready':'partial',
@@ -59,7 +63,7 @@ function createWatch({load=collect,write=save,provider=createProvider,readArticl
     running=true;
     try{
       let results;
-      try{results=await load();if(!Array.isArray(results)||!results.length)throw Error();}
+      try{results=await load(recallFile.due(state.recalls,now()));if(!Array.isArray(results)||!results.length)throw Error();}
       catch{results=(state.sources||[]).map(({ticker,name})=>({ticker,name,rows:null,issue:'collector'}));}
       const t=now(), previous=state.sources||[];
       const existing=new Map(previous.flatMap(s=>s.rows.map(r=>[r.id,r])));
@@ -75,7 +79,8 @@ function createWatch({load=collect,write=save,provider=createProvider,readArticl
         return {ticker,name,ok,success:ok?t:old?.success||null,rows:records,...diagnostics({issue,retry},ok)};
       });
       const history=tracking.advance(state.history,results,t);
-      const next={checked:t,sources,budget:state.budget,history};
+      const recalls=recallFile.update(state.recalls,results,t);
+      const next={checked:t,sources,budget:state.budget,history,recalls};
       const nextGuard=tracking.receipt(history,t).guard;
       // Publish the snapshot even if AI is offline. A failed write must prevent spending.
       write(next);

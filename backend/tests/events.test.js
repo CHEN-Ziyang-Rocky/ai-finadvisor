@@ -11,6 +11,60 @@ const mock=send=>()=>({name:'deepseek',model:'deepseek-flash',eventSignals:send}
 const answer=()=>JSON.stringify({signals:[result]});
 const watch=options=>createWatch({load:async()=>[src()],now:()=>start,write:()=>{},provider:()=>null,...options});
 
+test('dated NHTSA checks survive upstream delays and restart without changing live status or invoking AI',async()=>{
+  const hour=3600000,requests=[];
+  const file={year:2026,asOf:start,byModel:{
+    '3':{'25V410000':'2025-06-18'},
+    Y:{'26V001000':'2026-12-13','26V002000':'2026-12-17','25V410000':'2025-06-18'}
+  }};
+  const feeds=['Y','3'].map(m=>({ticker:'TSLA',name:'NHTSA · 2026 Model '+m,rows:[]}));
+  let t=start,state,runs=0,incoming=feeds.map((s,i)=>i?{...s,recallFile:file}:s);
+  const options={now:()=>t,provider:mock(()=>{runs++;return answer();}),
+    load:async due=>{requests.push(due);return incoming;},write:s=>{state=structuredClone(s);}};
+  const w=watch(options);
+  await w.refresh();
+  assert.equal(w.view().status,'ready');
+  assert.equal(w.view().sources[0].daily.count,2);
+  assert.deepEqual(w.view().sources[0].daily.entries.map(r=>r.id),['26V002000','26V001000']);
+  assert.equal(w.view().sources[1].daily.count,0);
+  assert.equal(w.view().sources[1].daily.entries[0].day,'2025-06-18');
+  t+=hour;
+  incoming=feeds.map(s=>({...s,rows:null,issue:'timeout'}));
+  const restarted=watch({...options,initial:state});
+  await restarted.refresh();
+  assert.equal(restarted.view().status,'unavailable');
+  assert.equal(restarted.view().sources[0].daily.asOf,start);
+  assert.equal(restarted.view().sources[0].success,start);
+  assert.equal(restarted.view().sources[0].ok,false);
+  assert.deepEqual(restarted.view().events,[]);
+  t=start+25*hour;
+  incoming[1].recallFile=null;
+  await restarted.refresh();
+  t+=hour;
+  await restarted.refresh();
+  assert.deepEqual(requests,[true,false,true,false]);
+  assert.equal(restarted.view().sources[0].daily.asOf,start);
+  t=start+48*hour;
+  assert.equal(restarted.view().sources[0].daily,undefined);
+  assert.equal(runs,0);
+});
+
+test('unverified dates, models, fields and campaign numbers are not exposed as official references',async()=>{
+  const rows={'26V001000':'2026-12-13'};
+  const good={year:2026,asOf:start,byModel:{'3':rows,Y:rows}};
+  const bad=[{year:2025},{asOf:start+1},{byModel:{Y:rows}},{byModel:{'3':rows,Y:{bad:'2026-12-01'}}},
+    {byModel:{'3':rows,Y:{'26V002000':'2026-02-31'}}},{byModel:{'3':rows,Y:{'26V002000':'2026-12-29'}}}];
+  for(const delta of bad){
+    const w=watch({load:async()=>[{name:'NHTSA · 2026 Model 3',ticker:'TSLA',rows:[],recallFile:{...good,...delta}}]});
+    await w.refresh();
+    assert.equal(w.view().sources[0].daily,undefined);
+  }
+  const w=watch({load:async()=>[{name:'NHTSA · 2026 Model 3',ticker:'TSLA',rows:[],recallFile:{...good,extra:'private'}},src([])]});
+  await w.refresh();
+  assert.equal(w.view().sources[1].daily,undefined);
+  assert.doesNotMatch(JSON.stringify(w.view()),/private/);
+});
+
 test('source checks survive restart and keep a failed retry separate from a recovered check',async()=>{
   let time=start, state, next={...src(),retry:'timeout'};
   const w=watch({now:()=>time,load:async()=>[next],write:s=>{state=structuredClone(s);}});

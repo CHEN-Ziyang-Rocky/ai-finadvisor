@@ -158,7 +158,15 @@ class ContinuousTests(unittest.TestCase):
         self.assertNotEqual(hashlib.sha256(original).digest(), hashlib.sha256(variant).digest())
         self.assertEqual(collector.body_hash(original), collector.body_hash(variant))
         self.assertEqual(collector.body_hash(original), collector.body_hash(official + end))
+        hyphen = original.replace(b"/aaaa", b"/ab-c", 1)
+        self.assertEqual(collector.body_hash(original), collector.body_hash(hyphen))
         for changed in (
+            hyphen.replace(b"29.5", b"29.6"),
+            hyphen.replace(b"million", b"billion"),
+            hyphen.replace(b"/ab-c", b"//ab-c"),
+            hyphen.replace(b"/ab-c", b"/a.js"),
+            hyphen.replace(b"/ab-c", b"/a?bc"),
+            hyphen.replace(b"</script>", b"content</script>"),
             variant.replace(b"29.5", b"29.6"),
             variant.replace(b"million", b"billion"),
             official + rotated + b"New disclosure" + end,

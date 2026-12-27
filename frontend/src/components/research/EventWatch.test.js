@@ -70,3 +70,27 @@ test('unknown failure codes are not rendered and no previous success is invented
   expect(screen.getAllByText(/Update unavailable · No successful check yet/).length).toBeGreaterThan(0);
   expect(screen.queryByText(/private diagnostic/)).toBeNull();
 });
+
+test('dated recall evidence stays separate from current alerts and follows company and type filters',async()=>{
+  const asOf=Date.parse('2026-12-27T08:04:14Z');
+  const sources=[
+    {ticker:'TSLA',name:'NHTSA · 2026 Model Y',ok:false,issue:'timeout',
+     daily:{asOf,count:0,entries:[{id:'26V558000',day:'2026-08-31'}]}},
+    {ticker:'TSLA',name:'NHTSA · 2026 Model 3',ok:true,success:asOf,
+     daily:{asOf,count:1,entries:[{id:'26V001000',day:'2026-12-18'}]}}
+  ];
+  global.fetch.mockResolvedValueOnce({ok:true,json:async()=>({...data,status:'partial',sources,events:[]})});
+  render(<EventWatch/>);
+  await screen.findByText(/Daily file dated 2026-12-27/);
+  expect(screen.getByText(/Latest older record/).closest('details').open).toBe(true);
+  expect(screen.getByText(/26V558000/).getAttribute('href')).toBe('https://www.nhtsa.gov/recalls?nhtsaId=26V558000');
+  expect(screen.getByText(/2026 Model 3 · 1 in 45 days/)).toBeTruthy();
+  expect(screen.getByText(/0 unread for review · 1\/2 sources up/)).toBeTruthy();
+  expect(screen.queryByText('Mark as read')).toBeNull();
+  fireEvent.change(screen.getByLabelText('Company'),{target:{value:'AAPL'}});
+  expect(screen.queryByText(/Daily file dated/)).toBeNull();
+  fireEvent.change(screen.getByLabelText('Company'),{target:{value:'TSLA'}});
+  fireEvent.change(screen.getByLabelText('Show'),{target:{value:'sec'}});
+  expect(screen.queryByText(/Daily file dated/)).toBeNull();
+  expect(global.fetch).toHaveBeenCalledTimes(1);
+});

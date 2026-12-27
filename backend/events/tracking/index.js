@@ -1,6 +1,8 @@
 // Public EDGAR metadata only. No account context, price paths or model calls.
 const seed = require('./seed.json');
 const editions = require('./editions.json');
+const rechecks = require('./footer-rechecks.json');
+const recheckedAt = Date.parse(rechecks.verifiedAt);
 const { anchorFor } = require('../risk/match');
 const archive = new Map(seed.records.map((r) => [r.id, r]));
 const decisions = new Map(seed.links.map((r) => [r.id, r]));
@@ -83,8 +85,38 @@ function initial() {
     issuers: {},
   };
 }
+// Earlier collectors counted a hyphenated SEC footer as part of the filing.
+// Reconcile only the exact downloads re-fetched and compared with the
+// previously reviewed content. A different download must pass its own check.
+function verifiedHistory(history, t) {
+  if (!history || !Number.isFinite(recheckedAt) || t < recheckedAt) return history;
+  let updated;
+  for (const [id, proof] of Object.entries(rechecks.files)) {
+    const row = history.byId[id];
+    if (
+      !row ||
+      !Number.isFinite(row.bodyChecked) ||
+      row.bodyChecked > recheckedAt ||
+      row.digest !== proof.sha256 ||
+      row.bodyDigest !== proof.sha256 ||
+      proof.bodySha256 !== bodyHash(id) ||
+      proof.sha256 === proof.bodySha256 ||
+      !row.checks.some((c) => c.kind === 'changed' && c.changes?.bodySha256?.[1] === proof.sha256)
+    )
+      continue;
+    const corrected = { ...row, bodyDigest: proof.bodySha256 };
+    if (!consistent(corrected)) continue;
+    updated ||= { ...history.byId };
+    updated[id] = {
+      ...corrected,
+      bodyChecked: recheckedAt,
+      checks: [...row.checks, { at: recheckedAt, kind: 'footerVerified' }],
+    };
+  }
+  return updated ? { ...history, byId: updated } : history;
+}
 function advance(previous, results, t) {
-  const next = previous ? structuredClone(previous) : initial();
+  const next = previous ? structuredClone(verifiedHistory(previous, t)) : initial();
   if (next.version !== 1 || !next.byId) throw Error('Unsupported filing history');
   // An operator may publish more reviewed history after this worker first ran.
   // Preserve locally observed changes and all discovery times across releases.
@@ -209,7 +241,7 @@ function consistent(row) {
   );
 }
 function receipt(history, t) {
-  const state = history || initial(),
+  const state = verifiedHistory(history, t) || initial(),
     rows = Object.values(state.byId);
   const held = new Set(),
     links = [],

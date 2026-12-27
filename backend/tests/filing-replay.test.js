@@ -31,6 +31,8 @@ function beforeReview(t) {
     links: seed.links.filter((l) => existing.has(l.id) && existing.has(l.target)),
   });
   write('tracking/editions.json', {});
+  // No later download or footer resolutions were known at the replay cutoff.
+  write('tracking/footer-rechecks.json', { files: {} });
   write('risk/catalog.json', { events: [] });
   return require(path.join(root, 'tracking'));
 }

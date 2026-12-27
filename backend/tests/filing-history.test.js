@@ -37,6 +37,55 @@ const revision = {
 };
 const read = (state, id) => receipt(state, time).records.find((r) => r.id === id);
 
+test('verified SEC footer comparisons recover only the exact prior bytes and retain the audit trail', () => {
+  const { verifiedAt, files } = require('../events/tracking/footer-rechecks.json');
+  const at = Date.parse(verifiedAt);
+  const ids = Object.keys(files);
+  const before = initial();
+  assert.equal(ids.length, 15);
+  for (const id of ids) {
+    const row = before.byId[id];
+    const { sha256, bodySha256 } = files[id];
+    assert.equal(row.bodyDigest, bodySha256);
+    assert.notEqual(sha256, bodySha256);
+    row.bodyChecked = at - hour;
+    row.bodyDigest = row.digest = sha256;
+    row.checks.push({ at: at - hour, kind: 'changed', changes: { bodySha256: [bodySha256, sha256] } });
+  }
+  const unchanged = structuredClone(before);
+  assert.deepEqual(receipt(before, at - 1).guard.held.sort(), ids.sort());
+  const view = receipt(before, at);
+  assert.deepEqual(view.guard.held, []);
+  assert.deepEqual(before, unchanged);
+  const once = advance(before, [], at + 1);
+  const twice = advance(JSON.parse(JSON.stringify(once)), [], at + 2);
+  for (const id of ids) {
+    const row = twice.byId[id];
+    assert.deepEqual(row.checks, [before.byId[id].checks[0], { at, kind: 'footerVerified' }]);
+    assert.equal(row.digest, files[id].sha256);
+    assert.equal(row.bodyDigest, files[id].bodySha256);
+    assert.equal(row.bodyChecked, at);
+    assert.equal(view.records.find((r) => r.id === id).state, 'studied');
+  }
+  const id = ids[0];
+  for (const change of [
+    { digest: 'a'.repeat(64) },
+    { bodyDigest: 'b'.repeat(64) },
+    { bodyChecked: at + 1 },
+    { checks: [] },
+    { filed: '2026-12-25' },
+    { items: ['4.02'] },
+    { missing: { since: at } },
+  ]) {
+    const altered = structuredClone(before);
+    Object.assign(altered.byId[id], change);
+    assert(receipt(altered, at + hour).guard.held.includes(id));
+  }
+  const changed = structuredClone(twice);
+  changed.byId[id].bodyDigest = changed.byId[id].digest = 'c'.repeat(64);
+  assert(receipt(changed, at + hour).guard.held.includes(id));
+});
+
 test('real records keep original, supplemental terms, registration requests and positions separate', () => {
   const s = receipt(null, time);
   assert.equal(s.status, 'snapshot');

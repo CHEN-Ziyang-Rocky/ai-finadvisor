@@ -40,6 +40,7 @@ const changes = {
   absent: 'Missing from a covered index',
   recheck: 'Still absent on another check',
   restored: 'Seen again',
+  footerVerified: 'Filing content verified',
 };
 const titles = {
   doc: 'Document',
@@ -228,7 +229,8 @@ function Detail({ record: r, data }) {
       </dl>
       <details className="fh-audit" open={Boolean(r.checks.length)}>
         <summary>
-          Index and document checks{r.checks.length ? ' · ' + r.checks.length + ' changes' : ''}
+          Index and document checks
+          {r.checks.length ? ' · ' + r.checks.length + (r.checks.length === 1 ? ' entry' : ' entries') : ''}
         </summary>
         <p>
           Filing date · {r.filed}.{' '}
@@ -237,6 +239,12 @@ function Detail({ record: r, data }) {
         {r.checks.map((c, i) => (
           <div className="fh-check" key={i}>
             <strong>{changes[c.kind]}</strong> · {stamp(c.at)}
+            {c.kind === 'footerVerified' && (
+              <p>
+                The earlier alert came from a rotating SEC page script. A second download matched the reviewed
+                filing after excluding that empty script tag.
+              </p>
+            )}
             {Object.entries(c.changes || {}).map(([field, values]) => (
               <p key={field}>
                 {titles[field]} · {values.map((v) => String(v) || 'empty').join(' → ')}

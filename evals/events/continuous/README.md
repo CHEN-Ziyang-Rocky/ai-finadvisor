@@ -35,6 +35,23 @@ The offline tests replay a footer rotation and verify that a changed numeric amo
 
 On 2026-12-25 the deployment host re-downloaded all 168 primary filings and eight exhibits from SEC Archives. All 176 file checksums differed from the original downloads. All 176 content fingerprints agreed. The [second capture](source-recheck.json) records sizes and both checksums for each accession. The offline tests compare it against the original risk catalog and reviewed content fingerprints. This is a single dated cross-check, not a guarantee about future downloads.
 
+On 2026-12-27, hourly comparisons paused 15 filings. All 15 [observed downloads](../../../backend/events/tracking/footer-rechecks.json) were retrieved again from SEC Archives. Each matched the raw checksum of the flagged download. A hyphen in the path of the empty terminal script explained each mismatch. Removing this one tag yielded exactly the content checksum recorded *before* the alert. A separate download of the 168 original reports and eight exhibits matched all 176 archived content checksums. The recognized path excludes dots, query strings, hosts and nonempty scripts. A changed number or unit still fails verification.
+
+The [tracker](../../../backend/events/tracking/index.js) reconciles only the exact previously observed raw digest for the same accession, with a corresponding earlier flag, matching metadata and the reviewed content digest. The flag stays visible next to the dated resolution. New or different mismatches need independent verification. See the [NVIDIA filing](https://www.sec.gov/Archives/edgar/data/1045810/000119312526275783/d48176d8k.htm) and its [check history](https://finance.imrocky.com/events#history/0001193125-26-275783).
+
+## Vehicle recall cross-check
+
+The [NHTSA downloads](https://www.nhtsa.gov/nhtsa-datasets-and-apis#recalls) include both the vehicle API and a daily post-2010 file. The file format is specified by [RCL.txt](https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt). The worker checks the single tab-delimited archive member, streams rows under size and time limits, verifies make/model/year, and groups repeated component rows by campaign within a vehicle. It retains campaign IDs and RCDATE, without the text descriptions. The API uses ReportReceivedDate. File age is measured from the provider's Last-Modified header. Missing or stale evidence cannot clear a live delay or issue an alert.
+
+The [2026-12-27 comparison](recall-comparison.json) matched 9 model/campaign pairs covering 8 distinct campaigns in 250,320 input rows. Four dates differed by one day. The UI keeps each source's own dates. This cross-check uses two publications by the same agency. It does not establish independent corroboration or identify a vehicle by VIN.
+
+To repeat with a new capture, save the [daily download](https://static.nhtsa.gov/odi/ffdd/rcl/FLAT_RCL_POST_2010.zip) as `daily.zip` and its Last-Modified header as `daily-info.txt`. Save the current model year's [Model Y](https://api.nhtsa.gov/recalls/recallsByVehicle?make=TESLA&model=MODEL%20Y&modelYear=2026) and [Model 3](https://api.nhtsa.gov/recalls/recallsByVehicle?make=TESLA&model=MODEL%203&modelYear=2026) responses as `api-Y.json` and `api-3.json`. The links use 2026. Set the year and the following timestamp to match the capture. Keep the downloads outside git. The published receipt contains checksums and per-source dates. Upstream files can change after publication.
+
+~~~sh
+python3 -B evals/events/continuous/verify_recalls.py "$CAPTURE" --at 2026-12-27T15:25:21+00:00
+python3 -B -m unittest discover -s evals/events -p test_recall_archive.py
+~~~
+
 ## How the comparison test was run
 
 The [reference table](pairs.json) was fixed before the paid run. Four anchors per issuer, seven issuers, three earlier candidates per anchor. The 84 unique pairs reuse 82 SEC 8-Ks and three Tesla delivery exhibits. A candidate has a complete five-session window ending before the reference day. Same-episode pairs are excluded. An internal review labelled 28 pairs comparable, 54 different in scope and two mixed. The model can also say unclear. There are no unclear reference labels here. The set does not test recognition of truly ambiguous inputs and has no independent second rater.

@@ -1,0 +1,65 @@
+{
+  "capturedAt": "2026-12-27T15:25:21+00:00",
+  "publishedAt": "2026-12-27T08:04:14+00:00",
+  "url": "https://static.nhtsa.gov/odi/ffdd/rcl/FLAT_RCL_POST_2010.zip",
+  "sha256": "39c4027e65518f22a35c2cd57226a2136f09cd9177472965b0e43aa88e2995a4",
+  "models": {
+    "3": {
+      "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=TESLA&model=MODEL%203&modelYear=2026",
+      "sha256": "c2bfc40d86b31c192432d63e53824941f0cc93a91153ef4bc6958d3ec920e840",
+      "campaigns": [
+        {
+          "id": "25V410000",
+          "apiDate": "2025-06-18",
+          "fileDate": "2025-06-18"
+        }
+      ]
+    },
+    "Y": {
+      "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=TESLA&model=MODEL%20Y&modelYear=2026",
+      "sha256": "9c242911906595474ca82849a6b704ade7439d4c1bdfa21267299a1bcb8904d3",
+      "campaigns": [
+        {
+          "id": "25V359000",
+          "apiDate": "2025-05-30",
+          "fileDate": "2025-05-29"
+        },
+        {
+          "id": "25V410000",
+          "apiDate": "2025-06-18",
+          "fileDate": "2025-06-18"
+        },
+        {
+          "id": "25V490000",
+          "apiDate": "2025-07-28",
+          "fileDate": "2025-07-28"
+        },
+        {
+          "id": "25V658000",
+          "apiDate": "2025-10-02",
+          "fileDate": "2025-10-01"
+        },
+        {
+          "id": "25V690000",
+          "apiDate": "2025-10-10",
+          "fileDate": "2025-10-10"
+        },
+        {
+          "id": "26V315000",
+          "apiDate": "2026-05-19",
+          "fileDate": "2026-05-18"
+        },
+        {
+          "id": "26V445000",
+          "apiDate": "2026-07-07",
+          "fileDate": "2026-07-07"
+        },
+        {
+          "id": "26V558000",
+          "apiDate": "2026-09-01",
+          "fileDate": "2026-08-31"
+        }
+      ]
+    }
+  }
+}

@@ -83,6 +83,28 @@ test('an absent source keeps its change history and cannot become a confirmed wi
   expect(screen.getByText(/old.htm.*new.htm/)).toBeVisible();
   expect(screen.queryByText(/Open SEC|Check direct exposure|Replay with my portfolio/)).toBeNull();
 });
+test('a verified page footer explains the earlier flag without erasing it', async () => {
+  global.fetch.mockResolvedValue(
+    response({
+      ...view,
+      links: [],
+      records: [
+        {
+          ...record,
+          state: 'studied',
+          checks: [
+            { at: 100, kind: 'changed', changes: { bodySha256: ['previous', 'observed'] } },
+            { at: 110, kind: 'footerVerified' },
+          ],
+        },
+      ],
+    })
+  );
+  render(<FilingHistory path={'#history/' + record.id} />);
+  expect(await screen.findByText('Filing content verified')).toBeVisible();
+  expect(screen.getByText(/previous.*observed/)).toBeVisible();
+  expect(screen.getByText(/second download matched/)).toBeVisible();
+});
 test('a bad path displays no substitute filing and a malformed response can be retried', async () => {
   global.fetch.mockResolvedValueOnce(response({ version: 3 }));
   render(<FilingHistory path="#history/0000001000-26-999999" />);

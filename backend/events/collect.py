@@ -3,6 +3,7 @@ import hashlib
 import json
 import re
 import socket
+import sys
 import time
 import unicodedata
 from http.client import IncompleteRead, RemoteDisconnected
@@ -15,6 +16,7 @@ from urllib.request import build_opener, HTTPRedirectHandler, Request
 from xml.etree import ElementTree as ET
 
 UTC = timezone.utc
+USER_AGENT = 'Rocky Finance research (https://finance.imrocky.com)'
 CIKS = {'AAPL':320193, 'MSFT':789019, 'AMZN':1018724, 'GOOGL':1652044,
         'META':1326801, 'NVDA':1045810, 'TSLA':1318605}
 FEEDS = {
@@ -38,7 +40,7 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 def fetch(url, *, limit=3_000_000):
-    req = Request(url, headers={'User-Agent':'Rocky Finance research (https://finance.imrocky.com)'})
+    req = Request(url, headers={'User-Agent':USER_AGENT})
     with build_opener(NoRedirect).open(req, timeout=6) as response:
         # A bounded read may return early at EOF without raising IncompleteRead.
         # HTTPResponse.length changes during read and is None for chunked bodies.
@@ -197,12 +199,15 @@ def news(data, ticker, now):
     return sorted((r for r in rows.values() if stamp(r['at']) >= now-timedelta(days=14)),
                   key=lambda x:x['at'], reverse=True)[:4]
 
-def recalls(data, now):
+def recalls(data, now, vehicle=None):
     obj = json.loads(data)
-    if obj['Count'] != len(obj['results']):
+    if not isinstance(obj['results'], list) or type(obj['Count']) is not int or obj['Count'] != len(obj['results']):
         raise ValueError('Incomplete recall results')
     rows = []
     for entry in obj['results']:
+        if vehicle and (entry['Make'] != 'TESLA' or entry['Model'] != 'MODEL '+vehicle or
+                        str(entry['ModelYear']) != str(now.year)):
+            raise ValueError('Vehicle mismatch')
         campaign = entry['NHTSACampaignNumber']
         if not entry['Manufacturer'].lower().startswith('tesla') or not re.fullmatch(r'\d{2}V\d{6}',campaign):
             raise ValueError('Invalid campaign')
@@ -214,10 +219,11 @@ def recalls(data, now):
 
 # Two EDGAR deliveries of a byte-identical filing can have a different
 # local script address immediately before </body>. Match only this specific
-# empty, terminal tag. Keep every other byte, including all filing markup.
+# empty, terminal tag. Some observed path segments include hyphens.
+# Keep every other byte, including all filing markup.
 FOOTER = re.compile(
-    rb'<script type="text/javascript"  src="(?=[A-Za-z0-9_/]{48,100}")'
-    rb'(?:/[A-Za-z0-9_]+){4,12}"></script>'
+    rb'<script type="text/javascript"  src="(?=[A-Za-z0-9_/-]{48,100}")'
+    rb'(?:/[A-Za-z0-9_-]+){4,12}"></script>'
     rb'(?=</body>\s*</html>\s*(?:</TEXT>\s*</DOCUMENT>\s*)?\Z)', re.I)
 
 def body_hash(data):
@@ -240,13 +246,13 @@ def check_document(sources, now):
     except (OSError, IncompleteRead, ValueError):
         pass  # A failed download is not evidence of withdrawal.
 
-def collect():
+def collect(daily_reader=None):
     started = time.monotonic()
     results = []
     # The parent process has a 115-second limit for all 15 feeds. At most
     # two extra fetches per snapshot, never more than one per endpoint.
     retries = 2
-    def run(ticker, name, url, parse):
+    def run(ticker, name, url, parse, vehicle=None):
         nonlocal retries
         src = dict(ticker=ticker,name=name)
         try:
@@ -265,7 +271,12 @@ def collect():
                 time.sleep(pause)
                 data = fetch(url)
             now = datetime.now(UTC)
-            src['rows'] = filings(data,ticker,now,src) if parse is filings else parse(data,now)
+            if parse is filings:
+                src['rows'] = filings(data,ticker,now,src)
+            elif vehicle:
+                src['rows'] = recalls(data,now,vehicle)
+            else:
+                src['rows'] = parse(data,now)
         except Exception as error:
             src['issue'] = issue_for(error)
             src['rows'] = None  # Partial outages must not erase previously verified rows.
@@ -279,10 +290,22 @@ def collect():
     for model in ['Y','3']:
         year = datetime.now(UTC).year
         run('TSLA',f'NHTSA · {year} Model {model}',
-            f'https://api.nhtsa.gov/recalls/recallsByVehicle?make=TESLA&model=MODEL%20{model}&modelYear={year}',recalls)
+            f'https://api.nhtsa.gov/recalls/recallsByVehicle?make=TESLA&model=MODEL%20{model}&modelYear={year}',
+            recalls,model)
     if time.monotonic() - started < 100:
         check_document(results, datetime.now(UTC))
+    # A dated cross-check, never a replacement for current API results.
+    # Prioritize all direct checks and use only a spare retry slot.
+    blocked = any(s.get('issue') in ('rate_limit','backoff','http') for s in results[-2:])
+    if daily_reader and retries > 0 and not blocked and time.monotonic() - started < 75:
+        results[-1]['recallFile'] = None
+        try:
+            results[-1]['recallFile'] = daily_reader(
+                build_opener(NoRedirect), USER_AGENT, datetime.now(UTC), started + 96)
+        except Exception:
+            pass  # Preserve the last valid archive without changing either live status.
     return results
 
 if __name__=='__main__':
-    print(json.dumps(collect()))
+    from recall_archive import download
+    print(json.dumps(collect(download if '--recall-file' in sys.argv[1:] else None)))

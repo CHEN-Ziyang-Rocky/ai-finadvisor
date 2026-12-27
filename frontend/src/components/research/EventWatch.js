@@ -29,6 +29,24 @@ function feedStatus(feed){
     const issue=feedMessages.get(feed.issue)||'Update unavailable';
     return issue+(feed.retry?' on retry':'')+' · '+last;
 }
+function RecallFile({feeds}){
+    const models=feeds.filter(f=>f.ticker==='TSLA'&&f.daily?.entries?.length);
+    if(!models.length)return null;
+    const delayed=models.some(f=>!f.ok);
+    return <details className="ew-daily" open={delayed}>
+        <summary>Tesla recalls · Daily file dated {fmt(models[0].daily.asOf).slice(0,10)}</summary>
+        <p>US vehicles only. Counts cover the 45 days ending with this file. A recall can cover both models.</p>
+        {models.map(({name,daily})=><div className="ew-feed" key={name}>
+            <b>{name.replace('NHTSA · ','')} · {daily.count} in 45 days</b>
+            <span>{!daily.count&&'Latest older record · '}{daily.entries.map(({id,day},i)=>
+                <React.Fragment key={id}>{i>0?' · ':''}<a href={'https://www.nhtsa.gov/recalls?nhtsaId='+id}
+                    rel="noreferrer" target="_blank">{id} ↗</a> ({day})</React.Fragment>)}</span>
+        </div>)}
+        <p>The <a href="https://www.nhtsa.gov/nhtsa-datasets-and-apis#recalls" target="_blank" rel="noreferrer">NHTSA daily file ↗</a> uses
+            report receipt dates, which can differ from the live feed. These records do not trigger alerts.
+            {delayed&&' Newer reports may be missing while a live source is delayed.'}</p>
+    </details>;
+}
 const percent=w=>(100*w).toFixed(2)+'%';
 const readKey=r=>r.id+'-'+r.seenAt;
 function readAlerts(){
@@ -143,6 +161,7 @@ export function EventWatch({portfolio,onResearch}){
             {portfolio&&<label>What if this stock moves…<select value={shock} onChange={e=>setShock(Number(e.target.value))}>
               {[-10,-5,-2,2,5,10].map(x=><option value={x} key={x}>{x>0?'+':''}{x}%</option>)}</select></label>}
           </div>
+          {!failed&&(!filter||filter==='TSLA')&&(type==='all'||type==='recall')&&<RecallFile feeds={feeds}/>}
           {portfolio&&<p>One issuer at a time, all others flat. Weight × assumed move gives percentage points (pp). This is a scenario, not a prediction.</p>}
           <p>DeepSeek reviews selected public headlines and article passages. Sentiment is an interpretation of wording, not observed trading or investor opinion.</p>
           {rows.slice(0,limit).map(r=><Story key={r.id} onResearch={onResearch} row={failed?{...r,current:false}:r} position={matched?.covered.get(r.ticker)} shock={shock} unread={unread(r)} onRead={()=>mark(r)}/>)}
