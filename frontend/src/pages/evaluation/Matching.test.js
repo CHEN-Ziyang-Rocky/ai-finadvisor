@@ -83,3 +83,42 @@ test('external reviewer separates missing bodies, shortened views, mixed cases a
   expect(p.getByText(/Controlled test/)).toBeVisible();
   expect(p.getByText(/Longer summary hidden/)).toBeVisible();
 });
+test('issuer breakdowns change with the eligibility rules and distinguish the single exhibit-only issuer', () => {
+  render(<Matching />);
+  fireEvent.click(screen.getByText('Top-three matches by issuer'));
+  expect(screen.getByText(/Of 11 issuers, 5 improved/)).toHaveTextContent(
+    'smallest net change in top-three hits is 4.'
+  );
+  fireEvent.change(screen.getByLabelText('What counts as a match?'), { target: { value: 'rates' } });
+  expect(screen.getByText(/Of 11 issuers, 6 improved/)).toHaveTextContent(
+    'smallest net change in top-three hits is 6.'
+  );
+  fireEvent.change(screen.getByLabelText('Candidate history'), { target: { value: 'bounded' } });
+  expect(screen.getByText(/Of 9 issuers, 2 improved/)).toHaveTextContent(
+    'smallest net change in top-three hits is 1.'
+  );
+  fireEvent.change(screen.getByLabelText('What counts as a match?'), { target: { value: 'currency' } });
+  expect(screen.getByText(/Of 9 issuers, 1 improved/)).toHaveTextContent(
+    'smallest net change in top-three hits is 0.'
+  );
+  fireEvent.click(screen.getByRole('button', { name: 'AI review' }));
+  expect(screen.getByText(/All eight exhibit-only pairs came from Verizon/)).toBeVisible();
+  fireEvent.click(screen.getByText('AI decisions by issuer'));
+  expect(screen.getByText(/Of 9 issuers, 1 improved/)).toHaveTextContent(
+    '64/72 correct and the candidate got 60/72'
+  );
+  const table = within(screen.getByRole('table', { name: 'Correct labels by company' }));
+  expect(table.getByRole('row', { name: 'VZ 6/12 10/12' })).toBeVisible();
+  const evidence = within(screen.getByRole('region', { name: 'External decisions' }));
+  const issuer = evidence.getByLabelText('Review company');
+  fireEvent.change(evidence.getByLabelText('External decision filter'), { target: { value: 'natural' } });
+  fireEvent.click(evidence.getByRole('button', { name: 'Next' }));
+  fireEvent.change(issuer, { target: { value: 'VZ' } });
+  expect(evidence.getByText('1 of 8')).toBeVisible();
+  fireEvent.change(issuer, { target: { value: 'PG' } });
+  expect(evidence.queryAllByRole('link')).toHaveLength(0);
+  fireEvent.click(evidence.getByRole('button', { name: 'See all pairs for PG' }));
+  expect(evidence.getByText('1 of 9')).toBeVisible();
+  expect(evidence.getAllByText(/· PG ·/)).toHaveLength(2);
+  expect(screen.getByText('70 → 70')).toBeVisible();
+});

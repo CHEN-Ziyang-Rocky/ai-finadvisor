@@ -152,6 +152,82 @@ function ExploreRanks({ panel, strict }) {
     </section>
   );
 }
+const issuerOf = (row) => review.sources[row.anchor].ticker;
+const companies = [...new Set(review.rows.map(issuerOf))].sort();
+// Descriptive checks only. Reuse each locked decision exactly once and never
+// change a label, query set, rank or release decision based on a subgroup.
+function ByIssuer({ panel, strict }) {
+  const target = strict ? 'stricter' : 'relevant';
+  const issuers = new Map();
+  function add(ticker, before, after) {
+    const group = issuers.get(ticker) || { ticker, n: 0, old: 0, next: 0 };
+    group.n++;
+    group.old += Number(before);
+    group.next += Number(after);
+    issuers.set(ticker, group);
+  }
+  if (panel) {
+    for (const row of panel.rows) {
+      const eligible = row[target];
+      if (!eligible.length) continue;
+      const hit = (list) => list.slice(0, 3).some((id) => eligible.includes(id));
+      add(sources[row.id].ticker, hit(row.before), hit(row.after));
+    }
+  } else {
+    for (const row of review.rows) add(issuerOf(row), row.v1 === row.expected, row.v2 === row.expected);
+  }
+  const groups = [...issuers.values()].sort((a, b) => a.ticker.localeCompare(b.ticker));
+  const changes = groups.map((g) => g.next - g.old);
+  const increases = changes.filter((x) => x > 0).length;
+  const drops = changes.filter((x) => x < 0).length;
+  const net = changes.reduce((a, b) => a + b, 0);
+  const others = groups.filter((g) => g.ticker !== 'VZ');
+  const total = (key) => others.reduce((sum, g) => sum + g[key], 0);
+  return (
+    <details>
+      <summary>{panel ? 'Top-three matches by issuer' : 'AI decisions by issuer'}</summary>
+      <p aria-live="polite">
+        Of {groups.length} issuers, {increases} improved, {drops} declined and{' '}
+        {groups.length - increases - drops} were unchanged.{' '}
+        {panel ? (
+          <>
+            After removing one issuer at a time, the smallest net change in top-three hits is{' '}
+            {net - Math.max(...changes)}. Only searches with an eligible match count.
+          </>
+        ) : (
+          <>
+            Excluding Verizon, the current prompt got {total('old')}/{total('n')} correct and the candidate
+            got {total('next')}/{total('n')}. The same filing can appear in more than one pair.
+          </>
+        )}
+      </p>
+      <table className="es-table es-issuers">
+        <caption>{panel ? 'Searches with a match in the first three' : 'Correct labels by company'}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Ticker</th>
+            <th scope="col">{panel ? 'Previous' : 'Current'}</th>
+            <th scope="col">{panel ? 'Current' : 'Candidate'}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {groups.map((g) => (
+            <tr key={g.ticker}>
+              <th scope="row">{g.ticker}</th>
+              <td>
+                {g.old}/{g.n}
+              </td>
+              <td>
+                {g.next}/{g.n}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>These follow-up checks describe this sample. They did not determine the release.</p>
+    </details>
+  );
+}
 function Retrieval() {
   const [scope, setScope] = useState('extended');
   const [strict, setStrict] = useState(false);
@@ -246,6 +322,7 @@ function Retrieval() {
             Read the frozen protocol ↗
           </a>
         </details>
+        <ByIssuer panel={panel} strict={strict} />
       </section>
       <section aria-label="Recovered filings">
         <div className="ev-heading">
@@ -321,8 +398,10 @@ function Evidence({ row, caption, excerpt }) {
 }
 function Decisions() {
   const [filter, setFilter] = useState('changed');
+  const [company, setCompany] = useState('');
   const [pos, setPos] = useState(0);
-  const rows = review.rows.filter(filters[filter][1]);
+  const subset = review.rows.filter((r) => !company || issuerOf(r) === company);
+  const rows = subset.filter(filters[filter][1]);
   const row = rows[pos];
   return (
     <section aria-label="External decisions">
@@ -334,6 +413,19 @@ function Decisions() {
       </div>
       <div className="ev-filter es-picker">
         <select
+          aria-label="Review company"
+          value={company}
+          onChange={(e) => {
+            setCompany(e.target.value);
+            setPos(0);
+          }}
+        >
+          <option value="">All issuers</option>
+          {companies.map((ticker) => (
+            <option key={ticker}>{ticker}</option>
+          ))}
+        </select>
+        <select
           aria-label="External decision filter"
           value={filter}
           onChange={(e) => {
@@ -343,7 +435,7 @@ function Decisions() {
         >
           {Object.entries(filters).map(([key, [caption, predicate]]) => (
             <option key={key} value={key}>
-              {caption} ({review.rows.filter(predicate).length})
+              {caption} ({subset.filter(predicate).length})
             </option>
           ))}
         </select>
@@ -390,7 +482,18 @@ function Decisions() {
           )}
         </div>
       ) : (
-        <p>No examples in this category.</p>
+        <p role="status">
+          No pairs match both filters.{' '}
+          <button
+            type="button"
+            onClick={() => {
+              setFilter('all');
+              setPos(0);
+            }}
+          >
+            See all pairs for {company || 'these issuers'}
+          </button>
+        </p>
       )}
     </section>
   );
@@ -482,10 +585,11 @@ function Review() {
           </tbody>
         </table>
         <p>
-          The last two rows split the unclear group. Eight pairs had a filing body that only points to an
-          exhibit. We deliberately shortened the evidence in fourteen other pairs. In-project judgments may
-          differ from an independent reader’s.
+          All eight exhibit-only pairs came from Verizon (VZ). The model saw the filing summary alone. The
+          results may differ for other issuers. We deliberately shortened the evidence in fourteen other
+          pairs. In-project judgments may differ from an independent reader’s.
         </p>
+        <ByIssuer />
         <details>
           <summary>How the comparison ran · time and cost</summary>
           <p>

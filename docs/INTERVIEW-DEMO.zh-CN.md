@@ -36,6 +36,8 @@
 2. 打开[匹配评测](https://finance.imrocky.com/evaluation#matching)。过去按时间截断，亚马逊同一轮融资的欧元公告挤掉了美元公告。点 Replay AMZN 展示按币种排序、再合并融资批次后的第一条。原题找回 26/28→28/28。换成外部公司并加上未参与排序的浮息条件，前三命中 24/33→32/33。说明为什么还保留百事漏选。
 3. 点 AI review。新旧提示词对 84 对外部案例都答对 70 对。新版把证据不足识别从 13/22 提高到 21/22，同时多了 5 次不必要的弃答。点 Regressed 查看原件，说明为何暂缓替换。原七家公司 81/84 是另一批题的二分类成绩，可在 Original benchmark 查看。新题按公司隔离，仍是项目内部标签。
 
+如果被问到样本偏差，展开 **AI decisions by issuer**。8 对正文只指向附件的样本都来自 Verizon。删去这家公司的全部 12 对后，原版得分为 64/72，候选为 60/72。这个事后检查说明下一批要补哪些样本。预先约定的上线标准仍以完整评测为准。
+
 可用于英文简历的表述
 
 - Improved top-three retrieval from 24/33 to 32/33 eligible bond queries on held-out issuers using a currency-first ranker and a stricter rate-type evaluation. Compared DeepSeek prompts on 84 separate SEC filing pairs and retained the original after measuring excess abstentions.

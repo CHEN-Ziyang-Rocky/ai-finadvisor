@@ -187,7 +187,7 @@
 .ev .es-table tbody th {
   font-weight: 500;
 }
-.ev .es-table tr:nth-child(n + 5) th {
+.ev .es-table:not(.es-issuers) tr:nth-child(n + 5) th {
   color: var(--es-muted);
   font-size: 14px;
   padding-left: 25px;
@@ -245,8 +245,18 @@
   .ev .es-table th:first-child {
     width: 42%;
   }
-  .ev .es-table tr:nth-child(n + 5) th {
+  .ev .es-table:not(.es-issuers) tr:nth-child(n + 5) th {
     font-size: 13px;
     padding-left: 10px;
   }
+}
+.ev .es-issuers th:first-child {
+  width: 28%;
+}
+.ev .es-issuers {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.ev .es-picker select[aria-label='Review company'] {
+  flex: 0 1 150px;
 }

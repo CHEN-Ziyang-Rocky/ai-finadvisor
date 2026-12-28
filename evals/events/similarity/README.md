@@ -66,6 +66,21 @@ Each prompt ran once on each identical batch. We alternated which went first. Bo
 
 Eight previously wrong answers improved and eight previously correct answers regressed. The candidate failed the predeclared gate. The original instruction remains active. The estimate uses recorded cache usage and the December 19 rate assumptions. It is not an invoice. The older 81/84 binary result used other cases without unclear labels. It cannot be compared directly with this challenge score.
 
+## How much does one company matter?
+
+These are descriptive checks added after seeing the results. They reuse the frozen rows without another model call or a change to the release gate. Expand **Top-three matches by issuer** or **AI decisions by issuer** in the [dashboard](https://finance.imrocky.com/evaluation#matching). The issuer selector in the evidence section narrows only the displayed pairs.
+
+For each eligible query take 1 if any of the first three candidates meets the specified rule and 0 otherwise. Sum the change in this indicator within each issuer. Subtract each issuer’s contribution in turn from the aggregate change. The smallest remainder shows how much of the improvement survives removal of any one company. This describes dependence on the sample and cannot establish statistical significance.
+
+| Retrieval target | Issuers with eligible searches | Improved | Net change in hits | Smallest net change excluding one issuer |
+| --- | ---: | ---: | ---: | ---: |
+| Extended · currencies | 11 | 5 | +6 | +4 |
+| Extended · plus rate mix | 11 | 6 | +8 | +6 |
+| March 2024 onward · currencies | 9 | 1 | +1 | 0 |
+| March 2024 onward · plus rate mix | 9 | 2 | +2 | +1 |
+
+For AI review, only Verizon improved in aggregate (6/12 → 10/12). Intel (9/9 → 8/9) and Procter & Gamble (9/9 → 6/9) declined. Six issuers had the same number correct. All eight pairs with a primary document that only points to an exhibit were from Verizon. Excluding Verizon entirely, scores were 64/72 and 60/72. The fourteen controlled omissions span eight other companies. Use new issuers for a future test of naturally incomplete evidence.
+
 ## Reproduce offline
 
 From the repository root, with the normal project dependencies installed, run the following commands. The dashboard replays recorded labels. No API key is needed.
