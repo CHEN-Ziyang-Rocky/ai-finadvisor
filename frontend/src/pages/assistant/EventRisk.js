@@ -8,6 +8,8 @@ import {
   planFor,
   currenciesFor,
   currencyRelation,
+  termsFor,
+  termRelation,
   horizons,
   filingCutoff,
   lastClose,
@@ -17,6 +19,7 @@ import {
 } from './generated/match';
 import { downloadCalculation } from '../../components/research/CalculationRecord';
 import { scenario, replay, eventRecord, priceSource } from './eventPortfolio';
+import { rateNames, tierNames } from './bondLabels';
 
 const percent = (n) => (n > 0 && n < 0.00005 ? '<0.01%' : (100 * n).toFixed(2) + '%');
 const signed = (n, unit = '%') =>
@@ -87,7 +90,10 @@ function Evidence({ row, plan, guard }) {
       </div>
       <h3>{row.title}</h3>
       {row.topic === 'notes' && (
-        <div className="er-currency">Issue currency · {currenciesFor(row).join(' + ') || 'Unverified'}</div>
+        <>
+          <div className="er-currency">Issue currency · {currenciesFor(row).join(' + ') || 'Unverified'}</div>
+          <IssueTerms row={row} />
+        </>
       )}
       <Changes row={row} guard={guard} />
       {!row.hypothetical && (
@@ -319,6 +325,33 @@ function ReviewButton({ plan, capabilities, onReviewed }) {
   );
 }
 
+function IssueTerms({ row, anchor }) {
+  const fact = termsFor(row);
+  if (!fact) return <p>Bond terms have not been verified.</p>;
+  const relation = anchor && termRelation(anchor, row);
+  return (
+    <div className="er-terms">
+      <span>
+        {rateNames[fact.structure]} · {tierNames[fact.priority]}
+      </span>
+      <span>
+        Longest original term ≈ {fact.years} years · Last maturity {fact.lastDue}
+      </span>
+      {relation && (
+        <strong>
+          {relation.sameRate ? 'Same rate type' : 'Different rate type'}
+          {' · '}
+          {relation.distance
+            ? 'Term gap ≈ ' + relation.distance + (relation.distance === 1 ? ' year' : ' years')
+            : 'Same approximate term'}
+          {relation.tier === 'different' && ' · Different priority'}
+          {relation.tier === 'unknown' && ' · Priority comparison unavailable'}
+        </strong>
+      )}
+    </div>
+  );
+}
+
 function ReplayCard({ row, anchor, n, snapshot, panel, review, selected, onTest, guard }) {
   const result = replay(snapshot, row, n, panel);
   const relation = anchor && currencyRelation(anchor, row);
@@ -361,6 +394,7 @@ function ReplayCard({ row, anchor, n, snapshot, panel, review, selected, onTest,
           }
         </div>
       )}
+      {!selected && row.topic === 'notes' && <IssueTerms row={row} anchor={anchor} />}
       {!selected && <p>{row.title}</p>}
       {!selected && <Changes row={row} guard={guard} />}
       {!selected && row.additional && <p className="er-overlap">Also disclosed · {row.additional}</p>}
@@ -531,10 +565,10 @@ function Comparisons({ plan, snapshot, capabilities, onTest, trial, guard }) {
                   : 'No earlier offering with the same verified currencies'}
               </b>
               <p>
-                We compare {anchor.ticker} offerings by currency, then by date. Each window ended before{' '}
-                {date}. Check rates and maturities before comparing stock moves.
+                For the same currencies, we check repayment priority, rate type and the longest original term.
+                Each window ended before {date}. Similar terms cannot predict the stock move.
               </p>
-              <a href="/evaluation#matching">See how this rule was tested →</a>
+              <a href="/evaluation#matching/terms">See how this rule was tested →</a>
             </div>
           ) : (
             <p>
@@ -671,9 +705,11 @@ export default function EventRisk({ row, snapshot, capabilities, initialHorizon 
             {row.topic === 'notes' && (
               <p>
                 For notes, we read principal currencies in the SEC filing. The full currency set ranks first,
-                then partial overlap, then other or unverified terms. Within each group, newer filings come
-                first. We select up to three separate episodes after ranking. Prices and AI answers cannot
-                change this order. Matching currencies alone tell us little about the cost of borrowing.
+                then partial overlap, then other or unverified currencies. For identical sets we move known
+                priority conflicts down, prefer the same rate type, then confirmed equal priority, then a
+                closer term. The newest filing breaks ties. A single floating tranche counts as floating. Term
+                is the final maturity year minus the issue year, an approximation unrelated to remaining life.
+                We never infer seniority from silence. Prices and AI answers cannot change this order.
               </p>
             )}
             <p>

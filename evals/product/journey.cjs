@@ -63,6 +63,14 @@ async function test(){
     checks.push('Withdrawal requests, related registrations and one amendment filed under eight SEC numbers');
     await page.getByRole('link',{name:/How reliable is matching/}).click();
     await page.waitForURL(origin+'/evaluation#matching');
+    await page.getByRole('heading',{name:'Which past bond issue is closest?'}).waitFor();
+    await page.getByText('22 → 32',{exact:true}).waitFor();
+    await page.getByRole('button',{name:'Missing evidence',exact:true}).click();
+    await page.getByText('7 → 19',{exact:true}).waitFor();
+    await page.getByLabel('Evidence filter').selectOption('losses');
+    await page.getByRole('status').filter({hasText:'1 of 8'}).waitFor();
+    checks.push('Bond ranking transfer and eight regressions on missing-evidence review');
+    await page.getByRole('button',{name:'Find past events',exact:true}).click();
     await page.getByRole('heading',{name:'Did the right bond issue appear?'}).waitFor();
     await page.getByLabel('What counts as a match?').selectOption('rates');
     await page.getByText('24 → 32',{exact:true}).waitFor();

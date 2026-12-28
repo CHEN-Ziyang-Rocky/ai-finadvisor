@@ -1,0 +1,1164 @@
+{
+  "digest": "f1a9531cb91aba127e46445c2b082394fa24de3c743acba610dc9a5ec6443075",
+  "provider": "deepseek",
+  "calls": [
+    {
+      "id": "0001171843-26-007101",
+      "ids": [
+        "0001171843-26-005939",
+        "0001185185-26-001323",
+        "0001185185-25-001608"
+      ],
+      "version": "v1",
+      "payloadHash": "b757f7f53e05a34550bd341b86daca309365cfd39e59bf0277bd389f1b2abbfe",
+      "labels": [
+        "similar",
+        "different_scope",
+        "different_scope"
+      ],
+      "duration_ms": 471,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 339,
+        "output": 17,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00006104999999999999,
+          0.00012209999999999999
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001171843-26-007101",
+      "ids": [
+        "0001171843-26-005939",
+        "0001185185-26-001323",
+        "0001185185-25-001608"
+      ],
+      "version": "v2",
+      "payloadHash": "b757f7f53e05a34550bd341b86daca309365cfd39e59bf0277bd389f1b2abbfe",
+      "labels": [
+        "similar",
+        "different_scope",
+        "different_scope"
+      ],
+      "duration_ms": 512,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 448,
+        "output": 17,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000058584,
+          0.000117168
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001171843-26-005840",
+      "ids": [
+        "0001185185-23-001300",
+        "0001185185-25-001608",
+        "0001185185-26-001323"
+      ],
+      "version": "v2",
+      "payloadHash": "b4b38d03be41ebf1a61dfe16d02d11213fa92746db61155c0e2de474a664ae4a",
+      "labels": null,
+      "duration_ms": 527,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 436,
+        "output": 18,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.00005738399999999999,
+          0.00011476799999999998
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001171843-26-005840",
+      "ids": [
+        "0001185185-23-001300",
+        "0001185185-25-001608",
+        "0001185185-26-001323"
+      ],
+      "version": "v1",
+      "payloadHash": "b4b38d03be41ebf1a61dfe16d02d11213fa92746db61155c0e2de474a664ae4a",
+      "labels": [
+        "different_scope",
+        "different_scope",
+        "different_scope"
+      ],
+      "duration_ms": 369,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 327,
+        "output": 19,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00006045,
+          0.0001209
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001437749-26-033170",
+      "ids": [
+        "0001437749-26-024230",
+        "0001437749-26-023097",
+        "0001437749-25-017982"
+      ],
+      "version": "v1",
+      "payloadHash": "d1636f1e5f04e4d3742a77b630e145c34a7d31998e6deb90f5098426161cbd70",
+      "labels": [
+        "similar",
+        "unclear",
+        "different_scope"
+      ],
+      "duration_ms": 513,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 353,
+        "output": 16,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00006255,
+          0.0001251
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001437749-26-033170",
+      "ids": [
+        "0001437749-26-024230",
+        "0001437749-26-023097",
+        "0001437749-25-017982"
+      ],
+      "version": "v2",
+      "payloadHash": "d1636f1e5f04e4d3742a77b630e145c34a7d31998e6deb90f5098426161cbd70",
+      "labels": [
+        "similar",
+        "unclear",
+        "different_scope"
+      ],
+      "duration_ms": 555,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 462,
+        "output": 16,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000060084,
+          0.000120168
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001437749-26-024230",
+      "ids": [
+        "0001437749-26-013080",
+        "0001437749-24-017995",
+        "0001437749-26-023097"
+      ],
+      "version": "v2",
+      "payloadHash": "9a45376f678bcabd159576e5b16ac7e4c17ebf19edadd75ba51a4df48f170492",
+      "labels": [
+        "similar",
+        "different_scope",
+        "unclear"
+      ],
+      "duration_ms": 593,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 462,
+        "output": 16,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000060084,
+          0.000120168
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001437749-26-024230",
+      "ids": [
+        "0001437749-26-013080",
+        "0001437749-24-017995",
+        "0001437749-26-023097"
+      ],
+      "version": "v1",
+      "payloadHash": "9a45376f678bcabd159576e5b16ac7e4c17ebf19edadd75ba51a4df48f170492",
+      "labels": [
+        "similar",
+        "different_scope",
+        "different_scope"
+      ],
+      "duration_ms": 344,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 353,
+        "output": 17,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00006314999999999999,
+          0.00012629999999999998
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001171843-26-008231",
+      "ids": [
+        "0001171843-26-007927",
+        "0001104659-26-089471",
+        "0001171843-26-005272"
+      ],
+      "version": "v1",
+      "payloadHash": "2d6296b4f3d34da0a9f3b288a6c520513174d0539e9baa7a857a4fbee368d42c",
+      "labels": [
+        "similar",
+        "different_scope",
+        "different_scope"
+      ],
+      "duration_ms": 470,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 353,
+        "output": 17,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00006314999999999999,
+          0.00012629999999999998
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001171843-26-008231",
+      "ids": [
+        "0001171843-26-007927",
+        "0001104659-26-089471",
+        "0001171843-26-005272"
+      ],
+      "version": "v2",
+      "payloadHash": "2d6296b4f3d34da0a9f3b288a6c520513174d0539e9baa7a857a4fbee368d42c",
+      "labels": [
+        "unclear",
+        "unclear",
+        "unclear"
+      ],
+      "duration_ms": 441,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 462,
+        "output": 16,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000060084,
+          0.000120168
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001171843-26-005272",
+      "ids": [
+        "0001171843-25-007121",
+        "0001171843-26-003183",
+        "0001171843-25-005074"
+      ],
+      "version": "v2",
+      "payloadHash": "cdcd2ff8e9db7f3aa9d9a512ca151d65d50954a27e9361f1caae211c3f557980",
+      "labels": [
+        "unclear",
+        "unclear",
+        "unclear"
+      ],
+      "duration_ms": 461,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 478,
+        "output": 16,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.00006248400000000001,
+          0.00012496800000000001
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001171843-26-005272",
+      "ids": [
+        "0001171843-25-007121",
+        "0001171843-26-003183",
+        "0001171843-25-005074"
+      ],
+      "version": "v1",
+      "payloadHash": "cdcd2ff8e9db7f3aa9d9a512ca151d65d50954a27e9361f1caae211c3f557980",
+      "labels": [
+        "similar",
+        "similar",
+        "similar"
+      ],
+      "duration_ms": 414,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 369,
+        "output": 13,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00006315,
+          0.0001263
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001171843-26-007985",
+      "ids": [
+        "0001171843-26-001393",
+        "0001171843-26-005988",
+        "0001185185-26-002494"
+      ],
+      "version": "v1",
+      "payloadHash": "ecc3cecd17145ea4a18056e2848a844eb0177e2eb15f60f9a978617d182d85ed",
+      "labels": [
+        "different_scope",
+        "similar",
+        "different_scope"
+      ],
+      "duration_ms": 728,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 353,
+        "output": 17,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00006314999999999999,
+          0.00012629999999999998
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001171843-26-007985",
+      "ids": [
+        "0001171843-26-001393",
+        "0001171843-26-005988",
+        "0001185185-26-002494"
+      ],
+      "version": "v2",
+      "payloadHash": "ecc3cecd17145ea4a18056e2848a844eb0177e2eb15f60f9a978617d182d85ed",
+      "labels": [
+        "unclear",
+        "similar",
+        "unclear"
+      ],
+      "duration_ms": 388,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 462,
+        "output": 15,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000059484,
+          0.000118968
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001185185-26-002494",
+      "ids": [
+        "0001185185-25-000598",
+        "0001171843-26-001393",
+        "0001171843-26-002494"
+      ],
+      "version": "v2",
+      "payloadHash": "49b50b0edcbac0fd6933bf17238c0535dfe27e84299f7fc6304447254d3a16f5",
+      "labels": [
+        "similar",
+        "unclear",
+        "unclear"
+      ],
+      "duration_ms": 779,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 448,
+        "output": 15,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000057384,
+          0.000114768
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001185185-26-002494",
+      "ids": [
+        "0001185185-25-000598",
+        "0001171843-26-001393",
+        "0001171843-26-002494"
+      ],
+      "version": "v1",
+      "payloadHash": "49b50b0edcbac0fd6933bf17238c0535dfe27e84299f7fc6304447254d3a16f5",
+      "labels": [
+        "similar",
+        "different_scope",
+        "different_scope"
+      ],
+      "duration_ms": 477,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 339,
+        "output": 17,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00006104999999999999,
+          0.00012209999999999999
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001171843-26-006691",
+      "ids": [
+        "0001171843-26-004772",
+        "0001171843-25-004284",
+        "0001171843-26-006146"
+      ],
+      "version": "v1",
+      "payloadHash": "fa5a4ffef1ed6fed7c3d520100db5db9e08f29e8a161346cb2004510f5a1c2c4",
+      "labels": [
+        "similar",
+        "unclear",
+        "different_scope"
+      ],
+      "duration_ms": 394,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 329,
+        "output": 16,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00005895,
+          0.0001179
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001171843-26-006691",
+      "ids": [
+        "0001171843-26-004772",
+        "0001171843-25-004284",
+        "0001171843-26-006146"
+      ],
+      "version": "v2",
+      "payloadHash": "fa5a4ffef1ed6fed7c3d520100db5db9e08f29e8a161346cb2004510f5a1c2c4",
+      "labels": [
+        "similar",
+        "unclear",
+        "different_scope"
+      ],
+      "duration_ms": 395,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 438,
+        "output": 16,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000056484,
+          0.000112968
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001171843-26-003550",
+      "ids": [
+        "0001171843-25-003377",
+        "0001171843-26-002569",
+        "0001171843-25-004284"
+      ],
+      "version": "v2",
+      "payloadHash": "2a13d04150067da15dbbaec4081cd662044315e18420ef368f353fded5f962cc",
+      "labels": [
+        "similar",
+        "different_scope",
+        "unclear"
+      ],
+      "duration_ms": 359,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 436,
+        "output": 16,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000056183999999999996,
+          0.00011236799999999999
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001171843-26-003550",
+      "ids": [
+        "0001171843-25-003377",
+        "0001171843-26-002569",
+        "0001171843-25-004284"
+      ],
+      "version": "v1",
+      "payloadHash": "2a13d04150067da15dbbaec4081cd662044315e18420ef368f353fded5f962cc",
+      "labels": [
+        "similar",
+        "different_scope",
+        "unclear"
+      ],
+      "duration_ms": 507,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 327,
+        "output": 16,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.000058649999999999996,
+          0.00011729999999999999
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001171843-26-006051",
+      "ids": [
+        "0001171843-26-003864",
+        "0001171843-26-005631",
+        "0001493152-24-014163"
+      ],
+      "version": "v1",
+      "payloadHash": "229a74b3a2a558960ba421a7a4e0159d08d3a23b25824bd3e4083ef36421b4cd",
+      "labels": [
+        "similar",
+        "different_scope",
+        "different_scope"
+      ],
+      "duration_ms": 480,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 349,
+        "output": 17,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00006255,
+          0.0001251
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001171843-26-006051",
+      "ids": [
+        "0001171843-26-003864",
+        "0001171843-26-005631",
+        "0001493152-24-014163"
+      ],
+      "version": "v2",
+      "payloadHash": "229a74b3a2a558960ba421a7a4e0159d08d3a23b25824bd3e4083ef36421b4cd",
+      "labels": [
+        "similar",
+        "different_scope",
+        "different_scope"
+      ],
+      "duration_ms": 504,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 458,
+        "output": 17,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000060084,
+          0.000120168
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001171843-26-005631",
+      "ids": [
+        "0001171843-26-003577",
+        "0001493152-24-014163",
+        "0001171843-26-003864"
+      ],
+      "version": "v2",
+      "payloadHash": "c3261e0468a63f86805cec78737f291268ea98d5d56731b50f979e58244cd184",
+      "labels": [
+        "unclear",
+        "different_scope",
+        "unclear"
+      ],
+      "duration_ms": 895,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 461,
+        "output": 17,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.00006053399999999999,
+          0.00012106799999999999
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001171843-26-005631",
+      "ids": [
+        "0001171843-26-003577",
+        "0001493152-24-014163",
+        "0001171843-26-003864"
+      ],
+      "version": "v1",
+      "payloadHash": "c3261e0468a63f86805cec78737f291268ea98d5d56731b50f979e58244cd184",
+      "labels": [
+        "similar",
+        "different_scope",
+        "unclear"
+      ],
+      "duration_ms": 455,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 352,
+        "output": 16,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.0000624,
+          0.0001248
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001171843-26-006660",
+      "ids": [
+        "0001171843-26-002706",
+        "0001171843-26-004727",
+        "0001171843-26-002737"
+      ],
+      "version": "v1",
+      "payloadHash": "86c814e433eba8052672f5fd2cc31856f1f214167698ef45e7101a67ebe5e97a",
+      "labels": [
+        "different_scope",
+        "similar",
+        "different_scope"
+      ],
+      "duration_ms": 328,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 353,
+        "output": 17,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00006314999999999999,
+          0.00012629999999999998
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001171843-26-006660",
+      "ids": [
+        "0001171843-26-002706",
+        "0001171843-26-004727",
+        "0001171843-26-002737"
+      ],
+      "version": "v2",
+      "payloadHash": "86c814e433eba8052672f5fd2cc31856f1f214167698ef45e7101a67ebe5e97a",
+      "labels": [
+        "unclear",
+        "similar",
+        "different_scope"
+      ],
+      "duration_ms": 546,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 462,
+        "output": 16,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000060084,
+          0.000120168
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001171843-26-002737",
+      "ids": [
+        "0001171843-26-002511",
+        "0001171843-25-002536",
+        "0001171843-26-000283"
+      ],
+      "version": "v2",
+      "payloadHash": "e5105f72a1bb436677d60fab7ffdc50218134f1adc8e407e095f3bc0ce62b33a",
+      "labels": [
+        "different_scope",
+        "similar",
+        "different_scope"
+      ],
+      "duration_ms": 817,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 450,
+        "output": 17,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000058884,
+          0.000117768
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001171843-26-002737",
+      "ids": [
+        "0001171843-26-002511",
+        "0001171843-25-002536",
+        "0001171843-26-000283"
+      ],
+      "version": "v1",
+      "payloadHash": "e5105f72a1bb436677d60fab7ffdc50218134f1adc8e407e095f3bc0ce62b33a",
+      "labels": [
+        "different_scope",
+        "similar",
+        "different_scope"
+      ],
+      "duration_ms": 347,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 341,
+        "output": 17,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00006135,
+          0.0001227
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001171843-26-007891",
+      "ids": [
+        "0001171843-26-005980",
+        "0001193125-26-258315",
+        "0001171843-26-000201"
+      ],
+      "version": "v1",
+      "payloadHash": "157d740ac5b0a5b431ac899b2cea79f1d7df0aca048c018db89411f394f970f8",
+      "labels": [
+        "similar",
+        "different_scope",
+        "different_scope"
+      ],
+      "duration_ms": 485,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 353,
+        "output": 17,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00006314999999999999,
+          0.00012629999999999998
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001171843-26-007891",
+      "ids": [
+        "0001171843-26-005980",
+        "0001193125-26-258315",
+        "0001171843-26-000201"
+      ],
+      "version": "v2",
+      "payloadHash": "157d740ac5b0a5b431ac899b2cea79f1d7df0aca048c018db89411f394f970f8",
+      "labels": [
+        "similar",
+        "different_scope",
+        "unclear"
+      ],
+      "duration_ms": 881,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 462,
+        "output": 16,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000060084,
+          0.000120168
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001193125-26-258315",
+      "ids": [
+        "0001193125-25-136257",
+        "0001171843-25-007756",
+        "0001171843-26-000201"
+      ],
+      "version": "v2",
+      "payloadHash": "ae5004699d992bc426dbbc4f3fd06143d530eaabdbd27217a9f95b50ac7510a5",
+      "labels": [
+        "similar",
+        "unclear",
+        "unclear"
+      ],
+      "duration_ms": 726,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 448,
+        "output": 15,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000057384,
+          0.000114768
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001193125-26-258315",
+      "ids": [
+        "0001193125-25-136257",
+        "0001171843-25-007756",
+        "0001171843-26-000201"
+      ],
+      "version": "v1",
+      "payloadHash": "ae5004699d992bc426dbbc4f3fd06143d530eaabdbd27217a9f95b50ac7510a5",
+      "labels": [
+        "similar",
+        "different_scope",
+        "unclear"
+      ],
+      "duration_ms": 774,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 339,
+        "output": 16,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.000060450000000000006,
+          0.00012090000000000001
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001437749-26-032139",
+      "ids": [
+        "0001437749-25-032157",
+        "0001437749-25-030833",
+        "0001437749-24-030901"
+      ],
+      "version": "v1",
+      "payloadHash": "b0aa9d993a45d35d1419422d9ebec16e0e443059303d0a5659a3ea3cb46b9271",
+      "labels": [
+        "different_scope",
+        "similar",
+        "similar"
+      ],
+      "duration_ms": 410,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 325,
+        "output": 15,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00005775,
+          0.0001155
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001437749-26-032139",
+      "ids": [
+        "0001437749-25-032157",
+        "0001437749-25-030833",
+        "0001437749-24-030901"
+      ],
+      "version": "v2",
+      "payloadHash": "b0aa9d993a45d35d1419422d9ebec16e0e443059303d0a5659a3ea3cb46b9271",
+      "labels": [
+        "unclear",
+        "similar",
+        "similar"
+      ],
+      "duration_ms": 301,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 434,
+        "output": 14,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000054684,
+          0.000109368
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001437749-25-032157",
+      "ids": [
+        "0001437749-25-030833",
+        "0001437749-24-030901",
+        "0001437749-23-027837"
+      ],
+      "version": "v2",
+      "payloadHash": "ef90b62f858e3b69eae22665db9e5251630eba40d8a06bade4fb5e22e1bf54a9",
+      "labels": [
+        "unclear",
+        "unclear",
+        "unclear"
+      ],
+      "duration_ms": 478,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 434,
+        "output": 16,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000055884,
+          0.000111768
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001437749-25-032157",
+      "ids": [
+        "0001437749-25-030833",
+        "0001437749-24-030901",
+        "0001437749-23-027837"
+      ],
+      "version": "v1",
+      "payloadHash": "ef90b62f858e3b69eae22665db9e5251630eba40d8a06bade4fb5e22e1bf54a9",
+      "labels": [
+        "different_scope",
+        "different_scope",
+        "different_scope"
+      ],
+      "duration_ms": 768,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 325,
+        "output": 19,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00006015,
+          0.0001203
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001193125-26-497524",
+      "ids": [
+        "0001193125-26-349179",
+        "0001193125-26-326133",
+        "0001193125-26-114015"
+      ],
+      "version": "v1",
+      "payloadHash": "e1045d733357dfaf41e4bd69c6cc68e845d12174ba19dcf2e1ba57679db9d58e",
+      "labels": [
+        "similar",
+        "unclear",
+        "different_scope"
+      ],
+      "duration_ms": 440,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 333,
+        "output": 16,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00005955,
+          0.0001191
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001193125-26-497524",
+      "ids": [
+        "0001193125-26-349179",
+        "0001193125-26-326133",
+        "0001193125-26-114015"
+      ],
+      "version": "v2",
+      "payloadHash": "e1045d733357dfaf41e4bd69c6cc68e845d12174ba19dcf2e1ba57679db9d58e",
+      "labels": [
+        "similar",
+        "unclear",
+        "unclear"
+      ],
+      "duration_ms": 612,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 442,
+        "output": 15,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000056484,
+          0.000112968
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001193125-26-349179",
+      "ids": [
+        "0001193125-26-326133",
+        "0001193125-26-044673",
+        "0001193125-26-114015"
+      ],
+      "version": "v2",
+      "payloadHash": "be3154612334a8beb1b79db3371e60948be46e8cad0227849a13d6e4e4f35bd9",
+      "labels": [
+        "unclear",
+        "similar",
+        "different_scope"
+      ],
+      "duration_ms": 811,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 443,
+        "output": 16,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000057234,
+          0.000114468
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "0001193125-26-349179",
+      "ids": [
+        "0001193125-26-326133",
+        "0001193125-26-044673",
+        "0001193125-26-114015"
+      ],
+      "version": "v1",
+      "payloadHash": "be3154612334a8beb1b79db3371e60948be46e8cad0227849a13d6e4e4f35bd9",
+      "labels": [
+        "unclear",
+        "similar",
+        "different_scope"
+      ],
+      "duration_ms": 325,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 334,
+        "output": 16,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.0000597,
+          0.0001194
+        ],
+        "rate_date": "2026-12-19"
+      }
+    }
+  ],
+  "model": "deepseek-flash",
+  "checked": "2026-12-28T12:34:21.316Z"
+}

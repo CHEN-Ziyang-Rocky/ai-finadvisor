@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Rocky Finance · Review public filing summaries</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f3f6f7;color:#153d4e;font:16px/1.5 system-ui,sans-serif;margin:0 auto;max-width:840px;padding:clamp(12px,4vw,36px)}
+h1{line-height:1.2;font-size:1.65rem}section,details{background:#fff;border:1px solid #dce6e9;border-radius:14px;padding:18px;margin-block:15px}
+summary,button,label{cursor:pointer}summary{font-weight:600}
+fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px}
+legend{font-weight:700;padding:0 0 10px}
+label,button{padding:12px;border:1px solid #b5d3d4;border-radius:10px;font:inherit;color:inherit;background:white}
+label:has(:checked){border-color:#006662;background:#daf5eb}
+a{color:#006662}button.primary{background:#006662;color:white}button:disabled{opacity:0.5;cursor:default}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
+#progress{color:#11625d;font-weight:700}#status{font-size:.94rem}
+</style></head>
+<body><main><h1>Would these filings make a fair comparison?</h1>
+<p>Use just the two public summaries shown. Don't look up exhibits or use price moves. Mark missing information even if you know the company. Review original filings only after submitting your decisions.</p>
+<details><summary>How to choose a label</summary>
+<p><b>Comparable</b> means the summaries establish the same kind of action and similar scope. The dates or amounts can differ.</p>
+<p><b>Different scope</b> means there is enough information to tell that the actions differ.</p>
+<p><b>Mixed subjects</b> applies when the same filing clearly contains multiple material subjects that complicate comparison.</p>
+<p><b>Unclear</b> applies when the material subject of at least one summary cannot be established. A link to a release alone does not reveal its content.</p></details>
+<p id="progress" aria-live="polite"></p>
+<section aria-label="Filing pair"><h2 id="company"></h2><div id="pair"></div>
+<fieldset><legend>Choose one judgment</legend></fieldset></section>
+<nav aria-label="Review"><button id="previous">Previous</button><button id="next">Next</button><button id="empty">Next unanswered</button><button class="primary" id="save">Download answers</button></nav>
+<p id="status" role="status">Nothing is uploaded. Finish all pairs to download your file before closing this page.</p>
+<details id="sources" hidden><summary>Check sources after completing your review</summary><div id="links"></div></details>
+</main>
+<script>
+'use strict';
+const {edition,rows,labels}=/*PACKET*/;
+const names=['Comparable','Different scope','Mixed subjects','Unclear'];
+const by=id=>document.getElementById(id);
+const answers=new Map();
+let position=0;
+function update(){
+  by('progress').textContent='Pair '+(position+1)+' of '+rows.length+' · '+answers.size+' answered';
+  by('previous').disabled=position===0;
+  by('next').disabled=position===rows.length-1;
+  by('empty').disabled=answers.size===rows.length;
+  by('save').disabled=answers.size!==rows.length;
+}
+labels.forEach((key,i)=>{
+  const label=document.createElement('label'),input=document.createElement('input');
+  input.type='radio';input.name='decision';input.value=key;
+  input.onchange=()=>{answers.set(rows[position].code,key);update()};
+  label.append(input,' '+names[i]);document.querySelector('fieldset').append(label);
+});
+function show(i){
+  position=i;
+  const row=rows[i];
+  by('company').textContent=row.reference.ticker+(row.topic?' · '+row.topic:'');
+  by('pair').replaceChildren();by('links').replaceChildren();
+  for(const [role,doc] of [['Reference',row.reference],['Earlier',row.earlier]]){
+    const heading=document.createElement('strong'),paragraph=document.createElement('p'),link=document.createElement('a');
+    heading.textContent=role+' · '+doc.date;paragraph.textContent=doc.summary;
+    by('pair').append(heading,paragraph);
+    link.href=doc.url;link.textContent=role+' 8-K ↗';link.target='_blank';link.rel='noopener noreferrer';by('links').append(link,' ');
+  }
+  document.querySelectorAll('input').forEach(el=>{el.checked=el.value===answers.get(row.code)});
+  update();
+}
+by('previous').onclick=()=>show(position-1);
+by('next').onclick=()=>show(position+1);
+by('empty').onclick=()=>show(rows.findIndex(r=>!answers.has(r.code)));
+by('save').onclick=()=>{
+  if(answers.size!==rows.length)return;
+  const result={edition,answers:rows.map(r=>({code:r.code,label:answers.get(r.code)}))};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(result)],{type:'application/json'}));
+  const link=document.createElement('a');link.href=url;link.download='completed.json';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+  document.querySelectorAll('input').forEach(el=>{el.disabled=true});
+  by('sources').hidden=false;
+  by('status').textContent='Answers locked. You can download them again and inspect the filings below.';
+};
+show(0);
+</script></body></html>

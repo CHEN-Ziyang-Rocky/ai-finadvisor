@@ -35,6 +35,7 @@ function beforeReview(t) {
   write('tracking/footer-rechecks.json', { files: {} });
   write('risk/catalog.json', { events: [] });
   write('risk/denominations.json', {});
+  write('risk/terms.json', {});
   return require(path.join(root, 'tracking'));
 }
 

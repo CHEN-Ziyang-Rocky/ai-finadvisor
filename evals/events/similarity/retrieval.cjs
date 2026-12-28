@@ -7,7 +7,6 @@ const {
   events,
   anchorFor,
   horizons,
-  planFor,
   selectHistory,
   currenciesFor,
 } = require('../../../backend/events/risk/match');
@@ -18,6 +17,10 @@ const facts = require('./extracted.json');
 const verification = require('./verification.json');
 const original = new Set(events.flatMap((x) => [x.id, x.ticker]));
 const start = '2024-03-01';
+// The archived comparison must keep using the original currency/date order.
+function planFor(id, horizon) {
+  return selectHistory(anchorFor(id), horizon, events, undefined, undefined, {}, 'currency');
+}
 const ids = (rows) => rows.map((x) => x.id);
 const external = new Map(cases.map((row) => [row.id, row]));
 const round = (n) => Number(n.toFixed(6));
@@ -132,7 +135,7 @@ function screen(extended) {
     .map((a) => {
       const pool = list.filter((b) => validPool(a, b));
       const before = priorHistory(a, 5, list);
-      const after = selectHistory(a, 5, list, {}, facts).history;
+      const after = selectHistory(a, 5, list, {}, facts, {}, 'currency').history;
       validateSelection(a, pool, before);
       validateSelection(a, pool, after);
       return {
@@ -245,4 +248,4 @@ function report() {
     extended: screen(true),
   };
 }
-module.exports = { report, screen, summarize, regression, asCandidate };
+module.exports = { report, screen, summarize, regression, asCandidate, validPool, validateSelection };

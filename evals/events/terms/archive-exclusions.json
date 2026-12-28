@@ -1,0 +1,35 @@
+[
+  {
+    "ticker": "LLY",
+    "id": "0001193125-22-022446",
+    "at": "2022-01-31T08:27:07-05:00",
+    "filed": "2022-01-31",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000119312522022446/d275834d8k.htm",
+    "bodySha256": "33fcec8665d28c738535de856c59613a8050a2bae56615dc77497e50a9f20607",
+    "sector": "other",
+    "reason": "redemption"
+  },
+  {
+    "ticker": "LLY",
+    "id": "0001193125-21-270093",
+    "at": "2021-09-10T16:54:59-04:00",
+    "filed": "2021-09-10",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000119312521270093/d129207d8k.htm",
+    "bodySha256": "648f75be311cd707d872e4d32e3b7905de52caf6da2653df34b47f5444a296f1",
+    "sector": "other",
+    "reason": "no-confirmed-close"
+  },
+  {
+    "ticker": "LLY",
+    "id": "0001193125-21-174261",
+    "at": "2021-05-27T06:52:07-04:00",
+    "filed": "2021-05-27",
+    "items": "8.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000119312521174261/d175510d8k.htm",
+    "bodySha256": "019e20273c89ee107b873a51860fee1f75210dc94a302d900016cccaabff5824",
+    "sector": "other",
+    "reason": "no-qualifying-sale"
+  }
+]

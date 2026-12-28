@@ -33,14 +33,16 @@
 ## 用 40 秒说清检索与模型的区别
 
 1. 打开[苹果补充公告](https://finance.imrocky.com/events#history/0001140361-26-035325)，沿 Filing timeline 回到 4 月原件。说明系统按 SEC 受理编号增量保存，9 月披露的薪酬信息不会提前写入 4 月的比较。
-2. 打开[匹配评测](https://finance.imrocky.com/evaluation#matching)。过去按时间截断，亚马逊同一轮融资的欧元公告挤掉了美元公告。点 Replay AMZN 展示按币种排序、再合并融资批次后的第一条。原题找回 26/28→28/28。换成外部公司并加上未参与排序的浮息条件，前三命中 24/33→32/33。说明为什么还保留百事漏选。
-3. 点 AI review。新旧提示词对 84 对外部案例都答对 70 对。新版把证据不足识别从 13/22 提高到 21/22，同时多了 5 次不必要的弃答。点 Regressed 查看原件，说明为何暂缓替换。原七家公司 81/84 是另一批题的二分类成绩，可在 Original benchmark 查看。新题按公司隔离，仍是项目内部标签。
+2. 打开[债券对照](https://finance.imrocky.com/evaluation#matching/terms)。新公司有 40 次查询，8 次找不到符合条件的历史记录。其余 32 次，按币种和日期排序首条命中 22 次，加入利率结构、偿付顺序和期限后命中 32 次。展开 PepsiCo，解释之前有一笔子公司发行被当成母公司借款。移除它后旧算法已能排到第三，期限更接近的发行排第一才是排序带来的收益。
+3. 点 [Missing evidence](https://finance.imrocky.com/evaluation#matching/evidence)。10 家新公司共 60 对，DeepSeek 两套提示词分别答对 39、43 对。新版更能识别证据不足，但漏掉 4 对真正相似的披露，另有一批响应无效。选 Regressed 看原件，所以保留原提示词。也要主动说明旧版的局限，两份材料都没有交代主题时，三组都误认为相似。
 
-如果被问到样本偏差，展开 **AI decisions by issuer**。8 对正文只指向附件的样本都来自 Verizon。删去这家公司的全部 12 对后，原版得分为 64/72，候选为 60/72。这个事后检查说明下一批要补哪些样本。预先约定的上线标准仍以完整评测为准。
+如果被问到泛化能力，展开 **What if we require confirmed repayment priority?**。要求双方偿付顺序都明确且相同后有 27 次可比，首条命中 17→27。10 次提升分布在 5 家公司，去掉任意一家后至少保留 6 次。排序和检查标准有共同的条款特征，不能据此宣称 AI 对新市场有 100% 准确率。七姐妹原有 672 个排序结果都没改变，新增价值是展示条款差异，并验证规则在更广样本上的表现。
+
+[首轮检索](https://finance.imrocky.com/evaluation#matching/retrieval)保留了亚马逊与 Alphabet 两起漏选的复现。首轮 84 对 AI 评测只有 Verizon 的 8 对自然缺证样本。第二批补测了 10 家其他公司，分别报告两个样本的成绩。两批都由项目内部标注，仍待独立复核。
 
 可用于英文简历的表述
 
-- Improved top-three retrieval from 24/33 to 32/33 eligible bond queries on held-out issuers using a currency-first ranker and a stricter rate-type evaluation. Compared DeepSeek prompts on 84 separate SEC filing pairs and retained the original after measuring excess abstentions.
+- Built an auditable SEC filing ranker and improved first-result hits from 22 to 32 on 32 eligible bond queries across new issuers. Compared DeepSeek prompts on 60 additional filing pairs and retained the original after finding four missed matches and one invalid response batch.
 
 ## 面试追问
 

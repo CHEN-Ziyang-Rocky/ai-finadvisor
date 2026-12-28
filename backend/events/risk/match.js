@@ -2,6 +2,8 @@
 // Keep the candidate order independent of prices, holdings and model output.
 const catalog = require('./catalog.json');
 const denominations = require('./denominations.json');
+const terms = require('./terms.json');
+const activeOrder = 'term';
 const horizons = [1, 3, 5, 20];
 const { events, symbols, filingCutoff, lastClose, priceSha256, otherSymbols, aliases, version } = catalog;
 const topics = {
@@ -62,9 +64,42 @@ function currencyRelation(anchor, row, facts = denominations) {
   return a.some((x) => b.includes(x)) ? 'partial' : 'different';
 }
 const priority = { exact: 2, partial: 1, different: 0, unknown: 0 };
+// Each fact describes a single primary document, never an expected match.
+// This is the original longest calendar term, not duration or remaining life.
+function termsFor(row, map = terms) {
+  if (row?.topic !== 'notes' || !Object.hasOwn(map, row.id)) return null;
+  const { lastDue, priority, structure } = map[row.id];
+  const years = lastDue - Number(row.at?.slice(0, 4));
+  if (!Number.isInteger(years) || years <= 0 || !priority || !structure) return null;
+  return { lastDue, years, priority, structure };
+}
+function termRelation(anchor, row, map = terms) {
+  const a = termsFor(anchor, map);
+  const b = termsFor(row, map);
+  if (!a || !b) return null;
+  const known = a.priority !== 'unknown' && b.priority !== 'unknown';
+  return {
+    tier: known ? (a.priority === b.priority ? 'same' : 'different') : 'unknown',
+    sameRate: a.structure === b.structure,
+    distance: Math.abs(a.years - b.years),
+  };
+}
+function noteRank(anchor, row, facts, map, order) {
+  const basket = currencyRelation(anchor, row, facts);
+  const score = priority[basket];
+  const detail = basket === 'exact' && order !== 'currency' && termRelation(anchor, row, map);
+  if (!detail) return [score, 0, 0, 0, 0];
+  return [
+    score,
+    detail.tier === 'different' ? -1 : 0,
+    Number(detail.sameRate),
+    Number(detail.tier === 'same'),
+    order === 'term' ? 1 / (1 + detail.distance) : 0,
+  ];
+}
 // Only trusted in-process callers can supply a corpus. The external panels
 // exercise this same function with no reference labels or price observations.
-function selectHistory(anchor, horizon, rows, guard, facts = denominations) {
+function selectHistory(anchor, horizon, rows, guard, facts = denominations, map = terms, order = activeOrder) {
   const held = new Set(guard?.held || []);
   if (!anchor || !horizons.includes(horizon) || held.has(anchor.id)) return null;
   const date = anchor.at?.slice(0, 10) || filingCutoff;
@@ -78,8 +113,13 @@ function selectHistory(anchor, horizon, rows, guard, facts = denominations) {
   // Sort BEFORE collapsing tranches of a single episode and limiting to three.
   // Non-note topics keep the catalog's descending acceptance order.
   if (anchor.topic === 'notes') {
-    const score = (r) => priority[currencyRelation(anchor, r, facts)];
-    candidates.sort((a, b) => score(b) - score(a) || b.at.localeCompare(a.at));
+    const ranks = new Map(candidates.map((row) => [row, noteRank(anchor, row, facts, map, order)]));
+    candidates.sort((a, b) => {
+      const x = ranks.get(a);
+      const y = ranks.get(b);
+      for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return y[i] - x[i];
+      return b.at.localeCompare(a.at);
+    });
   }
   const history = [];
   const episodes = new Set(anchor.episode ? [anchor.episode] : []);
@@ -137,6 +177,9 @@ function reviewedLabel(anchor, row, assessment) {
   return { id: row.id, assessment, basis: 'model' };
 }
 module.exports = {
+  activeOrder,
+  termsFor,
+  termRelation,
   currenciesFor,
   currencyRelation,
   selectHistory,

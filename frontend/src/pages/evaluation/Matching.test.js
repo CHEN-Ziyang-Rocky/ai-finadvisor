@@ -33,6 +33,7 @@ test('shows full and shortlisted denominators, then allows inspection of referen
 });
 test('external ranks count no-history queries separately and show the stricter miss', () => {
   render(<Matching />);
+  fireEvent.click(screen.getByRole('button', { name: 'Find past events' }));
   const panel = within(screen.getByRole('region', { name: 'Retrieval results' }));
   expect(panel.getByText('20 → 36')).toBeVisible();
   expect(panel.getByText('30 → 36')).toBeVisible();
@@ -85,6 +86,7 @@ test('external reviewer separates missing bodies, shortened views, mixed cases a
 });
 test('issuer breakdowns change with the eligibility rules and distinguish the single exhibit-only issuer', () => {
   render(<Matching />);
+  fireEvent.click(screen.getByRole('button', { name: 'Find past events' }));
   fireEvent.click(screen.getByText('Top-three matches by issuer'));
   expect(screen.getByText(/Of 11 issuers, 5 improved/)).toHaveTextContent(
     'smallest net change in top-three hits is 4.'

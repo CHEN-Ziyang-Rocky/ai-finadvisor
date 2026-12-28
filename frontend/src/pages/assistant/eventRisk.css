@@ -304,6 +304,18 @@
   background: #fff2da;
   color: #784609;
 }
+.er-terms {
+  display: grid;
+  gap: 3px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #365568;
+  margin: 4px 0 12px;
+}
+.er-terms strong {
+  font-weight: 600;
+  color: #24485a;
+}
 .er-flag {
   font-size: 13px;
   color: #744623;

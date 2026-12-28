@@ -167,7 +167,7 @@ export default function Evaluation(){
     window.addEventListener('hashchange',change);
     return ()=>window.removeEventListener('hashchange',change);
   },[]);
-  const matching=hash==='#matching',runs=hash.startsWith('#runs'),safety=hash==='#safety',models=hash==='#models',events=hash==='#events'||hash.startsWith('#events/');
+  const matching=hash==='#matching'||hash.startsWith('#matching/'),runs=hash.startsWith('#runs'),safety=hash==='#safety',models=hash==='#models',events=hash==='#events'||hash.startsWith('#events/');
   return <main className="ev">
     <div className="ev-title"><div><div>ROCKY FINANCE / RESEARCH ASSISTANT</div><h1>Evaluation dashboard</h1></div>
       <nav aria-label="Evaluation views"><a aria-current={!runs&&!safety&&!models&&!events&&!matching?'page':undefined} href="#reliability">Reliability</a>
@@ -178,6 +178,6 @@ export default function Evaluation(){
         <a aria-current={runs?'page':undefined} href="#runs">My runs</a></nav>
     </div>
     {matching?<Matching/>:events?<Events key={hash} path={hash}/>:models?<Models/>:safety?<Safety/>:runs?<Runs selected={hash.split('/')[1]}/>:<Reliability/>}
-    <footer><a href={'https://github.com/CHEN-Ziyang-Rocky/ai-finadvisor/blob/main/evals/'+(matching?'events/similarity/README.md':events?'events/study/README.md':models?'models/README.md':safety?'safety/README.md':'retrieval/RELIABILITY.md')}>Method and test data ↗</a> · <a href="/tools/assistant">Open research assistant →</a></footer>
+    <footer><a href={'https://github.com/CHEN-Ziyang-Rocky/ai-finadvisor/blob/main/evals/'+(matching?'events/terms/README.md':events?'events/study/README.md':models?'models/README.md':safety?'safety/README.md':'retrieval/RELIABILITY.md')}>Method and test data ↗</a> · <a href="/tools/assistant">Open research assistant →</a></footer>
   </main>;
 }

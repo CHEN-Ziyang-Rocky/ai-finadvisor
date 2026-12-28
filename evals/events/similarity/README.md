@@ -1,6 +1,8 @@
 # How does a better shortlist change event research?
 
-[Run the interactive comparison](https://finance.imrocky.com/evaluation#matching) · [Frozen protocol](PROTOCOL.md) · [Original seven-issuer benchmark](../continuous/README.md)
+**Archived on 28 December 2026.** This screen included an issue by a PepsiCo financing subsidiary. Dropping it alone restores the floating-presence top-three count from 32/33 to 33/33. See the [issuer correction, new terms benchmark and separate AI extension](../terms/README.md). The numbers below preserve the original experiment.
+
+[Run the archived comparison](https://finance.imrocky.com/evaluation#matching/retrieval) · [Frozen protocol](PROTOCOL.md) · [Original seven-issuer benchmark](../continuous/README.md)
 
 ## Deployment decision · 27 December 2026 UTC
 

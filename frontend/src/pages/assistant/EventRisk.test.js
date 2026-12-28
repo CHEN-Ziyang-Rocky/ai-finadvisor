@@ -414,9 +414,16 @@ test('one-click examples show the real SEC basis, partial overlap and an auditab
   const best = screen.getAllByRole('article', { name: /Prior event/ })[0];
   expect(best).toHaveAccessibleName('Prior event 2025-05-06');
   expect(within(best).getByText('EUR · Same currencies')).toBeVisible();
+  expect(within(best).getByText(/Fixed rate · Priority unconfirmed/)).toBeVisible();
+  expect(within(best).getByText(/Different rate type/)).toHaveTextContent('Priority comparison unavailable');
   expect(screen.getAllByText(/Some currencies in common/)).toHaveLength(2);
   const output = eventRecord(planFor('0001193125-26-449835', 5), null, null, { move: '-5' }, []);
   expect(output.anchor.note_currencies).toEqual(['EUR']);
+  expect(output.anchor.note_terms).toEqual({
+    structure: 'floating', lastDue: 2045, priority: 'senior', years: 19,
+  });
+  expect(output.comparisons[0].term_relation).toEqual({ tier: 'unknown', sameRate: false, distance: 10 });
+  expect(output.matching.note_basis).toMatch(/Calendar estimates/);
   expect(output.comparisons.map((r) => [r.rank, r.currency_relation])).toEqual([
     [1, 'exact'],
     [2, 'partial'],

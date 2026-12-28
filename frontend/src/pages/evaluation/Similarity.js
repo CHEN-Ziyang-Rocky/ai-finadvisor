@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { BondStudy, MissingEvidence } from './BondStudy';
 import study from './similarity.json';
 import './similarity.css';
 
@@ -13,6 +14,8 @@ const labels = {
 const protocol =
   'https://github.com/CHEN-Ziyang-Rocky/ai-finadvisor/blob/main/evals/events/similarity/PROTOCOL.md';
 const methods = [
+  ['terms', 'Bond terms'],
+  ['evidence', 'Missing evidence'],
   ['retrieval', 'Find past events'],
   ['review', 'AI review'],
   ['archive', 'Original benchmark'],
@@ -123,7 +126,7 @@ function ExploreRanks({ panel, strict }) {
         </p>
         <div className="ev-pair">
           <RankList title="Before · newest first" ids={row.before} relevant={eligible} strict={strict} />
-          <RankList title="Now · currency first" ids={row.after} relevant={eligible} strict={strict} />
+          <RankList title="Archived · currency first" ids={row.after} relevant={eligible} strict={strict} />
         </div>
         {!!eligible.length && !row.after.some((x) => eligible.includes(x)) && (
           <p className="ev-note">
@@ -206,8 +209,8 @@ function ByIssuer({ panel, strict }) {
         <thead>
           <tr>
             <th scope="col">Ticker</th>
-            <th scope="col">{panel ? 'Previous' : 'Current'}</th>
-            <th scope="col">{panel ? 'Current' : 'Candidate'}</th>
+            <th scope="col">{panel ? 'Date' : 'Current'}</th>
+            <th scope="col">{panel ? 'Currency' : 'Candidate'}</th>
           </tr>
         </thead>
         <tbody>
@@ -243,8 +246,11 @@ function Retrieval() {
           <span>External SEC filings · through Dec 23, 2026</span>
         </div>
         <p>
-          Compare the same issuer’s offerings by their full set of currencies. The old search took the newest
-          filings. The current search ranks currencies first, then date.
+          This archived experiment compared newest-first search with ordering by currency, then date.
+        </p>
+        <p className="bt-alert">
+          <b>Historical results.</b> The original screen included one offering by a PepsiCo subsidiary.
+          The <a href="#matching/terms">corrected study</a> separates that data correction from the ranking change.
         </p>
         <div className="es-settings">
           <label>
@@ -621,18 +627,35 @@ function Review() {
   );
 }
 
+function currentStudy() {
+  const id = window.location.hash.split('/')[1];
+  return methods.some(([key]) => key === id) ? id : 'terms';
+}
 export default function Similarity({ children }) {
-  const [view, setView] = useState('retrieval');
+  const [view, setView] = useState(currentStudy);
+  useEffect(() => {
+    const change = () => setView(currentStudy());
+    window.addEventListener('hashchange', change);
+    return () => window.removeEventListener('hashchange', change);
+  }, []);
+  function choose(code) {
+    setView(code);
+    if (window.location.hash.startsWith('#matching')) window.location.hash = 'matching/' + code;
+  }
   return (
     <div className="es-panel">
       <div className="es-modes" role="group" aria-label="Matching studies">
         {methods.map(([code, title]) => (
-          <button type="button" key={code} aria-pressed={view === code} onClick={() => setView(code)}>
+          <button type="button" key={code} aria-pressed={view === code} onClick={() => choose(code)}>
             {title}
           </button>
         ))}
       </div>
-      {view === 'retrieval' ? <Retrieval /> : view === 'review' ? <Review /> : children}
+      {view === 'terms' && <BondStudy />}
+      {view === 'evidence' && <MissingEvidence />}
+      {view === 'retrieval' && <Retrieval />}
+      {view === 'review' && <Review />}
+      {view === 'archive' && children}
     </div>
   );
 }

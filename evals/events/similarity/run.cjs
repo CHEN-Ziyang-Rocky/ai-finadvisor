@@ -3,7 +3,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { reviewEvidence } = require('../../../backend/assistant/eventRisk');
-const { verify, preflight, tasks, input, prompts, labels, hash } = require('./review.cjs');
+const experiment = require('./review.cjs');
+const { preflight, tasks, prompts, labels, hash } = experiment;
 const { report } = require('./retrieval.cjs');
 const recorded = require('./recorded.json');
 const output = path.resolve(__dirname, '../../../frontend/src/pages/evaluation/similarity.json');
@@ -70,7 +71,8 @@ function decision(a, b) {
     ? 'v2'
     : 'v1';
 }
-function score(run = recorded) {
+function score(run = recorded, study = experiment) {
+  const { verify, tasks, input } = study;
   const list = tasks();
   verify(run, list);
   const rows = input.batches.flatMap((g, i) => {

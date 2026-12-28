@@ -9,6 +9,8 @@ import {
   filingCutoff,
   currenciesFor,
   currencyRelation,
+  termsFor,
+  termRelation,
 } from './generated/match';
 
 export const priceSource =
@@ -124,7 +126,12 @@ export function eventRecord(plan, snapshot, panel, trial, reviews) {
     supplementSha256,
     additional,
     hypothetical,
-    ...(topic === 'notes' ? { note_currencies: currenciesFor({ id, topic }) } : {}),
+    ...(topic === 'notes'
+      ? {
+          note_currencies: currenciesFor({ id, topic }),
+          note_terms: termsFor({ id, topic, at }),
+        }
+      : {}),
   });
   const record = (row) => ({
     source: describe(row),
@@ -153,8 +160,14 @@ export function eventRecord(plan, snapshot, panel, trial, reviews) {
       rule: 'Same issuer and reviewed topic. Up to three completed episodes with non-overlapping windows. No outcome ranking.',
       order:
         anchor.topic === 'notes'
-          ? 'Full note currency set, partial overlap, then other or unverified. Most recent first within a group. Rank before collapsing episodes.'
+          ? 'Full note currency set, partial overlap, then other or unverified. For a full match only, avoid known priority conflicts, prefer matching rate structure, then confirmed equal priority, then closer longest original term. Newest breaks ties. Rank before collapsing episodes.'
           : 'Most recent first.',
+      ...(anchor.topic === 'notes'
+        ? {
+            note_basis:
+              'Reviewed SEC filings. Years = latest due year minus issue year. Distance = absolute difference in years. Calendar estimates only. Unknown priority does not establish equal rank. Floating includes any floating tranche.',
+          }
+        : {}),
       ending_before: date,
       skipped,
       filing_cutoff: filingCutoff,
@@ -178,7 +191,9 @@ export function eventRecord(plan, snapshot, panel, trial, reviews) {
     comparisons: history.map((r, i) => ({
       ...record(r),
       rank: i + 1,
-      ...(anchor.topic === 'notes' ? { currency_relation: currencyRelation(anchor, r) } : {}),
+      ...(anchor.topic === 'notes'
+        ? { currency_relation: currencyRelation(anchor, r), term_relation: termRelation(anchor, r) }
+        : {}),
     })),
     later_or_related: related.map(describe),
     used_outcome_for_matching: false,
