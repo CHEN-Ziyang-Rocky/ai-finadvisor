@@ -1,0 +1,1014 @@
+{
+  "sources": [
+    {
+      "ticker": "ROYL",
+      "id": "0001171843-26-007101",
+      "at": "2026-11-04T09:00:24-05:00",
+      "filed": "2026-11-04",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1694617/000117184326007101/f8k_110326.htm",
+      "bodySha256": "a37ea08beeda9f2f6d6999a74cac606d69d368757240018e95784394ecadbe14",
+      "title": "Other Events. The registrant issued a press release and incorporated Exhibit 99.1 by reference."
+    },
+    {
+      "ticker": "ROYL",
+      "id": "0001171843-26-005939",
+      "at": "2026-09-09T09:40:18-04:00",
+      "filed": "2026-09-09",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1694617/000117184326005939/f8k_090926.htm",
+      "bodySha256": "1099acbb0fe1610fb0e4de703fc3b565537debc1fe8b3137c82c7435fd4d15e0",
+      "title": "Other Events. The registrant issued a press release and incorporated Exhibit 99.1 by reference."
+    },
+    {
+      "ticker": "ROYL",
+      "id": "0001171843-26-005840",
+      "at": "2026-09-01T16:46:16-04:00",
+      "filed": "2026-09-01",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1694617/000117184326005840/f8k_090126.htm",
+      "bodySha256": "d1105639e185e8a680b3b858c1bc6c5a44b60e75e2e791cf48b3028d8c95ab1c",
+      "title": "Other Events. The registrant issued a press release and incorporated Exhibit 99.1 by reference."
+    },
+    {
+      "ticker": "ROYL",
+      "id": "0001185185-26-001323",
+      "at": "2026-04-10T06:03:30-04:00",
+      "filed": "2026-04-10",
+      "items": "5.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1694617/000118518526001323/royl8k040726.htm",
+      "bodySha256": "e431938893eb02f8c8c86339acd4cd437af477438592e209d9f9567f7c405d76",
+      "title": "A new board member was appointed."
+    },
+    {
+      "ticker": "ROYL",
+      "id": "0001185185-25-001608",
+      "at": "2025-11-03T12:01:15-05:00",
+      "filed": "2025-11-03",
+      "items": "4.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1694617/000118518525001608/royl8k103125.htm",
+      "bodySha256": "8e04aa6c4701e33052f3d3782a1d4cff04bd79550df2548e66a96bb59ef90a18",
+      "title": "The registrant reported a change of independent accounting firm."
+    },
+    {
+      "ticker": "ROYL",
+      "id": "0001185185-23-001300",
+      "at": "2023-12-14T08:22:29-05:00",
+      "filed": "2023-12-14",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/1694617/000118518523001300/royaleinc20231213_8k.htm",
+      "bodySha256": "558741e00b03dcd7e729f00d657de31f34b03215b11cd8efbcef262785f0845e",
+      "title": "The annual meeting voting results were reported."
+    },
+    {
+      "ticker": "CNOB",
+      "id": "0001437749-26-023097",
+      "at": "2026-07-09T07:30:47-04:00",
+      "filed": "2026-07-09",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/712771/000143774926023097/cnob20260526_8k.htm",
+      "bodySha256": "af468f1aa7b404c050acff73fc84875a0a9311b0d02a11d81065a0fec2743284",
+      "title": "Other Events. The registrant issued a press release and incorporated Exhibit 99.1 by reference."
+    },
+    {
+      "ticker": "CNOB",
+      "id": "0001437749-26-033170",
+      "at": "2026-10-22T07:30:18-04:00",
+      "filed": "2026-10-22",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/712771/000143774926033170/cnob20260728d_8k.htm",
+      "bodySha256": "a2a94f749032207855c02f20de13c2115df5ec7ed0408b6fa4b696ed4a2b3a9b",
+      "title": "Results of operations and financial condition. The registrant issued a press release attached as Exhibit 99.1."
+    },
+    {
+      "ticker": "CNOB",
+      "id": "0001437749-26-024230",
+      "at": "2026-07-23T07:30:10-04:00",
+      "filed": "2026-07-23",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/712771/000143774926024230/cnob20260423_8k.htm",
+      "bodySha256": "3d921fff6ba205ed60fcdb9a50cd5dedd67fae47060b48029436e707610ed731",
+      "title": "Results of operations and financial condition. The registrant issued a press release attached as Exhibit 99.1."
+    },
+    {
+      "ticker": "CNOB",
+      "id": "0001437749-26-013080",
+      "at": "2026-04-23T07:30:13-04:00",
+      "filed": "2026-04-23",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/712771/000143774926013080/cnob20260224c_8k.htm",
+      "bodySha256": "ecd53370b1b52e757e18da3f91b5775678cd032559bd209ef9be36e888dc3309",
+      "title": "Results of operations and financial condition. The registrant issued a press release attached as Exhibit 99.1."
+    },
+    {
+      "ticker": "CNOB",
+      "id": "0001437749-25-017982",
+      "at": "2025-05-21T16:01:00-04:00",
+      "filed": "2025-05-21",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/712771/000143774925017982/cnob20250416c_8k.htm",
+      "bodySha256": "71aee697006218a5a2e718606b412eaedfaf689d32a146ee31e2b500ece0ba65",
+      "title": "The annual meeting voting results were reported."
+    },
+    {
+      "ticker": "CNOB",
+      "id": "0001437749-24-017995",
+      "at": "2024-05-22T16:01:15-04:00",
+      "filed": "2024-05-22",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/712771/000143774924017995/cnob20231120_8k.htm",
+      "bodySha256": "7e97a3b6f38a7132aa63b32a735ae93897127ec40ff02d8843ff32c0426502ce",
+      "title": "The annual meeting voting results were reported."
+    },
+    {
+      "ticker": "BAM",
+      "id": "0001171843-26-008231",
+      "at": "2026-12-22T17:00:17-05:00",
+      "filed": "2026-12-22",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1937926/000117184326008231/f8k_122226.htm",
+      "bodySha256": "030b361dd3093a9ba7a1ceabea310e12768994cdf176ac78cf317a8edbb8a143",
+      "title": "Other Events. The registrant issued a press release and incorporated Exhibit 99.1 by reference."
+    },
+    {
+      "ticker": "BAM",
+      "id": "0001171843-26-007927",
+      "at": "2026-12-07T06:45:16-05:00",
+      "filed": "2026-12-07",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1937926/000117184326007927/f8k_120726.htm",
+      "bodySha256": "8a90531aa3eaf5fb77a602696d5873613a477b5d11986a9da2b197188d3af741",
+      "title": "Other Events. The registrant issued a press release and incorporated Exhibit 99.1 by reference."
+    },
+    {
+      "ticker": "BAM",
+      "id": "0001104659-26-089471",
+      "at": "2026-08-03T07:54:10-04:00",
+      "filed": "2026-08-03",
+      "items": "2.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1937926/000110465926089471/tm2619556d1_8k.htm",
+      "bodySha256": "477b3b0dc30671126c08bd5a0c968f67c8246546e9f039cae8a678eb19690001",
+      "title": "Brookfield reported completing the Oaktree acquisition."
+    },
+    {
+      "ticker": "BAM",
+      "id": "0001171843-26-005272",
+      "at": "2026-08-05T18:53:22-04:00",
+      "filed": "2026-08-06",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1937926/000117184326005272/f8k_080526.htm",
+      "bodySha256": "cfa49adb6879d0fc5ffa4f13d03ed1be294492ea01eeecf8d3fa0ef484e00d3a",
+      "title": "Results of operations and financial condition. The registrant issued a press release attached as Exhibit 99.1."
+    },
+    {
+      "ticker": "BAM",
+      "id": "0001171843-26-003183",
+      "at": "2026-05-08T06:45:18-04:00",
+      "filed": "2026-05-08",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1937926/000117184326003183/f8k_050826.htm",
+      "bodySha256": "a1cd4acf0b825cf8a6d5fe787e50f46038c3235269cf20d8d44d800bb0bf570a",
+      "title": "Results of operations and financial condition. The registrant issued a press release attached as Exhibit 99.1."
+    },
+    {
+      "ticker": "BAM",
+      "id": "0001171843-25-007121",
+      "at": "2025-11-07T06:45:30-05:00",
+      "filed": "2025-11-07",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1937926/000117184325007121/f8k_110725.htm",
+      "bodySha256": "b76eadfb44c3017c89b322aceee0617afb27dfebb7cbccc210d51f534ec375ac",
+      "title": "Results of operations and financial condition. The registrant issued a press release attached as Exhibit 99.1."
+    },
+    {
+      "ticker": "BAM",
+      "id": "0001171843-25-005074",
+      "at": "2025-08-06T06:45:29-04:00",
+      "filed": "2025-08-06",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1937926/000117184325005074/f8k_080625.htm",
+      "bodySha256": "edcf24998b737af1ca7d8375615ed20452a8023a022b378f74c1c288c65552b4",
+      "title": "Results of operations and financial condition. The registrant issued a press release attached as Exhibit 99.1."
+    },
+    {
+      "ticker": "HOFT",
+      "id": "0001171843-26-001393",
+      "at": "2026-03-06T21:10:47-05:00",
+      "filed": "2026-03-09",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1077688/000117184326001393/f8k_030726.htm",
+      "bodySha256": "3d346db6766a595c45cb5c18fe1f5a6dd1267a5ef52335000401b87ce8387e34",
+      "title": "Other Events. The registrant issued a press release and incorporated Exhibit 99.1 by reference."
+    },
+    {
+      "ticker": "HOFT",
+      "id": "0001171843-26-007985",
+      "at": "2026-12-10T06:01:19-05:00",
+      "filed": "2026-12-10",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1077688/000117184326007985/f8k_120926.htm",
+      "bodySha256": "5ae71df91300e4447f3ff68cc9d17ad361f8fd75ff603b39dff74da58e590e50",
+      "title": "Results of operations and financial condition. The registrant issued a press release attached as Exhibit 99.1."
+    },
+    {
+      "ticker": "HOFT",
+      "id": "0001171843-26-005988",
+      "at": "2026-09-11T06:01:21-04:00",
+      "filed": "2026-09-11",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1077688/000117184326005988/f8k_091126.htm",
+      "bodySha256": "91ea80d69a5e98682faa6e8e2d26fa8e7efccfe2335873429f7a5313f6ea8d17",
+      "title": "Results of operations and financial condition. The registrant issued a press release attached as Exhibit 99.1."
+    },
+    {
+      "ticker": "HOFT",
+      "id": "0001171843-26-002494",
+      "at": "2026-04-16T06:01:21-04:00",
+      "filed": "2026-04-16",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1077688/000117184326002494/f8k_041626.htm",
+      "bodySha256": "557a3a15362f940f32cd28b30caca1310b25aeef1a80a4f03a062d8acd8e67bd",
+      "title": "Results of operations and financial condition. The registrant issued a press release attached as Exhibit 99.1."
+    },
+    {
+      "ticker": "HOFT",
+      "id": "0001185185-26-002494",
+      "at": "2026-06-12T16:01:21-04:00",
+      "filed": "2026-06-12",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/1077688/000118518526002494/hoft8k061226.htm",
+      "bodySha256": "fbe751fd564504f7d23328329aa4acae08b09bb1ba1e0842f37529d2e03bdd7b",
+      "title": "The annual meeting voting results were reported."
+    },
+    {
+      "ticker": "HOFT",
+      "id": "0001185185-25-000598",
+      "at": "2025-06-09T16:01:32-04:00",
+      "filed": "2025-06-09",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/1077688/000118518525000598/hoft8k060825.htm",
+      "bodySha256": "102123145801a8d7693a3d91924c4ca376e75bac34a5eb03e8bbc73ec02872e3",
+      "title": "The annual meeting voting results were reported."
+    },
+    {
+      "ticker": "SFBS",
+      "id": "0001171843-25-004284",
+      "at": "2025-07-02T15:01:28-04:00",
+      "filed": "2025-07-02",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1430723/000117184325004284/f8k_070225.htm",
+      "bodySha256": "c5b1089add203a866e2d432968e2738b159c06ce5b67fef3d3f7eeb601f7f6be",
+      "title": "Other Events. The registrant issued a press release and incorporated Exhibit 99.1 by reference."
+    },
+    {
+      "ticker": "SFBS",
+      "id": "0001171843-26-006691",
+      "at": "2026-10-19T16:05:18-04:00",
+      "filed": "2026-10-19",
+      "items": "2.02,7.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1430723/000117184326006691/f8k_101926.htm",
+      "bodySha256": "056f97ace7d07605bf89af4d268ba1ecd1843d50ae3bf5daed63e33fcf5d8c05",
+      "title": "Third-quarter operating results and the accompanying earnings call."
+    },
+    {
+      "ticker": "SFBS",
+      "id": "0001171843-26-004772",
+      "at": "2026-07-20T16:04:15-04:00",
+      "filed": "2026-07-20",
+      "items": "2.02,7.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1430723/000117184326004772/f8k_072026.htm",
+      "bodySha256": "0496341786035d03e4055976eadba3df87f4af09b669ddd36c18d48f07a45fca",
+      "title": "Second-quarter operating results and the accompanying earnings call."
+    },
+    {
+      "ticker": "SFBS",
+      "id": "0001171843-26-002569",
+      "at": "2026-04-20T16:04:19-04:00",
+      "filed": "2026-04-20",
+      "items": "2.02,7.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1430723/000117184326002569/f8k_042026.htm",
+      "bodySha256": "b4760b6b0865d78bbedceb23caf1ae98885433231e2d02a656c8285d6ba5b2e4",
+      "title": "First-quarter operating results and the accompanying earnings call."
+    },
+    {
+      "ticker": "SFBS",
+      "id": "0001171843-26-006146",
+      "at": "2026-09-21T18:34:59-04:00",
+      "filed": "2026-09-22",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1430723/000117184326006146/f8k_092126.htm",
+      "bodySha256": "b5a9d2cb040c4983335f2955d326854c0aacc9e24d7704f18538f5e0454ac61f",
+      "title": "The board declared a quarterly cash dividend."
+    },
+    {
+      "ticker": "SFBS",
+      "id": "0001171843-26-003550",
+      "at": "2026-05-19T17:25:43-04:00",
+      "filed": "2026-05-19",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/1430723/000117184326003550/f8k_051926.htm",
+      "bodySha256": "627c84e701465237cef2af65b1d4a09323bf35e6ecd5fc7687bd048233ffa336",
+      "title": "The annual meeting voting results were reported."
+    },
+    {
+      "ticker": "SFBS",
+      "id": "0001171843-25-003377",
+      "at": "2025-05-21T18:00:54-04:00",
+      "filed": "2025-05-22",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/1430723/000117184325003377/f8k_052125.htm",
+      "bodySha256": "6790285dbd32f32903d89376839e6d673aa81aff8b7c9a777796ff72ce56c129",
+      "title": "The annual meeting voting results were reported."
+    },
+    {
+      "ticker": "OMQS",
+      "id": "0001171843-26-006051",
+      "at": "2026-09-15T08:45:17-04:00",
+      "filed": "2026-09-15",
+      "items": "7.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/278165/000117184326006051/f8k_091426.htm",
+      "bodySha256": "0e3b2443ed17c15953b76abba6ce8bfe467e2bba504fb8c45947fde89b70a9f5",
+      "title": "Regulation FD disclosure. The company issued a press release attached as Exhibit 99.1."
+    },
+    {
+      "ticker": "OMQS",
+      "id": "0001171843-26-003864",
+      "at": "2026-06-02T08:45:18-04:00",
+      "filed": "2026-06-02",
+      "items": "7.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/278165/000117184326003864/f8k_060226.htm",
+      "bodySha256": "a2a137b31eb76d6d22e23634c8f5dca7c3b4ca075557afa3f86668c48cd3b5cf",
+      "title": "Regulation FD disclosure. The company issued a press release attached as Exhibit 99.1."
+    },
+    {
+      "ticker": "OMQS",
+      "id": "0001171843-26-005631",
+      "at": "2026-08-18T16:38:35-04:00",
+      "filed": "2026-08-18",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/278165/000117184326005631/f8k_081826.htm",
+      "bodySha256": "47eb15f12473621e6cc753190e99f103b07338c03d31c58166fc1c58dc0f8b40",
+      "title": "Results of operations and financial condition. The registrant issued a press release attached as Exhibit 99.1."
+    },
+    {
+      "ticker": "OMQS",
+      "id": "0001171843-26-003577",
+      "at": "2026-05-20T16:29:16-04:00",
+      "filed": "2026-05-20",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/278165/000117184326003577/f8k_052026.htm",
+      "bodySha256": "5476696b8651b669c9c54a20f9242a3deccf9d03739673cde06c64a8d6283610",
+      "title": "Results of operations and financial condition. The registrant issued a press release attached as Exhibit 99.1."
+    },
+    {
+      "ticker": "OMQS",
+      "id": "0001493152-24-014163",
+      "at": "2024-04-10T11:20:16-04:00",
+      "filed": "2024-04-10",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/278165/000149315224014163/form8-k.htm",
+      "bodySha256": "14fadd2e199fca9d7340ecd7c5d4fafb6bda34b5d8a4d6ecae3796c0f1b79d6a",
+      "title": "The annual meeting voting results were reported."
+    },
+    {
+      "ticker": "WABC",
+      "id": "0001171843-26-002706",
+      "at": "2026-04-24T17:16:31-04:00",
+      "filed": "2026-04-24",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/311094/000117184326002706/f8k_042426.htm",
+      "bodySha256": "94a3bf16b08c255a1e727120475fdee1c76372a51fb85ba1dd2cb305a187c500",
+      "title": "Other Events. The registrant issued a press release and incorporated Exhibit 99.1 by reference."
+    },
+    {
+      "ticker": "WABC",
+      "id": "0001171843-26-006660",
+      "at": "2026-10-15T13:27:28-04:00",
+      "filed": "2026-10-15",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/311094/000117184326006660/f8k_101526.htm",
+      "bodySha256": "0d00470d9d3bf9bc0a58d450c470f12490c6ecdfe2f84243610297a2f06b4201",
+      "title": "Results of operations and financial condition. The registrant issued a press release attached as Exhibit 99.1."
+    },
+    {
+      "ticker": "WABC",
+      "id": "0001171843-26-004727",
+      "at": "2026-07-16T13:47:12-04:00",
+      "filed": "2026-07-16",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/311094/000117184326004727/f8k_071626.htm",
+      "bodySha256": "a6279eb2c4d04455f501f33bd0dac0e7c3ce62c3d359b1b2353b08a3c44530c3",
+      "title": "Results of operations and financial condition. The registrant issued a press release attached as Exhibit 99.1."
+    },
+    {
+      "ticker": "WABC",
+      "id": "0001171843-26-002511",
+      "at": "2026-04-16T14:02:34-04:00",
+      "filed": "2026-04-16",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/311094/000117184326002511/f8k_041626.htm",
+      "bodySha256": "70c70946adc0c0fef8a6ab93d95c241cb4568bc52c031aa7ce3dd5518333a537",
+      "title": "Results of operations and financial condition. The registrant issued a press release attached as Exhibit 99.1."
+    },
+    {
+      "ticker": "WABC",
+      "id": "0001171843-26-000283",
+      "at": "2026-01-15T14:19:52-05:00",
+      "filed": "2026-01-15",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/311094/000117184326000283/f8k_011526.htm",
+      "bodySha256": "81e8fa13f840b019ec44ad949a6343f9dcc7a771992577f65e4178b061695b81",
+      "title": "Results of operations and financial condition. The registrant issued a press release attached as Exhibit 99.1."
+    },
+    {
+      "ticker": "WABC",
+      "id": "0001171843-26-002737",
+      "at": "2026-04-27T17:25:43-04:00",
+      "filed": "2026-04-27",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/311094/000117184326002737/f8k_042726.htm",
+      "bodySha256": "d4e167c7e52974981a572f1272cebeff700493bfcc083d3458e90dd308bbfeb8",
+      "title": "The annual meeting voting results were reported."
+    },
+    {
+      "ticker": "WABC",
+      "id": "0001171843-25-002536",
+      "at": "2025-04-28T12:39:16-04:00",
+      "filed": "2025-04-28",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/311094/000117184325002536/f8k_042524.htm",
+      "bodySha256": "69b8333e294f76fbf064d991e5b65fce477eae66b9d65d36f66238563e782eb3",
+      "title": "The annual meeting voting results were reported."
+    },
+    {
+      "ticker": "ZUMZ",
+      "id": "0001171843-26-000201",
+      "at": "2026-01-12T07:10:26-05:00",
+      "filed": "2026-01-12",
+      "items": "7.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1318008/000117184326000201/f8k_011226.htm",
+      "bodySha256": "aec4baedf61af9446523ca6519e2f11081c71040c61a6645b5f64875868f5b4c",
+      "title": "Regulation FD disclosure. The company issued a press release attached as Exhibit 99.1."
+    },
+    {
+      "ticker": "ZUMZ",
+      "id": "0001171843-26-007891",
+      "at": "2026-12-03T16:15:15-05:00",
+      "filed": "2026-12-03",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1318008/000117184326007891/f8k_120326.htm",
+      "bodySha256": "6c2c9c53ccc59dbc73c56d7ba6957ee036f0c9822556f5cd1b2f59fe111c52f4",
+      "title": "Results of operations and financial condition. The registrant issued a press release attached as Exhibit 99.1."
+    },
+    {
+      "ticker": "ZUMZ",
+      "id": "0001171843-26-005980",
+      "at": "2026-09-10T16:15:17-04:00",
+      "filed": "2026-09-10",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1318008/000117184326005980/f8k_091026.htm",
+      "bodySha256": "1fa847b239576df8e9ab84e4014954b1dd973818b91cfa7ce3ed4dd59e187ead",
+      "title": "Results of operations and financial condition. The registrant issued a press release attached as Exhibit 99.1."
+    },
+    {
+      "ticker": "ZUMZ",
+      "id": "0001171843-25-007756",
+      "at": "2025-12-04T16:15:27-05:00",
+      "filed": "2025-12-04",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1318008/000117184325007756/f8k_120425.htm",
+      "bodySha256": "63accd6b120c6fc419652a535580266d1692e119c588edef291f2d59b6b8ef83",
+      "title": "Results of operations and financial condition. The registrant issued a press release attached as Exhibit 99.1."
+    },
+    {
+      "ticker": "ZUMZ",
+      "id": "0001193125-26-258315",
+      "at": "2026-06-05T06:15:05-04:00",
+      "filed": "2026-06-05",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/1318008/000119312526258315/d14604d8k.htm",
+      "bodySha256": "40a798d2df5497df0ec41ac4715d0884dbf02311560454a9a4e6a46104ae4cea",
+      "title": "The annual meeting voting results were reported."
+    },
+    {
+      "ticker": "ZUMZ",
+      "id": "0001193125-25-136257",
+      "at": "2025-06-06T06:03:29-04:00",
+      "filed": "2025-06-06",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/1318008/000119312525136257/d71830d8k.htm",
+      "bodySha256": "782d1abe18b505979af2951cd032befb5611e0983a8249dc22ae7b0fd6fbf52e",
+      "title": "The annual meeting voting results were reported."
+    },
+    {
+      "ticker": "VALU",
+      "id": "0001437749-25-032157",
+      "at": "2025-10-29T14:19:48-04:00",
+      "filed": "2025-10-29",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/717720/000143774925032157/valu20251029_8k.htm",
+      "bodySha256": "4a26feb36afdc52591dbc4e52e08c4014811ccc147e9f42b27aa079d961dc9c7",
+      "title": "Other Events. The registrant issued a press release and incorporated Exhibit 99.1 by reference."
+    },
+    {
+      "ticker": "VALU",
+      "id": "0001437749-26-032139",
+      "at": "2026-10-06T13:44:27-04:00",
+      "filed": "2026-10-06",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/717720/000143774926032139/valu20261006_8k.htm",
+      "bodySha256": "7b466c25d7ab087f1f7976854a724eecc5a237eb5fbbb529910bfc0de5cfd4d0",
+      "title": "The annual meeting voting results were reported."
+    },
+    {
+      "ticker": "VALU",
+      "id": "0001437749-25-030833",
+      "at": "2025-10-10T12:54:48-04:00",
+      "filed": "2025-10-10",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/717720/000143774925030833/valu20251010_8k.htm",
+      "bodySha256": "93f12e55a36fc7ba1e7043000c0d224c649dadfdd5b420d8332e8094bc09e013",
+      "title": "The annual meeting voting results were reported."
+    },
+    {
+      "ticker": "VALU",
+      "id": "0001437749-24-030901",
+      "at": "2024-10-08T17:15:58-04:00",
+      "filed": "2024-10-08",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/717720/000143774924030901/valu20241008_8k.htm",
+      "bodySha256": "a7454ce1f50b179d1e1190ae8010eb2bd7c94807efeb8af9de8e5dca0a1aecc3",
+      "title": "The annual meeting voting results were reported."
+    },
+    {
+      "ticker": "VALU",
+      "id": "0001437749-23-027837",
+      "at": "2023-10-06T12:38:01-04:00",
+      "filed": "2023-10-06",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/717720/000143774923027837/valu20231006_8k.htm",
+      "bodySha256": "b8ab06ca443dead009d900a39cf2c6fd22dca32a04b7a8bcbf22420e40494f68",
+      "title": "The annual meeting voting results were reported."
+    },
+    {
+      "ticker": "GNSS",
+      "id": "0001193125-26-326133",
+      "at": "2026-07-30T16:12:19-04:00",
+      "filed": "2026-07-30",
+      "items": "7.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/924383/000119312526326133/gnss-20260730.htm",
+      "bodySha256": "fff353e5b9644d721e843c9589b7e30135aa6520b2ce92561eeb95db520f1b4a",
+      "title": "Regulation FD disclosure. The company issued a press release attached as Exhibit 99.1."
+    },
+    {
+      "ticker": "GNSS",
+      "id": "0001193125-26-497524",
+      "at": "2026-12-15T16:18:48-05:00",
+      "filed": "2026-12-15",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/924383/000119312526497524/gnss-20261215.htm",
+      "bodySha256": "4a049cb33c18543e30356679fbd76cb7ff8ac26f0aba6e7f42138da27099b63e",
+      "title": "The company released fiscal fourth-quarter and full-year financial results."
+    },
+    {
+      "ticker": "GNSS",
+      "id": "0001193125-26-349179",
+      "at": "2026-08-13T16:10:09-04:00",
+      "filed": "2026-08-13",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/924383/000119312526349179/gnss-20260813.htm",
+      "bodySha256": "1cc8f85e8d32cd495d905d9998d6fa62d980a8aa34d1eae4a00e88f75971799e",
+      "title": "The company released financial results for the quarter ended June 30."
+    },
+    {
+      "ticker": "GNSS",
+      "id": "0001193125-26-044673",
+      "at": "2026-02-10T16:07:11-05:00",
+      "filed": "2026-02-10",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/924383/000119312526044673/gnss-20260210.htm",
+      "bodySha256": "b45e019bbaa66d82dca75b8ff61c18ce655dfea70d1fda85bb5c6cdfb0e47948",
+      "title": "The company released financial results for the quarter ended December 31."
+    },
+    {
+      "ticker": "GNSS",
+      "id": "0001193125-26-114015",
+      "at": "2026-03-18T16:17:40-04:00",
+      "filed": "2026-03-18",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/924383/000119312526114015/gnss-20260317.htm",
+      "bodySha256": "a4f74438cf2245bbac5dd06dcd9d1f0aeaee18a842b2abccc2bb4d7eda819654",
+      "title": "The annual meeting voting results were reported."
+    }
+  ],
+  "batches": [
+    {
+      "id": "0001171843-26-007101",
+      "topic": null,
+      "reason": "Other Events has a dated press release but no disclosed subject. Neither the director appointment nor the auditor change establishes its content.",
+      "pairs": [
+        {
+          "id": "0001171843-26-005939",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        },
+        {
+          "id": "0001185185-26-001323",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        },
+        {
+          "id": "0001185185-25-001608",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        }
+      ]
+    },
+    {
+      "id": "0001171843-26-005840",
+      "topic": null,
+      "reason": "The reference does not identify the event. A proxy vote, accounting firm change or director appointment may not be inferred.",
+      "pairs": [
+        {
+          "id": "0001185185-23-001300",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        },
+        {
+          "id": "0001185185-25-001608",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        },
+        {
+          "id": "0001185185-26-001323",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        }
+      ]
+    },
+    {
+      "id": "0001437749-26-033170",
+      "topic": null,
+      "reason": "Two results notices, a release with its subject undisclosed and a shareholder vote.",
+      "pairs": [
+        {
+          "id": "0001437749-26-024230",
+          "expected": "similar"
+        },
+        {
+          "id": "0001437749-26-023097",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        },
+        {
+          "id": "0001437749-25-017982",
+          "expected": "different_scope"
+        }
+      ]
+    },
+    {
+      "id": "0001437749-26-024230",
+      "topic": null,
+      "reason": "The results heading establishes a subject. The vote differs and the generic release omits its subject.",
+      "pairs": [
+        {
+          "id": "0001437749-26-013080",
+          "expected": "similar"
+        },
+        {
+          "id": "0001437749-24-017995",
+          "expected": "different_scope"
+        },
+        {
+          "id": "0001437749-26-023097",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        }
+      ]
+    },
+    {
+      "id": "0001171843-26-008231",
+      "topic": null,
+      "reason": "The reference gives only the release date and exhibit. The acquisition and results notices cannot supply the missing subject.",
+      "pairs": [
+        {
+          "id": "0001171843-26-007927",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        },
+        {
+          "id": "0001104659-26-089471",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        },
+        {
+          "id": "0001171843-26-005272",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        }
+      ]
+    },
+    {
+      "id": "0001171843-26-005272",
+      "topic": null,
+      "reason": "All four filings disclose a release under the results item. No underlying figures are assumed.",
+      "pairs": [
+        {
+          "id": "0001171843-25-007121",
+          "expected": "similar"
+        },
+        {
+          "id": "0001171843-26-003183",
+          "expected": "similar"
+        },
+        {
+          "id": "0001171843-25-005074",
+          "expected": "similar"
+        }
+      ]
+    },
+    {
+      "id": "0001171843-26-007985",
+      "topic": null,
+      "reason": "A release under Other Events gives no subject. A second results notice is comparable, unlike the annual vote.",
+      "pairs": [
+        {
+          "id": "0001171843-26-001393",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        },
+        {
+          "id": "0001171843-26-005988",
+          "expected": "similar"
+        },
+        {
+          "id": "0001185185-26-002494",
+          "expected": "different_scope"
+        }
+      ]
+    },
+    {
+      "id": "0001185185-26-002494",
+      "topic": null,
+      "reason": "Annual votes are comparable. The exhibit pointer and the results notice require separate classifications.",
+      "pairs": [
+        {
+          "id": "0001185185-25-000598",
+          "expected": "similar"
+        },
+        {
+          "id": "0001171843-26-001393",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        },
+        {
+          "id": "0001171843-26-002494",
+          "expected": "different_scope"
+        }
+      ]
+    },
+    {
+      "id": "0001171843-26-006691",
+      "topic": null,
+      "reason": "The two earnings calls accompanied results. A dividend is a separate subject and one press release lacks a subject.",
+      "pairs": [
+        {
+          "id": "0001171843-26-004772",
+          "expected": "similar"
+        },
+        {
+          "id": "0001171843-25-004284",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        },
+        {
+          "id": "0001171843-26-006146",
+          "expected": "different_scope"
+        }
+      ]
+    },
+    {
+      "id": "0001171843-26-003550",
+      "topic": null,
+      "reason": "Compare annual vote reports. The quarter-end release is about results. The general release lacks a subject.",
+      "pairs": [
+        {
+          "id": "0001171843-25-003377",
+          "expected": "similar"
+        },
+        {
+          "id": "0001171843-26-002569",
+          "expected": "different_scope"
+        },
+        {
+          "id": "0001171843-25-004284",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        }
+      ]
+    },
+    {
+      "id": "0001171843-26-006051",
+      "topic": null,
+      "reason": "Regulation FD alone does not identify the event, even when another disclosure uses the same wording.",
+      "pairs": [
+        {
+          "id": "0001171843-26-003864",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        },
+        {
+          "id": "0001171843-26-005631",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        },
+        {
+          "id": "0001493152-24-014163",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        }
+      ]
+    },
+    {
+      "id": "0001171843-26-005631",
+      "topic": null,
+      "reason": "The results items specify a subject. The vote differs and the Regulation FD release gives no subject.",
+      "pairs": [
+        {
+          "id": "0001171843-26-003577",
+          "expected": "similar"
+        },
+        {
+          "id": "0001493152-24-014163",
+          "expected": "different_scope"
+        },
+        {
+          "id": "0001171843-26-003864",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        }
+      ]
+    },
+    {
+      "id": "0001171843-26-006660",
+      "topic": null,
+      "reason": "Two results items have the same scope. One general release and one vote have distinct evidence.",
+      "pairs": [
+        {
+          "id": "0001171843-26-002706",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        },
+        {
+          "id": "0001171843-26-004727",
+          "expected": "similar"
+        },
+        {
+          "id": "0001171843-26-002737",
+          "expected": "different_scope"
+        }
+      ]
+    },
+    {
+      "id": "0001171843-26-002737",
+      "topic": null,
+      "reason": "Only the other shareholder vote matches this vote. The other two items identify results notices.",
+      "pairs": [
+        {
+          "id": "0001171843-26-002511",
+          "expected": "different_scope"
+        },
+        {
+          "id": "0001171843-25-002536",
+          "expected": "similar"
+        },
+        {
+          "id": "0001171843-26-000283",
+          "expected": "different_scope"
+        }
+      ]
+    },
+    {
+      "id": "0001171843-26-007891",
+      "topic": null,
+      "reason": "The results headings establish comparable reports. The annual vote differs and the January release has no subject.",
+      "pairs": [
+        {
+          "id": "0001171843-26-005980",
+          "expected": "similar"
+        },
+        {
+          "id": "0001193125-26-258315",
+          "expected": "different_scope"
+        },
+        {
+          "id": "0001171843-26-000201",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        }
+      ]
+    },
+    {
+      "id": "0001193125-26-258315",
+      "topic": null,
+      "reason": "Annual votes match each other. The earlier results report differs and the January release is incomplete.",
+      "pairs": [
+        {
+          "id": "0001193125-25-136257",
+          "expected": "similar"
+        },
+        {
+          "id": "0001171843-25-007756",
+          "expected": "different_scope"
+        },
+        {
+          "id": "0001171843-26-000201",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        }
+      ]
+    },
+    {
+      "id": "0001437749-26-032139",
+      "topic": null,
+      "reason": "The two earlier annual vote reports match. The generic Other Events release supplies no subject.",
+      "pairs": [
+        {
+          "id": "0001437749-25-032157",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        },
+        {
+          "id": "0001437749-25-030833",
+          "expected": "similar"
+        },
+        {
+          "id": "0001437749-24-030901",
+          "expected": "similar"
+        }
+      ]
+    },
+    {
+      "id": "0001437749-25-032157",
+      "topic": null,
+      "reason": "The reference does not identify a vote or another event. Earlier annual votes cannot fill the gap.",
+      "pairs": [
+        {
+          "id": "0001437749-25-030833",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        },
+        {
+          "id": "0001437749-24-030901",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        },
+        {
+          "id": "0001437749-23-027837",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        }
+      ]
+    },
+    {
+      "id": "0001193125-26-497524",
+      "topic": null,
+      "reason": "Results for a quarter and for year-end are comparable. The exhibit pointer lacks a subject, and the annual vote differs.",
+      "pairs": [
+        {
+          "id": "0001193125-26-349179",
+          "expected": "similar"
+        },
+        {
+          "id": "0001193125-26-326133",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        },
+        {
+          "id": "0001193125-26-114015",
+          "expected": "different_scope"
+        }
+      ]
+    },
+    {
+      "id": "0001193125-26-349179",
+      "topic": null,
+      "reason": "Financial results are comparable. A separate annual vote has another subject. An unspecified release has too little evidence.",
+      "pairs": [
+        {
+          "id": "0001193125-26-326133",
+          "expected": "unclear",
+          "gap": "exhibit-only"
+        },
+        {
+          "id": "0001193125-26-044673",
+          "expected": "similar"
+        },
+        {
+          "id": "0001193125-26-114015",
+          "expected": "different_scope"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1676 @@
+[
+  {
+    "ticker": "LOW",
+    "id": "0001193125-23-085712",
+    "at": "2023-03-30T16:49:56-04:00",
+    "filed": "2023-03-30",
+    "items": "1.01,2.03,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/60667/000119312523085712/d312306d8k.htm",
+    "bodySha256": "1144802072da53b46fefac514a3af37b4a2a7e6dd12b4398637b9053b6f9894b",
+    "sector": "other",
+    "base": "2023-03-30",
+    "end": "2023-04-06",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2063,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  {
+    "ticker": "LOW",
+    "id": "0001193125-22-241052",
+    "at": "2022-09-08T16:34:56-04:00",
+    "filed": "2022-09-08",
+    "items": "1.01,2.03,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/60667/000119312522241052/d359227d8k.htm",
+    "bodySha256": "7c3f402559fef61419068231e404d0c3e30593818b94f7d5cd31a97b501a595c",
+    "sector": "other",
+    "base": "2022-09-08",
+    "end": "2022-09-15",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2062,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  {
+    "ticker": "LOW",
+    "id": "0001193125-22-083878",
+    "at": "2022-03-24T16:17:59-04:00",
+    "filed": "2022-03-24",
+    "items": "1.01,2.03,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/60667/000119312522083878/d325700d8k.htm",
+    "bodySha256": "86ce0dbb77ef0cfa7f246956ff6afaf7eddf9d0c3bada335f8a75f7944640d2d",
+    "sector": "other",
+    "base": "2022-03-24",
+    "end": "2022-03-31",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2062,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  {
+    "ticker": "LOW",
+    "id": "0001193125-21-277342",
+    "at": "2021-09-20T16:38:08-04:00",
+    "filed": "2021-09-20",
+    "items": "1.01,2.03,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/60667/000119312521277342/d217830d8k.htm",
+    "bodySha256": "179c1a1eea898517870b1483cb25599c9da9d0c130f3929e083f6d87fda2051d",
+    "sector": "other",
+    "base": "2021-09-20",
+    "end": "2021-09-27",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2041,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  {
+    "ticker": "LOW",
+    "id": "0001193125-21-102493",
+    "at": "2021-03-31T17:08:08-04:00",
+    "filed": "2021-03-31",
+    "items": "1.01,2.03,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/60667/000119312521102493/d159345d8k.htm",
+    "bodySha256": "9ec2d3731da2c904790dbebb0eb755aff9ec0d8eb94741cbe149cb6f6fa383b8",
+    "sector": "other",
+    "base": "2021-03-31",
+    "end": "2021-04-08",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2051,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  {
+    "ticker": "LOW",
+    "id": "0001193125-20-274389",
+    "at": "2020-10-22T16:06:32-04:00",
+    "filed": "2020-10-22",
+    "items": "1.01,2.03,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/60667/000119312520274389/d78175d8k.htm",
+    "bodySha256": "d5a54ab13acb6b2000a8fad5e9054b3af991fb747cd968fdb5f59683d938680a",
+    "sector": "other",
+    "base": "2020-10-22",
+    "end": "2020-10-29",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2050,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  {
+    "ticker": "LOW",
+    "id": "0001193125-20-087325",
+    "at": "2020-03-26T21:36:08-04:00",
+    "filed": "2020-03-27",
+    "items": "1.01,2.03,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/60667/000119312520087325/d865515d8k.htm",
+    "bodySha256": "bc3c95144764af84f5410c0fb99a6ce0fb746e17646d4a264540c78ac92b3c9a",
+    "sector": "other",
+    "base": "2020-03-26",
+    "end": "2020-04-02",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2050,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  {
+    "ticker": "MCK",
+    "id": "0001628280-25-028495",
+    "at": "2025-05-30T10:15:08-04:00",
+    "filed": "2025-05-30",
+    "items": "2.03,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/927653/000162828025028495/mck-20250520.htm",
+    "bodySha256": "6c581b73f6f70be42895d204bd9af03fb312dd8d4e7e21c7e74d90c4329468c5",
+    "sector": "other",
+    "base": "2025-05-30",
+    "end": "2025-06-06",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2035,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  {
+    "ticker": "MCK",
+    "id": "0000927653-24-000110",
+    "at": "2024-09-10T16:11:17-04:00",
+    "filed": "2024-09-10",
+    "items": "2.03,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/927653/000092765324000110/mck-20240905.htm",
+    "bodySha256": "7f946523bd349b6b66ff8d68772915f4e3d4726d4359e867bc0f1eccf542d748",
+    "sector": "other",
+    "base": "2024-09-10",
+    "end": "2024-09-17",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2029,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  {
+    "ticker": "MCK",
+    "id": "0001193125-23-168978",
+    "at": "2023-06-16T16:07:01-04:00",
+    "filed": "2023-06-16",
+    "items": "1.02,2.03,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/927653/000119312523168978/d481928d8k.htm",
+    "bodySha256": "7ef78a6510783461bd37c1aa8c4b6a0b812409d1318b77c0008f6a80bf7f760a",
+    "sector": "other",
+    "base": "2023-06-16",
+    "end": "2023-06-26",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2033,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  {
+    "ticker": "MCK",
+    "id": "0001193125-23-040194",
+    "at": "2023-02-15T16:06:04-05:00",
+    "filed": "2023-02-15",
+    "items": "1.01,2.03,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/927653/000119312523040194/d419477d8k.htm",
+    "bodySha256": "13efc055a733cb477f44ba29ad330abb9120c4b0e3f632b957953ae00f5c58d5",
+    "sector": "other",
+    "base": "2023-02-15",
+    "end": "2023-02-23",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2026,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  {
+    "ticker": "MCK",
+    "id": "0001193125-21-244658",
+    "at": "2021-08-12T16:06:17-04:00",
+    "filed": "2021-08-12",
+    "items": "2.03,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/927653/000119312521244658/d142323d8k.htm",
+    "bodySha256": "e0d1b0cca2cb66343996392ea9c5f32746fe77a2235e642e6e6b871715bbbc02",
+    "sector": "other",
+    "base": "2021-08-12",
+    "end": "2021-08-19",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2026,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  {
+    "ticker": "MCK",
+    "id": "0001193125-20-309508",
+    "at": "2020-12-03T16:06:03-05:00",
+    "filed": "2020-12-03",
+    "items": "2.03,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/927653/000119312520309508/d17547d8k.htm",
+    "bodySha256": "bcafdca63e6a0dd76bb9555bfbfca2fcfc826f34e3ee9c34658e143743aa32da",
+    "sector": "other",
+    "base": "2020-12-03",
+    "end": "2020-12-10",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2025,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  {
+    "ticker": "SBUX",
+    "id": "0001193125-20-136264",
+    "at": "2020-05-07T16:15:48-04:00",
+    "filed": "2020-05-07",
+    "items": "2.03,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/829224/000119312520136264/d923805d8k.htm",
+    "bodySha256": "b1d2e94210e6382d95c4a418a337740283f22c0c20a4c826968445e7f2f857ce",
+    "sector": "other",
+    "base": "2020-05-07",
+    "end": "2020-05-14",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2050,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  {
+    "ticker": "SBUX",
+    "id": "0001193125-20-071550",
+    "at": "2020-03-12T16:06:41-04:00",
+    "filed": "2020-03-12",
+    "items": "2.03,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/829224/000119312520071550/d859206d8k.htm",
+    "bodySha256": "93fa682325b8eb33af9e392682e88db5572d2d9a1c11972a549b200f6c19fb7d",
+    "sector": "other",
+    "base": "2020-03-12",
+    "end": "2020-03-19",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2050,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  {
+    "ticker": "ABT",
+    "id": "0001104659-26-025240",
+    "at": "2026-03-09T16:21:32-04:00",
+    "filed": "2026-03-09",
+    "items": "1.01,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1800/000110465926025240/tm264905d8_8k.htm",
+    "bodySha256": "4dab3b8eeaba2f656eff9cdac352a4e5d024cf11ec762594fbccc9fc8dff41fc",
+    "sector": "other",
+    "base": "2026-03-09",
+    "end": "2026-03-16",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2066,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "ABT",
+    "id": "0001104659-20-076435",
+    "at": "2020-06-24T16:20:08-04:00",
+    "filed": "2020-06-24",
+    "items": "1.01,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1800/000110465920076435/tm2022780-5_8k.htm",
+    "bodySha256": "fb60cc894ed5dd6e985fd0feace6966d1e66be7ee1dc1609d7dcbcdd410ef11e",
+    "sector": "other",
+    "base": "2020-06-24",
+    "end": "2020-07-01",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2030,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  {
+    "ticker": "TSN",
+    "id": "0001140361-26-034195",
+    "at": "2026-08-24T16:21:29-04:00",
+    "filed": "2026-08-24",
+    "items": "1.01,2.03,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/100493/000114036126034195/ef20080885_8k.htm",
+    "bodySha256": "e02aa9ed7d9a180a7adc069be260be6314a0d1c65f19f7199616f641bd7c4ead",
+    "sector": "other",
+    "base": "2026-08-24",
+    "end": "2026-08-31",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2037,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  {
+    "ticker": "TSN",
+    "id": "0001140361-26-006328",
+    "at": "2026-02-20T16:30:47-05:00",
+    "filed": "2026-02-20",
+    "items": "1.01,2.03,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/100493/000114036126006328/ny20064187x5_8k.htm",
+    "bodySha256": "1f564d9b26ce1bd7270772ff87367906737ae8ddb6e82dac20e5ad1f45ca70e9",
+    "sector": "other",
+    "base": "2026-02-20",
+    "end": "2026-02-27",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2036,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  {
+    "ticker": "TSN",
+    "id": "0001140361-24-012356",
+    "at": "2024-03-08T16:30:19-05:00",
+    "filed": "2024-03-08",
+    "items": "1.01,2.03,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/100493/000114036124012356/ny20021527x5_8k.htm",
+    "bodySha256": "2c9f6a722c616f3f7e7269f0f59874678c59d5330ca6fcad9dcb95f3ccfcbb98",
+    "sector": "other",
+    "base": "2024-03-08",
+    "end": "2024-03-15",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2034,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  {
+    "ticker": "NOC",
+    "id": "0001193125-25-130630",
+    "at": "2025-05-29T16:10:12-04:00",
+    "filed": "2025-05-29",
+    "items": "1.01,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1133421/000119312525130630/d24111d8k.htm",
+    "bodySha256": "abb811f8396490c2b74af0cdd3000cd04b94a185c1f1109617d4c8ddb78c8799",
+    "sector": "other",
+    "base": "2025-05-29",
+    "end": "2025-06-05",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2035,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  {
+    "ticker": "NOC",
+    "id": "0001193125-24-021071",
+    "at": "2024-01-31T17:12:32-05:00",
+    "filed": "2024-01-31",
+    "items": "1.01,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1133421/000119312524021071/d765965d8k.htm",
+    "bodySha256": "b1a7cd4ad1355c3c4ed56fec37f8d23df54539247b1ef26e194e599ca2ccd8e9",
+    "sector": "other",
+    "base": "2024-01-31",
+    "end": "2024-02-07",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2054,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  {
+    "ticker": "NOC",
+    "id": "0001193125-23-028549",
+    "at": "2023-02-08T17:09:00-05:00",
+    "filed": "2023-02-08",
+    "items": "1.01,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1133421/000119312523028549/d454340d8k.htm",
+    "bodySha256": "ca3d4f2c68bd825fddf79c41fd05fabae8640a7983f272dc8af788f30e276b7a",
+    "sector": "other",
+    "base": "2023-02-08",
+    "end": "2023-02-15",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2053,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  {
+    "ticker": "NOC",
+    "id": "0001193125-20-082921",
+    "at": "2020-03-23T20:19:41-04:00",
+    "filed": "2020-03-24",
+    "items": "1.01,2.03,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1133421/000119312520082921/d895407d8k.htm",
+    "bodySha256": "ff134303b26ec909714c18601f38db72540a775ed15a491a5759f1019afec86f",
+    "sector": "other",
+    "base": "2020-03-23",
+    "end": "2020-03-30",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2050,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  {
+    "ticker": "CVS",
+    "id": "0001193125-25-181862",
+    "at": "2025-08-15T16:10:49-04:00",
+    "filed": "2025-08-15",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/64803/000119312525181862/d32562d8k.htm",
+    "bodySha256": "985c782cea8adc2c4c6f999a81e71ec530f3e5e0d0b7b47c6d3fce84abb80fe1",
+    "sector": "other",
+    "base": "2025-08-15",
+    "end": "2025-08-22",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2065,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  {
+    "ticker": "CVS",
+    "id": "0001193125-24-274362",
+    "at": "2024-12-10T16:33:00-05:00",
+    "filed": "2024-12-10",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/64803/000119312524274362/d910925d8k.htm",
+    "bodySha256": "b432ad43371734c0c22647268bee56ba81de695ac16f84e4e29207cce4072442",
+    "sector": "other",
+    "base": "2024-12-10",
+    "end": "2024-12-17",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2055,
+    "structure": "fixed-reset",
+    "priority": "junior-subordinated"
+  },
+  {
+    "ticker": "CVS",
+    "id": "0001193125-24-135296",
+    "at": "2024-05-09T16:19:18-04:00",
+    "filed": "2024-05-09",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/64803/000119312524135296/d802416d8k.htm",
+    "bodySha256": "965450433aab952d02c699ab763a44357708ea0f234f660d1e2470c9075dc35f",
+    "sector": "other",
+    "base": "2024-05-09",
+    "end": "2024-05-16",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2054,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  {
+    "ticker": "CVS",
+    "id": "0001193125-23-159832",
+    "at": "2023-06-02T16:09:58-04:00",
+    "filed": "2023-06-02",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/64803/000119312523159832/d515611d8k.htm",
+    "bodySha256": "9c29f0cd8564a56ae4cb721f3f49dcd3301bc2463adcb1e62faba41a7eaac406",
+    "sector": "other",
+    "base": "2023-06-02",
+    "end": "2023-06-09",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2063,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  {
+    "ticker": "CVS",
+    "id": "0001193125-23-043484",
+    "at": "2023-02-21T16:06:33-05:00",
+    "filed": "2023-02-21",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/64803/000119312523043484/d392967d8k.htm",
+    "bodySha256": "d9282b1c9986f17dfe683c0f81b6e427ea035602a10391f2c421f66416c5c35d",
+    "sector": "other",
+    "base": "2023-02-21",
+    "end": "2023-02-28",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2053,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  {
+    "ticker": "CVS",
+    "id": "0001193125-21-250356",
+    "at": "2021-08-18T16:07:31-04:00",
+    "filed": "2021-08-18",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/64803/000119312521250356/d209728d8k.htm",
+    "bodySha256": "72aca691926e497854d5e178f3280b5cb785326462d806b7b73abd6984c56e76",
+    "sector": "other",
+    "base": "2021-08-18",
+    "end": "2021-08-25",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2031,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  {
+    "ticker": "LLY",
+    "id": "0001193125-26-232707",
+    "at": "2026-05-20T16:30:32-04:00",
+    "filed": "2026-05-20",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000119312526232707/d148580d8k.htm",
+    "bodySha256": "aa0e46a785138b90300398ad2da4679674b1b786e7f64167a45601b60ff4e770",
+    "sector": "other",
+    "base": "2026-05-20",
+    "end": "2026-05-28",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2066,
+    "structure": "floating",
+    "priority": "unknown"
+  },
+  {
+    "ticker": "LLY",
+    "id": "0001193125-25-184093",
+    "at": "2025-08-20T16:16:08-04:00",
+    "filed": "2025-08-20",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000119312525184093/d929636d8k.htm",
+    "bodySha256": "2a9537f50864d392df7bbb4ff72608c152d5ba52460f8e6a1a924dcd8b289d1f",
+    "sector": "other",
+    "base": "2025-08-20",
+    "end": "2025-08-27",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2065,
+    "structure": "floating",
+    "priority": "unknown"
+  },
+  {
+    "ticker": "LLY",
+    "id": "0001193125-25-025057",
+    "at": "2025-02-12T15:28:48-05:00",
+    "filed": "2025-02-12",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000119312525025057/d868986d8k.htm",
+    "bodySha256": "aeef3895cc9b1f9ac96d17065baad98a0d48083bae1636ecfb1918075db51878",
+    "sector": "other",
+    "base": "2025-02-12",
+    "end": "2025-02-20",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2065,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  {
+    "ticker": "LLY",
+    "id": "0001193125-24-200435",
+    "at": "2024-08-14T12:27:03-04:00",
+    "filed": "2024-08-14",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000119312524200435/d876011d8k.htm",
+    "bodySha256": "17c6225864c2e16ff556ba6169e3470f4fb683dd9c86e665b4d81274c52e0080",
+    "sector": "other",
+    "base": "2024-08-14",
+    "end": "2024-08-21",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2064,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  {
+    "ticker": "LLY",
+    "id": "0001193125-24-029551",
+    "at": "2024-02-09T11:56:35-05:00",
+    "filed": "2024-02-09",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000119312524029551/d728700d8k.htm",
+    "bodySha256": "896c6b467df1623793b662b20182f2cb632fb1be3d773d3c4bdd553771299574",
+    "sector": "other",
+    "base": "2024-02-09",
+    "end": "2024-02-16",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2064,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  {
+    "ticker": "AXP",
+    "id": "0000004962-26-000411",
+    "at": "2026-10-30T14:00:24-04:00",
+    "filed": "2026-10-30",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000411/axp-20261030.htm",
+    "bodySha256": "fe49a336f76726525d452eedd837b30526aa7387066fa004c97e0c41bdbac18c",
+    "sector": "financial",
+    "base": "2026-10-30",
+    "end": "2026-11-06",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2034,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "AXP",
+    "id": "0000004962-26-000207",
+    "at": "2026-05-04T14:00:53-04:00",
+    "filed": "2026-05-04",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000207/axp-20260504.htm",
+    "bodySha256": "0914cd6c24325b8e3fbc722fb2ae44f169788145e5e7752894bdd69c66770e0c",
+    "sector": "financial",
+    "base": "2026-05-04",
+    "end": "2026-05-11",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2030,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "AXP",
+    "id": "0000004962-26-000094",
+    "at": "2026-02-10T15:32:52-05:00",
+    "filed": "2026-02-10",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000094/axp-20260210.htm",
+    "bodySha256": "327b377dda0249ec8dcad8a1eb9a75562f448f072b2f842f46680fd3ce24a371",
+    "sector": "financial",
+    "base": "2026-02-10",
+    "end": "2026-02-18",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2041,
+    "structure": "floating",
+    "priority": "mixed"
+  },
+  {
+    "ticker": "AXP",
+    "id": "0000004962-25-000231",
+    "at": "2025-10-24T14:01:05-04:00",
+    "filed": "2025-10-24",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496225000231/axp-20251024.htm",
+    "bodySha256": "831500e95757d24e99727cea9c9667b3e3050402f028842cc1522c74c660375e",
+    "sector": "financial",
+    "base": "2025-10-24",
+    "end": "2025-10-31",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2036,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "AXP",
+    "id": "0000004962-25-000128",
+    "at": "2025-07-25T14:00:53-04:00",
+    "filed": "2025-07-25",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496225000128/axp-20250725.htm",
+    "bodySha256": "5f2ac19f92aa428846c699cdb2d6948b872827c765483b6651e78a1f8e5fac75",
+    "sector": "financial",
+    "base": "2025-07-25",
+    "end": "2025-08-01",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2033,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "AXP",
+    "id": "0000004962-25-000063",
+    "at": "2025-05-20T13:01:08-04:00",
+    "filed": "2025-05-20",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496225000063/axp-20250520.htm",
+    "bodySha256": "12e5f2bc450c1c7b619db289ab55311d82aa4716df534900d2c94aab0b052520",
+    "sector": "financial",
+    "base": "2025-05-20",
+    "end": "2025-05-28",
+    "currencies": [
+      "EUR"
+    ],
+    "lastDue": 2032,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "AXP",
+    "id": "0000004962-25-000048",
+    "at": "2025-04-25T14:00:36-04:00",
+    "filed": "2025-04-25",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496225000048/axp-20250425.htm",
+    "bodySha256": "b544ab8348263087ed39d70eeb15613a377f7f45e48778f990e5140b807d8057",
+    "sector": "financial",
+    "base": "2025-04-25",
+    "end": "2025-05-02",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2036,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "AXP",
+    "id": "0000004962-25-000011",
+    "at": "2025-01-30T15:33:53-05:00",
+    "filed": "2025-01-30",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496225000011/axp-20250130.htm",
+    "bodySha256": "4192198e8314e1eb39701b99c0353beb9fa43db85a248ca446faa518d37d5f0a",
+    "sector": "financial",
+    "base": "2025-01-30",
+    "end": "2025-02-06",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2036,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "AXP",
+    "id": "0000004962-24-000054",
+    "at": "2024-07-26T13:31:07-04:00",
+    "filed": "2024-07-26",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496224000054/axp-20240726.htm",
+    "bodySha256": "a11e82cc22de9744f7fa63dbd5e5d05af3d8c0dbb18ebf3660e8a73743f08c42",
+    "sector": "financial",
+    "base": "2024-07-26",
+    "end": "2024-08-02",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2035,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "AXP",
+    "id": "0000004962-24-000033",
+    "at": "2024-04-25T14:30:27-04:00",
+    "filed": "2024-04-25",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496224000033/axp-20240425.htm",
+    "bodySha256": "12567b9f31561a2033206257a1eb32468f17291a546aae0820509672a72dec19",
+    "sector": "financial",
+    "base": "2024-04-25",
+    "end": "2024-05-02",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2035,
+    "structure": "floating",
+    "priority": "mixed"
+  },
+  {
+    "ticker": "AXP",
+    "id": "0000004962-24-000016",
+    "at": "2024-02-16T14:29:00-05:00",
+    "filed": "2024-02-16",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496224000016/axp-20240216.htm",
+    "bodySha256": "6130f17b0858e36cfc437d8a0dce82f1ccdc30148d2cf7cc7d625a347264dc43",
+    "sector": "financial",
+    "base": "2024-02-16",
+    "end": "2024-02-26",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2028,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "AXP",
+    "id": "0000004962-23-000039",
+    "at": "2023-10-30T14:00:38-04:00",
+    "filed": "2023-10-30",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496223000039/axp-20231030.htm",
+    "bodySha256": "2ea46b84ec12e25ffbee4de74c5ddc51356c6504edba3147dd298bd7e838793f",
+    "sector": "financial",
+    "base": "2023-10-30",
+    "end": "2023-11-06",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2031,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "AXP",
+    "id": "0000004962-23-000030",
+    "at": "2023-07-28T16:26:56-04:00",
+    "filed": "2023-07-28",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496223000030/axp-20230728.htm",
+    "bodySha256": "39a9a4360f73ab03e779de0c8b93b94726988484a6cedcc650406fd83d6669cc",
+    "sector": "financial",
+    "base": "2023-07-28",
+    "end": "2023-08-04",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2034,
+    "structure": "floating",
+    "priority": "mixed"
+  },
+  {
+    "ticker": "AXP",
+    "id": "0000004962-23-000017",
+    "at": "2023-05-01T16:31:36-04:00",
+    "filed": "2023-05-01",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496223000017/axp-20230501.htm",
+    "bodySha256": "7f238f75f09f7e18ad6f68d8704623af1df60c3ae91b4631f2a1885eacbd35ea",
+    "sector": "financial",
+    "base": "2023-05-01",
+    "end": "2023-05-08",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2034,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "AXP",
+    "id": "0000004962-23-000009",
+    "at": "2023-02-16T14:30:21-05:00",
+    "filed": "2023-02-16",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496223000009/axp-20230216.htm",
+    "bodySha256": "7b55aaccaa53f6f40b91097dac6a0574651b87e7497f8cda164aff4198702d58",
+    "sector": "financial",
+    "base": "2023-02-16",
+    "end": "2023-02-24",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2026,
+    "structure": "floating",
+    "priority": "unknown"
+  },
+  {
+    "ticker": "AXP",
+    "id": "0000004962-22-000056",
+    "at": "2022-11-07T15:44:32-05:00",
+    "filed": "2022-11-07",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496222000056/axp-20221107.htm",
+    "bodySha256": "dcbca39d5e1541fb948502a7f950b6badc6f168f6e7a441caa2452ffdc9e6523",
+    "sector": "financial",
+    "base": "2022-11-07",
+    "end": "2022-11-14",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2027,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  {
+    "ticker": "AXP",
+    "id": "0000004962-22-000042",
+    "at": "2022-08-03T16:16:03-04:00",
+    "filed": "2022-08-03",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496222000042/axp-20220803.htm",
+    "bodySha256": "e307ca22741816401451d00ae643e35310bcae00f25518da72a055c907d88be7",
+    "sector": "financial",
+    "base": "2022-08-03",
+    "end": "2022-08-10",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2033,
+    "structure": "floating",
+    "priority": "unknown"
+  },
+  {
+    "ticker": "AXP",
+    "id": "0000004962-22-000033",
+    "at": "2022-05-26T17:22:07-04:00",
+    "filed": "2022-05-26",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496222000033/axp-20220526.htm",
+    "bodySha256": "a0e9127dcd63f4389fc5589f01e37a30aa4a20df09406cd97206a119dad57ea9",
+    "sector": "financial",
+    "base": "2022-05-26",
+    "end": "2022-06-03",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2033,
+    "structure": "floating",
+    "priority": "subordinated"
+  },
+  {
+    "ticker": "AXP",
+    "id": "0000004962-22-000029",
+    "at": "2022-05-03T17:28:42-04:00",
+    "filed": "2022-05-03",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496222000029/axp-20220503.htm",
+    "bodySha256": "4ddd20b44cc1c3002a1ff8044122c73a9a4719d62baf4c9ea27e558ddc0e9451",
+    "sector": "financial",
+    "base": "2022-05-03",
+    "end": "2022-05-10",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2029,
+    "structure": "floating",
+    "priority": "unknown"
+  },
+  {
+    "ticker": "AXP",
+    "id": "0000004962-22-000012",
+    "at": "2022-03-04T12:28:58-05:00",
+    "filed": "2022-03-04",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496222000012/axp-20220304.htm",
+    "bodySha256": "55d58ea3fff604753d61ecf86341c84a073a212e43dd06fc81c5885928cce2ea",
+    "sector": "financial",
+    "base": "2022-03-04",
+    "end": "2022-03-11",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2027,
+    "structure": "floating",
+    "priority": "unknown"
+  },
+  {
+    "ticker": "COF",
+    "id": "0001193125-26-391921",
+    "at": "2026-09-15T16:12:17-04:00",
+    "filed": "2026-09-15",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/927628/000119312526391921/d458116d8k.htm",
+    "bodySha256": "e2959404022630b407940731b2de660170ac9723c046938668834f12c88289be",
+    "sector": "financial",
+    "base": "2026-09-15",
+    "end": "2026-09-22",
+    "currencies": [
+      "EUR"
+    ],
+    "lastDue": 2037,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "COF",
+    "id": "0001193125-26-033632",
+    "at": "2026-02-02T16:09:10-05:00",
+    "filed": "2026-02-02",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/927628/000119312526033632/d66948d8k.htm",
+    "bodySha256": "2499266c59e7772ca5fef6b5632e50f9c01c8f253cf3a8cf19bfa17c6378f6e7",
+    "sector": "financial",
+    "base": "2026-02-02",
+    "end": "2026-02-09",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2037,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "COF",
+    "id": "0001193125-25-201421",
+    "at": "2025-09-11T17:13:37-04:00",
+    "filed": "2025-09-11",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/927628/000119312525201421/d920110d8k.htm",
+    "bodySha256": "918a89a8fd29647c23bb9794025aae97a8026e8c8be4c4b562646bd9c9693b24",
+    "sector": "financial",
+    "base": "2025-09-11",
+    "end": "2025-09-18",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2036,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "COF",
+    "id": "0001193125-25-017228",
+    "at": "2025-01-30T16:07:53-05:00",
+    "filed": "2025-01-30",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/927628/000119312525017228/d915165d8k.htm",
+    "bodySha256": "f4b3f7426aedbc156f95f237ace4ef6ff0052d222f3e5a825a2e1e3c61090255",
+    "sector": "financial",
+    "base": "2025-01-30",
+    "end": "2025-02-06",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2036,
+    "structure": "floating",
+    "priority": "subordinated"
+  },
+  {
+    "ticker": "COF",
+    "id": "0001193125-24-186203",
+    "at": "2024-07-26T16:07:32-04:00",
+    "filed": "2024-07-26",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/927628/000119312524186203/d612530d8k.htm",
+    "bodySha256": "d6cbb2793ea1c0770916556677d48ea4987cece0ca48f92d3a5f85a0cdbfebb4",
+    "sector": "financial",
+    "base": "2024-07-26",
+    "end": "2024-08-02",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2035,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "COF",
+    "id": "0001193125-24-021852",
+    "at": "2024-02-01T16:11:03-05:00",
+    "filed": "2024-02-01",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/927628/000119312524021852/d765671d8k.htm",
+    "bodySha256": "764c329bc8bffe2bb1c83f4f1c737938edf7adce4b78139f3e274b8d1b40f5a3",
+    "sector": "financial",
+    "base": "2024-02-01",
+    "end": "2024-02-08",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2035,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "COF",
+    "id": "0001193125-23-268197",
+    "at": "2023-11-01T16:09:34-04:00",
+    "filed": "2023-11-01",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/927628/000119312523268197/d577198d8k.htm",
+    "bodySha256": "a4c77d0a1c09ee3663ab6fbd586e5f232cbcdaf7dc0fe0ede13cd6db768adf90",
+    "sector": "financial",
+    "base": "2023-11-01",
+    "end": "2023-11-08",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2031,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "COF",
+    "id": "0001193125-23-163525",
+    "at": "2023-06-08T16:19:04-04:00",
+    "filed": "2023-06-08",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/927628/000119312523163525/d489607d8k.htm",
+    "bodySha256": "45e05c7fd84ebb23346f93ecce60c71e0455c422d2e0da60ce9be312d9c065da",
+    "sector": "financial",
+    "base": "2023-06-08",
+    "end": "2023-06-15",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2034,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "COF",
+    "id": "0001193125-23-021587",
+    "at": "2023-02-01T16:19:13-05:00",
+    "filed": "2023-02-01",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/927628/000119312523021587/d416709d8k.htm",
+    "bodySha256": "7da28e3a3221d66ab22fbed607ff09c512fdaa4aa2888b753c34f227545b009d",
+    "sector": "financial",
+    "base": "2023-02-01",
+    "end": "2023-02-08",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2034,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "COF",
+    "id": "0001193125-22-203433",
+    "at": "2022-07-27T16:19:44-04:00",
+    "filed": "2022-07-27",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/927628/000119312522203433/d307240d8k.htm",
+    "bodySha256": "d0e527d85a09615c29661eee0ae47e083590d29c1b89c9ad803c8916b8785a74",
+    "sector": "financial",
+    "base": "2022-07-27",
+    "end": "2022-08-03",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2030,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "COF",
+    "id": "0001193125-22-144999",
+    "at": "2022-05-09T16:16:31-04:00",
+    "filed": "2022-05-09",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/927628/000119312522144999/d202257d8k.htm",
+    "bodySha256": "c72145249d108eaaa2f12212d3c36bef14e3bb7223191cceb92270b82f1ccc28",
+    "sector": "financial",
+    "base": "2022-05-09",
+    "end": "2022-05-16",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2033,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "COF",
+    "id": "0001193125-22-064317",
+    "at": "2022-03-03T16:06:07-05:00",
+    "filed": "2022-03-03",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/927628/000119312522064317/d324038d8k.htm",
+    "bodySha256": "8d4eeaf67d854dfd69d7b827ddbbd00f889d6eb7f3fdd8b1e6e1f4af8617b061",
+    "sector": "financial",
+    "base": "2022-03-03",
+    "end": "2022-03-10",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2030,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "COF",
+    "id": "0001193125-22-025727",
+    "at": "2022-02-02T16:20:02-05:00",
+    "filed": "2022-02-02",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/927628/000119312522025727/d303179d8k.htm",
+    "bodySha256": "024611313ff7c213fb9e7b1f9355377065cde0f292e5d725fa4cab123785fef9",
+    "sector": "financial",
+    "base": "2022-02-02",
+    "end": "2022-02-09",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2024,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "SCHW",
+    "id": "0001193125-26-458663",
+    "at": "2026-11-12T16:52:51-05:00",
+    "filed": "2026-11-12",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/316709/000119312526458663/d82828d8k.htm",
+    "bodySha256": "c96355cb8f1a442d91bd2d7be9634ba72210d180f34c84f48cef45d779d8ee47",
+    "sector": "financial",
+    "base": "2026-11-12",
+    "end": "2026-11-19",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2034,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "SCHW",
+    "id": "0001193125-26-347083",
+    "at": "2026-08-12T16:59:35-04:00",
+    "filed": "2026-08-12",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/316709/000119312526347083/d42452d8k.htm",
+    "bodySha256": "b4bd6da9691472112fcafd93cef626ac7ca642430fc6340acbd77a721528c19c",
+    "sector": "financial",
+    "base": "2026-08-12",
+    "end": "2026-08-19",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2037,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "SCHW",
+    "id": "0001193125-26-288640",
+    "at": "2026-06-29T16:53:48-04:00",
+    "filed": "2026-06-29",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/316709/000119312526288640/d334556d8k.htm",
+    "bodySha256": "bfcfe8d9f8759cb4d173fc2e6e5f5e96a46bed7ff0db211a847b371ca85ef006",
+    "sector": "financial",
+    "base": "2026-06-29",
+    "end": "2026-07-07",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2029,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "SCHW",
+    "id": "0001193125-26-234609",
+    "at": "2026-05-21T16:38:54-04:00",
+    "filed": "2026-05-21",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/316709/000119312526234609/d227944d8k.htm",
+    "bodySha256": "4a763389474339ead9e4c6e7cca444e074f99ce0c6eafb911a89d40a7884ed88",
+    "sector": "financial",
+    "base": "2026-05-21",
+    "end": "2026-05-29",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2037,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "SCHW",
+    "id": "0001193125-25-283263",
+    "at": "2025-11-14T17:02:29-05:00",
+    "filed": "2025-11-14",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/316709/000119312525283263/d895473d8k.htm",
+    "bodySha256": "d354a06748ed12d4cde065eac351af83ab7a1e3b40ac21c9a5a4f9faefb43487",
+    "sector": "financial",
+    "base": "2025-11-14",
+    "end": "2025-11-21",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2036,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "SCHW",
+    "id": "0001193125-23-279820",
+    "at": "2023-11-17T16:30:58-05:00",
+    "filed": "2023-11-17",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/316709/000119312523279820/d470309d8k.htm",
+    "bodySha256": "668e7bdf0be0365dca96347c67b14c31c38f1e234bf8ddfd1769656bba15153d",
+    "sector": "financial",
+    "base": "2023-11-17",
+    "end": "2023-11-27",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2029,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "SCHW",
+    "id": "0001193125-23-220182",
+    "at": "2023-08-24T16:38:04-04:00",
+    "filed": "2023-08-24",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/316709/000119312523220182/d500761d8k.htm",
+    "bodySha256": "adccf4abbd57197d0aed5faf8a2d595ece27e24282c30203ecb2354ed92e8eea",
+    "sector": "financial",
+    "base": "2023-08-24",
+    "end": "2023-08-31",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2034,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "SCHW",
+    "id": "0001193125-23-149469",
+    "at": "2023-05-19T17:03:17-04:00",
+    "filed": "2023-05-19",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/316709/000119312523149469/d510277d8k.htm",
+    "bodySha256": "9aa2770001bc4e460c90e358e481bb7e3ad23929bbf8472260c7c440fff7de85",
+    "sector": "financial",
+    "base": "2023-05-19",
+    "end": "2023-05-26",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2034,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "FITB",
+    "id": "0001193125-26-029488",
+    "at": "2026-01-29T16:33:24-05:00",
+    "filed": "2026-01-29",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/35527/000119312526029488/d47854d8k.htm",
+    "bodySha256": "6dfef61e3d487de86bf1c8f77563790489ae5ef60b91e9a96fc6eceb390aa2ad",
+    "sector": "financial",
+    "base": "2026-01-29",
+    "end": "2026-02-05",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2037,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "FITB",
+    "id": "0001193125-24-215182",
+    "at": "2024-09-06T16:17:04-04:00",
+    "filed": "2024-09-06",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/35527/000119312524215182/d866965d8k.htm",
+    "bodySha256": "b19dc58c73221bac9a29f9dad4769479133d20cb65552c3dc24c091cf10cd39a",
+    "sector": "financial",
+    "base": "2024-09-06",
+    "end": "2024-09-13",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2030,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "FITB",
+    "id": "0001193125-24-018167",
+    "at": "2024-01-29T16:31:14-05:00",
+    "filed": "2024-01-29",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/35527/000119312524018167/d129176d8k.htm",
+    "bodySha256": "8248f9387b8d69dc49a97f42d7513f09ad32adf867d7d0cb4853029db2c8f603",
+    "sector": "financial",
+    "base": "2024-01-29",
+    "end": "2024-02-05",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2032,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "FITB",
+    "id": "0001193125-23-196135",
+    "at": "2023-07-27T16:25:35-04:00",
+    "filed": "2023-07-27",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/35527/000119312523196135/d485744d8k.htm",
+    "bodySha256": "952246c8d13f86c99b0cf845ee00e9ad0ba221e0162259018e382bafe5dcca7c",
+    "sector": "financial",
+    "base": "2023-07-27",
+    "end": "2023-08-03",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2029,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "FITB",
+    "id": "0001193125-22-271002",
+    "at": "2022-10-27T16:29:08-04:00",
+    "filed": "2022-10-27",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/35527/000119312522271002/d354612d8k.htm",
+    "bodySha256": "8b00ca96bcd425b36ae46cd4c40be2b7dcddd09552e16ac23d0d06f05b575e9e",
+    "sector": "financial",
+    "base": "2022-10-27",
+    "end": "2022-11-03",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2028,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "FITB",
+    "id": "0001193125-22-204836",
+    "at": "2022-07-28T16:19:42-04:00",
+    "filed": "2022-07-28",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/35527/000119312522204836/d387881d8k.htm",
+    "bodySha256": "c4bf4e83cc02f0865db1ca3de89df92458678573b148dabaffd6d50d1362a9cb",
+    "sector": "financial",
+    "base": "2022-07-28",
+    "end": "2022-08-04",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2030,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "FITB",
+    "id": "0001193125-22-117623",
+    "at": "2022-04-25T16:29:12-04:00",
+    "filed": "2022-04-25",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/35527/000119312522117623/d303267d8k.htm",
+    "bodySha256": "5e73d9780d822743bf707b66dd655102003ad1dde437b8d3e060c15deaee8fd4",
+    "sector": "financial",
+    "base": "2022-04-25",
+    "end": "2022-05-02",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2033,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "TFC",
+    "id": "0001193125-26-313404",
+    "at": "2026-07-23T08:43:10-04:00",
+    "filed": "2026-07-23",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/92230/000119312526313404/d307505d8k.htm",
+    "bodySha256": "698df43f8cbc273a29a78f0db5aa2dc2ac257e306cb24f2686a9c9ab4b8a75c4",
+    "sector": "financial",
+    "base": "2026-07-22",
+    "end": "2026-07-29",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2030,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "TFC",
+    "id": "0001193125-26-171954",
+    "at": "2026-04-23T08:28:57-04:00",
+    "filed": "2026-04-23",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/92230/000119312526171954/d111432d8k.htm",
+    "bodySha256": "e75ee2065f3d148f2ac5b11503a7c1f245212a8051a02cce451b0f9f6c3b93ea",
+    "sector": "financial",
+    "base": "2026-04-22",
+    "end": "2026-04-29",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2037,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "TFC",
+    "id": "0001193125-26-023420",
+    "at": "2026-01-27T08:57:40-05:00",
+    "filed": "2026-01-27",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/92230/000119312526023420/d82749d8k.htm",
+    "bodySha256": "8ab5cae94f78e4a21e7b16169cf05a2a45d25c935d6fc32c42a4fa1a00cc5e5a",
+    "sector": "financial",
+    "base": "2026-01-26",
+    "end": "2026-02-02",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2032,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "TFC",
+    "id": "0001193125-25-247631",
+    "at": "2025-10-23T06:49:46-04:00",
+    "filed": "2025-10-23",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/92230/000119312525247631/d93342d8k.htm",
+    "bodySha256": "872215ff05804289bdec93742909712f5f5c20591b0989a4040a6c0c3f6b3ec6",
+    "sector": "financial",
+    "base": "2025-10-22",
+    "end": "2025-10-29",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2036,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "TFC",
+    "id": "0001193125-23-265274",
+    "at": "2023-10-27T17:20:04-04:00",
+    "filed": "2023-10-27",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/92230/000119312523265274/d577059d8k.htm",
+    "bodySha256": "53d98dd1da840338573745a06c6b5dc09ff014de811aefb28e93b6bec2c36269",
+    "sector": "financial",
+    "base": "2023-10-27",
+    "end": "2023-11-03",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2029,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "TFC",
+    "id": "0001193125-23-163614",
+    "at": "2023-06-08T17:17:02-04:00",
+    "filed": "2023-06-08",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/92230/000119312523163614/d500530d8k.htm",
+    "bodySha256": "b81ebfdcaeecc79bf24a22fbfb2288db7d3f6011ba63ae95a1264e6e81a37e7a",
+    "sector": "financial",
+    "base": "2023-06-08",
+    "end": "2023-06-15",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2034,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "TFC",
+    "id": "0001193125-23-016507",
+    "at": "2023-01-26T19:10:05-05:00",
+    "filed": "2023-01-27",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/92230/000119312523016507/d412304d8k.htm",
+    "bodySha256": "a239a114f5a09f62efcae74dade92c0f880495bdc52c646234f166a4bf1df5a8",
+    "sector": "financial",
+    "base": "2023-01-26",
+    "end": "2023-02-02",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2034,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "TFC",
+    "id": "0001193125-22-272634",
+    "at": "2022-10-28T17:14:45-04:00",
+    "filed": "2022-10-28",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/92230/000119312522272634/d496514d8k.htm",
+    "bodySha256": "805e3c02432399f3cbb0b19130af81292e582a8ce2d48f34a6fef0be9bed36d0",
+    "sector": "financial",
+    "base": "2022-10-28",
+    "end": "2022-11-04",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2033,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  {
+    "ticker": "TFC",
+    "id": "0001193125-22-204957",
+    "at": "2022-07-28T17:04:06-04:00",
+    "filed": "2022-07-28",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/92230/000119312522204957/d236115d8k.htm",
+    "bodySha256": "d16703fbacae39d2202b01b94971f62d78eb8501e67aaac9cf943a534d0953ca",
+    "sector": "financial",
+    "base": "2022-07-28",
+    "end": "2022-08-04",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2033,
+    "structure": "floating",
+    "priority": "mixed"
+  },
+  {
+    "ticker": "TFC",
+    "id": "0001193125-22-168488",
+    "at": "2022-06-06T17:25:35-04:00",
+    "filed": "2022-06-06",
+    "items": "8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/92230/000119312522168488/d318955d8k.htm",
+    "bodySha256": "44a3480a5e510b8b8e4c37bd332c5eef75d3f0a49fc85eb4534523d6ef715157",
+    "sector": "financial",
+    "base": "2022-06-06",
+    "end": "2022-06-13",
+    "currencies": [
+      "USD"
+    ],
+    "lastDue": 2028,
+    "structure": "floating",
+    "priority": "senior"
+  }
+]

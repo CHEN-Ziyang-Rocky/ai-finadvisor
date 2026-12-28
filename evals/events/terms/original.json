@@ -1,0 +1,507 @@
+{
+  "0001193125-26-224113": {
+    "lastDue": 2058,
+    "structure": "fixed-reset",
+    "priority": "junior-subordinated"
+  },
+  "0001193125-26-064358": {
+    "lastDue": 2056,
+    "structure": "fixed-reset",
+    "priority": "subordinated"
+  },
+  "0001193125-25-273787": {
+    "lastDue": 2056,
+    "structure": "fixed-reset",
+    "priority": "subordinated"
+  },
+  "0001193125-26-354091": {
+    "lastDue": 2028,
+    "structure": "floating",
+    "priority": "unknown"
+  },
+  "0001193125-26-332110": {
+    "lastDue": 2052,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001193125-26-197776": {
+    "lastDue": 2066,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001193125-26-104098": {
+    "lastDue": 2056,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001193125-26-039407": {
+    "lastDue": 2056,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001193125-25-215530": {
+    "lastDue": 2054,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001193125-25-205072": {
+    "lastDue": 2027,
+    "structure": "floating",
+    "priority": "unknown"
+  },
+  "0001193125-25-134108": {
+    "lastDue": 2056,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001193125-25-068736": {
+    "lastDue": 2037,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001552781-24-000497": {
+    "lastDue": 2053,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001552781-24-000487": {
+    "lastDue": 2064,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001552781-24-000325": {
+    "lastDue": 2044,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001552781-24-000313": {
+    "lastDue": 2064,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001104659-26-116626": {
+    "lastDue": 2035,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001104659-26-013379": {
+    "lastDue": 2047,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  "0001104659-25-071182": {
+    "lastDue": 2055,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001104659-25-070029": {
+    "lastDue": 2035,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001104659-25-010578": {
+    "lastDue": 2035,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001104659-24-080566": {
+    "lastDue": 2054,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001104659-26-129050": {
+    "lastDue": 2036,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0000063908-25-000042": {
+    "lastDue": 2036,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0000063908-25-000014": {
+    "lastDue": 2035,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0000063908-24-000097": {
+    "lastDue": 2034,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001104659-26-051491": {
+    "lastDue": 2036,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001104659-25-103715": {
+    "lastDue": 2035,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  "0001104659-25-057314": {
+    "lastDue": 2032,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001104659-25-042567": {
+    "lastDue": 2035,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  "0001104659-24-113481": {
+    "lastDue": 2034,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001104659-24-069077": {
+    "lastDue": 2031,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001193125-25-036773": {
+    "lastDue": 2055,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001193125-25-030851": {
+    "lastDue": 2035,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001193125-24-142828": {
+    "lastDue": 2054,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001628280-26-037738": {
+    "lastDue": 2056,
+    "structure": "floating",
+    "priority": "unknown"
+  },
+  "0001628280-25-055388": {
+    "lastDue": 2065,
+    "structure": "floating",
+    "priority": "unknown"
+  },
+  "0000310158-25-000047": {
+    "lastDue": 2055,
+    "structure": "floating",
+    "priority": "unknown"
+  },
+  "0001193125-25-033389": {
+    "lastDue": 2055,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001193125-25-291406": {
+    "lastDue": 2065,
+    "structure": "floating",
+    "priority": "unknown"
+  },
+  "0001193125-25-115996": {
+    "lastDue": 2055,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001193125-24-226937": {
+    "lastDue": 2040,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001193125-24-144958": {
+    "lastDue": 2054,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001193125-24-191800": {
+    "lastDue": 2035,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001193125-24-055985": {
+    "lastDue": 2064,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001104659-26-098367": {
+    "lastDue": 2066,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  "0001104659-26-023534": {
+    "lastDue": 2066,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  "0001104659-25-017490": {
+    "lastDue": 2055,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001193125-26-059490": {
+    "lastDue": 2056,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001193125-23-159839": {
+    "lastDue": 2034,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001193125-23-148320": {
+    "lastDue": 2034,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001193125-23-061366": {
+    "lastDue": 2025,
+    "structure": "floating",
+    "priority": "unknown"
+  },
+  "0001193125-23-044963": {
+    "lastDue": 2026,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001552781-21-000435": {
+    "lastDue": 2030,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001552781-21-000351": {
+    "lastDue": 2036,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001552781-21-000338": {
+    "lastDue": 2051,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001552781-21-000083": {
+    "lastDue": 2041,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001552781-20-000488": {
+    "lastDue": 2051,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001104659-20-055758": {
+    "lastDue": 2060,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001104659-20-038321": {
+    "lastDue": 2050,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001410578-19-001096": {
+    "lastDue": 2029,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001104659-19-013658": {
+    "lastDue": 2031,
+    "structure": "floating",
+    "priority": "unknown"
+  },
+  "0001104659-23-117278": {
+    "lastDue": 2026,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  "0001104659-23-022416": {
+    "lastDue": 2053,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  "0001104659-22-082034": {
+    "lastDue": 2034,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001104659-22-080534": {
+    "lastDue": 2032,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001104659-22-080528": {
+    "lastDue": 2052,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001104659-21-128479": {
+    "lastDue": 2051,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001104659-21-126260": {
+    "lastDue": 2033,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001104659-20-113930": {
+    "lastDue": 2050,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001104659-20-113094": {
+    "lastDue": 2031,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001104659-20-057476": {
+    "lastDue": 2028,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001104659-20-055540": {
+    "lastDue": 2030,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001104659-20-035907": {
+    "lastDue": 2060,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001410578-19-001659": {
+    "lastDue": 2039,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001410578-19-001590": {
+    "lastDue": 2049,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001410578-19-000566": {
+    "lastDue": 2049,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001104659-19-015601": {
+    "lastDue": 2031,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001104659-24-019869": {
+    "lastDue": 2034,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001104659-23-098933": {
+    "lastDue": 2033,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001104659-23-054345": {
+    "lastDue": 2033,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001193125-23-041987": {
+    "lastDue": 2033,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001193125-22-287701": {
+    "lastDue": 2032,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001193125-20-283585": {
+    "lastDue": 2030,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001193125-20-129951": {
+    "lastDue": 2030,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001193125-19-210974": {
+    "lastDue": 2039,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001193125-19-131398": {
+    "lastDue": 2029,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001193125-20-229970": {
+    "lastDue": 2060,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0000950103-23-007049": {
+    "lastDue": 2064,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001193125-23-030148": {
+    "lastDue": 2033,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001193125-22-279138": {
+    "lastDue": 2032,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0000950103-21-013948": {
+    "lastDue": 2029,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0000950103-20-016315": {
+    "lastDue": 2062,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001193125-20-154347": {
+    "lastDue": 2051,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001193125-20-088734": {
+    "lastDue": 2040,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001193125-20-043519": {
+    "lastDue": 2040,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001193125-19-284710": {
+    "lastDue": 2050,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001193125-23-147084": {
+    "lastDue": 2034,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001193125-22-275920": {
+    "lastDue": 2034,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001193125-21-248125": {
+    "lastDue": 2031,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001193125-20-224771": {
+    "lastDue": 2022,
+    "structure": "floating",
+    "priority": "senior"
+  }
+}

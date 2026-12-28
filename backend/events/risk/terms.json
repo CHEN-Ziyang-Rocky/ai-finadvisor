@@ -1,0 +1,117 @@
+{
+  "0001193125-26-475973": {
+    "lastDue": 2066,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001193125-26-458525": {
+    "lastDue": 2065,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001140361-26-042798": {
+    "lastDue": 2036,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  "0001193125-26-450074": {
+    "lastDue": 2056,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001193125-26-449835": {
+    "lastDue": 2045,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  "0001193125-26-447173": {
+    "lastDue": 2066,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  "0001104659-26-107526": {
+    "lastDue": 2045,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001193125-26-342390": {
+    "lastDue": 2066,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  "0001104659-26-082293": {
+    "lastDue": 2066,
+    "structure": "floating",
+    "priority": "unknown"
+  },
+  "0001193125-26-275783": {
+    "lastDue": 2056,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001104659-26-073562": {
+    "lastDue": 2056,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001193125-26-234488": {
+    "lastDue": 2066,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001193125-26-216986": {
+    "lastDue": 2063,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001193125-26-204128": {
+    "lastDue": 2066,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001104659-26-028556": {
+    "lastDue": 2064,
+    "structure": "floating",
+    "priority": "unknown"
+  },
+  "0001104659-26-027729": {
+    "lastDue": 2076,
+    "structure": "floating",
+    "priority": "unknown"
+  },
+  "0001193125-26-051423": {
+    "lastDue": 2126,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001104659-25-114647": {
+    "lastDue": 2065,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001193125-25-269979": {
+    "lastDue": 2075,
+    "structure": "floating",
+    "priority": "senior"
+  },
+  "0001193125-25-262593": {
+    "lastDue": 2065,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001140361-25-018400": {
+    "lastDue": 2035,
+    "structure": "fixed",
+    "priority": "senior"
+  },
+  "0001193125-25-113864": {
+    "lastDue": 2054,
+    "structure": "fixed",
+    "priority": "unknown"
+  },
+  "0001193125-25-110020": {
+    "lastDue": 2065,
+    "structure": "fixed",
+    "priority": "unknown"
+  }
+}
