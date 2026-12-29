@@ -1,0 +1,597 @@
+[
+  {
+    "source": {
+      "cik": 1522727,
+      "ticker": "USAC",
+      "id": "0001522727-26-000077",
+      "filed": "2026-09-11",
+      "query": 0,
+      "at": "2026-09-11T16:14:37-04:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1522727/000152272726000077/usac-20260909.htm",
+      "items": "8.01,9.01",
+      "bodySha256": "06f7ca1ac45df1c4871b0ed1c797ef2fbf3ff0833f448f0e1b82e6b9c815adca",
+      "excerptSha256": "af64f2bd487c2d8a4a40c0fd1b5feb66cca78e7e54d669416d8021729f2d1afd"
+    },
+    "subject": "named",
+    "rationale": "The issuers entered a purchase agreement for senior notes due in 2035.",
+    "words": 120
+  },
+  {
+    "source": {
+      "cik": 1703056,
+      "ticker": "ADT",
+      "id": "0001703056-26-000005",
+      "filed": "2026-02-24",
+      "query": 0,
+      "at": "2026-02-24T16:31:06-05:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1703056/000170305626000005/adt-20260224.htm",
+      "items": "7.01,9.01",
+      "bodySha256": "1f05d6452667d953facc6eb43e164b7083c70866b1de2fb1d5802a12df5eb7ac",
+      "excerptSha256": "04b3fbc577e740fe2271dac5dda3b09029d50506682a028e1018b623b73295c2"
+    },
+    "subject": "multi",
+    "rationale": "The filing covers an acquisition and a separate commercial agreement.",
+    "words": 120
+  },
+  {
+    "source": {
+      "cik": 49071,
+      "ticker": "HUM",
+      "id": "0000049071-26-000070",
+      "filed": "2026-11-17",
+      "query": 1,
+      "at": "2026-11-17T07:30:51-05:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/49071/000004907126000070/hum-20261116.htm",
+      "items": "8.01,9.01",
+      "bodySha256": "515aedf52266b5e40a240619f4eb35c8482336197ceabb359d7780f07870c3fe",
+      "excerptSha256": "dee15f6b90352ad0f8139ef8ceb7f5c60a520b8b7aa737437f83233400b54768"
+    },
+    "subject": "named",
+    "rationale": "It reports pricing and final results for a cash tender for debt.",
+    "words": 72
+  },
+  {
+    "source": {
+      "cik": 1486957,
+      "ticker": "BWXT",
+      "id": "0001104659-26-122661",
+      "filed": "2026-11-04",
+      "query": 1,
+      "at": "2026-11-04T16:05:38-05:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1486957/000110465926122661/tm2628973d1_8k.htm",
+      "items": "8.01,9.01",
+      "bodySha256": "cb242a836042a75e4ca3fb515c8e7f55ab93bbcb363af970f66175e439b221e1",
+      "excerptSha256": "fd899efaa40007b4a0b14b6b6e46088fe0eb8a514fec7eaaf88fad3153c66d97"
+    },
+    "subject": "multi",
+    "rationale": "A private note issue accompanies tenders for earlier notes and requests for consents.",
+    "words": 120
+  },
+  {
+    "source": {
+      "cik": 1979414,
+      "ticker": "NTHI",
+      "id": "0001829126-26-011446",
+      "filed": "2026-10-22",
+      "query": 1,
+      "at": "2026-10-22T17:20:15-04:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912626011446/neonctechnologies_8k.htm",
+      "items": "7.01,9.01",
+      "bodySha256": "a59edbefe0b82f18e3d6b9f0dd85d1de9639595a556a5d8d00cfb8a845eab977",
+      "excerptSha256": "69bab8746db3b2a5fd4ca96516ef2010cab484ef5154d3f3783138f350463eee"
+    },
+    "subject": "multi",
+    "rationale": "The issuer describes a patient update and a separate cooperation memorandum.",
+    "words": 120
+  },
+  {
+    "source": {
+      "cik": 1597033,
+      "ticker": "SABR",
+      "id": "0001193125-26-392129",
+      "filed": "2026-09-15",
+      "query": 1,
+      "at": "2026-09-15T17:14:39-04:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1597033/000119312526392129/d179319d8k.htm",
+      "items": "8.01,9.01",
+      "bodySha256": "f071630fbe78bfc6e964b7208275c9f048cf8f919743c52bedb432baa07f463e",
+      "excerptSha256": "1cbe318bb6ada07ffacfb95e884bc279317360f65bcbbafead6c39ed1c009f6d"
+    },
+    "subject": "named",
+    "rationale": "The subsidiary announced a secured note offering and increased its size at pricing.",
+    "words": 120
+  },
+  {
+    "source": {
+      "cik": 1877939,
+      "ticker": "CTM",
+      "id": "0001877939-26-000052",
+      "filed": "2026-06-24",
+      "query": 1,
+      "at": "2026-06-24T16:02:33-04:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1877939/000187793926000052/ctm-20260623.htm",
+      "items": "8.01,9.01",
+      "bodySha256": "38158adc68398fd80efc1eacb4c5414f2445a38c68b90f75c395aa745df029bc",
+      "excerptSha256": "fe7708827c000f26e9f3ff44dceaa472f5087c7a01cad5e2169a64fdafc3f714"
+    },
+    "subject": "multi",
+    "rationale": "The company announced a conference appearance and a subcontract award.",
+    "words": 96
+  },
+  {
+    "source": {
+      "cik": 1730168,
+      "ticker": "AVGO",
+      "id": "0001193125-26-275077",
+      "filed": "2026-06-18",
+      "query": 1,
+      "at": "2026-06-18T09:00:28-04:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526275077/d149683d8k.htm",
+      "items": "8.01,9.01",
+      "bodySha256": "510d857ac79c9c2ba51de314513fa0a39b6d0c52b06684d51521cc60aa1e6f92",
+      "excerptSha256": "7d364d987ee447e24c44d984915a42fe2c4682484c6e12b75e1bbbc6abb36b8a"
+    },
+    "subject": "named",
+    "rationale": "Both announcements concern the price, size and results of debt tenders.",
+    "words": 90
+  },
+  {
+    "source": {
+      "cik": 1013871,
+      "ticker": "NRG",
+      "id": "0001104659-26-043327",
+      "filed": "2026-04-14",
+      "query": 1,
+      "at": "2026-04-14T17:29:01-04:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926043327/tm2611676d1_8k.htm",
+      "items": "7.01,9.01",
+      "bodySha256": "df760fa935fa07d460676acfb8d861f06c8fb4560959d612e22e72aa70dc5555",
+      "excerptSha256": "e0eefe9aea80c566680653971fbb35ff12d6edaedbcfba3c643e92b9ead51ead"
+    },
+    "subject": "named",
+    "rationale": "The notice describes a financing with secured and unsecured notes.",
+    "words": 120
+  },
+  {
+    "source": {
+      "cik": 1648960,
+      "ticker": "MYSE",
+      "id": "0001213900-26-040492",
+      "filed": "2026-04-06",
+      "query": 1,
+      "at": "2026-04-06T16:30:07-04:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1648960/000121390026040492/ea0285270-8k_myseum.htm",
+      "items": "8.01,9.01",
+      "bodySha256": "97fea7c907c46c4af182c31aa7b0605ceb748c7dd0d219d2d648160ebb7902d4",
+      "excerptSha256": "c2ffa27c39ea4445278178a9ba6ab06f30cad4ad608356e5279363e52441b5b3"
+    },
+    "subject": "named",
+    "rationale": "The company describes a subscription platform launch and its rollout.",
+    "words": 69
+  },
+  {
+    "source": {
+      "cik": 723125,
+      "ticker": "MU",
+      "id": "0001104659-26-038249",
+      "filed": "2026-04-01",
+      "query": 1,
+      "at": "2026-04-01T08:33:36-04:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/723125/000110465926038249/tm2610810d1_8k.htm",
+      "items": "8.01,9.01",
+      "bodySha256": "8808e105ccdc8fdaa4829510b5f43e1e08a742c9fe711147a27c6b45532e9d78",
+      "excerptSha256": "cb8844bd8229d28a2cd5b29c67128507f7a2b481531064da4dfab76568dd7a8e"
+    },
+    "subject": "named",
+    "rationale": "The company priced tenders for several series of outstanding senior debt.",
+    "words": 120
+  },
+  {
+    "source": {
+      "cik": 1174940,
+      "ticker": "OGEN",
+      "id": "0001493152-26-009682",
+      "filed": "2026-03-11",
+      "query": 1,
+      "at": "2026-03-11T16:26:03-04:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1174940/000149315226009682/form8-k.htm",
+      "items": "8.01,9.01",
+      "bodySha256": "e767abcd1052be8e3689e83e711fc43a60a7ae68b5a5ddf9db76329b6e6bd5ab",
+      "excerptSha256": "bd738095bdb10bb96c4b1c40fc79b48a351783947af5e5c0135020d27b08268b"
+    },
+    "subject": "multi",
+    "rationale": "The filing names a study approval and discussions about buying assets.",
+    "words": 120
+  },
+  {
+    "source": {
+      "cik": 1606242,
+      "ticker": "VTIX",
+      "id": "0001213900-26-011493",
+      "filed": "2026-02-03",
+      "query": 1,
+      "at": "2026-02-03T16:30:52-05:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1606242/000121390026011493/ea0275175-8k_virtuix.htm",
+      "items": "8.01,9.01",
+      "bodySha256": "c2a633ec37037f9e1b9b2882de426e15b64313be1449491c74f7010e973116b1",
+      "excerptSha256": "20feb757ae16d19ab76b79a2b57798768f7bac92b278f442d6c01e64838a6da8"
+    },
+    "subject": "multi",
+    "rationale": "A webcast for investors and a technology integration are both named.",
+    "words": 88
+  },
+  {
+    "source": {
+      "cik": 1173204,
+      "ticker": "CNVS",
+      "id": "0001193125-26-011867",
+      "filed": "2026-01-13",
+      "query": 1,
+      "at": "2026-01-13T17:00:30-05:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1173204/000119312526011867/cnvs-20260107.htm",
+      "items": "8.01,9.01",
+      "bodySha256": "2a64b93b10130e3cb1bb3b039475cc78730ed12eb229bba2f1b09867c99688a2",
+      "excerptSha256": "bc6c9ebcf1fb6c4f4c0f355ee9ce8e36f99f76732a02115eabc62c436a253b6e"
+    },
+    "subject": "multi",
+    "rationale": "The notice names an acquisition followed by an announcement about leadership.",
+    "words": 51
+  },
+  {
+    "source": {
+      "cik": 1478242,
+      "ticker": "IQV",
+      "id": "0001193125-26-386633",
+      "filed": "2026-09-09",
+      "query": 3,
+      "at": "2026-09-09T17:21:44-04:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1478242/000119312526386633/d516985d8k.htm",
+      "items": "8.01,9.01",
+      "bodySha256": "d8e2ad3aa63f3ae74ad52638da21f5c14bd1c14e85e314b5522636f67cd7d177",
+      "excerptSha256": "9f83d3f2bf1898fe2436896fb9b436a023977f68f0a8f966e0b83c0409a804bb"
+    },
+    "subject": "named",
+    "rationale": "An intended note sale would refinance earlier borrowing. The fragment describes the purpose.",
+    "words": 120
+  },
+  {
+    "source": {
+      "cik": 1471727,
+      "ticker": "SRXH",
+      "id": "0001493152-26-032864",
+      "filed": "2026-07-10",
+      "query": 3,
+      "at": "2026-07-10T16:50:56-04:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1471727/000149315226032864/form8-k.htm",
+      "items": "7.01,9.01",
+      "bodySha256": "37cb222ca5accb702483614acb82aad21af7b1acf2d057bb4b913eb48590e1aa",
+      "excerptSha256": "c656ef9b9f79ab14fa6861bacd4a66bfd78090deeaf3204ab2271caa3635c318"
+    },
+    "subject": "named",
+    "rationale": "The board approved a one-time cash dividend. The later update heading alone adds no second subject.",
+    "words": 120
+  },
+  {
+    "source": {
+      "cik": 2083785,
+      "ticker": "SUNB",
+      "id": "0001193125-26-297740",
+      "filed": "2026-07-08",
+      "query": 3,
+      "at": "2026-07-07T18:14:17-04:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/2083785/000119312526297740/d128907d8k.htm",
+      "items": "8.01,9.01",
+      "bodySha256": "76beb141651b727f15c7accefef40aba615a9d7ccab1d2054d806e5e3e6c1ad9",
+      "excerptSha256": "ca140dc1191a3a0465c3ed338ef513e4087f0fcc21f774f74c2ff66f2ea645de"
+    },
+    "subject": "named",
+    "rationale": "A planned two-series note sale was followed by a pricing announcement.",
+    "words": 120
+  },
+  {
+    "source": {
+      "cik": 1773751,
+      "ticker": "HIMS",
+      "id": "0001193125-26-229749",
+      "filed": "2026-05-19",
+      "query": 3,
+      "at": "2026-05-19T08:17:31-04:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000119312526229749/d227898d8k.htm",
+      "items": "8.01,9.01",
+      "bodySha256": "c64a2309e7f00f9f4059372e1fe7b2fb0fac05aed21eb15052616784e30a7961",
+      "excerptSha256": "6bcb30783d6565e7b9a4a20e0a7c712a00d82d0263aacaaa6bddfcd17d9b7500"
+    },
+    "subject": "named",
+    "rationale": "A private convertible notes offering is described at proposal and pricing.",
+    "words": 120
+  },
+  {
+    "source": {
+      "cik": 1775194,
+      "ticker": "UPXI",
+      "id": "0001477932-26-002840",
+      "filed": "2026-05-07",
+      "query": 3,
+      "at": "2026-05-07T16:30:38-04:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1775194/000147793226002840/upxi_8k.htm",
+      "items": "7.01,9.01",
+      "bodySha256": "59414bdf151c1974fa81e8d5b4c44e19b273cb946d4d635c20cc8b645acc5524",
+      "excerptSha256": "7a52f2cd06bde0a1ede498ce28cb4c3210b9190402682eb2117820721fbdd82c"
+    },
+    "subject": "multi",
+    "rationale": "An upcoming financial results call is distinct from an update on a buyback.",
+    "words": 120
+  },
+  {
+    "source": {
+      "cik": 1360604,
+      "ticker": "HR",
+      "id": "0001360604-26-000045",
+      "filed": "2026-05-05",
+      "query": 3,
+      "at": "2026-05-05T06:55:20-04:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1360604/000136060426000045/hr-20260505.htm",
+      "items": "8.01,9.01",
+      "bodySha256": "102c674834cdac14ab5646b511aa22c4cb6377b5143a7b19025456fbb354270f",
+      "excerptSha256": "62d813ffd12d49478678f1842b6e609a60935e84d85a27fedbeb0655ba6181c4"
+    },
+    "subject": "named",
+    "rationale": "The proposed exchangeable notes are a subsidiary financing. Their pricing is a later stage of that financing.",
+    "words": 120
+  },
+  {
+    "source": {
+      "cik": 1664710,
+      "ticker": "KROS",
+      "id": "0001664710-26-000024",
+      "filed": "2026-03-09",
+      "query": 3,
+      "at": "2026-03-09T08:01:35-04:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1664710/000166471026000024/kros-20260309.htm",
+      "items": "8.01,9.01",
+      "bodySha256": "44fd5f37dbdd1f2922670733ea0ef872081afd127e79540e2704ff49ff55f629",
+      "excerptSha256": "50da29c8ee2456b6f425d25ad14ca0f85e963a73e542f888aac1a20c654de2e3"
+    },
+    "subject": "multi",
+    "rationale": "A collaboration agreement and the presentation of data from an earlier phase are separate updates.",
+    "words": 120
+  },
+  {
+    "source": {
+      "cik": 1907982,
+      "ticker": "QBTS",
+      "id": "0001907982-26-000016",
+      "filed": "2026-01-27",
+      "query": 3,
+      "at": "2026-01-27T07:17:10-05:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1907982/000190798226000016/qbts-20260127.htm",
+      "items": "7.01,9.01",
+      "bodySha256": "2729ae1f6ea63e2c354f8d6317047a1847b7f00c5950440f3b7b45f0b481044c",
+      "excerptSha256": "8d2f5d5ef5272e361b60e9ccadaa96d967ac263d0a5492d080d7815c36dc0661"
+    },
+    "subject": "named",
+    "rationale": "The company identifies a purchase agreement with a university. The excerpt cuts off at a second document.",
+    "words": 120
+  },
+  {
+    "source": {
+      "cik": 1129928,
+      "ticker": "ONCY",
+      "id": "0001104659-26-002863",
+      "filed": "2026-01-12",
+      "query": 3,
+      "at": "2026-01-12T16:05:33-05:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1129928/000110465926002863/tm262940d1_8k.htm",
+      "items": "8.01,9.01",
+      "bodySha256": "2d32ca259851a214c62be57734b5d2123e2d92f63f76ce70dc65ba15fd8c091a",
+      "excerptSha256": "ab72c5e80b1123bf34ded26689092bd89ae9acc7bd224e92fb35f98145376557"
+    },
+    "subject": "multi",
+    "rationale": "An intellectual-property update appears alongside a separate clinical data update.",
+    "words": 120
+  },
+  {
+    "source": {
+      "cik": 1462223,
+      "ticker": "NIXX",
+      "id": "0001683168-25-008895",
+      "filed": "2025-12-04",
+      "query": 3,
+      "at": "2025-12-04T17:15:23-05:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1462223/000168316825008895/nixxy_8k.htm",
+      "items": "7.01,9.01",
+      "bodySha256": "d723ad26cc945db4aeea0e271f01ff52ecfa68be513255fda3995fd0acb40672",
+      "excerptSha256": "05bcaf0c5c7726ec917e66024c098d8a6b03d5e945c1f407d6e9defd45e00350"
+    },
+    "subject": "multi",
+    "rationale": "The issuer reported a revenue run rate and a chief executive appointment.",
+    "words": 120
+  },
+  {
+    "source": {
+      "cik": 94049,
+      "ticker": "SCL",
+      "id": "0001193125-25-254604",
+      "filed": "2025-10-29",
+      "query": 3,
+      "at": "2025-10-29T07:00:28-04:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/94049/000119312525254604/scl-20251029.htm",
+      "items": "8.01,9.01",
+      "bodySha256": "94100848b67cb1538985c14a55bc018770a556c7bc93b09a88c6802af2d41b9f",
+      "excerptSha256": "f87613ddd29c9457932ae66b8cc4854c2570d4891706157089c6f3d11c85867f"
+    },
+    "subject": "named",
+    "rationale": "The board declared a quarterly cash dividend.",
+    "words": 69
+  },
+  {
+    "source": {
+      "cik": 1425355,
+      "ticker": "SUIG",
+      "id": "0001213900-25-080371",
+      "filed": "2025-08-25",
+      "query": 3,
+      "at": "2025-08-25T16:30:45-04:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1425355/000121390025080371/ea0254303-8k_millcity3.htm",
+      "items": "8.01,9.01",
+      "bodySha256": "9a37c0373cab07d4b0fecb50730d6e8afdfccf9b5a167cb7e8e9aabe58776fcc",
+      "excerptSha256": "29334e79040415ddf6e96fa51291538527c7f4b53a51351cc4dd4cb6adc76866"
+    },
+    "subject": "multi",
+    "rationale": "Options trading availability and a planned corporate rebrand are separate events.",
+    "words": 119
+  },
+  {
+    "source": {
+      "cik": 1534708,
+      "ticker": "BLNE",
+      "id": "0001493152-26-047706",
+      "filed": "2026-10-20",
+      "query": 4,
+      "at": "2026-10-20T09:00:14-04:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1534708/000149315226047706/form8-k.htm",
+      "items": "7.01,9.01",
+      "bodySha256": "59bd74e8938e2d0bf6d3a79078cd3b444a720a3e4ac99a69d3e2ab03500c1e12",
+      "excerptSha256": "8f8217ff88f2d73b89b258662a1332e2484ef7754c4feae9507dbe05b52de1ca"
+    },
+    "subject": "gap",
+    "rationale": "The text gives an exhibit number and filing-status language without an event subject.",
+    "words": 95
+  },
+  {
+    "source": {
+      "cik": 811222,
+      "ticker": "CDIX",
+      "id": "0001683168-26-007348",
+      "filed": "2026-09-24",
+      "query": 4,
+      "at": "2026-09-24T07:59:53-04:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/811222/000168316826007348/cardiff_8k.htm",
+      "items": "8.01,9.01",
+      "bodySha256": "39be81f7b814c4b51fb41802c4f0c1cb7eaf22cf207bc6600aa60c3f5a395452",
+      "excerptSha256": "c91e4609c1f0a18baa5cd8b920d28e9190be84317f9afb53c9b98b5391b789f5"
+    },
+    "subject": "gap",
+    "rationale": "The company supplied a press release. Its legal filing language does not name the subject.",
+    "words": 105
+  },
+  {
+    "source": {
+      "cik": 1828805,
+      "ticker": "ALMU",
+      "id": "0001213900-26-058750",
+      "filed": "2026-05-19",
+      "query": 4,
+      "at": "2026-05-19T09:00:38-04:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1828805/000121390026058750/ea0291411-8k_aeluma.htm",
+      "items": "7.01,9.01",
+      "bodySha256": "fa6005a62423a5e1647f4c41b21c8739799a97d5c46bb089fa0c12ab034cc265",
+      "excerptSha256": "be4fb3b3020552d61b6286b4d968acf9d8a8c829f122c89490d11bd7fa0d6e2b"
+    },
+    "subject": "named",
+    "rationale": "The company updated a presentation for investors and analysts.",
+    "words": 57
+  },
+  {
+    "source": {
+      "cik": 1654595,
+      "ticker": "MDRR",
+      "id": "0001104659-26-055946",
+      "filed": "2026-05-06",
+      "query": 4,
+      "at": "2026-05-06T09:05:38-04:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1654595/000110465926055946/mdrr-20260506x8k.htm",
+      "items": "7.01,9.01",
+      "bodySha256": "d0c8a772a356c5196f1192cdee5792a129ef429c9469b3019418476af762a912",
+      "excerptSha256": "6efba2c7ab44c822dcbea853cac09acb8f524c9cc1a286cf5d2098b23971614f"
+    },
+    "subject": "gap",
+    "rationale": "The release has a date but the rest of the text describes how the filing is treated.",
+    "words": 109
+  },
+  {
+    "source": {
+      "cik": 1843714,
+      "ticker": "ZPTAW",
+      "id": "0001079973-25-001811",
+      "filed": "2025-11-20",
+      "query": 4,
+      "at": "2025-11-20T16:30:26-05:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1843714/000107997325001811/zapata_8k.htm",
+      "items": "7.01,9.01",
+      "bodySha256": "6a7a8f72cbfcedf9ee4a84ed79b73bc5743668241d6014593e5d9bbfae976d6a",
+      "excerptSha256": "363c92fd3b76a1ea61fada4c198e66d8eae1d135a667ffe76716995d11b2659f"
+    },
+    "subject": "gap",
+    "rationale": "The issuer gives only a release date, an exhibit pointer and legal caveats.",
+    "words": 98
+  },
+  {
+    "source": {
+      "cik": 2067627,
+      "ticker": "NKLR",
+      "id": "0001213900-25-099719",
+      "filed": "2025-10-17",
+      "query": 4,
+      "at": "2025-10-17T08:19:58-04:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/2067627/000121390025099719/ea0261592-8k_terra.htm",
+      "items": "7.01,9.01",
+      "bodySha256": "e957ecb60fc84772c8eb1d0a989adde029bdb96ede24d0b95e408e8c933544e5",
+      "excerptSha256": "e9ee3f2c8d6a2610d94d7d6516447686a43515f927c8360b2ca970d3c0077bd5"
+    },
+    "subject": "named",
+    "rationale": "A new investor presentation is explicit. The other release has no stated subject.",
+    "words": 120
+  },
+  {
+    "source": {
+      "cik": 1736730,
+      "ticker": "CAMP",
+      "id": "0001736730-25-000074",
+      "filed": "2025-10-01",
+      "query": 4,
+      "at": "2025-10-01T08:25:59-04:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1736730/000173673025000074/camp-20251001.htm",
+      "items": "7.01,9.01",
+      "bodySha256": "32bd4422960cc69f10e19d834b2ef0ffec8442e65e904c8ead40c645462a28a1",
+      "excerptSha256": "58358b116405477281c2d42f75a42815ce46e172e2dbb8b7e030aa28c9da5b0f"
+    },
+    "subject": "named",
+    "rationale": "The quoted release title announces the start of a safety study.",
+    "words": 115
+  },
+  {
+    "source": {
+      "cik": 1557746,
+      "ticker": "ACRS",
+      "id": "0001558370-25-008984",
+      "filed": "2025-06-30",
+      "query": 4,
+      "at": "2025-06-30T06:59:26-04:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1557746/000155837025008984/acrs-20250630x8k.htm",
+      "items": "7.01,9.01",
+      "bodySha256": "9dc2848b6a707e1b2ad7f59c17c1e891af7cd96ca47d98e6ec0ac6f521bec274",
+      "excerptSha256": "59ac08b729b42b278e58e287867c95a1c77146cb707c19d1510cf00f94d24c44"
+    },
+    "subject": "named",
+    "rationale": "The issuer updated its corporate overview presentation.",
+    "words": 120
+  },
+  {
+    "source": {
+      "cik": 1625297,
+      "ticker": "SUPN",
+      "id": "0001625297-25-000035",
+      "filed": "2025-06-02",
+      "query": 4,
+      "at": "2025-05-30T18:51:16-04:00",
+      "url": "https://www.sec.gov/Archives/edgar/data/1625297/000162529725000035/a8-k05302025.htm",
+      "items": "8.01,9.01",
+      "bodySha256": "04fbe4c04fe8002bcca5cc125a3d631b02107d7cd8180c375a0bc125e7075be1",
+      "excerptSha256": "14287d18d32e5e65927996ecfbe4627d5e504f56af6b814a95f02aa3839c2835"
+    },
+    "subject": "named",
+    "rationale": "The company states its intention to cancel a London listing. The effective date was still prospective.",
+    "words": 120
+  }
+]
