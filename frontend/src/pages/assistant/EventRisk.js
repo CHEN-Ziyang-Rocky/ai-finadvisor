@@ -330,13 +330,18 @@ function ReviewButton({ plan, capabilities, onReviewed }) {
   const [error, setError] = useState('');
   const [reply, setReply] = useState(null);
   const eligible = reviewIndices(plan.anchor, plan.history);
+  const checks = <a href="/evaluation#matching/subjects">How we check for a clear subject →</a>;
   if (!eligible.length)
-    return <small>No model review. Open the SEC filing to check what was announced.</small>;
+    return (
+      <small>
+        No model review. Open the SEC filing to check what was announced. {plan.history.length > 0 && checks}
+      </small>
+    );
   if (!capabilities?.live_enabled)
     return (
       <small>
         Local matching · No model call. Signed-in accounts with AI enabled can request a separate comparison
-        review.
+        review. {checks}
       </small>
     );
   async function review() {
@@ -382,7 +387,7 @@ function ReviewButton({ plan, capabilities, onReviewed }) {
       {eligible.length < plan.history.length && (
         <p>
           Only {eligible.length} of {plan.history.length} comparisons identify both subjects. The others stay
-          out of the model review.
+          out of the model review. {checks}
         </p>
       )}
       {reply ? (

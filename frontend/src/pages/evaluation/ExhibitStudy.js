@@ -195,9 +195,13 @@ export default function ExhibitStudy() {
           <span>DeepSeek Flash · Dec 29, 2026</span>
         </div>
         <p>
-          Some SEC notices say only that a release is attached. The assistant now checks for an identifiable
+          Some SEC notices say only that a release is attached. The assistant checks for an identifiable
           subject before sending summaries for review. If either side lacks one, the pair stays unclear.
         </p>
+        <div className="bt-reference">
+          <b>Can this check block useful filings?</b>
+          <a href="#matching/subjects">See the follow-up on 35 new companies →</a>
+        </div>
         <div className="es-stats">
           <div className="ev-stat">
             <span>Correct decisions</span>
@@ -300,10 +304,10 @@ export default function ExhibitStudy() {
         <details>
           <summary>Sample, model cost and limitations</summary>
           <p>
-            <b>How far does the rule travel?</b> It paused {study.earlier.notices.join(' of ')} pairs with
+            <b>How did the first rule perform?</b> It paused {study.earlier.notices.join(' of ')} pairs with
             vague release notices in two earlier studies, but only {study.earlier.shortened.join(' of ')}{' '}
             deliberately shortened pairs. It paused {study.earlier.clear.join(' of ')} clear pairs. These
-            counts test the local rule only. It can miss vague language that never mentions a release.
+            counts describe the earlier check. The follow-up tests a revised rule separately.
           </p>
           <p>
             We chose {Object.keys(sources).length} filings from six additional companies and grouped

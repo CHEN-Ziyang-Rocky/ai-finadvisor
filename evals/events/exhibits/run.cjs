@@ -11,18 +11,19 @@ const recovered = require('./recovered.json');
 const output = path.resolve(__dirname, '../../../frontend/src/pages/evaluation/exhibits.json');
 const read = (name) => fs.readFileSync(path.join(__dirname, name));
 const modes = ['primary', 'guarded', 'exhibit'];
-// Diagnostic only. No provider predictions are changed or simulated here.
-function earlierChecks() {
+// Preserve the diagnostics in the historical exhibit snapshot. The newer
+// transfer check also measures its own rule against these same inputs.
+function earlierChecks(missing = require('../subjects/original.cjs').needsSubject) {
   const counts = { notices: [0, 0], shortened: [0, 0], clear: [0, 0] };
   for (const study of [require('../similarity/review.json'), require('../terms/fresh.json')]) {
     const index = new Map(study.sources.map((r) => [r.id, r]));
     for (const b of study.batches) {
       const history = b.pairs.map((p) => ({ title: p.excerpt ?? index.get(p.id).title }));
-      const allowed = reviewIndices(index.get(b.id), history);
+      const missingRef = missing(index.get(b.id));
       b.pairs.forEach((p, i) => {
         const key = p.gap === 'exhibit-only' ? 'notices' : p.gap === 'shortened' ? 'shortened' : 'clear';
         counts[key][1]++;
-        if (!allowed.includes(i)) counts[key][0]++;
+        if (missingRef || missing(history[i])) counts[key][0]++;
       });
     }
   }
@@ -216,4 +217,4 @@ if (require.main === module) {
       process.exitCode = 1;
     });
 }
-module.exports = { gates, analyze, build };
+module.exports = { gates, analyze, build, earlierChecks };

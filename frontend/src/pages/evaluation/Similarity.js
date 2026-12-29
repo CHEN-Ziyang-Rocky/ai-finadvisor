@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { BondStudy, MissingEvidence } from './BondStudy';
 import ExhibitStudy from './ExhibitStudy';
+import SubjectStudy from './SubjectStudy';
 import study from './similarity.json';
 import './similarity.css';
 
@@ -630,7 +631,7 @@ function Review() {
 
 function currentStudy() {
   const id = window.location.hash.split('/')[1];
-  return methods.some(([key]) => key === id) ? id : 'terms';
+  return id === 'subjects' || methods.some(([key]) => key === id) ? id : 'terms';
 }
 export default function Similarity({ children }) {
   const [view, setView] = useState(currentStudy);
@@ -647,7 +648,12 @@ export default function Similarity({ children }) {
     <div className="es-panel">
       <div className="es-modes" role="group" aria-label="Matching studies">
         {methods.map(([code, title]) => (
-          <button type="button" key={code} aria-pressed={view === code} onClick={() => choose(code)}>
+          <button
+            type="button"
+            key={code}
+            aria-pressed={view === code || (view === 'subjects' && code === 'exhibits')}
+            onClick={() => choose(code)}
+          >
             {title}
           </button>
         ))}
@@ -655,6 +661,7 @@ export default function Similarity({ children }) {
       {view === 'terms' && <BondStudy />}
       {view === 'evidence' && <MissingEvidence />}
       {view === 'exhibits' && <ExhibitStudy />}
+      {view === 'subjects' && <SubjectStudy />}
       {view === 'retrieval' && <Retrieval />}
       {view === 'review' && <Review />}
       {view === 'archive' && children}

@@ -18,6 +18,8 @@ Edit seven stock weights on the home page and choose **Check portfolio risk** fo
 
 [Check Tesla's quarterly figures](https://finance.imrocky.com/tools/assistant?event=0001628280-26-064366&sessions=5) against SEC exhibits or [inspect the 54-pair test](https://finance.imrocky.com/evaluation#matching/exhibits). A local check pauses comparisons when a release notice does not say what happened. On this targeted sample it increased agreement with project labels from 34 to 52 out of 54. The separate experiment with attachment summaries still missed a dividend comparison. [Results, limitations and offline replay](evals/events/exhibits/README.md)
 
+[Inspect the nine unnecessary pauses](https://finance.imrocky.com/evaluation#matching/subjects) in a follow-up check on 35 other companies. The revised rule reduced unnecessary pauses from 20 to 9 among 31 specific filings. Both versions held back all four vague notices. This tests whether a filing names a subject, using project labels and no model calls. [Protocol, source verification and replay](evals/events/subjects/README.md)
+
 ## Three-minute walkthrough
 
 1. In a new guest tab, choose **View sample report**. Five of seven selected stocks have positive weights. Click **Explain my risk**, then **Stress test a stock**. See why an isolated 20% decline in Apple would cost this sample portfolio about 8.27%.

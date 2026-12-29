@@ -35,6 +35,8 @@ A and B use the same 12 comparable, 15 different and 27 unclear labels. One loca
 
 Order rotated by batch. Identical requests used the same response across conditions. Six calls were shared, so the rows overlap. Timings are per model request, exclude skipped batches and do not measure end-to-end user latency. Estimates use the app's recorded pricing bounds rather than a provider invoice. The [recording](recorded.json) contains validated labels, payload digests, timing and usage. No account data, prices, target labels, raw filing text, URLs or accession numbers were sent. Ordinary tests use no paid API.
 
+The [later check on 35 new companies](../subjects/README.md) evaluates a revised local rule. The diagnostic counts above refer to the original rule. The recorded AI inputs, outputs and evaluation labels are unchanged.
+
 ## Verified quarterly comparison
 
 For [Q3 2026](https://www.sec.gov/Archives/edgar/data/1318605/000162828026064366/exhibit991111111.htm), 486,532 deliveries compared with [480,126 in Q2](https://www.sec.gov/Archives/edgar/data/1318605/000162828026046717/exhibit99111111.htm) give +1.33%. Comparing the same 486,532 with [497,099 a year earlier](https://www.sec.gov/Archives/edgar/data/1318605/000162828025043530/exhibit991111.htm) gives −2.13%. Each change is (current − previous) / previous. These are vehicle counts. The comparison never selects price paths or predicts investment performance.

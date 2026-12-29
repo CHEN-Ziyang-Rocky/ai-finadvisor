@@ -1,0 +1,212 @@
+[
+  {
+    "id": "0001522727-26-000077",
+    "name": "USA Compression Partners, LP",
+    "before": false,
+    "after": false
+  },
+  {
+    "id": "0001703056-26-000005",
+    "name": "ADT Inc.",
+    "before": false,
+    "after": false
+  },
+  {
+    "id": "0000049071-26-000070",
+    "name": "Humana Inc.",
+    "before": true,
+    "after": false
+  },
+  {
+    "id": "0001104659-26-122661",
+    "name": "BWX TECHNOLOGIES, INC.",
+    "before": true,
+    "after": false
+  },
+  {
+    "id": "0001829126-26-011446",
+    "name": "NEONC TECHNOLOGIES HOLDINGS, INC.",
+    "before": true,
+    "after": true
+  },
+  {
+    "id": "0001193125-26-392129",
+    "name": "Sabre Corp",
+    "before": true,
+    "after": false
+  },
+  {
+    "id": "0001877939-26-000052",
+    "name": "CASTELLUM, INC.",
+    "before": true,
+    "after": false
+  },
+  {
+    "id": "0001193125-26-275077",
+    "name": "Broadcom Inc.",
+    "before": true,
+    "after": true
+  },
+  {
+    "id": "0001104659-26-043327",
+    "name": "NRG ENERGY, INC.",
+    "before": true,
+    "after": false
+  },
+  {
+    "id": "0001213900-26-040492",
+    "name": "MYSEUM, INC.",
+    "before": true,
+    "after": true
+  },
+  {
+    "id": "0001104659-26-038249",
+    "name": "Micron Technology, Inc.",
+    "before": true,
+    "after": true
+  },
+  {
+    "id": "0001493152-26-009682",
+    "name": "Oragenics, Inc.",
+    "before": false,
+    "after": false
+  },
+  {
+    "id": "0001213900-26-011493",
+    "name": "VIRTUIX HOLDINGS INC.",
+    "before": true,
+    "after": true
+  },
+  {
+    "id": "0001193125-26-011867",
+    "name": "Cineverse Corp.",
+    "before": false,
+    "after": false
+  },
+  {
+    "id": "0001193125-26-386633",
+    "name": "IQVIA HOLDINGS INC.",
+    "before": true,
+    "after": false
+  },
+  {
+    "id": "0001493152-26-032864",
+    "name": "SRX Global Inc.",
+    "before": false,
+    "after": false
+  },
+  {
+    "id": "0001193125-26-297740",
+    "name": "Sunbelt Rentals Holdings, Inc.",
+    "before": true,
+    "after": false
+  },
+  {
+    "id": "0001193125-26-229749",
+    "name": "HIMS & HERS HEALTH, INC.",
+    "before": true,
+    "after": false
+  },
+  {
+    "id": "0001477932-26-002840",
+    "name": "UPEXI, INC.",
+    "before": false,
+    "after": false
+  },
+  {
+    "id": "0001360604-26-000045",
+    "name": "Healthcare Realty Trust Incorporated",
+    "before": true,
+    "after": false
+  },
+  {
+    "id": "0001664710-26-000024",
+    "name": "Keros Therapeutics, Inc.",
+    "before": true,
+    "after": false
+  },
+  {
+    "id": "0001907982-26-000016",
+    "name": "D-Wave Quantum Inc.",
+    "before": true,
+    "after": true
+  },
+  {
+    "id": "0001104659-26-002863",
+    "name": "Oncolytics Biotech, Inc.",
+    "before": true,
+    "after": false
+  },
+  {
+    "id": "0001683168-25-008895",
+    "name": "NIXXY, INC.",
+    "before": false,
+    "after": false
+  },
+  {
+    "id": "0001193125-25-254604",
+    "name": "STEPAN COMPANY",
+    "before": false,
+    "after": false
+  },
+  {
+    "id": "0001213900-25-080371",
+    "name": "MILL CITY VENTURES III, LTD.",
+    "before": true,
+    "after": true
+  },
+  {
+    "id": "0001493152-26-047706",
+    "name": "BEELINE HOLDINGS, INC.",
+    "before": true,
+    "after": true
+  },
+  {
+    "id": "0001683168-26-007348",
+    "name": "Cardiff Lexington Corporation",
+    "before": true,
+    "after": true
+  },
+  {
+    "id": "0001213900-26-058750",
+    "name": "Aeluma, Inc.",
+    "before": false,
+    "after": false
+  },
+  {
+    "id": "0001104659-26-055946",
+    "name": "Medalist Diversified, Inc.",
+    "before": true,
+    "after": true
+  },
+  {
+    "id": "0001079973-25-001811",
+    "name": "ZAPATA QUANTUM, INC.",
+    "before": true,
+    "after": true
+  },
+  {
+    "id": "0001213900-25-099719",
+    "name": "TERRA INNOVATUM GLOBAL N.V.",
+    "before": false,
+    "after": false
+  },
+  {
+    "id": "0001736730-25-000074",
+    "name": "CAMP4 THERAPEUTICS CORPORATION",
+    "before": true,
+    "after": true
+  },
+  {
+    "id": "0001558370-25-008984",
+    "name": "Aclaris Therapeutics, Inc.",
+    "before": true,
+    "after": true
+  },
+  {
+    "id": "0001625297-25-000035",
+    "name": "INDIVIOR PLC",
+    "before": false,
+    "after": false
+  }
+]

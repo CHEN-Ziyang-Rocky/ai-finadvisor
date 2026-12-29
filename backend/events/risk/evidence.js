@@ -1,15 +1,7 @@
 // These rules cover the reviewed English release notices only. A pointer
 // to an exhibit, its number or a filing item alone cannot supply a subject.
 const deliveries = require('./deliveries.json');
-const pointer =
-  /\b(?:(?:(?:press|news)\s+)?release|exhibit\s*99(?:\.\d+)?|regulation fd|other events|see (?:the )?attachment)\b/i;
-const action =
-  /\b(?:results of operations|(?:financial|operating|quarterly|annual) results|earnings|dividends?|repurchases?|deliveries|expansion|investor presentation|shareholder (?:vote|meeting)|voting|appointment|appointed|resignation|resigned|acquisition|acquire|merger|note offering|strategic alternatives)\b/i;
-
-function needsSubject(row) {
-  const title = typeof row?.title === 'string' ? row.title.trim() : '';
-  return !title || (pointer.test(title) && !action.test(title));
-}
+const { needsSubject } = require('./subject');
 
 // Preserve the mapping between the reduced outbound list and the original
 // comparison rows. Unresolved pairs never inherit a neighbouring verdict.
