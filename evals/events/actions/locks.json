@@ -1,0 +1,18 @@
+{
+  "PROTOCOL.md": "8f5190ca210b08efd10e629e1f0f116812504ca4fe009af6aece891596ca9112",
+  "REPLICATION.md": "8f490dc6c9fcae96ddb305c2ddd491cfde2bf9654bf924a6e7c0c251f56a7ea6",
+  "queries.json": "6500cfd09e1690b8fe297a4ca865b9999186ceb7855f132ee06a4900924445e2",
+  "manifest.json": "2649037a89bec9ffc1201cb410a9ac0c54ad5620524088f8ccebb6316d20eea1",
+  "judgments.json": "df72d24d360b061a0d84c293dcc36ea4df5749f04c61ce7b5de33a4c44f5ef65",
+  "replication.json": "e5275c9a03f1f831e02de1a2070ea9058dd403ffe7b0a703694d0f960ac64b38",
+  "replication-labels.json": "f10c80a1b280f439617e5c7492602b88d1c947ee25ed82d65343ea1008132a17",
+  "excluded.json": "dd155a0a8c54c9573fd2f08d6d3154f674be62a946a2f5f6db0fe4be13b802f6",
+  "select_sources.py": "d7a97bfb44a2c916a54c0552e588721e2dce08499019f63233ca5ab87d0cf08c",
+  "replication.py": "c8327f2e30908d6866605f48af2bfef818c11e2aa4856ad9d2f8db165a4902e8",
+  "source_text.py": "d385d26a867bf314fc81003c684f6d8b9e60a269129ed283efbe3e6d5279c368",
+  "verify.py": "ad2e3a4a8cf074d51e18d5d35c0ecdcad36ba69c6ddfa6aea927b96dc8c85956",
+  "../../../backend/events/risk/subject.js": "b830cdd6c8ebe12fbd1b59528697acac3deeafcec2465a2496bac791a7d47afb",
+  "../../../backend/events/risk/semantics.js": "98fcfd65f4ae703b9fa8547f5e3613a746c50b6e7eb66f9af1e3b876a576c533",
+  "../terms/verify.py": "eb7da25cebad749c2913df0055ff16eecef2d50bdcce24b88b7990e70134b667",
+  "../similarity/verify.py": "f6a84eed12a5f2d351eca9eb053d36a05e9868885e11162b56d4f59307ec74c9"
+}
