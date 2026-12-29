@@ -1,0 +1,578 @@
+[
+  {
+    "code": "001dc9f6496b",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "A newly launched biologics portfolio is identified."
+  },
+  {
+    "code": "00b3597949cf",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The sponsor petitioned an appeals court for review."
+  },
+  {
+    "code": "02bca4da79d9",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The shareholder letter includes the subsidiary\u2019s quarterly financial statements."
+  },
+  {
+    "code": "03d1ddefe493",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The issuer plans to seek regulatory clearance for a repurchase."
+  },
+  {
+    "code": "071d4e8f1ea8",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The date of the annual shareholder meeting is the subject."
+  },
+  {
+    "code": "09a4dd0cf7e1",
+    "panel": "repeat",
+    "subject": "gap",
+    "note": "A news exhibit is referenced without naming its topic."
+  },
+  {
+    "code": "09d2798f686f",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The company began exchanges of outstanding debt."
+  },
+  {
+    "code": "0af7e58f99c9",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "A prospectus relates to a requested stock exchange listing."
+  },
+  {
+    "code": "0c27528554b4",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The board started a capital allocation review."
+  },
+  {
+    "code": "11bb0275112a",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "A digital health app was launched."
+  },
+  {
+    "code": "138f5773ed6c",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The company proposes issuing senior notes due in 2030."
+  },
+  {
+    "code": "185373eb34ed",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The issuer released clinical results on a specific treatment."
+  },
+  {
+    "code": "1a0754fd7b22",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "Early results are available for several purchase offers."
+  },
+  {
+    "code": "1e296b429791",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The joint release describes a larger investment in another company."
+  },
+  {
+    "code": "1f5e4f28c054",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "Two releases cover clinical results presented at an oncology meeting."
+  },
+  {
+    "code": "20215668daa4",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "An investor presentation is specified alongside two unnamed releases."
+  },
+  {
+    "code": "25cfe3ea5ffa",
+    "panel": "repeat",
+    "subject": "gap",
+    "note": "Two exhibits are referenced without explaining either subject."
+  },
+  {
+    "code": "26c891fb704a",
+    "panel": "repeat",
+    "subject": "gap",
+    "note": "The announcement refers to the attachment and its filing status only."
+  },
+  {
+    "code": "280820a78dd8",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The appointment of a business development executive is specified."
+  },
+  {
+    "code": "28ec8824dd55",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The company reported interim results and enlarged several debt tenders."
+  },
+  {
+    "code": "29a6fb3bd2b1",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The launch covers a collection of digital technologies."
+  },
+  {
+    "code": "29bb58a0451b",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The company and subsidiaries entered an underwriting agreement."
+  },
+  {
+    "code": "2afaf8831ed1",
+    "panel": "repeat",
+    "subject": "gap",
+    "note": "No subject is supplied for the attached release."
+  },
+  {
+    "code": "2ebe1c6819ca",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "Clinical outcomes from a gene therapy trial were presented online."
+  },
+  {
+    "code": "2f578a79ad3e",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The release includes clinical data from a hemophilia study."
+  },
+  {
+    "code": "30aacb87da19",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "A drug candidate received a regulatory designation."
+  },
+  {
+    "code": "38ba777e3433",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "An update covers quarterly operating metrics."
+  },
+  {
+    "code": "38f902caa1b2",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "Retail stores and distribution centers temporarily closed in response to the pandemic."
+  },
+  {
+    "code": "3bf757008eae",
+    "panel": "repeat",
+    "subject": "gap",
+    "note": "Only a reference to a release appears."
+  },
+  {
+    "code": "3c0fcf4a3fff",
+    "panel": "repeat",
+    "subject": "gap",
+    "note": "The issuer attaches a release without explaining the subject."
+  },
+  {
+    "code": "40884f870861",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The parties signed a merger agreement."
+  },
+  {
+    "code": "4b9d89cacad1",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "A board member died."
+  },
+  {
+    "code": "4c89d25ae5ef",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The announcement describes the purchase of assets from two businesses."
+  },
+  {
+    "code": "4fad54ad669d",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The company reports year-end oil and gas reserve estimates."
+  },
+  {
+    "code": "501ed7954400",
+    "panel": "repeat",
+    "subject": "gap",
+    "note": "An exhibit reference and the next section title give no specific news."
+  },
+  {
+    "code": "50d2bbbe8659",
+    "panel": "repeat",
+    "subject": "gap",
+    "note": "The same release is mentioned twice without describing its contents."
+  },
+  {
+    "code": "52ac1d03da2c",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "A debt exchange program began."
+  },
+  {
+    "code": "59c192e293df",
+    "panel": "repeat",
+    "subject": "gap",
+    "note": "The exhibit is identified but no event is described."
+  },
+  {
+    "code": "5c435c0cf09c",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "A public debt offering identifies both amount and maturity."
+  },
+  {
+    "code": "5c7330c29dbe",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The issuer began a cash offer for outstanding notes."
+  },
+  {
+    "code": "5d5af797c3c0",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "A quarterly dividend increase is reported with both rates."
+  },
+  {
+    "code": "5fa4c1bb18fa",
+    "panel": "repeat",
+    "subject": "gap",
+    "note": "A general company update was circulated without details."
+  },
+  {
+    "code": "61367be60937",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "A quarterly dividend declaration includes a planned date."
+  },
+  {
+    "code": "6755ebcf3ecf",
+    "panel": "repeat",
+    "subject": "gap",
+    "note": "No topic is stated in the exhibit pointer."
+  },
+  {
+    "code": "6b491c426d44",
+    "panel": "repeat",
+    "subject": "gap",
+    "note": "Attachment logistics and a section label provide no topic."
+  },
+  {
+    "code": "6f620e31dd0c",
+    "panel": "repeat",
+    "subject": "gap",
+    "note": "A corporate update refers generally to milestones without identifying any."
+  },
+  {
+    "code": "710f3dd09347",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "A call presented clinical study data."
+  },
+  {
+    "code": "71ab2086fe87",
+    "panel": "repeat",
+    "subject": "gap",
+    "note": "The attached release has no stated subject."
+  },
+  {
+    "code": "75732a3f828d",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "Results and pricing of several tenders are disclosed."
+  },
+  {
+    "code": "769321e68960",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "A webcast concerns a specific vaccine program."
+  },
+  {
+    "code": "79db2c8f1eb5",
+    "panel": "repeat",
+    "subject": "gap",
+    "note": "The text covers how the attachment is furnished."
+  },
+  {
+    "code": "7cda444ed343",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "An online investor day is scheduled."
+  },
+  {
+    "code": "7f06dd5bb358",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "A new business division targets industrial electric vehicles."
+  },
+  {
+    "code": "852affe4e41a",
+    "panel": "repeat",
+    "subject": "gap",
+    "note": "The website location for an update gives no underlying subject."
+  },
+  {
+    "code": "867696072140",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "Company representatives will attend an investor day."
+  },
+  {
+    "code": "8b0bec3a9b2d",
+    "panel": "repeat",
+    "subject": "gap",
+    "note": "The exhibit entry describes only a press release."
+  },
+  {
+    "code": "8db2d451756d",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The update specifically includes financial guidance."
+  },
+  {
+    "code": "8ecccd6c00c7",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "A dose study reports improved smoking cessation outcomes."
+  },
+  {
+    "code": "8fa3e1bfc114",
+    "panel": "repeat",
+    "subject": "unavailable",
+    "note": "The fixed extraction could not produce a passage. Counted as a miss."
+  },
+  {
+    "code": "90e703916414",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The company announced an exchange ceremony and product event."
+  },
+  {
+    "code": "96ad18ebcb1d",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The filing covers the launch of exchanges of existing debt."
+  },
+  {
+    "code": "98b6fb42662b",
+    "panel": "repeat",
+    "subject": "gap",
+    "note": "The company attached a release without identifying its subject."
+  },
+  {
+    "code": "98bc90671721",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "Terms were priced for a group of cash tenders."
+  },
+  {
+    "code": "9b057a805430",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The announcement sets out a share buyback program."
+  },
+  {
+    "code": "9f1a78cd77bd",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "New cash offers concern outstanding bonds and notes."
+  },
+  {
+    "code": "9fa737a6b7ff",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The company describes a presentation to analysts and investors."
+  },
+  {
+    "code": "a3dd5a477768",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "Oncology data were presented at a medical meeting."
+  },
+  {
+    "code": "a5410c5f084e",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "A new finance chief was elected."
+  },
+  {
+    "code": "a599fd599a71",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The company set its earnings release and conference call schedule."
+  },
+  {
+    "code": "a5bb9adc6a1e",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "A webcast is planned to discuss study results."
+  },
+  {
+    "code": "ab8ffdc43c9d",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The company started a public senior debt offering."
+  },
+  {
+    "code": "b7514c9183bd",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "A merger agreement covers the purchase of a shopping business."
+  },
+  {
+    "code": "bad6631c9ac7",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The insurer issued several yen-denominated note series."
+  },
+  {
+    "code": "c042bf7670b3",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The issuer seeks funds through additional units."
+  },
+  {
+    "code": "c35c1a868b62",
+    "panel": "repeat",
+    "subject": "unavailable",
+    "note": "The fixed extraction could not produce a passage. Counted as a miss."
+  },
+  {
+    "code": "c5d829b9ad0a",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The company estimated wildfire losses."
+  },
+  {
+    "code": "c6d580040c4a",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "A share split will take the form of a stock dividend."
+  },
+  {
+    "code": "c7865ff8b980",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The issuer agreed to acquire a minority stake."
+  },
+  {
+    "code": "ce88354fb4c1",
+    "panel": "repeat",
+    "subject": "gap",
+    "note": "A news release is attached without a subject."
+  },
+  {
+    "code": "dda91b6937d4",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "A federal court ruled on the company\u2019s litigation."
+  },
+  {
+    "code": "df7298919776",
+    "panel": "repeat",
+    "subject": "gap",
+    "note": "The letter and related risk factors are referenced without stating the news."
+  },
+  {
+    "code": "e06c49125508",
+    "panel": "repeat",
+    "subject": "gap",
+    "note": "A release is incorporated without a description."
+  },
+  {
+    "code": "e1b11fb13eef",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The annual meeting will be held online."
+  },
+  {
+    "code": "e24d50de6d30",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The issuer changed several cash offer terms."
+  },
+  {
+    "code": "e3597339d9e7",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "A regulatory discussion concerns a late-stage trial design."
+  },
+  {
+    "code": "e47db0572311",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "One buyback concluded and another was authorized."
+  },
+  {
+    "code": "e67f65e22abd",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "Directors authorized a new repurchase plan."
+  },
+  {
+    "code": "eba27a08e2c3",
+    "panel": "repeat",
+    "subject": "gap",
+    "note": "A shareholder letter refers to operations without specifying a development."
+  },
+  {
+    "code": "ec602c8520e2",
+    "panel": "repeat",
+    "subject": "gap",
+    "note": "The release and filing status are the only details."
+  },
+  {
+    "code": "ed133f9d51a7",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "Management changes are identified, though the people are not named."
+  },
+  {
+    "code": "f306edbc4702",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "A subsidiary acquired another company\u2019s shares."
+  },
+  {
+    "code": "f310851e6135",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The filing concerns an existing merger agreement."
+  },
+  {
+    "code": "f4a8e76bd6cc",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The issuer published clinical results and discussed slides."
+  },
+  {
+    "code": "f4feb587535b",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The disclosures concern the group\u2019s pandemic response."
+  },
+  {
+    "code": "fc84c79fcf36",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "The issuer describes its bankruptcy proceedings."
+  },
+  {
+    "code": "fe4a8e9e6182",
+    "panel": "repeat",
+    "subject": "named",
+    "note": "Financial targets were presented at an investor conference."
+  }
+]
