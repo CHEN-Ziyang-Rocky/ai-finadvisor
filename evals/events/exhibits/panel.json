@@ -1,0 +1,781 @@
+{
+  "sources": [
+    {
+      "ticker": "LE",
+      "id": "0000950170-25-035145",
+      "at": "2025-03-07T07:42:59-05:00",
+      "filed": "2025-03-07",
+      "items": "8.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/799288/000095017025035145/le-20250307.htm",
+      "bodySha256": "1e999ab6aa2273ae4d462e05b06e00bd2ab2634ac14a35e48f3b9cca0a7c046d",
+      "title": "Other Events. Lands' End issued a March 7 news release and attached a copy as Exhibit 99.1.",
+      "attachment": {
+        "url": "https://www.sec.gov/Archives/edgar/data/799288/000095017025035145/le-ex99_1.htm",
+        "bodySha256": "476e4f3c9ebe74f1e848d421cbb23ddac2a0c5594643705e82fa886889b944ee",
+        "summary": "The board began reviewing strategic alternatives to increase shareholder value."
+      }
+    },
+    {
+      "ticker": "LE",
+      "id": "0000950170-24-031869",
+      "at": "2024-03-15T08:05:42-04:00",
+      "filed": "2024-03-15",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/799288/000095017024031869/le-20240315.htm",
+      "bodySha256": "0cbdb7e8b0f606a2b6fcbd693eddd101c522cf8bc03e1d02425a9f19b9de3052",
+      "title": "The board authorized repurchases of the company's common shares."
+    },
+    {
+      "ticker": "LE",
+      "id": "0000950170-24-133521",
+      "at": "2024-12-05T06:46:49-05:00",
+      "filed": "2024-12-05",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/799288/000095017024133521/le-20241205.htm",
+      "bodySha256": "4ec795252def877fb8dc2182ee4ccd8d7aa8df95a93d795880d4abd8980ab7e7",
+      "title": "The company announced its financial results for its third quarter."
+    },
+    {
+      "ticker": "LE",
+      "id": "0001193125-26-485898",
+      "at": "2026-12-03T06:48:01-05:00",
+      "filed": "2026-12-03",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/799288/000119312526485898/le-20261203.htm",
+      "bodySha256": "785b221622d5040ed07db7e35edebc8cf191cbdb4eb2623ca98f7ae78de2b646",
+      "title": "The issuer reported its third-quarter financial results."
+    },
+    {
+      "ticker": "LE",
+      "id": "0000950170-24-056915",
+      "at": "2024-05-09T16:06:52-04:00",
+      "filed": "2024-05-09",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/799288/000095017024056915/le-20240509.htm",
+      "bodySha256": "6ab668f01683f84704907c439f6469eb3d4533d2b3fb5d5cd68929510ccdab28",
+      "title": "The annual meeting reported shareholder votes."
+    },
+    {
+      "ticker": "LE",
+      "id": "0001193125-26-212234",
+      "at": "2026-05-07T16:50:07-04:00",
+      "filed": "2026-05-07",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/799288/000119312526212234/le-20260507.htm",
+      "bodySha256": "45323e5338215757e0ec99b6c6302ca13c0f5296d61433114879c03925c46fa7",
+      "title": "Shareholders voted at the annual meeting and the company disclosed the results of those votes."
+    },
+    {
+      "ticker": "MCRI",
+      "id": "0001171843-25-001203",
+      "at": "2025-03-03T15:01:33-05:00",
+      "filed": "2025-03-03",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/907242/000117184325001203/f8k_030325.htm",
+      "bodySha256": "5df4b8405cd876c1880971a4b58fdeee702d60ac3dc5fd14b28bb70450af9e2a",
+      "title": "The registrant issued a press release on March 3 and incorporated Exhibit 99.1 into this report.",
+      "attachment": {
+        "url": "https://www.sec.gov/Archives/edgar/data/907242/000117184325001203/exh_991.htm",
+        "bodySha256": "5b36639b4b2e3e767bb886380ade83033ac56f6d36a2949a1143c305b50fc9c9",
+        "summary": "Monarch announced adjustments to prior quarterly and annual financial results after a previously reported court judgment."
+      }
+    },
+    {
+      "ticker": "MCRI",
+      "id": "0001171843-20-008056",
+      "at": "2020-11-16T18:23:30-05:00",
+      "filed": "2020-11-17",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/907242/000117184320008056/f8k_111620.htm",
+      "bodySha256": "875691da49e7921cac51ed8a352f1df705bfcacba7b5bd6ac8cb5812b9c51e06",
+      "title": "The company issued a press release about the first phase of a casino resort expansion opening."
+    },
+    {
+      "ticker": "MCRI",
+      "id": "0001558370-20-005974",
+      "at": "2020-05-08T15:29:31-04:00",
+      "filed": "2020-05-08",
+      "items": "8.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/907242/000155837020005974/tmb-20200508x8k.htm",
+      "bodySha256": "aac7ffaac8b9f859ef94c626bd3f3173e1906a5b3e2c0fa5cc6f9eb7301c46ba",
+      "title": "The company invoked SEC relief on the deadline for its quarterly report."
+    },
+    {
+      "ticker": "MCRI",
+      "id": "0001171843-23-000963",
+      "at": "2023-02-14T16:30:21-05:00",
+      "filed": "2023-02-14",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/907242/000117184323000963/f8k_021423.htm",
+      "bodySha256": "25058946116be2eb928936029b54d220585af22124cce9abc79cfa98effeb052",
+      "title": "The issuer announced quarterly and full-year financial results in a press release."
+    },
+    {
+      "ticker": "MCRI",
+      "id": "0001171843-22-006650",
+      "at": "2022-10-19T16:27:18-04:00",
+      "filed": "2022-10-19",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/907242/000117184322006650/f8k_101922.htm",
+      "bodySha256": "4c1d3f4cd4e4031e7bf0e6d6ad531d0c884b8bc0da5b18beaf3ffc21a3b703c7",
+      "title": "A press release announced financial results for the third quarter."
+    },
+    {
+      "ticker": "MCRI",
+      "id": "0001558370-24-008688",
+      "at": "2024-05-28T17:04:17-04:00",
+      "filed": "2024-05-28",
+      "items": "5.07,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/907242/000155837024008688/mcri-20240521x8k.htm",
+      "bodySha256": "0d7da38abed52192f1a7d03e8a60d93fed57eec5822252a502cdd3c47f81bd00",
+      "title": "The company reported voting results from its annual shareholder meeting."
+    },
+    {
+      "ticker": "MCRI",
+      "id": "0001104659-26-068313",
+      "at": "2026-05-29T16:36:59-04:00",
+      "filed": "2026-05-29",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/907242/000110465926068313/mcri-20260527x8k.htm",
+      "bodySha256": "aba86cc56be19dfa8b8c1143bf506024da9f79ce268bec72284b8f428cf5a4af",
+      "title": "The issuer disclosed the outcome of voting at the annual meeting of stockholders."
+    },
+    {
+      "ticker": "FCAP",
+      "id": "0001171843-25-000953",
+      "at": "2025-02-20T07:30:11-05:00",
+      "filed": "2025-02-20",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1070296/000117184325000953/f8k_022025.htm",
+      "bodySha256": "5adec9b148ab1fc84de647d12f52df49cf036e8aa9184d9cd36e4d6a08e93424",
+      "title": "Other Events. A copy of the issuer's February 19 press release is attached and incorporated by reference.",
+      "attachment": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1070296/000117184325000953/exh_991.htm",
+        "bodySha256": "cf4211f03ce60752cc645235d32bda41a57d6d1af459429c6781cc59f27659df",
+        "summary": "First Capital announced the date of its upcoming annual shareholder meeting."
+      }
+    },
+    {
+      "ticker": "FCAP",
+      "id": "0001171843-24-000888",
+      "at": "2024-02-21T17:00:57-05:00",
+      "filed": "2024-02-21",
+      "items": "8.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1070296/000117184324000888/f8k_022124.htm",
+      "bodySha256": "af67e9060f058eb5e1374851373f9e2dc844663e369b1ff48afa582224a001d1",
+      "title": "Other Events. Exhibit 99.1 is a press release issued on February 21.",
+      "attachment": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1070296/000117184324000888/exh_991.htm",
+        "bodySha256": "b29f55480a3069bc5163f0e2bd7ef99d698a76dc352dc18d10776b112b905ae0",
+        "summary": "The company set a date for its next annual shareholder meeting."
+      }
+    },
+    {
+      "ticker": "FCAP",
+      "id": "0001171843-25-000406",
+      "at": "2025-01-24T16:45:09-05:00",
+      "filed": "2025-01-24",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1070296/000117184325000406/f8k_012425.htm",
+      "bodySha256": "ad24e22e1e16fdeee89272d2f5e474c0be4c3e8aa149c78124a92237986b0cc4",
+      "title": "The results of operations item refers to a press release in Exhibit 99.1."
+    },
+    {
+      "ticker": "FCAP",
+      "id": "0001104659-26-118501",
+      "at": "2026-10-23T16:45:18-04:00",
+      "filed": "2026-10-23",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1070296/000110465926118501/fcap-20261023x8k.htm",
+      "bodySha256": "eb3cc70f1daf3f620b178c2b703d119b9df911380532ddc74a23fff33feed916",
+      "title": "A press release announced the company's results of operations."
+    },
+    {
+      "ticker": "FCAP",
+      "id": "0001104659-23-065674",
+      "at": "2023-05-30T07:17:31-04:00",
+      "filed": "2023-05-30",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/1070296/000110465923065674/tm2317163d1_8k.htm",
+      "bodySha256": "28b8c108e638a32431394b2ce7555c99b9986c2596507083e8fd3f1b2ae18353",
+      "title": "Shareholder voting results were reported for the annual meeting."
+    },
+    {
+      "ticker": "FCAP",
+      "id": "0001104659-26-065684",
+      "at": "2026-05-22T16:01:50-04:00",
+      "filed": "2026-05-22",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/1070296/000110465926065684/tm2615400d1_8k.htm",
+      "bodySha256": "68065ea99111a8fd1795b31d8e2889c044429fe97fbf8ce109fa67a2f24d1add",
+      "title": "The annual meeting took place and the company reported shareholders' votes."
+    },
+    {
+      "ticker": "UG",
+      "id": "0001171843-25-000528",
+      "at": "2025-01-30T09:00:20-05:00",
+      "filed": "2025-01-30",
+      "items": "7.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/101295/000117184325000528/f8k_012925.htm",
+      "bodySha256": "84726ba2e31d20af1ee656c81f452f7b8105ef537cec977b8d546eb3eeebd131",
+      "title": "Regulation FD. The company attached its January 30 press release to the filing.",
+      "attachment": {
+        "url": "https://www.sec.gov/Archives/edgar/data/101295/000117184325000528/exh_991.htm",
+        "bodySha256": "15942dae147547807b3f0ee0e32da16b3cba2cdcb24915403efcd8b5250f5999",
+        "summary": "The board declared a cash dividend."
+      }
+    },
+    {
+      "ticker": "UG",
+      "id": "0001171843-24-003916",
+      "at": "2024-07-12T09:00:11-04:00",
+      "filed": "2024-07-12",
+      "items": "7.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/101295/000117184324003916/f8k_071124.htm",
+      "bodySha256": "bea1c03a901c14a31f212c4d3e42f165402d7a9577ad0d09202e18424960e84d",
+      "title": "The registrant published a news release. A copy is attached as Exhibit 99.1.",
+      "attachment": {
+        "url": "https://www.sec.gov/Archives/edgar/data/101295/000117184324003916/exh_991.htm",
+        "bodySha256": "8d642e6d78f61f0f167e14c936de78c5b01cb25f20a0f33c4953055f43221d7f",
+        "summary": "The company announced an increase to its cash dividend."
+      }
+    },
+    {
+      "ticker": "UG",
+      "id": "0001171843-24-006160",
+      "at": "2024-11-08T09:00:10-05:00",
+      "filed": "2024-11-08",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/101295/000117184324006160/f8k_110724.htm",
+      "bodySha256": "6fdd84959a494763589e5d080279f4fe41a4d42d878bd792c1f196b35c332ffb",
+      "title": "Results of operations and financial condition. The release is in Exhibit 99.1."
+    },
+    {
+      "ticker": "UG",
+      "id": "0001171843-26-007262",
+      "at": "2026-11-09T09:00:31-05:00",
+      "filed": "2026-11-09",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/101295/000117184326007262/f8k_110626.htm",
+      "bodySha256": "0a929744a0b04a5bd1878135dbba6d31198836e4fa607aa36ba1cdd7f25e4202",
+      "title": "A press release is attached under the results of operations item."
+    },
+    {
+      "ticker": "UG",
+      "id": "0001171843-24-002952",
+      "at": "2024-05-17T16:00:24-04:00",
+      "filed": "2024-05-17",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/101295/000117184324002952/f8k_051724.htm",
+      "bodySha256": "98ea5ce22b15f638b3f6d8dc217a26cb4660aad35a54c1169a00630cf3b6b492",
+      "title": "The annual shareholder meeting took place and the issuer reported how shareholders voted."
+    },
+    {
+      "ticker": "UG",
+      "id": "0001171843-26-003455",
+      "at": "2026-05-15T09:00:30-04:00",
+      "filed": "2026-05-15",
+      "items": "5.07",
+      "url": "https://www.sec.gov/Archives/edgar/data/101295/000117184326003455/f8k_051426.htm",
+      "bodySha256": "49b012be487d5ba0f977eb71f261a2716655275eb02c8d1cb41bf4eb7b6b0201",
+      "title": "The issuer reported vote counts from its annual meeting of shareholders."
+    },
+    {
+      "ticker": "FAST",
+      "id": "0000815556-24-000039",
+      "at": "2024-10-17T16:16:11-04:00",
+      "filed": "2024-10-17",
+      "items": "7.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/815556/000081555624000039/fast-20241017.htm",
+      "bodySha256": "d18bf164be5ca3e1cd69daa3adabce3f522c152cb6550c16ce9deeb4483196c7",
+      "title": "The company furnished its October 17 press release as Exhibit 99.1 under Regulation FD.",
+      "attachment": {
+        "url": "https://www.sec.gov/Archives/edgar/data/815556/000081555624000039/ex_99110172024pressrelease.htm",
+        "bodySha256": "f199b8f6bd76662f2b7671fc89bd859b42ccf8878cdfbff9b6053cdf6c88b98f",
+        "summary": "Fastenal named a new executive vice president responsible for strategy and communications."
+      }
+    },
+    {
+      "ticker": "FAST",
+      "id": "0000815556-23-000051",
+      "at": "2023-11-20T08:12:25-05:00",
+      "filed": "2023-11-20",
+      "items": "7.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/815556/000081555623000051/fast-20231120.htm",
+      "bodySha256": "10376704be64d0017dee067e8839c389d3d5d04325b136421afe8bb0fcb82e23",
+      "title": "Regulation FD disclosure. A press release is furnished with the filing and incorporated by reference.",
+      "attachment": {
+        "url": "https://www.sec.gov/Archives/edgar/data/815556/000081555623000051/ex_99111202023specialone-t.htm",
+        "bodySha256": "e820d3bb4fda32a8795e2a77e9b2b5479c28789545bcddc3ae02c871c4c78bb3",
+        "summary": "The company declared a cash dividend."
+      }
+    },
+    {
+      "ticker": "FAST",
+      "id": "0000815556-24-000028",
+      "at": "2024-07-12T07:43:03-04:00",
+      "filed": "2024-07-12",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/815556/000081555624000028/fast-20240712.htm",
+      "bodySha256": "2302fbaf0dd25e85ef5f156912b8cbcd3f09879510e61a8d7ec9493725cd4ed6",
+      "title": "The company issued a press release announcing its latest quarterly operating results."
+    },
+    {
+      "ticker": "FAST",
+      "id": "0000815556-26-000046",
+      "at": "2026-10-14T07:56:01-04:00",
+      "filed": "2026-10-14",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/815556/000081555626000046/fast-20261014.htm",
+      "bodySha256": "4147335564827df0ce9453f33aa4c8f8e9a722a3eeca6a0e3dbcb5b49a2c5344",
+      "title": "The company disclosed operating results for the most recent quarter in a press release."
+    },
+    {
+      "ticker": "FAST",
+      "id": "0000815556-23-000025",
+      "at": "2023-04-26T17:05:18-04:00",
+      "filed": "2023-04-26",
+      "items": "5.07,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/815556/000081555623000025/fast-20230422.htm",
+      "bodySha256": "c081585e986b58a1a35f758c7e8f62bc728d4b1e70aebf1ddafe50f686e83a14",
+      "title": "Shareholders voted at the annual meeting and the issuer reported the tallies."
+    },
+    {
+      "ticker": "FAST",
+      "id": "0000815556-26-000025",
+      "at": "2026-04-24T16:10:37-04:00",
+      "filed": "2026-04-24",
+      "items": "5.07,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/815556/000081555626000025/fast-20260423.htm",
+      "bodySha256": "34efec4fdac70eda4e9f430998fdeed84f99dd3afea8bb2448b05df8ad4b3ae3",
+      "title": "The company disclosed shareholder voting outcomes at its annual meeting."
+    },
+    {
+      "ticker": "GBCI",
+      "id": "0000868671-24-000057",
+      "at": "2024-04-18T16:44:55-04:00",
+      "filed": "2024-04-18",
+      "items": "7.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/868671/000086867124000057/gbci-20240418.htm",
+      "bodySha256": "aa56c434db078eec7b5fd142c563b1215fc7404e0689d989c4a402953fc92689",
+      "title": "Regulation FD disclosure. Glacier Bancorp issued a release. The press release is provided in Exhibit 99.1.",
+      "attachment": {
+        "url": "https://www.sec.gov/Archives/edgar/data/868671/000086867124000057/exhibit991.htm",
+        "bodySha256": "5ead0cbe776603892c79c0ffef88e325014572a044ae8e7e06485519b6d52480",
+        "summary": "Glacier Bank received regulatory approvals to acquire six branches in Montana."
+      }
+    },
+    {
+      "ticker": "GBCI",
+      "id": "0000868671-24-000044",
+      "at": "2024-02-28T16:34:22-05:00",
+      "filed": "2024-02-28",
+      "items": "7.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/868671/000086867124000044/gbci-20240228.htm",
+      "bodySha256": "3b0251ecf9c991d46a8adb8515c1d2bd5e4553e07ccd3bc14d6a645545fd37e0",
+      "title": "The company made an updated investor presentation available as Exhibit 99.1."
+    },
+    {
+      "ticker": "GBCI",
+      "id": "0000868671-24-000011",
+      "at": "2024-02-13T19:50:23-05:00",
+      "filed": "2024-02-14",
+      "items": "7.01,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/868671/000086867124000011/gbci-20240214.htm",
+      "bodySha256": "d72ea122492d3b7b7439195175a38c1f2ff9012a1a4bfc5b2662844c445ecd69",
+      "title": "The company gave an investor presentation and planned to post it online."
+    },
+    {
+      "ticker": "GBCI",
+      "id": "0000868671-24-000002",
+      "at": "2024-01-25T16:45:00-05:00",
+      "filed": "2024-01-25",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/868671/000086867124000002/gbci-20240125.htm",
+      "bodySha256": "fe811fe9e7eae98ef4072fc9642fb3d159b5056617b3870114b1f23e051b250f",
+      "title": "The issuer reported financial results for the quarter ending in December."
+    },
+    {
+      "ticker": "GBCI",
+      "id": "0000868671-26-000074",
+      "at": "2026-10-22T16:34:59-04:00",
+      "filed": "2026-10-22",
+      "items": "2.02,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/868671/000086867126000074/gbci-20261022.htm",
+      "bodySha256": "d264d2613a52f2fbdd2f7df4bed07eeacf4f597ed194709ce2b88940aac73d0f",
+      "title": "The issuer announced its quarterly financial results."
+    },
+    {
+      "ticker": "GBCI",
+      "id": "0000868671-23-000089",
+      "at": "2023-05-01T16:39:11-04:00",
+      "filed": "2023-05-01",
+      "items": "5.07,9.01",
+      "url": "https://www.sec.gov/Archives/edgar/data/868671/000086867123000089/gbci-20230426.htm",
+      "bodySha256": "27f98d8afe62f71798c9b3486999561044ae68a23fd10fdb58dfa8b9319f1a75",
+      "title": "The issuer disclosed the results of voting at its annual meeting of shareholders."
+    }
+  ],
+  "batches": [
+    {
+      "id": "0000950170-25-035145",
+      "pairs": [
+        {
+          "id": "0000950170-24-031869",
+          "primary": "unclear",
+          "complete": "different_scope"
+        },
+        {
+          "id": "0000950170-24-133521",
+          "primary": "unclear",
+          "complete": "different_scope"
+        },
+        {
+          "id": "0000950170-24-056915",
+          "primary": "unclear",
+          "complete": "different_scope"
+        }
+      ]
+    },
+    {
+      "id": "0001193125-26-485898",
+      "pairs": [
+        {
+          "id": "0000950170-24-133521",
+          "primary": "similar",
+          "complete": "similar"
+        },
+        {
+          "id": "0000950170-25-035145",
+          "primary": "unclear",
+          "complete": "different_scope"
+        },
+        {
+          "id": "0000950170-24-056915",
+          "primary": "different_scope",
+          "complete": "different_scope"
+        }
+      ]
+    },
+    {
+      "id": "0001193125-26-212234",
+      "pairs": [
+        {
+          "id": "0000950170-24-031869",
+          "primary": "different_scope",
+          "complete": "different_scope"
+        },
+        {
+          "id": "0000950170-24-056915",
+          "primary": "similar",
+          "complete": "similar"
+        },
+        {
+          "id": "0000950170-24-133521",
+          "primary": "different_scope",
+          "complete": "different_scope"
+        }
+      ]
+    },
+    {
+      "id": "0001171843-25-001203",
+      "pairs": [
+        {
+          "id": "0001171843-23-000963",
+          "primary": "unclear",
+          "complete": "different_scope"
+        },
+        {
+          "id": "0001558370-24-008688",
+          "primary": "unclear",
+          "complete": "different_scope"
+        },
+        {
+          "id": "0001171843-20-008056",
+          "primary": "unclear",
+          "complete": "different_scope"
+        }
+      ]
+    },
+    {
+      "id": "0001104659-26-068313",
+      "pairs": [
+        {
+          "id": "0001171843-25-001203",
+          "primary": "unclear",
+          "complete": "different_scope"
+        },
+        {
+          "id": "0001558370-24-008688",
+          "primary": "similar",
+          "complete": "similar"
+        },
+        {
+          "id": "0001171843-23-000963",
+          "primary": "different_scope",
+          "complete": "different_scope"
+        }
+      ]
+    },
+    {
+      "id": "0001171843-23-000963",
+      "pairs": [
+        {
+          "id": "0001171843-20-008056",
+          "primary": "different_scope",
+          "complete": "different_scope"
+        },
+        {
+          "id": "0001171843-22-006650",
+          "primary": "similar",
+          "complete": "similar"
+        },
+        {
+          "id": "0001558370-20-005974",
+          "primary": "different_scope",
+          "complete": "different_scope"
+        }
+      ]
+    },
+    {
+      "id": "0001171843-25-000953",
+      "pairs": [
+        {
+          "id": "0001171843-24-000888",
+          "primary": "unclear",
+          "complete": "similar"
+        },
+        {
+          "id": "0001104659-23-065674",
+          "primary": "unclear",
+          "complete": "different_scope"
+        },
+        {
+          "id": "0001171843-25-000406",
+          "primary": "unclear",
+          "complete": "different_scope"
+        }
+      ]
+    },
+    {
+      "id": "0001104659-26-118501",
+      "pairs": [
+        {
+          "id": "0001104659-23-065674",
+          "primary": "different_scope",
+          "complete": "different_scope"
+        },
+        {
+          "id": "0001171843-25-000406",
+          "primary": "similar",
+          "complete": "similar"
+        },
+        {
+          "id": "0001171843-25-000953",
+          "primary": "unclear",
+          "complete": "different_scope"
+        }
+      ]
+    },
+    {
+      "id": "0001104659-26-065684",
+      "pairs": [
+        {
+          "id": "0001171843-24-000888",
+          "primary": "unclear",
+          "complete": "different_scope"
+        },
+        {
+          "id": "0001104659-23-065674",
+          "primary": "similar",
+          "complete": "similar"
+        },
+        {
+          "id": "0001171843-25-000406",
+          "primary": "different_scope",
+          "complete": "different_scope"
+        }
+      ]
+    },
+    {
+      "id": "0001171843-25-000528",
+      "pairs": [
+        {
+          "id": "0001171843-24-006160",
+          "primary": "unclear",
+          "complete": "different_scope"
+        },
+        {
+          "id": "0001171843-24-003916",
+          "primary": "unclear",
+          "complete": "similar"
+        },
+        {
+          "id": "0001171843-24-002952",
+          "primary": "unclear",
+          "complete": "different_scope"
+        }
+      ]
+    },
+    {
+      "id": "0001171843-26-007262",
+      "pairs": [
+        {
+          "id": "0001171843-25-000528",
+          "primary": "unclear",
+          "complete": "different_scope"
+        },
+        {
+          "id": "0001171843-24-006160",
+          "primary": "similar",
+          "complete": "similar"
+        },
+        {
+          "id": "0001171843-24-002952",
+          "primary": "different_scope",
+          "complete": "different_scope"
+        }
+      ]
+    },
+    {
+      "id": "0001171843-26-003455",
+      "pairs": [
+        {
+          "id": "0001171843-24-002952",
+          "primary": "similar",
+          "complete": "similar"
+        },
+        {
+          "id": "0001171843-25-000528",
+          "primary": "unclear",
+          "complete": "different_scope"
+        },
+        {
+          "id": "0001171843-24-006160",
+          "primary": "different_scope",
+          "complete": "different_scope"
+        }
+      ]
+    },
+    {
+      "id": "0000815556-24-000039",
+      "pairs": [
+        {
+          "id": "0000815556-24-000028",
+          "primary": "unclear",
+          "complete": "different_scope"
+        },
+        {
+          "id": "0000815556-23-000025",
+          "primary": "unclear",
+          "complete": "different_scope"
+        },
+        {
+          "id": "0000815556-23-000051",
+          "primary": "unclear",
+          "complete": "different_scope"
+        }
+      ]
+    },
+    {
+      "id": "0000815556-26-000046",
+      "pairs": [
+        {
+          "id": "0000815556-23-000025",
+          "primary": "different_scope",
+          "complete": "different_scope"
+        },
+        {
+          "id": "0000815556-24-000039",
+          "primary": "unclear",
+          "complete": "different_scope"
+        },
+        {
+          "id": "0000815556-24-000028",
+          "primary": "similar",
+          "complete": "similar"
+        }
+      ]
+    },
+    {
+      "id": "0000815556-26-000025",
+      "pairs": [
+        {
+          "id": "0000815556-23-000025",
+          "primary": "similar",
+          "complete": "similar"
+        },
+        {
+          "id": "0000815556-24-000028",
+          "primary": "different_scope",
+          "complete": "different_scope"
+        },
+        {
+          "id": "0000815556-23-000051",
+          "primary": "unclear",
+          "complete": "different_scope"
+        }
+      ]
+    },
+    {
+      "id": "0000868671-24-000057",
+      "pairs": [
+        {
+          "id": "0000868671-24-000044",
+          "primary": "unclear",
+          "complete": "different_scope"
+        },
+        {
+          "id": "0000868671-23-000089",
+          "primary": "unclear",
+          "complete": "different_scope"
+        },
+        {
+          "id": "0000868671-24-000002",
+          "primary": "unclear",
+          "complete": "different_scope"
+        }
+      ]
+    },
+    {
+      "id": "0000868671-26-000074",
+      "pairs": [
+        {
+          "id": "0000868671-24-000057",
+          "primary": "unclear",
+          "complete": "different_scope"
+        },
+        {
+          "id": "0000868671-24-000002",
+          "primary": "similar",
+          "complete": "similar"
+        },
+        {
+          "id": "0000868671-23-000089",
+          "primary": "different_scope",
+          "complete": "different_scope"
+        }
+      ]
+    },
+    {
+      "id": "0000868671-24-000044",
+      "pairs": [
+        {
+          "id": "0000868671-24-000011",
+          "primary": "similar",
+          "complete": "similar"
+        },
+        {
+          "id": "0000868671-24-000002",
+          "primary": "different_scope",
+          "complete": "different_scope"
+        },
+        {
+          "id": "0000868671-23-000089",
+          "primary": "different_scope",
+          "complete": "different_scope"
+        }
+      ]
+    }
+  ]
+}
