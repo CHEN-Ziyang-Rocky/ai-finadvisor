@@ -81,4 +81,5 @@ python evals/profile/benchmark.py scfp2019excel.zip scfp2022excel.zip
 - [x] [2025 年披露与股价反应](https://finance.imrocky.com/evaluation#events)支持 72 份 8-K、四个交易日窗口、市场模型对照和实际 DeepSeek 语气与数值评测。[数据、复现和局限](../evals/events/study/README.md)
 - [x] [公告追踪](https://finance.imrocky.com/events#history)提供自动候选队列、修订时间线、注册撤回申请和核验暂停。用户可以从公告打开持仓研究，也可以从研究助手追查修订。通过[匹配评测](https://finance.imrocky.com/evaluation#matching)检查哪一步漏掉候选、哪些模型回答与内部参考标签不符。[复核和重放步骤](../evals/events/continuous/README.md)
 - [x] [债券匹配与证据边界](../evals/events/terms/README.md)可逐条查看币种、利率类型、近似原始期限与偿付顺序。助手会标记未确认字段，下载结果保留依据。新增公司仅用于检验排序和提示词，不会扩充用户持仓范围。评测页同时展示匹配提升和模型漏配。
+- [x] [公告证据检查](../evals/events/exhibits/README.md)在模型调用前暂停只指向附件的比较，保留来源和其他可用案例。选择 Tesla deliveries 后，用户能核对 8 个季度的交付量、环比同比及对应附件。未经验证的自动附件判断保持关闭。
 - [ ] 继续跟踪跨来源重复、漏报、误报、延迟，补充独立复核和撤回申请最终处置证据。站外提醒及退出流程按实际需求评估。实时行情、自动交易和方向预测不在当前产品承诺内。

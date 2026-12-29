@@ -1,0 +1,923 @@
+{
+  "provider": "deepseek",
+  "digest": "69676f3e0521e8c8bd9ce8f49fb3ea2bdf28a32d9212845594c1bc8278ad674c",
+  "calls": [
+    {
+      "payloadHash": "6afac47efa23bf3638ae494911503774a03b573aeadc3dd5a4145ab1f7cc3b67",
+      "labels": [
+        "different_scope",
+        "different_scope",
+        "different_scope"
+      ],
+      "duration_ms": 516,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 335,
+        "output": 19,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00006165,
+          0.0001233
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "e2acdadca5c3e2da569b6ac9c1043d51a551990848dc0cff8c027df8d754e9f5",
+      "labels": [
+        "different_scope",
+        "different_scope",
+        "different_scope"
+      ],
+      "duration_ms": 362,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 322,
+        "output": 19,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.000059699999999999994,
+          0.00011939999999999999
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "869382742990651f318d989ba305562a44529be0786240afc37a6ca8c92d6a6c",
+      "labels": [
+        "similar",
+        "different_scope"
+      ],
+      "duration_ms": 494,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 292,
+        "output": 11,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.0000504,
+          0.0001008
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "c21a34bde93257b7d00ea2e80eaceca9834886edc8461296f6a2495aaa79a84f",
+      "labels": [
+        "similar",
+        "different_scope",
+        "different_scope"
+      ],
+      "duration_ms": 601,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 318,
+        "output": 17,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000039084,
+          0.000078168
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "26bbf3b538bae976cd6c8f91ae2ad2f32ec21868c3116d77ee167cd0cf9fb0f4",
+      "labels": [
+        "similar",
+        "unclear",
+        "different_scope"
+      ],
+      "duration_ms": 384,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 331,
+        "output": 16,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000040434,
+          0.000080868
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "a892c17c93ef291fd8f2a7a97632e924a44a11a156eb6cf44a53323db264b7fa",
+      "labels": [
+        "different_scope",
+        "similar",
+        "different_scope"
+      ],
+      "duration_ms": 845,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 328,
+        "output": 17,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.000059399999999999994,
+          0.00011879999999999999
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "e5a074516c5bc258da108efcd78e669553a01cbd3dff39a5fb0db7be53613870",
+      "labels": [
+        "mixed",
+        "different_scope",
+        "different_scope"
+      ],
+      "duration_ms": 400,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 346,
+        "output": 17,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00006209999999999999,
+          0.00012419999999999998
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "c7a0e315d4ebc107dca232b62898f05ac74fe18d6f448f648d4bd4699a12b53e",
+      "labels": [
+        "different_scope",
+        "different_scope",
+        "different_scope"
+      ],
+      "duration_ms": 396,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 342,
+        "output": 19,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00006269999999999999,
+          0.00012539999999999999
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "e4cc36926f851c69aa7bcef85f362fc0d83097ee8142ddb05d451bbe4f05223c",
+      "labels": [
+        "similar",
+        "mixed"
+      ],
+      "duration_ms": 331,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 306,
+        "output": 9,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.0000513,
+          0.0001026
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "08f9d75bc31a0867fa89174580761236d3fa11865bc983c5f443aef34d7ef02f",
+      "labels": [
+        "different_scope",
+        "similar",
+        "different_scope"
+      ],
+      "duration_ms": 352,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 339,
+        "output": 17,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00006104999999999999,
+          0.00012209999999999999
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "620730ee45e6899313b8090eb34fe523a6ef10807f1c679dd04f0570fbac7a91",
+      "labels": [
+        "unclear",
+        "similar",
+        "different_scope"
+      ],
+      "duration_ms": 384,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 343,
+        "output": 16,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000042234,
+          0.000084468
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "52390d78b210021e8711235c8e24a063cb641a50b66d69e508e23597933540b4",
+      "labels": [
+        "different_scope",
+        "similar",
+        "different_scope"
+      ],
+      "duration_ms": 1098,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 337,
+        "output": 17,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00006075,
+          0.0001215
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "cb43739fc5233ce55020c7a869b59ce38039e69b89e78dc990cc5c768356a706",
+      "labels": [
+        "similar",
+        "different_scope",
+        "different_scope"
+      ],
+      "duration_ms": 432,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 348,
+        "output": 17,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00006239999999999999,
+          0.00012479999999999997
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "00df1c8818908085ac49e1b0928ff1f572207525a13c214600f52cb21add980b",
+      "labels": [
+        "similar",
+        "different_scope",
+        "unclear"
+      ],
+      "duration_ms": 380,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 333,
+        "output": 16,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00005955,
+          0.0001191
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "b47c83bcdfd32f15b3fdf9c11b6d669926fb75b0f0688604a45affdd60c3cd8b",
+      "labels": [
+        "different_scope",
+        "similar"
+      ],
+      "duration_ms": 486,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 305,
+        "output": 11,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00005235,
+          0.0001047
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "4bf25500d22e009c3ad74e0a26ce03b0b5311e97847795b17fe878cf72e1d842",
+      "labels": [
+        "different_scope",
+        "similar",
+        "different_scope"
+      ],
+      "duration_ms": 563,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 332,
+        "output": 17,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000041184,
+          0.000082368
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "5245b92fe78d80744100847286180283c89ee3f56c372227d343f9dfd368c6e5",
+      "labels": [
+        "different_scope",
+        "similar",
+        "unclear"
+      ],
+      "duration_ms": 466,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 341,
+        "output": 16,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000041933999999999995,
+          0.00008386799999999999
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "3ee84df49bdbf4e663fe37d536a89039869f8261b1c23889a581f8bff6fc9141",
+      "labels": [
+        "different_scope",
+        "similar",
+        "unclear"
+      ],
+      "duration_ms": 394,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 334,
+        "output": 16,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.0000597,
+          0.0001194
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "6a9ee9a8d27025408a323ebc5f06853ce0a795442b2d0cdfa3eef74e9e65ef9c",
+      "labels": [
+        "unclear",
+        "similar",
+        "unclear"
+      ],
+      "duration_ms": 388,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 340,
+        "output": 15,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000041184,
+          0.000082368
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "e53a57aebd2908129bb00cdd03305bcf1b36b6e22127d4fbd5e3d0f203dfa76c",
+      "labels": [
+        "similar",
+        "unclear"
+      ],
+      "duration_ms": 509,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 307,
+        "output": 10,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00005205,
+          0.0001041
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "7150dd1cf0e8254578a2bfc8627e6c177f6505cbfe1055b952771e1aacfb6760",
+      "labels": [
+        "different_scope",
+        "unclear",
+        "different_scope"
+      ],
+      "duration_ms": 403,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 347,
+        "output": 18,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00006285,
+          0.0001257
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "0a54f6d404215a0ad82cfc46f0a1d25101a0e4e3f02e19e7c618da192b05973d",
+      "labels": [
+        "different_scope",
+        "different_scope",
+        "different_scope"
+      ],
+      "duration_ms": 425,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 328,
+        "output": 19,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.000060599999999999996,
+          0.00012119999999999999
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "d0ba0eae2e68f247f29398cbac9783277d8703d6ef17d2b44aa6926294767583",
+      "labels": [
+        "similar",
+        "different_scope"
+      ],
+      "duration_ms": 390,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 308,
+        "output": 11,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.000052799999999999996,
+          0.00010559999999999999
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "8e3a7038ca42eeb0d4008f26b98433dd37f260f3cdf77e6f16cf5f2c307050c5",
+      "labels": [
+        "different_scope",
+        "similar",
+        "different_scope"
+      ],
+      "duration_ms": 469,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 330,
+        "output": 17,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.0000597,
+          0.0001194
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "108d0a6b2bb1eec4c74a7edee12fb992dc5cec225069750db64798dc46189047",
+      "labels": [
+        "unclear",
+        "similar",
+        "different_scope"
+      ],
+      "duration_ms": 464,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 340,
+        "output": 16,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000041784,
+          0.000083568
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "6b51b2f8aed0b2cf0c96672c56a07f94c0341ee900adb111e826d253b4784ab1",
+      "labels": [
+        "similar",
+        "different_scope",
+        "different_scope"
+      ],
+      "duration_ms": 323,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 330,
+        "output": 17,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.0000597,
+          0.0001194
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "c68872285af43b6d3def897cc40692096f1947e70d7da1361953152ef2228478",
+      "labels": [
+        "similar",
+        "different_scope",
+        "different_scope"
+      ],
+      "duration_ms": 906,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 340,
+        "output": 17,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000042384,
+          0.000084768
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "4d41d806c57fae976242185c4466113f6caa238b874c2fa5ca0576e8eadb3455",
+      "labels": [
+        "similar",
+        "different_scope"
+      ],
+      "duration_ms": 403,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 308,
+        "output": 11,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000033984,
+          0.000067968
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "614e6ec96ae48dc5ec1491fbe58ab606dca7c8596c1b005b3d65da78e6cbe7f3",
+      "labels": [
+        "different_scope",
+        "different_scope",
+        "similar"
+      ],
+      "duration_ms": 438,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 346,
+        "output": 17,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00006209999999999999,
+          0.00012419999999999998
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "e6f2714b6ae9244139e71593da70985fa5674ca0ed75a91870a7d7f669ee4e97",
+      "labels": [
+        "different_scope",
+        "different_scope",
+        "different_scope"
+      ],
+      "duration_ms": 378,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 330,
+        "output": 19,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.000060899999999999996,
+          0.00012179999999999999
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "7bf4f8a09770d8e717e8f01fb44c6d81521ef049cdeebc78d1984bf5d3a98d55",
+      "labels": [
+        "different_scope",
+        "similar"
+      ],
+      "duration_ms": 384,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 309,
+        "output": 11,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00005295,
+          0.0001059
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "38f932e76cec7691bea329fb8c14e11d4aa1abe4f4b48c632cc20fdbec2bc2a4",
+      "labels": [
+        "different_scope",
+        "different_scope",
+        "similar"
+      ],
+      "duration_ms": 412,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 338,
+        "output": 17,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000042084000000000006,
+          0.00008416800000000001
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "6cb9b538f1bf579b8463647f2376c09ee1678b1789974407187455577cf11979",
+      "labels": [
+        "different_scope",
+        "similar",
+        "similar"
+      ],
+      "duration_ms": 443,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 343,
+        "output": 15,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000041634,
+          0.000083268
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "a7f5ce2b65691792f7b59d56ddd96ec02ff546d13a50dd3b6911b4fe9f7bca91",
+      "labels": [
+        "similar",
+        "different_scope",
+        "different_scope"
+      ],
+      "duration_ms": 354,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 327,
+        "output": 17,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00005925,
+          0.0001185
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "6f328ff958890cb0f7902a5d29691e2b6d33536eebb1c96b2af3f5d0ebea9ac9",
+      "labels": [
+        "similar",
+        "different_scope",
+        "unclear"
+      ],
+      "duration_ms": 501,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 338,
+        "output": 16,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000041484000000000005,
+          0.00008296800000000001
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "0444f943473d96468b239de9d7de0376dde50cd167be9c6e80d827234db58825",
+      "labels": [
+        "similar",
+        "different_scope"
+      ],
+      "duration_ms": 852,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 305,
+        "output": 11,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000033534,
+          0.000067068
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "0c640b634c1cc30224f8a5cac240fc570ddc36292fafcdd934f3baa49937b8b6",
+      "labels": [
+        "different_scope",
+        "different_scope",
+        "different_scope"
+      ],
+      "duration_ms": 422,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 347,
+        "output": 19,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00006345,
+          0.0001269
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "20a245455c4ba53f8b7ac2fdc66080d0b5fc1dd7b94538bbd52ba27db24d7cb5",
+      "labels": [
+        "different_scope",
+        "different_scope",
+        "different_scope"
+      ],
+      "duration_ms": 472,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 337,
+        "output": 19,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00006195,
+          0.0001239
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "9c61151a8954bb24c996efd8de5d05442801c9ee7fbaeeda5da78b6265e9d8b9",
+      "labels": [
+        "similar",
+        "different_scope"
+      ],
+      "duration_ms": 327,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 301,
+        "output": 11,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.00005175,
+          0.0001035
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "f2b0beed59597e78ffda52050dc2de0fbc4409c72701e450af3cedb92e7dbb31",
+      "labels": [
+        "different_scope",
+        "similar",
+        "different_scope"
+      ],
+      "duration_ms": 538,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 330,
+        "output": 17,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.0000597,
+          0.0001194
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "592444adcb00dda292bccda0dc0691d91bcf23ea3911678b871abb5082db743e",
+      "labels": [
+        "unclear",
+        "similar",
+        "different_scope"
+      ],
+      "duration_ms": 592,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 340,
+        "output": 16,
+        "cached": 128,
+        "priced": 1,
+        "usd": [
+          0.000041784,
+          0.000083568
+        ],
+        "rate_date": "2026-12-19"
+      }
+    },
+    {
+      "payloadHash": "3823f1cd5762862ff12da7e9ba619e99afe4ed3a247b114f4ddaf1eb84f462a4",
+      "labels": [
+        "similar",
+        "different_scope",
+        "different_scope"
+      ],
+      "duration_ms": 353,
+      "usage": {
+        "calls": 1,
+        "measured": 1,
+        "input": 336,
+        "output": 17,
+        "cached": 0,
+        "priced": 1,
+        "usd": [
+          0.000060599999999999996,
+          0.00012119999999999999
+        ],
+        "rate_date": "2026-12-19"
+      }
+    }
+  ],
+  "model": "deepseek-flash",
+  "checked": "2026-12-29T10:03:52.966Z"
+}

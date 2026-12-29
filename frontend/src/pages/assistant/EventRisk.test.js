@@ -356,6 +356,41 @@ test('filing status blocks a flagged reference before portfolio or model review,
   expect(screen.getAllByRole('article', { name: /Prior event/ })).toHaveLength(2);
   expect(api.post).not.toHaveBeenCalled();
 });
+test('quarterly deliveries cite the denominator and export the same numbers without calling a model', async () => {
+  const id = '0001628280-26-064366';
+  render(<EventResearch eventId={id} capabilities={caps} requestedHorizon="5" />);
+  const figures = within(await screen.findByRole('region', { name: 'Quarterly delivery figures' }));
+  for (const value of ['486,532', '464,391', '13.7 GWh', '+1.33%', '-2.13%'])
+    expect(figures.getByText(value)).toBeVisible();
+  fireEvent.click(figures.getByText('How we compare quarters'));
+  expect(figures.getByText(/486,532 − 480,126/)).toBeVisible();
+  expect(figures.getByText(/486,532 − 497,099/)).toBeVisible();
+  const data = eventRecord(planFor(id, 5), null, null, { move: '-5' }, []).delivery_comparison;
+  expect(data.current.delivered).toBe(486532);
+  expect(data.previousYear.fraction).toBe(-10567 / 497099);
+  expect(figures.getByRole('link', { name: /Q3 2025/ })).toHaveAttribute(
+    'href',
+    data.previousYear.previous.url
+  );
+  expect(api.post).not.toHaveBeenCalled();
+});
+
+test('a held source is omitted even if it is outside the three historical return windows', async () => {
+  const id = '0001628280-26-064366';
+  const plan = planFor(id, 1);
+  const guard = { held: ['0001628280-25-043530'], related: {} };
+  expect(plan.history.map((r) => r.id)).not.toContain(guard.held[0]);
+  global.fetch.mockResolvedValue({ ok: true, json: async () => ({ ...publicData, filingGuard: guard }) });
+  render(<EventResearch eventId={id} />);
+  const facts = within(await screen.findByRole('region', { name: 'Quarterly delivery figures' }));
+  expect(facts.getByText('No verified comparison')).toBeVisible();
+  expect(facts.queryByText('-2.13%')).toBeNull();
+  expect(facts.getByText('+1.33%')).toBeVisible();
+  const data = eventRecord(plan, null, null, { move: '-5' }, [], guard);
+  expect(data.delivery_comparison.previousYear).toBeNull();
+  expect(JSON.stringify(data)).not.toContain(guard.held[0]);
+});
+
 test('a reviewed supplement stays reachable from the original announcement', async () => {
   const id = '0001140361-26-015711',
     notice = '0001140361-26-035325';
@@ -420,7 +455,10 @@ test('one-click examples show the real SEC basis, partial overlap and an auditab
   const output = eventRecord(planFor('0001193125-26-449835', 5), null, null, { move: '-5' }, []);
   expect(output.anchor.note_currencies).toEqual(['EUR']);
   expect(output.anchor.note_terms).toEqual({
-    structure: 'floating', lastDue: 2045, priority: 'senior', years: 19,
+    structure: 'floating',
+    lastDue: 2045,
+    priority: 'senior',
+    years: 19,
   });
   expect(output.comparisons[0].term_relation).toEqual({ tier: 'unknown', sameRate: false, distance: 10 });
   expect(output.matching.note_basis).toMatch(/Calendar estimates/);

@@ -74,7 +74,28 @@
   .ev .es-modes button {
     padding: 8px 5px;
   }
-  .ev .es-modes button:last-child {
+  .ev .es-modes button:last-child:nth-child(odd) {
     grid-column: 1/-1;
   }
+}
+.ev .ex-fact {
+  margin: 10px 0 6px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #eff8f6;
+  font-size: 14px;
+}
+.ev .ex-fact p {
+  margin: 6px 0 0;
+}
+.ev .ex-recovered button {
+  font-size: 14px;
+  margin-top: 10px;
+  text-align: left;
+}
+.ev .ex-verdicts > div {
+  gap: 6px;
+  align-content: start;
+  border-left: 3px solid var(--es-line);
+  padding-left: 12px;
 }

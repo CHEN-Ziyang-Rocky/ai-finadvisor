@@ -20,6 +20,7 @@ import {
 import { downloadCalculation } from '../../components/research/CalculationRecord';
 import { scenario, replay, eventRecord, priceSource } from './eventPortfolio';
 import { rateNames, tierNames } from './bondLabels';
+import { deliveryComparison, reviewIndices } from './generated/evidence';
 
 const percent = (n) => (n > 0 && n < 0.00005 ? '<0.01%' : (100 * n).toFixed(2) + '%');
 const signed = (n, unit = '%') =>
@@ -144,6 +145,76 @@ function Evidence({ row, plan, guard }) {
   );
 }
 
+const units = (n) => n.toLocaleString('en-US');
+const quarter = (fact) => 'Q' + fact.quarter + ' ' + fact.year;
+function DeliveryFacts({ row, guard }) {
+  const facts = deliveryComparison(row, events, guard);
+  if (!facts) return null;
+  const { current, previousQuarter, previousYear } = facts;
+  const periods = [
+    ['Previous quarter', previousQuarter],
+    ['Year earlier', previousYear],
+  ];
+  return (
+    <section className="er-deliveries" aria-label="Quarterly delivery figures">
+      <div className="er-topline">
+        <h4>Tesla · {quarter(current)}</h4>
+        <a href={current.url} target="_blank" rel="noreferrer">
+          SEC Exhibit 99.1 ↗
+        </a>
+      </div>
+      <dl>
+        <div>
+          <dt>Vehicles delivered</dt>
+          <dd>{units(current.delivered)}</dd>
+        </div>
+        <div>
+          <dt>Vehicles produced</dt>
+          <dd>{units(current.produced)}</dd>
+        </div>
+        <div>
+          <dt>Storage deployed</dt>
+          <dd>{current.storageGWh.toFixed(1)} GWh</dd>
+        </div>
+      </dl>
+      <strong>Change in deliveries</strong>
+      {periods.map(([name, change]) => (
+        <div className="er-period" key={name}>
+          <span>{name}</span>
+          {change ? (
+            <>
+              <a href={change.previous.url} target="_blank" rel="noreferrer">
+                {quarter(change.previous)} · {units(change.previous.delivered)} ↗
+              </a>
+              <b>{signed(change.fraction * 100)}</b>
+            </>
+          ) : (
+            <span>No verified comparison</span>
+          )}
+        </div>
+      ))}
+      <details>
+        <summary>How we compare quarters</summary>
+        {periods.map(
+          ([name, change]) =>
+            change && (
+              <p key={name}>
+                {name} · ({units(current.delivered)} − {units(change.previous.delivered)}) ÷{' '}
+                {units(change.previous.delivered)} = {signed(change.fraction * 100)}
+              </p>
+            )
+        )}
+        <p>
+          The SEC exhibits give quarterly vehicle counts. We check the totals against the two model groups and
+          skip any period without a verified release. These changes describe deliveries only. They do not
+          predict the share price.
+        </p>
+        <a href="/evaluation#matching/exhibits">See how we check exhibits →</a>
+      </details>
+    </section>
+  );
+}
+
 function Shock({ position, snapshot, ticker, trial, setTrial }) {
   const { move, custom, origin } = trial;
   const heading = useRef(null);
@@ -258,6 +329,9 @@ function ReviewButton({ plan, capabilities, onReviewed }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [reply, setReply] = useState(null);
+  const eligible = reviewIndices(plan.anchor, plan.history);
+  if (!eligible.length)
+    return <small>No model review. Open the SEC filing to check what was announced.</small>;
   if (!capabilities?.live_enabled)
     return (
       <small>
@@ -282,7 +356,12 @@ function ReviewButton({ plan, capabilities, onReviewed }) {
         !Array.isArray(data.reviews) ||
         data.reviews.length !== plan.history.length ||
         !plan.history.every(
-          (row, i) => data.reviews[i]?.id === row.id && Object.hasOwn(labels, data.reviews[i].assessment)
+          (row, i) =>
+            data.reviews[i]?.id === row.id &&
+            Object.hasOwn(labels, data.reviews[i].assessment) &&
+            (eligible.includes(i)
+              ? data.reviews[i].basis !== 'missing'
+              : data.reviews[i].basis === 'missing' && data.reviews[i].assessment === 'unclear')
         )
       )
         throw Error();
@@ -300,6 +379,12 @@ function ReviewButton({ plan, capabilities, onReviewed }) {
   }
   return (
     <div className="er-ai">
+      {eligible.length < plan.history.length && (
+        <p>
+          Only {eligible.length} of {plan.history.length} comparisons identify both subjects. The others stay
+          out of the model review.
+        </p>
+      )}
       {reply ? (
         <>
           <strong>{reply.model} · comparison review</strong>
@@ -400,7 +485,12 @@ function ReplayCard({ row, anchor, n, snapshot, panel, review, selected, onTest,
       {!selected && row.additional && <p className="er-overlap">Also disclosed · {row.additional}</p>}
       {review && (
         <strong className="er-flag">
-          {review.basis === 'filing' ? 'SEC cross-check' : 'AI review'} · {labels[review.assessment]}
+          {review.basis === 'missing'
+            ? 'Skipped locally'
+            : review.basis === 'filing'
+              ? 'SEC cross-check'
+              : 'AI review'}{' '}
+          · {labels[review.assessment]}
         </strong>
       )}
       {result ? (
@@ -629,7 +719,7 @@ function Comparisons({ plan, snapshot, capabilities, onTest, trial, guard }) {
       <div className="er-export">
         <button
           type="button"
-          onClick={() => downloadCalculation(eventRecord(plan, snapshot, panel, trial, reviews))}
+          onClick={() => downloadCalculation(eventRecord(plan, snapshot, panel, trial, reviews, guard))}
         >
           Download calculation (JSON)
         </button>
@@ -650,6 +740,7 @@ export default function EventRisk({ row, snapshot, capabilities, initialHorizon 
   return (
     <div className="er-result">
       <Evidence row={row} plan={plan} guard={guard} />
+      {plan && row.topic === 'deliveries' && <DeliveryFacts row={row} guard={guard} />}
       <Shock
         position={snapshot?.issuers.get(row.ticker)}
         snapshot={snapshot}
@@ -674,7 +765,7 @@ export default function EventRisk({ row, snapshot, capabilities, initialHorizon 
               'Compare the circumstances, terms and effective dates in the filings.'}
           </p>
           <Comparisons
-            key={n}
+            key={[n, plan.anchor.id, ...plan.history.map((r) => r.id)].join('/')}
             guard={guard}
             plan={plan}
             onTest={setTrial}

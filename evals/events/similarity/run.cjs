@@ -181,4 +181,4 @@ if (require.main === module) {
       process.exitCode = 1;
     });
 }
-module.exports = { metrics, decision, score, build };
+module.exports = { metrics, operations, decision, score, build };

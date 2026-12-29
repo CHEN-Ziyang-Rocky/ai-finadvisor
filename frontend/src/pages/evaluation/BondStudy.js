@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { rateNames, tierNames } from '../assistant/bondLabels';
 import study from './terms.json';
+import { RecoveredEvidence } from './ExhibitStudy';
 import './bondStudy.css';
 
 const { retrieval, review } = study;
@@ -456,6 +457,7 @@ function EvidenceExplorer() {
                   <small>
                     <Link doc={doc}>SEC 8-K · Items {doc.items}</Link>
                   </small>
+                  <RecoveredEvidence key={row.anchor + row.id + id} id={id} />
                 </div>
               );
             })}
@@ -519,7 +521,7 @@ export function MissingEvidence() {
         <p>
           We compared 60 pairs from ten new issuers. In 28 pairs, at least one filing points to a release
           without naming its subject. Both prompts saw the same public summaries, without attachments or
-          deliberate cuts.
+          deliberate cuts. <a href="#matching/exhibits">See the later exhibit checks →</a>
         </p>
         <div className="es-stats">
           <Stat title="Missing evidence identified" note={'of ' + gap + ' incomplete pairs'}>

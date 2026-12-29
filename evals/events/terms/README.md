@@ -1,5 +1,7 @@
 # Bond comparison and missing evidence
 
+The [next study](../exhibits/README.md) links all 14 missing exhibits and tests a local check on six other issuers. This study's primary-only inputs, predictions and scores remain unchanged.
+
 [Inspect bond rankings](https://finance.imrocky.com/evaluation#matching/terms) · [Inspect the AI decisions](https://finance.imrocky.com/evaluation#matching/evidence) · [Frozen protocol and reference commit](https://github.com/CHEN-Ziyang-Rocky/ai-finadvisor/tree/7e427f90ca67f7b678624152ce4d872792610d1c/evals/events/terms) · [Earlier study](../similarity/README.md)
 
 **28 December 2026. Use order C for note offerings. Keep the existing DeepSeek instruction.** The server and browser use the same [matcher](../../../backend/events/risk/match.js). The ranking uses only reviewed filing facts and eligibility dates. Provider text, price moves and portfolio weights cannot reorder history. The model assesses the broad subject of a disclosure. Always check the actual terms, even when it labels a pair comparable.

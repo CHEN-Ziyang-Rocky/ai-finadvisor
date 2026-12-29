@@ -60,6 +60,10 @@ function show(i){
     heading.textContent=role+' · '+doc.date;paragraph.textContent=doc.summary;
     by('pair').append(heading,paragraph);
     link.href=doc.url;link.textContent=role+' 8-K ↗';link.target='_blank';link.rel='noopener noreferrer';by('links').append(link,' ');
+    if(doc.supplement){
+      const extra=link.cloneNode();
+      extra.href=doc.supplement;extra.textContent=role+' Exhibit 99.1 ↗';by('links').append(extra,' ');
+    }
   }
   document.querySelectorAll('input').forEach(el=>{el.checked=el.value===answers.get(row.code)});
   update();

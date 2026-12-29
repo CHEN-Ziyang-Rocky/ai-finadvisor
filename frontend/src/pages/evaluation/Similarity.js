@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { BondStudy, MissingEvidence } from './BondStudy';
+import ExhibitStudy from './ExhibitStudy';
 import study from './similarity.json';
 import './similarity.css';
 
@@ -16,6 +17,7 @@ const protocol =
 const methods = [
   ['terms', 'Bond terms'],
   ['evidence', 'Missing evidence'],
+  ['exhibits', 'Exhibit checks'],
   ['retrieval', 'Find past events'],
   ['review', 'AI review'],
   ['archive', 'Original benchmark'],
@@ -245,12 +247,11 @@ function Retrieval() {
           <h2>Did the right bond issue appear?</h2>
           <span>External SEC filings · through Dec 23, 2026</span>
         </div>
-        <p>
-          This archived experiment compared newest-first search with ordering by currency, then date.
-        </p>
+        <p>This archived experiment compared newest-first search with ordering by currency, then date.</p>
         <p className="bt-alert">
-          <b>Historical results.</b> The original screen included one offering by a PepsiCo subsidiary.
-          The <a href="#matching/terms">corrected study</a> separates that data correction from the ranking change.
+          <b>Historical results.</b> The original screen included one offering by a PepsiCo subsidiary. The{' '}
+          <a href="#matching/terms">corrected study</a> separates that data correction from the ranking
+          change.
         </p>
         <div className="es-settings">
           <label>
@@ -653,6 +654,7 @@ export default function Similarity({ children }) {
       </div>
       {view === 'terms' && <BondStudy />}
       {view === 'evidence' && <MissingEvidence />}
+      {view === 'exhibits' && <ExhibitStudy />}
       {view === 'retrieval' && <Retrieval />}
       {view === 'review' && <Review />}
       {view === 'archive' && children}

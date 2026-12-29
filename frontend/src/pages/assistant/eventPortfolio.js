@@ -1,5 +1,7 @@
 import { holdingsSummary } from '../../components/research/RiskCheck';
+import { deliveryComparison } from './generated/evidence';
 import {
+  events,
   symbols,
   aliases,
   otherSymbols,
@@ -98,7 +100,7 @@ export function scenario(weight, delta, capital) {
 
 // Export only the public evidence and the user's current weights. No account,
 // typed question, dollar balance or session handle belongs in the file.
-export function eventRecord(plan, snapshot, panel, trial, reviews) {
+export function eventRecord(plan, snapshot, panel, trial, reviews, guard) {
   const { anchor, history, related, skipped, horizon, date } = plan;
   const describe = ({
     id,
@@ -140,9 +142,19 @@ export function eventRecord(plan, snapshot, panel, trial, reviews) {
   });
   const weight = snapshot?.issuers.get(anchor.ticker)?.weight;
   const shock = scenario(weight, trial.move, null);
+  const facts = deliveryComparison(anchor, events, guard);
   return {
     calculation: { kind: 'event-risk', schema_version: 1 },
     anchor: describe(anchor),
+    ...(facts
+      ? {
+          delivery_comparison: {
+            ...facts,
+            method:
+              'Quarterly vehicle deliveries from SEC Exhibit 99.1. Delta = current minus previous vehicles. Fraction = delta / previous deliveries. Storage deployment is in GWh. A missing comparison has no verified release for that period. Independent of stock returns.',
+          },
+        }
+      : {}),
     unit_guide:
       'Weights and coverage are fractions. Moves, changes and replay totals are percentages. Issuer contribution and pp are percentage points.',
     method:

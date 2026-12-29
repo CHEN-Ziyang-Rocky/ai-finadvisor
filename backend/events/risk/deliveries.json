@@ -1,0 +1,98 @@
+{
+  "0001628280-25-000007": {
+    "at": "2025-01-02T09:06:39-05:00",
+    "bodySha256": "532f542dcd1d3c14aeb2aaf796d010cef1f94afffa68db34d2021bb040386e57",
+    "catalogSha256": "05f928c7e0048a4e434c249f8d023401f17ccae1deefbdc65940935b1da6d703",
+    "delivered": 495570,
+    "primary": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025000007/tsla-20250102.htm",
+    "produced": 459445,
+    "quarter": 4,
+    "storageGWh": 11.0,
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025000007/exhibit991.htm",
+    "year": 2024
+  },
+  "0001628280-25-016070": {
+    "at": "2025-04-02T09:05:22-04:00",
+    "bodySha256": "d672311c8e88432ed7f11d4f8ca1aee545e90993c2625058c7abf6f1b22a265d",
+    "catalogSha256": "0cd99ad66b01968e22f576c7ec9749c00d378414a4ab4c0e18cd529e4d47bc0d",
+    "delivered": 336681,
+    "primary": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025016070/tsla-20250402.htm",
+    "produced": 362615,
+    "quarter": 1,
+    "storageGWh": 10.4,
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025016070/exhibit9911.htm",
+    "year": 2025
+  },
+  "0001628280-25-033842": {
+    "at": "2025-07-02T09:05:13-04:00",
+    "bodySha256": "f6ae407a39ad93e2cf3cc01dc696cc98582f78e3f8d07f547a265b2bb014e26d",
+    "catalogSha256": "1f3c68e9413c00e06a9eae6ea401c4387ac6cc7dca5975ef129b55149a34a80e",
+    "delivered": 384122,
+    "primary": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025033842/tsla-20250702.htm",
+    "produced": 410244,
+    "quarter": 2,
+    "storageGWh": 9.6,
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025033842/exhibit99111.htm",
+    "year": 2025
+  },
+  "0001628280-25-043530": {
+    "at": "2025-10-02T09:04:54-04:00",
+    "bodySha256": "5fd39e46093644fd3f9c3af07e8409e3111f6fc8f9b72f285bb2fa2425333010",
+    "catalogSha256": "5c1557e59e3c4e1cd82ce5bc776c997c73162ee6a258cf58bab1d68aa0b54bf1",
+    "delivered": 497099,
+    "primary": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025043530/tsla-20251002.htm",
+    "produced": 447450,
+    "quarter": 3,
+    "storageGWh": 12.5,
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025043530/exhibit991111.htm",
+    "year": 2025
+  },
+  "0001628280-26-000016": {
+    "at": "2026-01-02T09:20:13-05:00",
+    "bodySha256": "234c9001ae22ee118a5a08ef36b54b8f1bc7cf8e19d07210254d951c2214cf19",
+    "catalogSha256": "09e052191098b11d0e602a8a4ed9186d56710bb31e7c53945a90e7eae8d80934",
+    "delivered": 418227,
+    "primary": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026000016/tsla-20260102.htm",
+    "produced": 434358,
+    "quarter": 4,
+    "storageGWh": 14.2,
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026000016/exhibit9914.htm",
+    "year": 2025
+  },
+  "0001628280-26-022956": {
+    "at": "2026-04-02T09:07:13-04:00",
+    "bodySha256": "b4f238b7884082e385afe15cb6f80614a31f670585f95fc410c583016cf8f474",
+    "catalogSha256": "374b85c595d1297b2bbfb27909a97d54b3a3a062ddc625c1afa18592199900a8",
+    "delivered": 358023,
+    "primary": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026022956/tsla-20260402.htm",
+    "produced": 408386,
+    "quarter": 1,
+    "storageGWh": 8.8,
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026022956/exhibit9911111.htm",
+    "year": 2026
+  },
+  "0001628280-26-046717": {
+    "at": "2026-07-02T09:01:26-04:00",
+    "bodySha256": "202ebaa0a5c321246d3276b75ed9a446906c9a7ab4fbf974459a54735b220dc8",
+    "catalogSha256": "8aa5b933f3b69d01e2b74c0f4ea6b843cda2e7c15f21d15539ff0ca21ceeb0f7",
+    "delivered": 480126,
+    "primary": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026046717/tsla-20260702.htm",
+    "produced": 451758,
+    "quarter": 2,
+    "storageGWh": 13.5,
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026046717/exhibit99111111.htm",
+    "year": 2026
+  },
+  "0001628280-26-064366": {
+    "at": "2026-10-02T09:04:26-04:00",
+    "bodySha256": "6672b5b5230f33671d262d45950a5ccdbfa54b71bea87fbf18a82e336293e1b4",
+    "catalogSha256": "6be334f339abb438c444135a2ff042480b21dde8362e99dfbb33a578487cda14",
+    "delivered": 486532,
+    "primary": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026064366/tsla-20261002.htm",
+    "produced": 464391,
+    "quarter": 3,
+    "storageGWh": 13.7,
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026064366/exhibit991111111.htm",
+    "year": 2026
+  }
+}

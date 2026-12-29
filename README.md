@@ -16,6 +16,8 @@ Edit seven stock weights on the home page and choose **Check portfolio risk** fo
 
 [Compare bond issues](https://finance.imrocky.com/evaluation#matching/terms) or inspect [Alphabet's euro notes](https://finance.imrocky.com/tools/assistant?event=0001193125-26-449835&sessions=5). Among 40 queries on new issuers, 32 had an earlier issue meeting the terms test. Ranking by rate type, priority and original term after currencies raised first hits from 22 to 32 on those 32 queries. The seven-company catalog kept the same ordering. [Inspect 60 paired DeepSeek decisions](https://finance.imrocky.com/evaluation#matching/evidence) to see why the candidate prompt caught more missing evidence but missed four comparable pairs. [Source correction, frozen tests and reproduction](evals/events/terms/README.md)
 
+[Check Tesla's quarterly figures](https://finance.imrocky.com/tools/assistant?event=0001628280-26-064366&sessions=5) against SEC exhibits or [inspect the 54-pair test](https://finance.imrocky.com/evaluation#matching/exhibits). A local check pauses comparisons when a release notice does not say what happened. On this targeted sample it increased agreement with project labels from 34 to 52 out of 54. The separate experiment with attachment summaries still missed a dividend comparison. [Results, limitations and offline replay](evals/events/exhibits/README.md)
+
 ## Three-minute walkthrough
 
 1. In a new guest tab, choose **View sample report**. Five of seven selected stocks have positive weights. Click **Explain my risk**, then **Stress test a stock**. See why an isolated 20% decline in Apple would cost this sample portfolio about 8.27%.

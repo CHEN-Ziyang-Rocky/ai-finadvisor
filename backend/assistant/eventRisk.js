@@ -1,5 +1,6 @@
 const { fail } = require('./safety');
 const { topics, planFor, reviewedLabel, currenciesFor } = require('../events/risk/match');
+const { reviewIndices } = require('../events/risk/evidence');
 
 // Only public references cross the boundary. A model can annotate an existing
 // comparison. It cannot supply text, alter the controls or select a price path.
@@ -22,10 +23,14 @@ function validateEventRisk(value, guard = require('../events').currentGuard()) {
     value.kind !== 'event_risk' ||
     value.mode !== 'llm' ||
     value.consent !== true ||
-    typeof value.event_id !== 'string' ||
-    !planFor(value.event_id, value.horizon, guard)?.history.length
+    typeof value.event_id !== 'string'
   )
     throw fail('Choose an event with prior comparisons and confirm one public-source review.');
+  const plan = planFor(value.event_id, value.horizon, guard);
+  if (!plan?.history.length)
+    throw fail('Choose an event with prior comparisons and confirm one public-source review.');
+  if (!reviewIndices(plan.anchor, plan.history).length)
+    throw fail('The available releases do not identify enough subjects for a model comparison.');
   return value;
 }
 // Also used by the offline comparison benchmark. This function is never a
@@ -67,12 +72,22 @@ async function reviewEvidence({ anchor, history, provider, mark }) {
     throw fail('The comparison labels could not be verified. The local study is still available.', 502);
   return history.map((r, i) => result['ABC'[i]]);
 }
+async function reviewWithEvidence({ anchor, history, provider, mark }) {
+  const indices = reviewIndices(anchor, history);
+  const reviews = history.map((r) => ({ id: r.id, assessment: 'unclear', basis: 'missing' }));
+  if (!indices.length) return reviews;
+  const labels = await reviewEvidence({ anchor, history: indices.map((i) => history[i]), provider, mark });
+  indices.forEach((i, j) => {
+    reviews[i] = reviewedLabel(anchor, history[i], labels[j]);
+  });
+  return reviews;
+}
 async function reviewEvents({ body, provider, mark, guard }) {
   const current = () => guard ?? require('../events').currentGuard();
   validateEventRisk(body, current());
   mark('retrieve');
   const { anchor, history } = planFor(body.event_id, body.horizon, current());
-  const assessments = await reviewEvidence({ anchor, history, provider, mark });
+  const reviews = await reviewWithEvidence({ anchor, history, provider, mark });
   const latest = planFor(body.event_id, body.horizon, current());
   if (
     !latest ||
@@ -87,7 +102,7 @@ async function reviewEvents({ body, provider, mark, guard }) {
     event_id: anchor.id,
     horizon: body.horizon,
     model: provider.model,
-    reviews: history.map((r, i) => reviewedLabel(anchor, r, assessments[i])),
+    reviews,
   };
 }
-module.exports = { reviewEvents, validateEventRisk, reviewEvidence };
+module.exports = { reviewEvents, validateEventRisk, reviewEvidence, reviewWithEvidence };

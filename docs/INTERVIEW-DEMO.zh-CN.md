@@ -44,6 +44,12 @@
 
 - Built an auditable SEC filing ranker and improved first-result hits from 22 to 32 on 32 eligible bond queries across new issuers. Compared DeepSeek prompts on 60 additional filing pairs and retained the original after finding four missed matches and one invalid response batch.
 
+## 用 35 秒展示一次没有全量上线的 AI 实验
+
+1. 打开 [Exhibit checks](https://finance.imrocky.com/evaluation#matching/exhibits)。讲清问题。“有些公司只在公告里写了见附件。两个标题都这么写，模型可能把任命和分红当成同一件事。”
+2. 在默认三组案例中点一次 **Next** 看 UG，点第二次看 FAST。“我加了本地证据检查。54 对样本里，跟项目标签一致的从 34 对变成 52 对，调用从 18 次降到 12 次。但有一对原本答对的也退步了。补上附件后，模型还漏掉了现金分红这个案例，所以我保留证据检查，关闭自动附件判断。”标签尚待独立复核。
+3. 打开[特斯拉季度交付](https://finance.imrocky.com/tools/assistant?event=0001628280-26-064366&sessions=5)，展开 **How we compare quarters**。“同一季度可以环比上升、同比下降。计算器只使用这三个季度各自的公告，分母、公式和原文都能核对。”不要把交付变化解释为买卖信号。
+
 ## 面试追问
 
 **怎样防止回测偷看未来？** 每月用此前 60 个月重新估计权重，再用下月真实收益评分。两种策略都按交易金额计 10 个基点成本。今天选定股票池仍有选择偏差，短期结果无法证明长期优势。[试算记录](../tools/research-mcp/example-trial.json)
