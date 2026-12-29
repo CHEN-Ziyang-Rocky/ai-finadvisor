@@ -1,0 +1,1494 @@
+{
+  "plural": [
+    {
+      "id": "0001193125-26-505290",
+      "cik": 2061670,
+      "filed": "2026-12-21",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "ck0002061670-20261221.htm",
+      "items": "8.01",
+      "query": "plural2"
+    },
+    {
+      "id": "0001193125-21-189024",
+      "cik": 1544227,
+      "filed": "2021-06-11",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "d165428d8k.htm",
+      "items": "8.01",
+      "query": "plural3"
+    },
+    {
+      "id": "0001140361-26-047052",
+      "cik": 936528,
+      "filed": "2026-12-04",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "wafd-20261204.htm",
+      "items": "8.01,9.01",
+      "query": "plural4"
+    },
+    {
+      "id": "0000950103-26-017318",
+      "cik": 1764046,
+      "filed": "2026-11-12",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "dp256733_8k.htm",
+      "items": "8.01,9.01",
+      "query": "pluralx0"
+    },
+    {
+      "id": "0001193125-26-353193",
+      "cik": 1285785,
+      "filed": "2026-08-17",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "d172855d8k.htm",
+      "items": "8.01,9.01",
+      "query": "pluralx3"
+    },
+    {
+      "id": "0001104659-21-125348",
+      "cik": 1860663,
+      "filed": "2021-10-12",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "tm2129627d1_8k.htm",
+      "items": "8.01,9.01",
+      "query": "plural2"
+    },
+    {
+      "id": "0001193125-17-232877",
+      "cik": 1051470,
+      "filed": "2017-07-21",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "d428783d8k.htm",
+      "items": "8.01,9.01",
+      "query": "plural3"
+    },
+    {
+      "id": "0001628280-26-046919",
+      "cik": 1822359,
+      "filed": "2026-07-02",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "dcgo-20260626.htm",
+      "items": "7.01",
+      "query": "plural4"
+    },
+    {
+      "id": "0001628280-26-062820",
+      "cik": 78814,
+      "filed": "2026-09-21",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "pbi-20260921.htm",
+      "items": "7.01,9.01",
+      "query": "pluralx0"
+    },
+    {
+      "id": "0000908255-26-000054",
+      "cik": 908255,
+      "filed": "2026-08-10",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "bwa-20260810.htm",
+      "items": "7.01,9.01",
+      "query": "pluralx3"
+    },
+    {
+      "id": "0001213900-21-009712",
+      "cik": 1830795,
+      "filed": "2021-02-16",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "ea135571-8k_quantumfintech.htm",
+      "items": "8.01,9.01",
+      "query": "plural2"
+    },
+    {
+      "id": "0001469822-17-000026",
+      "cik": 1469822,
+      "filed": "2017-04-11",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "kbslegacy8k.htm",
+      "items": "8.01",
+      "query": "plural3"
+    },
+    {
+      "id": "0001260221-26-000031",
+      "cik": 1260221,
+      "filed": "2026-04-07",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "tdg-20260407.htm",
+      "items": "8.01,9.01",
+      "query": "plural4"
+    },
+    {
+      "id": "0001477294-26-000028",
+      "cik": 1477294,
+      "filed": "2026-05-15",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "st-20260515.htm",
+      "items": "8.01,9.01",
+      "query": "pluralx0"
+    },
+    {
+      "id": "0000947484-26-000075",
+      "cik": 947484,
+      "filed": "2026-06-02",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "acgl-20260602.htm",
+      "items": "8.01,9.01",
+      "query": "pluralx3"
+    },
+    {
+      "id": "0001213900-20-009658",
+      "cik": 1621906,
+      "filed": "2020-04-21",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "ea120883-8k_westernuranium.htm",
+      "items": "8.01,9.01",
+      "query": "plural2"
+    },
+    {
+      "id": "0000930413-20-001372",
+      "cik": 40545,
+      "filed": "2020-05-06",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "c95843_8k-ixbrl.htm",
+      "items": "8.01,9.01",
+      "query": "plural4"
+    },
+    {
+      "id": "0001104659-25-079369",
+      "cik": 1630805,
+      "filed": "2025-08-18",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "tm2523610d1_8k.htm",
+      "items": "7.01,9.01",
+      "query": "pluralx0"
+    },
+    {
+      "id": "0000950142-26-001551",
+      "cik": 1236275,
+      "filed": "2026-05-29",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "eh260786667_8k.htm",
+      "items": "8.01,9.01",
+      "query": "pluralx3"
+    },
+    {
+      "id": "0001193125-25-159954",
+      "cik": 1561894,
+      "filed": "2025-07-16",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "d943749d8k.htm",
+      "items": "8.01",
+      "query": "pluralx0"
+    }
+  ],
+  "other": [
+    {
+      "id": "0001193125-26-429509",
+      "cik": 1774857,
+      "filed": "2026-10-23",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "ck0001774857-20261023.htm",
+      "items": "8.01,9.01",
+      "query": "other0"
+    },
+    {
+      "id": "0001731122-26-001205",
+      "cik": 2038439,
+      "filed": "2026-09-08",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "e7921_8k.htm",
+      "items": "7.01,9.01",
+      "query": "other1"
+    },
+    {
+      "id": "0001493152-26-052288",
+      "cik": 1445815,
+      "filed": "2026-11-16",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "form8-k.htm",
+      "items": "8.01,9.01",
+      "query": "other2"
+    },
+    {
+      "id": "0001493152-22-002673",
+      "cik": 704172,
+      "filed": "2022-01-31",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "form8-k.htm",
+      "items": "8.01,9.01",
+      "query": "other3"
+    },
+    {
+      "id": "0001493152-26-035561",
+      "cik": 1335105,
+      "filed": "2026-07-31",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "form8-k.htm",
+      "items": "7.01,9.01",
+      "query": "other4"
+    },
+    {
+      "id": "0001493152-24-028917",
+      "cik": 1904286,
+      "filed": "2024-07-24",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "form8-k.htm",
+      "items": "8.01",
+      "query": "other5"
+    },
+    {
+      "id": "0001493152-26-009059",
+      "cik": 788611,
+      "filed": "2026-03-06",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "form8-k.htm",
+      "items": "7.01,9.01",
+      "query": "other6"
+    },
+    {
+      "id": "0001213900-26-112698",
+      "cik": 1946563,
+      "filed": "2026-10-27",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "ea0309690-8k_60degrees.htm",
+      "items": "8.01,9.01",
+      "query": "other8"
+    },
+    {
+      "id": "0001104659-25-061371",
+      "cik": 1787297,
+      "filed": "2025-06-23",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "tm2518584d1_8k.htm",
+      "items": "8.01,9.01",
+      "query": "otherx1"
+    },
+    {
+      "id": "0001104659-26-001955",
+      "cik": 1640266,
+      "filed": "2026-01-08",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "tm262517d1_8k.htm",
+      "items": "7.01,9.01",
+      "query": "otherx2"
+    },
+    {
+      "id": "0001193125-26-425881",
+      "cik": 1108524,
+      "filed": "2026-10-20",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "d516983d8k.htm",
+      "items": "7.01,9.01",
+      "query": "other0"
+    },
+    {
+      "id": "0001193125-26-199157",
+      "cik": 1341235,
+      "filed": "2026-05-01",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "aldx-20260501.htm",
+      "items": "7.01,9.01",
+      "query": "other1"
+    },
+    {
+      "id": "0001104659-25-055717",
+      "cik": 1455365,
+      "filed": "2025-06-03",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "tm2516905d1_8k.htm",
+      "items": "8.01,9.01",
+      "query": "other2"
+    },
+    {
+      "id": "0001477932-21-000751",
+      "cik": 1631463,
+      "filed": "2021-02-11",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "brll_8k.htm",
+      "items": "8.01,9.01",
+      "query": "other3"
+    },
+    {
+      "id": "0001493152-25-019549",
+      "cik": 1591890,
+      "filed": "2025-10-27",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "form8-k.htm",
+      "items": "7.01,9.01",
+      "query": "other4"
+    },
+    {
+      "id": "0001193125-21-080409",
+      "cik": 1701541,
+      "filed": "2021-03-15",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "d121433d8k.htm",
+      "items": "8.01",
+      "query": "other5"
+    },
+    {
+      "id": "0001628280-25-000826",
+      "cik": 1136174,
+      "filed": "2025-01-08",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "cats-20250108.htm",
+      "items": "8.01",
+      "query": "other6"
+    },
+    {
+      "id": "0001728117-26-000004",
+      "cik": 1728117,
+      "filed": "2026-02-23",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "goss-20260223.htm",
+      "items": "8.01",
+      "query": "other8"
+    },
+    {
+      "id": "0001104659-23-124869",
+      "cik": 1094038,
+      "filed": "2023-12-11",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "tm2332541d1_8k.htm",
+      "items": "8.01,9.01",
+      "query": "otherx1"
+    },
+    {
+      "id": "0001213900-26-096743",
+      "cik": 1139685,
+      "filed": "2026-09-02",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "ea0304455-8k_2020bio.htm",
+      "items": "7.01,9.01",
+      "query": "other0"
+    },
+    {
+      "id": "0001683168-25-007609",
+      "cik": 1554818,
+      "filed": "2025-10-16",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "auddia_8k.htm",
+      "items": "7.01,9.01",
+      "query": "other1"
+    },
+    {
+      "id": "0001628280-25-002399",
+      "cik": 2001557,
+      "filed": "2025-01-23",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "inv-20250123.htm",
+      "items": "7.01,9.01",
+      "query": "other2"
+    },
+    {
+      "id": "0000939057-17-000518",
+      "cik": 1010470,
+      "filed": "2017-12-20",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "8k122017.htm",
+      "items": "8.01",
+      "query": "other3"
+    },
+    {
+      "id": "0001213900-22-008586",
+      "cik": 1817232,
+      "filed": "2022-02-22",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "ea154935-8k_duneacq.htm",
+      "items": "7.01,9.01",
+      "query": "other4"
+    }
+  ],
+  "unclear": [
+    {
+      "id": "0000831259-26-000048",
+      "cik": 831259,
+      "filed": "2026-11-04",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "fcx-20261104.htm",
+      "items": "8.01,9.01",
+      "query": "unclear2"
+    },
+    {
+      "id": "0001683168-23-002377",
+      "cik": 1355848,
+      "filed": "2023-04-14",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "genius_8k.htm",
+      "items": "7.01,9.01",
+      "query": "unclear4"
+    },
+    {
+      "id": "0001493152-26-054870",
+      "cik": 1449349,
+      "filed": "2026-12-01",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "form8-k.htm",
+      "items": "7.01,9.01",
+      "query": "unclear5"
+    },
+    {
+      "id": "0001193125-26-217996",
+      "cik": 784977,
+      "filed": "2026-05-12",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "por-20260512.htm",
+      "items": "7.01,9.01",
+      "query": "unclear6"
+    },
+    {
+      "id": "0001140361-22-035796",
+      "cik": 1719395,
+      "filed": "2022-10-03",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "ny20004737x20_8k.htm",
+      "items": "8.01",
+      "query": "unclear8"
+    },
+    {
+      "id": "0001193125-26-360327",
+      "cik": 1161728,
+      "filed": "2026-08-21",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "mgee-20260821.htm",
+      "items": "8.01,9.01",
+      "query": "unclearx1"
+    },
+    {
+      "id": "0001104659-26-098330",
+      "cik": 2046042,
+      "filed": "2026-08-18",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "tm2623167d1_8k.htm",
+      "items": "8.01,9.01",
+      "query": "unclearx2"
+    },
+    {
+      "id": "0001935979-26-000083",
+      "cik": 1935979,
+      "filed": "2026-10-22",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "bhvn-20261022.htm",
+      "items": "7.01,9.01",
+      "query": "unclearx3"
+    },
+    {
+      "id": "0000885508-24-000061",
+      "cik": 885508,
+      "filed": "2024-08-19",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "strs-20240819.htm",
+      "items": "8.01,9.01",
+      "query": "unclear2"
+    },
+    {
+      "id": "0000110471-21-000033",
+      "cik": 110471,
+      "filed": "2021-06-07",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "www-20210607.htm",
+      "items": "7.01,9.01",
+      "query": "unclear4"
+    },
+    {
+      "id": "0001437749-25-024487",
+      "cik": 1595248,
+      "filed": "2025-08-04",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "gnpx20250618d_8k.htm",
+      "items": "7.01,9.01",
+      "query": "unclear5"
+    },
+    {
+      "id": "0001397187-26-000005",
+      "cik": 1397187,
+      "filed": "2026-01-12",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "lulu-20260112.htm",
+      "items": "7.01,9.01",
+      "query": "unclear6"
+    },
+    {
+      "id": "0001493152-19-005018",
+      "cik": 1534675,
+      "filed": "2019-04-08",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "form8-k.htm",
+      "items": "8.01,9.01",
+      "query": "unclear8"
+    },
+    {
+      "id": "0001193125-26-275956",
+      "cik": 1059142,
+      "filed": "2026-06-18",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "ghi-20260618.htm",
+      "items": "8.01,9.01",
+      "query": "unclearx1"
+    },
+    {
+      "id": "0001193125-26-302607",
+      "cik": 1653384,
+      "filed": "2026-07-14",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "rway-20260714.htm",
+      "items": "7.01",
+      "query": "unclearx2"
+    },
+    {
+      "id": "0001213900-26-105457",
+      "cik": 1860657,
+      "filed": "2026-10-01",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "ea0307298-8k_allarity.htm",
+      "items": "8.01,9.01",
+      "query": "unclearx3"
+    },
+    {
+      "id": "0001104659-24-063829",
+      "cik": 1477845,
+      "filed": "2024-05-21",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "tm2415055d1_8k.htm",
+      "items": "7.01,9.01",
+      "query": "unclear2"
+    },
+    {
+      "id": "0000877860-20-000086",
+      "cik": 877860,
+      "filed": "2020-06-16",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "a8kitem801update61620.htm",
+      "items": "8.01,9.01",
+      "query": "unclear4"
+    },
+    {
+      "id": "0001213900-25-029421",
+      "cik": 1726711,
+      "filed": "2025-04-07",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "ea0237363-8k_aditxt.htm",
+      "items": "7.01,9.01",
+      "query": "unclear5"
+    },
+    {
+      "id": "0001193125-25-157364",
+      "cik": 1623526,
+      "filed": "2025-07-10",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "d873782d8k.htm",
+      "items": "7.01,9.01",
+      "query": "unclear6"
+    },
+    {
+      "id": "0001298946-25-000092",
+      "cik": 1298946,
+      "filed": "2025-11-20",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "drh-20251120.htm",
+      "items": "7.01,9.01",
+      "query": "unclearx1"
+    },
+    {
+      "id": "0001213900-26-052564",
+      "cik": 1641398,
+      "filed": "2026-05-06",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "ea0289373-8k_gdculture.htm",
+      "items": "7.01,9.01",
+      "query": "unclearx2"
+    },
+    {
+      "id": "0001628280-26-036136",
+      "cik": 1580905,
+      "filed": "2026-05-19",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "ibp-20260519.htm",
+      "items": "7.01,9.01",
+      "query": "unclearx3"
+    },
+    {
+      "id": "0001564590-21-049128",
+      "cik": 1031623,
+      "filed": "2021-09-28",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "gifi-8k_20210928.htm",
+      "items": "8.01,9.01",
+      "query": "unclear2"
+    }
+  ],
+  "withdrawal": [
+    {
+      "id": "0001493152-18-000756",
+      "cik": 1500242,
+      "filed": "2018-01-19",
+      "form": "8-K/A",
+      "kind": "8-K/A",
+      "document": "form8k-a.htm",
+      "items": "8.01",
+      "query": "withdrawal1"
+    },
+    {
+      "id": "0001104659-21-035119",
+      "cik": 1839412,
+      "filed": "2021-03-12",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "tm219414d1_ex99-1.htm",
+      "items": "8.01,9.01",
+      "query": "withdrawal2"
+    },
+    {
+      "id": "0001564590-17-001365",
+      "cik": 1398659,
+      "filed": "2017-02-10",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "g-ex991_14.htm",
+      "items": "8.01,9.01",
+      "query": "withdrawal3"
+    },
+    {
+      "id": "0001571996-22-000004",
+      "cik": 1571996,
+      "filed": "2022-02-24",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "dell-20220224.htm",
+      "items": "2.02,8.01,9.01",
+      "query": "withdrawal4"
+    },
+    {
+      "id": "0001628280-26-051540",
+      "cik": 2002473,
+      "filed": "2026-08-03",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "earningsreleaseq22026-copy.htm",
+      "items": "1.01,2.02,8.01,9.01",
+      "query": "withdrawal9"
+    },
+    {
+      "id": "0001140361-21-035402",
+      "cik": 1290677,
+      "filed": "2021-10-26",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "brhc10030071_ex99-1.htm",
+      "items": "2.02,7.01,9.01",
+      "query": "withdrawalx0"
+    },
+    {
+      "id": "0001558370-22-019046",
+      "cik": 1385818,
+      "filed": "2022-12-30",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "aytu-20221228x8k.htm",
+      "items": "8.01,9.01",
+      "query": "withdrawalx1"
+    },
+    {
+      "id": "0001193125-22-029032",
+      "cik": 1670076,
+      "filed": "2022-02-07",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "d626814dex991.htm",
+      "items": "2.02,5.02,9.01",
+      "query": "withdrawalx2"
+    },
+    {
+      "id": "0001564590-20-018330",
+      "cik": 1034670,
+      "filed": "2020-04-24",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "alv-ex991_25.htm",
+      "items": "2.02,7.01,9.01",
+      "query": "withdrawalx3"
+    },
+    {
+      "id": "0001171843-22-001349",
+      "cik": 1783400,
+      "filed": "2022-02-25",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "exh_991.htm",
+      "items": "2.02,9.01",
+      "query": "withdrawalx4"
+    }
+  ],
+  "reinstatement": [
+    {
+      "id": "0001604738-22-000022",
+      "cik": 1604738,
+      "filed": "2022-05-05",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "aincq12022script-exh991.htm",
+      "items": "7.01,9.01",
+      "query": "reinstatement0"
+    },
+    {
+      "id": "0001104659-23-090042",
+      "cik": 1595527,
+      "filed": "2023-08-11",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "tm2323388d1_ex99-1.htm",
+      "items": "7.01,9.01",
+      "query": "reinstatement3"
+    },
+    {
+      "id": "0001021771-26-000103",
+      "cik": 33992,
+      "filed": "2026-07-23",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "ex99_1.htm",
+      "items": "7.01,9.01",
+      "query": "reinstatement4"
+    },
+    {
+      "id": "0001157523-21-000609",
+      "cik": 4281,
+      "filed": "2021-05-06",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "a52424546_ex991.htm",
+      "items": "2.02,9.01",
+      "query": "reinstatementx1"
+    },
+    {
+      "id": "0001574085-22-000047",
+      "cik": 1574085,
+      "filed": "2022-05-04",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "bhr2022q1earningsrelease.htm",
+      "items": "2.02,8.01,9.01",
+      "query": "reinstatement0"
+    },
+    {
+      "id": "0001683168-22-004508",
+      "cik": 1141788,
+      "filed": "2022-06-22",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "health_8k.htm",
+      "items": "5.02,9.01",
+      "query": "reinstatement3"
+    },
+    {
+      "id": "0001174947-23-000349",
+      "cik": 33533,
+      "filed": "2023-03-13",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "ex99-1.htm",
+      "items": "8.01,9.01",
+      "query": "reinstatement4"
+    }
+  ],
+  "pause": [
+    {
+      "id": "0001232582-26-000107",
+      "cik": 1232582,
+      "filed": "2026-05-11",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "aht2026q1earningsrelease.htm",
+      "items": "2.02,9.01",
+      "query": "pause2"
+    },
+    {
+      "id": "0001104659-26-119169",
+      "cik": 1031316,
+      "filed": "2026-10-27",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "fsp-ex99d1.htm",
+      "items": "2.02,9.01",
+      "query": "pause4"
+    },
+    {
+      "id": "0001193125-22-245210",
+      "cik": 1538990,
+      "filed": "2022-09-15",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "d260495dex991.htm",
+      "items": "1.01,7.01,9.01",
+      "query": "pausex1"
+    },
+    {
+      "id": "0001213900-24-004092",
+      "cik": 1297341,
+      "filed": "2024-01-17",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "ea191760-8k_kentucky.htm",
+      "items": "8.01,9.01",
+      "query": "pause2"
+    },
+    {
+      "id": "0001550913-26-000034",
+      "cik": 1550913,
+      "filed": "2026-10-02",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "mkzr-20261002.htm",
+      "items": "7.01,8.01,9.01",
+      "query": "pause4"
+    },
+    {
+      "id": "0001193125-22-109254",
+      "cik": 1662972,
+      "filed": "2022-04-19",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "d310215dex991.htm",
+      "items": "8.01,9.01",
+      "query": "pausex1"
+    },
+    {
+      "id": "0001312109-23-000031",
+      "cik": 1312109,
+      "filed": "2023-01-27",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "si-20230127.htm",
+      "items": "7.01,9.01",
+      "query": "pause2"
+    },
+    {
+      "id": "0001493152-26-004044",
+      "cik": 1080657,
+      "filed": "2026-01-28",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "ex99-1.htm",
+      "items": "8.01,9.01",
+      "query": "pause4"
+    }
+  ],
+  "lower": [
+    {
+      "id": "0000950170-25-064539",
+      "cik": 1627223,
+      "filed": "2025-05-06",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "cc-ex99_1.htm",
+      "items": "2.02,9.01",
+      "query": "lower0"
+    },
+    {
+      "id": "0001381668-26-000026",
+      "cik": 1381668,
+      "filed": "2026-05-26",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "dividendwaivermtgannouncem.htm",
+      "items": "8.01,9.01",
+      "query": "lower2"
+    },
+    {
+      "id": "0001564590-20-057182",
+      "cik": 315131,
+      "filed": "2020-12-15",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "phx-ex991_27.htm",
+      "items": "2.02,7.01,9.01",
+      "query": "lowerx0"
+    },
+    {
+      "id": "0001171843-16-009540",
+      "cik": 1605301,
+      "filed": "2016-04-29",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "exh_991.htm",
+      "items": "2.02,9.01",
+      "query": "lowerx1"
+    },
+    {
+      "id": "0001564590-20-030286",
+      "cik": 1000229,
+      "filed": "2020-06-23",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "clb-ex991_6.htm",
+      "items": "1.01,7.01,8.01,9.01",
+      "query": "lower0"
+    },
+    {
+      "id": "0001872789-26-000014",
+      "cik": 1872789,
+      "filed": "2026-05-05",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "q22026ex-991.htm",
+      "items": "2.02,9.01",
+      "query": "lower2"
+    },
+    {
+      "id": "0001647513-20-000022",
+      "cik": 1647513,
+      "filed": "2020-05-08",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "nblx-20200331xearnings.htm",
+      "items": "2.02,7.01,9.01",
+      "query": "lowerx0"
+    }
+  ],
+  "denial": [
+    {
+      "id": "0001628280-26-074319",
+      "cik": 2092592,
+      "filed": "2026-11-17",
+      "form": "8-K/A",
+      "kind": "EX-99.1",
+      "document": "pf20260930-8xka.htm",
+      "items": "9.01",
+      "query": "denial0"
+    },
+    {
+      "id": "0001213900-26-128418",
+      "cik": 2039273,
+      "filed": "2026-12-10",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "ea0314942-8k_jaguar.htm",
+      "items": "7.01,8.01,9.01",
+      "query": "denial1"
+    },
+    {
+      "id": "0001193125-26-471010",
+      "cik": 876427,
+      "filed": "2026-11-23",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "d125105d8k.htm",
+      "items": "8.01,9.01",
+      "query": "denial2"
+    },
+    {
+      "id": "0001562762-26-000111",
+      "cik": 16160,
+      "filed": "2026-09-30",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "exhibit991.htm",
+      "items": "2.02,9.01",
+      "query": "denial3"
+    },
+    {
+      "id": "0001193125-26-502660",
+      "cik": 862022,
+      "filed": "2026-12-18",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "hgt_8-k_2612_distributio.htm",
+      "items": "2.02,9.01",
+      "query": "denial4"
+    },
+    {
+      "id": "0001213900-26-107541",
+      "cik": 1739174,
+      "filed": "2026-10-07",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "ea0307961-8k_tessera.htm",
+      "items": "5.02,7.01,9.01",
+      "query": "denial6"
+    },
+    {
+      "id": "0001104659-26-133360",
+      "cik": 1497645,
+      "filed": "2026-12-01",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "tm2630956d2_8k.htm",
+      "items": "7.01,8.01,9.01",
+      "query": "denial7"
+    },
+    {
+      "id": "0001104659-26-109996",
+      "cik": 1868516,
+      "filed": "2026-09-23",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "sdir-20260923xex99d1.htm",
+      "items": "7.01,8.01,9.01",
+      "query": "denial8"
+    },
+    {
+      "id": "0001493152-26-055968",
+      "cik": 1862463,
+      "filed": "2026-12-09",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "form8-k.htm",
+      "items": "1.01,2.01,2.04,5.02,8.01,9.01",
+      "query": "denial10"
+    },
+    {
+      "id": "0001628280-26-056169",
+      "cik": 1604778,
+      "filed": "2026-08-12",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "rfmd-20260811.htm",
+      "items": "5.07",
+      "query": "denialx1"
+    },
+    {
+      "id": "0001104659-26-130185",
+      "cik": 1690536,
+      "filed": "2026-11-19",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "tm2630286d1_8k.htm",
+      "items": "1.01,8.01,9.01",
+      "query": "denialx2"
+    },
+    {
+      "id": "0001171843-26-007462",
+      "cik": 108312,
+      "filed": "2026-11-16",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "f8k_111526.htm",
+      "items": "5.02,7.01,9.01",
+      "query": "denialx3"
+    },
+    {
+      "id": "0000832428-26-000041",
+      "cik": 832428,
+      "filed": "2026-11-06",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "ssp-20261105ex991.htm",
+      "items": "2.02,9.01",
+      "query": "denial0"
+    },
+    {
+      "id": "0001829126-26-012587",
+      "cik": 2033122,
+      "filed": "2026-11-18",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "bertoacquisition_8k.htm",
+      "items": "1.01,3.02,7.01,9.01",
+      "query": "denial1"
+    },
+    {
+      "id": "0001193125-26-336927",
+      "cik": 1826600,
+      "filed": "2026-08-06",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "d85806dex991.htm",
+      "items": "2.02,9.01",
+      "query": "denial2"
+    },
+    {
+      "id": "0001214659-24-019590",
+      "cik": 896493,
+      "filed": "2024-11-26",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "ex99_1.htm",
+      "items": "7.01,9.01",
+      "query": "denial3"
+    },
+    {
+      "id": "0001193125-25-277872",
+      "cik": 862692,
+      "filed": "2025-11-12",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "ccel-20251112.htm",
+      "items": "8.01",
+      "query": "denial4"
+    },
+    {
+      "id": "0001868419-26-000044",
+      "cik": 1868419,
+      "filed": "2026-09-28",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "exhibit991sep282026pressre.htm",
+      "items": "1.02,8.01,9.01",
+      "query": "denial6"
+    },
+    {
+      "id": "0001878897-26-000055",
+      "cik": 1878897,
+      "filed": "2026-11-13",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "doug-20261113.htm",
+      "items": "5.02",
+      "query": "denial7"
+    }
+  ],
+  "contingent": [
+    {
+      "id": "0001193125-26-409863",
+      "cik": 1050446,
+      "filed": "2026-10-01",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "mstr-20260930.htm",
+      "items": "7.01,8.01",
+      "query": "contingent0"
+    },
+    {
+      "id": "0001193125-26-501323",
+      "cik": 1678660,
+      "filed": "2026-12-17",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "d209967d8k.htm",
+      "items": "7.01,8.01,9.01",
+      "query": "contingent4"
+    },
+    {
+      "id": "0001213900-26-121118",
+      "cik": 1599407,
+      "filed": "2026-11-17",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "ea031227301ex99-1.htm",
+      "items": "2.02,9.01",
+      "query": "contingent6"
+    },
+    {
+      "id": "0001437749-26-025961",
+      "cik": 1296445,
+      "filed": "2026-08-05",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "ex_999557.htm",
+      "items": "2.02,9.01",
+      "query": "contingentx0"
+    },
+    {
+      "id": "0001214659-26-011800",
+      "cik": 1104038,
+      "filed": "2026-09-18",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "ex99_1.htm",
+      "items": "7.01,9.01",
+      "query": "contingentx1"
+    },
+    {
+      "id": "0000950142-23-002366",
+      "cik": 1732845,
+      "filed": "2023-09-12",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "eh230398925_ex9901.htm",
+      "items": "1.01,7.01,9.01",
+      "query": "contingentx2"
+    },
+    {
+      "id": "0001289419-26-000048",
+      "cik": 1289419,
+      "filed": "2026-09-25",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "morningstarresponsestoin.htm",
+      "items": "7.01,9.01",
+      "query": "contingentx3"
+    },
+    {
+      "id": "0001634117-26-000059",
+      "cik": 1634117,
+      "filed": "2026-06-24",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "bned-20260624.htm",
+      "items": "2.02,7.01,8.01,9.01",
+      "query": "contingent0"
+    },
+    {
+      "id": "0001193125-26-458329",
+      "cik": 2044725,
+      "filed": "2026-11-12",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "evmn-ex99_1.htm",
+      "items": "2.02,7.01,9.01",
+      "query": "contingent4"
+    },
+    {
+      "id": "0001477932-26-005057",
+      "cik": 1689084,
+      "filed": "2026-08-14",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "qron_ex991.htm",
+      "items": "2.02,9.01",
+      "query": "contingent6"
+    },
+    {
+      "id": "0001104659-24-112896",
+      "cik": 1798749,
+      "filed": "2024-10-31",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "tm2427147d1_ex99-1.htm",
+      "items": "1.01,3.02,5.01,5.02,7.01,9.01",
+      "query": "contingentx0"
+    },
+    {
+      "id": "0002057463-26-000019",
+      "cik": 2057463,
+      "filed": "2026-08-06",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "glbk-20260806xex99d1.htm",
+      "items": "2.02,9.01",
+      "query": "contingentx1"
+    }
+  ],
+  "higher": [
+    {
+      "id": "0001193125-26-316971",
+      "cik": 1058811,
+      "filed": "2026-07-27",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "immr-ex99_1.htm",
+      "items": "2.02,9.01",
+      "query": "higher1"
+    },
+    {
+      "id": "0000726958-26-000033",
+      "cik": 726958,
+      "filed": "2026-06-09",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "ex991q42026pressrelease.htm",
+      "items": "2.02,5.02,5.03,8.01,9.01",
+      "query": "higher1"
+    },
+    {
+      "id": "0001628280-26-030194",
+      "cik": 791963,
+      "filed": "2026-05-05",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "opy2026shareholdermeetin.htm",
+      "items": "5.03,5.07,9.01",
+      "query": "higher1"
+    },
+    {
+      "id": "0001022079-26-000005",
+      "cik": 1022079,
+      "filed": "2026-02-10",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "dgx-20260210.htm",
+      "items": "2.02,8.01,9.01",
+      "query": "higher1"
+    },
+    {
+      "id": "0001104659-25-120322",
+      "cik": 100591,
+      "filed": "2025-12-11",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "agx-20251211xex99d1.htm",
+      "items": "8.01,9.01",
+      "query": "higher1"
+    },
+    {
+      "id": "0000833640-25-000188",
+      "cik": 833640,
+      "filed": "2025-11-05",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "powi-20251105xex99d1.htm",
+      "items": "2.02,9.01",
+      "query": "higher1"
+    },
+    {
+      "id": "0000950170-25-031973",
+      "cik": 1000209,
+      "filed": "2025-03-04",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "mfin-ex99_1.htm",
+      "items": "2.02,9.01",
+      "query": "higher1"
+    },
+    {
+      "id": "0001193125-24-217446",
+      "cik": 36104,
+      "filed": "2024-09-12",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "d874914d8k.htm",
+      "items": "8.01,9.01",
+      "query": "higher1"
+    }
+  ],
+  "payout": [
+    {
+      "id": "0000049196-26-000007",
+      "cik": 49196,
+      "filed": "2026-01-22",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "hban-20260122.htm",
+      "items": "8.01,9.01",
+      "query": "payout0"
+    },
+    {
+      "id": "0001104659-26-138473",
+      "cik": 928465,
+      "filed": "2026-12-17",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "tm2632223d1_ex99-1.htm",
+      "items": "5.02,5.07,8.01,9.01",
+      "query": "payout1"
+    },
+    {
+      "id": "0001587732-26-000050",
+      "cik": 1587732,
+      "filed": "2026-11-02",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "ogs-20261102.htm",
+      "items": "2.02,7.01,8.01,9.01",
+      "query": "payout3"
+    },
+    {
+      "id": "0000950170-25-103559",
+      "cik": 910606,
+      "filed": "2025-08-06",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "reg-ex99_1.htm",
+      "items": "8.01,9.01",
+      "query": "payout0"
+    },
+    {
+      "id": "0000074260-26-000110",
+      "cik": 74260,
+      "filed": "2026-12-10",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "a12_10x26newsrelease.htm",
+      "items": "8.01,9.01",
+      "query": "payout1"
+    },
+    {
+      "id": "0001104659-25-003272",
+      "cik": 1623925,
+      "filed": "2025-01-14",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "tm253240d1_ex99-1.htm",
+      "items": "7.01,9.01",
+      "query": "payout3"
+    },
+    {
+      "id": "0000719739-23-000009",
+      "cik": 719739,
+      "filed": "2023-01-19",
+      "form": "8-K",
+      "kind": "8-K",
+      "document": "sivb-20230119.htm",
+      "items": "2.02,8.01,9.01",
+      "query": "payout0"
+    },
+    {
+      "id": "0001401521-26-000047",
+      "cik": 1401521,
+      "filed": "2026-11-30",
+      "form": "8-K",
+      "kind": "EX-99.1",
+      "document": "acic-ex99_1.htm",
+      "items": "7.01,9.01",
+      "query": "payout1"
+    }
+  ]
+}

@@ -1,0 +1,983 @@
+[
+  {
+    "key": "withdrawal0",
+    "group": "withdrawal",
+    "phrase": "rescinded the dividend",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 0
+  },
+  {
+    "key": "withdrawal1",
+    "group": "withdrawal",
+    "phrase": "cancel the dividend",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 1
+  },
+  {
+    "key": "withdrawal2",
+    "group": "withdrawal",
+    "phrase": "cancelled the dividend",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 1
+  },
+  {
+    "key": "withdrawal3",
+    "group": "withdrawal",
+    "phrase": "canceled the dividend",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 1
+  },
+  {
+    "key": "withdrawal4",
+    "group": "withdrawal",
+    "phrase": "cancel its dividend",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 1
+  },
+  {
+    "key": "withdrawal5",
+    "group": "withdrawal",
+    "phrase": "rescind the previously",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "withdrawal6",
+    "group": "withdrawal",
+    "phrase": "revoked the dividend",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "withdrawal7",
+    "group": "withdrawal",
+    "phrase": "cancellation of the dividend",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "withdrawal8",
+    "group": "withdrawal",
+    "phrase": "cancelled its dividend",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 0
+  },
+  {
+    "key": "withdrawal9",
+    "group": "withdrawal",
+    "phrase": "cancelled the previously",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 19
+  },
+  {
+    "key": "reinstatement0",
+    "group": "reinstatement",
+    "phrase": "reinstatement of its quarterly",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 8
+  },
+  {
+    "key": "reinstatement1",
+    "group": "reinstatement",
+    "phrase": "resumption of its dividend",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 1
+  },
+  {
+    "key": "reinstatement2",
+    "group": "reinstatement",
+    "phrase": "reinstate its quarterly",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "reinstatement3",
+    "group": "reinstatement",
+    "phrase": "resume payment of",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 29
+  },
+  {
+    "key": "reinstatement4",
+    "group": "reinstatement",
+    "phrase": "reinstated its quarterly",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 18
+  },
+  {
+    "key": "reinstatement5",
+    "group": "reinstatement",
+    "phrase": "resuming its quarterly",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 0
+  },
+  {
+    "key": "pause0",
+    "group": "pause",
+    "phrase": "suspension of its quarterly",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "pause1",
+    "group": "pause",
+    "phrase": "suspend its quarterly",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "pause2",
+    "group": "pause",
+    "phrase": "suspended the payment of",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 33
+  },
+  {
+    "key": "pause3",
+    "group": "pause",
+    "phrase": "suspend the dividend",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "pause4",
+    "group": "pause",
+    "phrase": "suspension of the dividend",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 39
+  },
+  {
+    "key": "lower0",
+    "group": "lower",
+    "phrase": "reduction in its quarterly",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 9
+  },
+  {
+    "key": "lower1",
+    "group": "lower",
+    "phrase": "reduced its quarterly",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "lower2",
+    "group": "lower",
+    "phrase": "a reduction in the dividend",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 18
+  },
+  {
+    "key": "lower3",
+    "group": "lower",
+    "phrase": "reduction of its dividend",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 0
+  },
+  {
+    "key": "lower4",
+    "group": "lower",
+    "phrase": "decrease in the quarterly dividend",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 1
+  },
+  {
+    "key": "denial0",
+    "group": "denial",
+    "phrase": "did not declare",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "denial1",
+    "group": "denial",
+    "phrase": "has not declared",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "denial2",
+    "group": "denial",
+    "phrase": "not to declare",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "denial3",
+    "group": "denial",
+    "phrase": "will not pay a dividend",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 52
+  },
+  {
+    "key": "denial4",
+    "group": "denial",
+    "phrase": "will not declare",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "denial5",
+    "group": "denial",
+    "phrase": "did not approve",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "denial6",
+    "group": "denial",
+    "phrase": "has not received",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "denial7",
+    "group": "denial",
+    "phrase": "has not entered into",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "denial8",
+    "group": "denial",
+    "phrase": "has not made a decision",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 29
+  },
+  {
+    "key": "denial9",
+    "group": "denial",
+    "phrase": "no decision has been made",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "denial10",
+    "group": "denial",
+    "phrase": "no intention of",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "denial11",
+    "group": "denial",
+    "phrase": "has no plans to",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "contingent0",
+    "group": "contingent",
+    "phrase": "intends to declare",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "contingent1",
+    "group": "contingent",
+    "phrase": "may declare a dividend",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "contingent2",
+    "group": "contingent",
+    "phrase": "expects to declare",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "contingent3",
+    "group": "contingent",
+    "phrase": "intention to increase",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "contingent4",
+    "group": "contingent",
+    "phrase": "plans to initiate",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "contingent5",
+    "group": "contingent",
+    "phrase": "considering a potential",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "contingent6",
+    "group": "contingent",
+    "phrase": "there can be no assurance that a transaction",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 57
+  },
+  {
+    "key": "higher0",
+    "group": "higher",
+    "phrase": "increase in its quarterly dividend",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "higher1",
+    "group": "higher",
+    "phrase": "increased the quarterly dividend",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "higher2",
+    "group": "higher",
+    "phrase": "increased its quarterly dividend",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "higher3",
+    "group": "higher",
+    "phrase": "an increase in the cash dividend",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "payout0",
+    "group": "payout",
+    "phrase": "declared a quarterly cash dividend",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "payout1",
+    "group": "payout",
+    "phrase": "declared a special cash dividend",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "payout2",
+    "group": "payout",
+    "phrase": "declaration of a quarterly",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "payout3",
+    "group": "payout",
+    "phrase": "declared a cash dividend",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "plural0",
+    "group": "plural",
+    "phrase": "cash tender offers",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "plural1",
+    "group": "plural",
+    "phrase": "exchange offers",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "plural2",
+    "group": "plural",
+    "phrase": "private placements",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "plural3",
+    "group": "plural",
+    "phrase": "public offerings",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "plural4",
+    "group": "plural",
+    "phrase": "debt offerings",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "other0",
+    "group": "other",
+    "phrase": "investor webinar",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "other1",
+    "group": "other",
+    "phrase": "corporate overview presentation",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "other2",
+    "group": "other",
+    "phrase": "launch of its",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "other3",
+    "group": "other",
+    "phrase": "memorandum of understanding",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "other4",
+    "group": "other",
+    "phrase": "options trading",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "other5",
+    "group": "other",
+    "phrase": "toxicology studies",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "other6",
+    "group": "other",
+    "phrase": "signed an agreement with",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "other7",
+    "group": "other",
+    "phrase": "first patient",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "other8",
+    "group": "other",
+    "phrase": "clinical improvement",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "unclear0",
+    "group": "unclear",
+    "phrase": "issued a press release, a copy of which",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "unclear1",
+    "group": "unclear",
+    "phrase": "press release is furnished as",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "unclear2",
+    "group": "unclear",
+    "phrase": "issued a press release dated",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "unclear3",
+    "group": "unclear",
+    "phrase": "press release is attached hereto",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "unclear4",
+    "group": "unclear",
+    "phrase": "provided a business update",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "unclear5",
+    "group": "unclear",
+    "phrase": "corporate update",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "unclear6",
+    "group": "unclear",
+    "phrase": "is furnishing a copy of",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "unclear7",
+    "group": "unclear",
+    "phrase": "business developments",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "unclear8",
+    "group": "unclear",
+    "phrase": "provided an update on certain",
+    "start": "2017-01-01",
+    "end": "2026-12-23",
+    "status": 200,
+    "hits": 19
+  },
+  {
+    "key": "pluralx0",
+    "group": "plural",
+    "phrase": "cash tender offers",
+    "start": "2023-01-01",
+    "end": "2026-11-30",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "pluralx1",
+    "group": "plural",
+    "phrase": "exchange offers",
+    "start": "2023-01-01",
+    "end": "2026-11-30",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "pluralx2",
+    "group": "plural",
+    "phrase": "the tender offers",
+    "start": "2023-01-01",
+    "end": "2026-11-30",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "pluralx3",
+    "group": "plural",
+    "phrase": "tender offers for",
+    "start": "2023-01-01",
+    "end": "2026-11-30",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "pluralx4",
+    "group": "plural",
+    "phrase": "the exchange offers",
+    "start": "2023-01-01",
+    "end": "2026-11-30",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "otherx0",
+    "group": "other",
+    "phrase": "pilot clinical trial",
+    "start": "2023-01-01",
+    "end": "2026-11-30",
+    "status": 200,
+    "hits": 3
+  },
+  {
+    "key": "otherx1",
+    "group": "other",
+    "phrase": "patient treated",
+    "start": "2023-01-01",
+    "end": "2026-11-30",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "otherx2",
+    "group": "other",
+    "phrase": "collaboration agreements",
+    "start": "2023-01-01",
+    "end": "2026-11-30",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "unclearx0",
+    "group": "unclear",
+    "phrase": "issued a press release, a copy of which is attached",
+    "start": "2023-01-01",
+    "end": "2026-11-30",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "unclearx1",
+    "group": "unclear",
+    "phrase": "press release as Exhibit 99.1",
+    "start": "2023-01-01",
+    "end": "2026-11-30",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "unclearx2",
+    "group": "unclear",
+    "phrase": "the press release is furnished herewith",
+    "start": "2023-01-01",
+    "end": "2026-11-30",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "unclearx3",
+    "group": "unclear",
+    "phrase": "the company provided an update",
+    "start": "2023-01-01",
+    "end": "2026-11-30",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "withdrawalx0",
+    "group": "withdrawal",
+    "phrase": "rescinded its previously",
+    "start": "2015-01-01",
+    "end": "2022-12-31",
+    "status": 200,
+    "hits": 2
+  },
+  {
+    "key": "withdrawalx1",
+    "group": "withdrawal",
+    "phrase": "rescission of the",
+    "start": "2015-01-01",
+    "end": "2022-12-31",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "withdrawalx2",
+    "group": "withdrawal",
+    "phrase": "cancelled its previously",
+    "start": "2015-01-01",
+    "end": "2022-12-31",
+    "status": 200,
+    "hits": 24
+  },
+  {
+    "key": "withdrawalx3",
+    "group": "withdrawal",
+    "phrase": "cancellation of its dividend",
+    "start": "2015-01-01",
+    "end": "2022-12-31",
+    "status": 200,
+    "hits": 1
+  },
+  {
+    "key": "withdrawalx4",
+    "group": "withdrawal",
+    "phrase": "cancelled its quarterly",
+    "start": "2015-01-01",
+    "end": "2022-12-31",
+    "status": 200,
+    "hits": 3
+  },
+  {
+    "key": "withdrawalx5",
+    "group": "withdrawal",
+    "phrase": "revoked its previously",
+    "start": "2015-01-01",
+    "end": "2022-12-31",
+    "status": 200,
+    "hits": 1
+  },
+  {
+    "key": "pausex0",
+    "group": "pause",
+    "phrase": "suspended its quarterly",
+    "start": "2015-01-01",
+    "end": "2022-12-31",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "pausex1",
+    "group": "pause",
+    "phrase": "suspend payment of",
+    "start": "2015-01-01",
+    "end": "2022-12-31",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "pausex2",
+    "group": "pause",
+    "phrase": "suspending its quarterly dividend",
+    "start": "2015-01-01",
+    "end": "2022-12-31",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "contingentx0",
+    "group": "contingent",
+    "phrase": "expects to pay a dividend",
+    "start": "2023-01-01",
+    "end": "2026-11-30",
+    "status": 200,
+    "hits": 7
+  },
+  {
+    "key": "contingentx1",
+    "group": "contingent",
+    "phrase": "proposed dividend",
+    "start": "2023-01-01",
+    "end": "2026-11-30",
+    "status": 200,
+    "hits": 61
+  },
+  {
+    "key": "contingentx2",
+    "group": "contingent",
+    "phrase": "intends to pay a dividend",
+    "start": "2023-01-01",
+    "end": "2026-11-30",
+    "status": 200,
+    "hits": 2
+  },
+  {
+    "key": "contingentx3",
+    "group": "contingent",
+    "phrase": "is considering a potential",
+    "start": "2023-01-01",
+    "end": "2026-11-30",
+    "status": 200,
+    "hits": 10
+  },
+  {
+    "key": "denialx0",
+    "group": "denial",
+    "phrase": "will not be paying",
+    "start": "2023-01-01",
+    "end": "2026-11-30",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "denialx1",
+    "group": "denial",
+    "phrase": "did not approve",
+    "start": "2023-01-01",
+    "end": "2026-11-30",
+    "status": 200,
+    "hits": 100
+  },
+  {
+    "key": "denialx2",
+    "group": "denial",
+    "phrase": "no decision has been made",
+    "start": "2023-01-01",
+    "end": "2026-11-30",
+    "status": 200,
+    "hits": 35
+  },
+  {
+    "key": "denialx3",
+    "group": "denial",
+    "phrase": "does not currently plan",
+    "start": "2023-01-01",
+    "end": "2026-11-30",
+    "status": 200,
+    "hits": 50
+  },
+  {
+    "key": "lowerx0",
+    "group": "lower",
+    "phrase": "reduced the quarterly",
+    "start": "2015-01-01",
+    "end": "2022-12-31",
+    "status": 200,
+    "hits": 30
+  },
+  {
+    "key": "lowerx1",
+    "group": "lower",
+    "phrase": "a lower quarterly dividend",
+    "start": "2015-01-01",
+    "end": "2022-12-31",
+    "status": 200,
+    "hits": 1
+  },
+  {
+    "key": "reinstatementx0",
+    "group": "reinstatement",
+    "phrase": "resume its quarterly",
+    "start": "2015-01-01",
+    "end": "2022-12-31",
+    "status": 500,
+    "hits": 0
+  },
+  {
+    "key": "reinstatementx1",
+    "group": "reinstatement",
+    "phrase": "reinstate its dividend",
+    "start": "2015-01-01",
+    "end": "2022-12-31",
+    "status": 200,
+    "hits": 3
+  }
+]
