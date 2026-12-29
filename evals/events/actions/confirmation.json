@@ -1,0 +1,2339 @@
+{
+  "queries": [
+    {
+      "key": "wrefusal0",
+      "group": "refusal",
+      "phrase": "not to pay a dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 30
+    },
+    {
+      "key": "wrefusal1",
+      "group": "refusal",
+      "phrase": "did not declare",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wrefusal2",
+      "group": "refusal",
+      "phrase": "has not declared",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wrefusal3",
+      "group": "refusal",
+      "phrase": "will not declare",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wrefusal4",
+      "group": "refusal",
+      "phrase": "not to declare",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wrefusal5",
+      "group": "refusal",
+      "phrase": "will not pay",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wrefusal6",
+      "group": "refusal",
+      "phrase": "has no intention",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wrefusal7",
+      "group": "refusal",
+      "phrase": "has no plans",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wrefusal8",
+      "group": "refusal",
+      "phrase": "did not approve",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wrefusal9",
+      "group": "refusal",
+      "phrase": "not entered into a definitive",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wrefusal10",
+      "group": "refusal",
+      "phrase": "has not received any",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wrefusal11",
+      "group": "refusal",
+      "phrase": "has not yet approved",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wrefusal12",
+      "group": "refusal",
+      "phrase": "decided not to proceed",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 61
+    },
+    {
+      "key": "wrefusal13",
+      "group": "refusal",
+      "phrase": "does not intend to",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wrefusal14",
+      "group": "refusal",
+      "phrase": "denies that",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wrefusal15",
+      "group": "refusal",
+      "phrase": "no longer intends",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wrefusal16",
+      "group": "refusal",
+      "phrase": "does not currently plan",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wprospect0",
+      "group": "prospect",
+      "phrase": "plans to resume",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wprospect1",
+      "group": "prospect",
+      "phrase": "intends to pay a dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 12
+    },
+    {
+      "key": "wprospect2",
+      "group": "prospect",
+      "phrase": "expects to pay a dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 21
+    },
+    {
+      "key": "wprospect3",
+      "group": "prospect",
+      "phrase": "expects to declare",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wprospect4",
+      "group": "prospect",
+      "phrase": "subject to approval by the board",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wprospect5",
+      "group": "prospect",
+      "phrase": "no decision has been made",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wprospect6",
+      "group": "prospect",
+      "phrase": "no final decision",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wprospect7",
+      "group": "prospect",
+      "phrase": "there can be no assurance",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wprospect8",
+      "group": "prospect",
+      "phrase": "considering a possible",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wprospect9",
+      "group": "prospect",
+      "phrase": "is exploring a potential",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wprospect10",
+      "group": "prospect",
+      "phrase": "proposed dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wprospect11",
+      "group": "prospect",
+      "phrase": "plans to declare",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 60
+    },
+    {
+      "key": "wprospect12",
+      "group": "prospect",
+      "phrase": "intention to declare",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wprospect13",
+      "group": "prospect",
+      "phrase": "intends to increase the dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wprospect14",
+      "group": "prospect",
+      "phrase": "may declare a dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 36
+    },
+    {
+      "key": "wprospect15",
+      "group": "prospect",
+      "phrase": "expects to reinstate",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 10
+    },
+    {
+      "key": "wprospect16",
+      "group": "prospect",
+      "phrase": "intends to initiate a",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wprospect17",
+      "group": "prospect",
+      "phrase": "will consider a potential",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wprospect18",
+      "group": "prospect",
+      "phrase": "has not made a decision",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 46
+    },
+    {
+      "key": "wprospect19",
+      "group": "prospect",
+      "phrase": "no determination has been made",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wcommence0",
+      "group": "commence",
+      "phrase": "initiation of a quarterly",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wcommence1",
+      "group": "commence",
+      "phrase": "initiate a quarterly",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 52
+    },
+    {
+      "key": "wcommence2",
+      "group": "commence",
+      "phrase": "initiated a quarterly",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 67
+    },
+    {
+      "key": "wcommence3",
+      "group": "commence",
+      "phrase": "inaugural quarterly",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 54
+    },
+    {
+      "key": "wcommence4",
+      "group": "commence",
+      "phrase": "its first quarterly",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wcommence5",
+      "group": "commence",
+      "phrase": "a first quarterly cash dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 0
+    },
+    {
+      "key": "wcommence6",
+      "group": "commence",
+      "phrase": "its first ever dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 3
+    },
+    {
+      "key": "wcommence7",
+      "group": "commence",
+      "phrase": "first cash dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 79
+    },
+    {
+      "key": "wcommence8",
+      "group": "commence",
+      "phrase": "commencement of a dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 2
+    },
+    {
+      "key": "wongoing0",
+      "group": "ongoing",
+      "phrase": "maintain its quarterly",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wongoing1",
+      "group": "ongoing",
+      "phrase": "maintained its quarterly",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 26
+    },
+    {
+      "key": "wongoing2",
+      "group": "ongoing",
+      "phrase": "dividend unchanged",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wongoing3",
+      "group": "ongoing",
+      "phrase": "unchanged from the previous quarter",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wongoing4",
+      "group": "ongoing",
+      "phrase": "no change in the dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wongoing5",
+      "group": "ongoing",
+      "phrase": "reaffirmed its quarterly",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 1
+    },
+    {
+      "key": "wongoing6",
+      "group": "ongoing",
+      "phrase": "quarterly cash dividend unchanged",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 0
+    },
+    {
+      "key": "wongoing7",
+      "group": "ongoing",
+      "phrase": "same dividend rate",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 19
+    },
+    {
+      "key": "wwithdraw0",
+      "group": "withdraw",
+      "phrase": "suspended the payment of dividends",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wwithdraw1",
+      "group": "withdraw",
+      "phrase": "suspending its quarterly",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 22
+    },
+    {
+      "key": "wwithdraw2",
+      "group": "withdraw",
+      "phrase": "suspension of its quarterly dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 9
+    },
+    {
+      "key": "wwithdraw3",
+      "group": "withdraw",
+      "phrase": "suspended its quarterly",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wwithdraw4",
+      "group": "withdraw",
+      "phrase": "suspend its quarterly",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 25
+    },
+    {
+      "key": "wwithdraw5",
+      "group": "withdraw",
+      "phrase": "withdrawal of its dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 0
+    },
+    {
+      "key": "wwithdraw6",
+      "group": "withdraw",
+      "phrase": "rescinded its previously",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 2
+    },
+    {
+      "key": "wwithdraw7",
+      "group": "withdraw",
+      "phrase": "cancellation of its dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 1
+    },
+    {
+      "key": "wwithdraw8",
+      "group": "withdraw",
+      "phrase": "cancelled its previously",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 25
+    },
+    {
+      "key": "wwithdraw9",
+      "group": "withdraw",
+      "phrase": "canceled its previously",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 8
+    },
+    {
+      "key": "wwithdraw10",
+      "group": "withdraw",
+      "phrase": "has cancelled the dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 0
+    },
+    {
+      "key": "wwithdraw11",
+      "group": "withdraw",
+      "phrase": "elimination of the dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 10
+    },
+    {
+      "key": "wwithdraw12",
+      "group": "withdraw",
+      "phrase": "eliminated the dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wwithdraw13",
+      "group": "withdraw",
+      "phrase": "cancel the dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wresume0",
+      "group": "resume",
+      "phrase": "resumption of quarterly",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wresume1",
+      "group": "resume",
+      "phrase": "resume its quarterly",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wresume2",
+      "group": "resume",
+      "phrase": "resumed paying",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 27
+    },
+    {
+      "key": "wresume3",
+      "group": "resume",
+      "phrase": "resumption of dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 9
+    },
+    {
+      "key": "wresume4",
+      "group": "resume",
+      "phrase": "reinstate its dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 3
+    },
+    {
+      "key": "wresume5",
+      "group": "resume",
+      "phrase": "reinstated its quarterly",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wresume6",
+      "group": "resume",
+      "phrase": "reinstatement of the quarterly",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 5
+    },
+    {
+      "key": "wresume7",
+      "group": "resume",
+      "phrase": "resumption of the quarterly dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wresume8",
+      "group": "resume",
+      "phrase": "reinstate the quarterly dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 3
+    },
+    {
+      "key": "wchange0",
+      "group": "change",
+      "phrase": "decrease in the dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wchange1",
+      "group": "change",
+      "phrase": "reduction of the quarterly",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 6
+    },
+    {
+      "key": "wchange2",
+      "group": "change",
+      "phrase": "a reduction in its quarterly",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wchange3",
+      "group": "change",
+      "phrase": "increased the quarterly",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wchange4",
+      "group": "change",
+      "phrase": "dividend increase of",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wchange5",
+      "group": "change",
+      "phrase": "increase its quarterly dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wchange6",
+      "group": "change",
+      "phrase": "raises quarterly dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wchange7",
+      "group": "change",
+      "phrase": "reduction in the dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 24
+    },
+    {
+      "key": "wchange8",
+      "group": "change",
+      "phrase": "lower quarterly dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wchange9",
+      "group": "change",
+      "phrase": "reduced the dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wchange10",
+      "group": "change",
+      "phrase": "decreased its quarterly",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wchange11",
+      "group": "change",
+      "phrase": "dividend of",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wchange12",
+      "group": "change",
+      "phrase": "doubled its quarterly dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 1
+    },
+    {
+      "key": "wchange13",
+      "group": "change",
+      "phrase": "a reduction in the quarterly dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 6
+    },
+    {
+      "key": "wdeclare0",
+      "group": "declare",
+      "phrase": "declared a special dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wdeclare1",
+      "group": "declare",
+      "phrase": "declared a regular cash dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wdeclare2",
+      "group": "declare",
+      "phrase": "declared a quarterly dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wdeclare3",
+      "group": "declare",
+      "phrase": "declared a dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wdeclare4",
+      "group": "declare",
+      "phrase": "announcement of a quarterly dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 7
+    },
+    {
+      "key": "wdeclare5",
+      "group": "declare",
+      "phrase": "announced a cash dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wdeclare6",
+      "group": "declare",
+      "phrase": "will pay a special dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 17
+    },
+    {
+      "key": "wdeclare7",
+      "group": "declare",
+      "phrase": "payment of a dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wcontext0",
+      "group": "context",
+      "phrase": "its dividend reinvestment plan",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wcontext1",
+      "group": "context",
+      "phrase": "dividend reinvestment program",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wcontext2",
+      "group": "context",
+      "phrase": "the payment of any dividend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wcontext3",
+      "group": "context",
+      "phrase": "dividends may be",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wcontext4",
+      "group": "context",
+      "phrase": "right to receive dividends",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wcontext5",
+      "group": "context",
+      "phrase": "the right to cancel",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wcontext6",
+      "group": "context",
+      "phrase": "the dividend policy may",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 78
+    },
+    {
+      "key": "wcontext7",
+      "group": "context",
+      "phrase": "shall not declare",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wcontext8",
+      "group": "context",
+      "phrase": "if the board declares",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 28
+    },
+    {
+      "key": "wcontext9",
+      "group": "context",
+      "phrase": "dividends are subject to",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wcontext10",
+      "group": "context",
+      "phrase": "has the right to suspend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 44
+    },
+    {
+      "key": "wcontext11",
+      "group": "context",
+      "phrase": "is not expected to",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wcontext12",
+      "group": "context",
+      "phrase": "if any dividends",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    },
+    {
+      "key": "wcontext13",
+      "group": "context",
+      "phrase": "whether to declare",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 500,
+      "hits": 0
+    },
+    {
+      "key": "wcontext14",
+      "group": "context",
+      "phrase": "future dividends will depend",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 51
+    },
+    {
+      "key": "wcontext15",
+      "group": "context",
+      "phrase": "the declaration and payment of future dividends",
+      "start": "2016-01-01",
+      "end": "2024-09-30",
+      "status": 200,
+      "hits": 100
+    }
+  ],
+  "panels": {
+    "refusal": [
+      {
+        "id": "0001193125-24-221408",
+        "cik": 1828016,
+        "filed": "2024-09-18",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "d865610dex991.htm",
+        "items": "7.01,9.01",
+        "query": "wrefusal0"
+      },
+      {
+        "id": "0001104659-24-001803",
+        "cik": 1852633,
+        "filed": "2024-01-05",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "tm241884d1_ex99-1.htm",
+        "items": "1.01,2.01,2.03,3.02,3.03,4.01,5.01,5.02,5.03,5.05,5.06,7.01,9.01",
+        "query": "wrefusal1"
+      },
+      {
+        "id": "0001193125-24-193981",
+        "cik": 714310,
+        "filed": "2024-08-05",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "d874734d8k.htm",
+        "items": "3.03,5.03,9.01",
+        "query": "wrefusal2"
+      },
+      {
+        "id": "0001193125-21-252790",
+        "cik": 319655,
+        "filed": "2021-08-20",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "d221375d8k.htm",
+        "items": "2.02,9.01",
+        "query": "wrefusal3"
+      },
+      {
+        "id": "0001625941-24-000072",
+        "cik": 1625941,
+        "filed": "2024-08-06",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "aire-20240731x8k.htm",
+        "items": "1.01,5.03,5.07,8.01,9.01",
+        "query": "wrefusal5"
+      },
+      {
+        "id": "0001759631-23-000070",
+        "cik": 1759631,
+        "filed": "2023-08-09",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "exhibit991063023.htm",
+        "items": "2.02,9.01",
+        "query": "wrefusal7"
+      },
+      {
+        "id": "0001141391-24-000121",
+        "cik": 1141391,
+        "filed": "2024-06-21",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "ma-20240618.htm",
+        "items": "5.07,9.01",
+        "query": "wrefusal8"
+      },
+      {
+        "id": "0001193125-24-224826",
+        "cik": 731802,
+        "filed": "2024-09-24",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "d798097d8k.htm",
+        "items": "5.02",
+        "query": "wrefusal10"
+      },
+      {
+        "id": "0001213900-24-082687",
+        "cik": 1784970,
+        "filed": "2024-09-27",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "ea0215969-8k_nexttech.htm",
+        "items": "1.01,7.01,8.01,9.01",
+        "query": "wrefusal12"
+      },
+      {
+        "id": "0001213900-24-081498",
+        "cik": 1934945,
+        "filed": "2024-09-24",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "ea0215562-8k425_trail1.htm",
+        "items": "8.01,9.01",
+        "query": "wrefusal13"
+      },
+      {
+        "id": "0001213900-24-078996",
+        "cik": 1337619,
+        "filed": "2024-09-16",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "ea0214644-8k_envestnet.htm",
+        "items": "8.01",
+        "query": "wrefusal14"
+      },
+      {
+        "id": "0000003570-24-000105",
+        "cik": 3570,
+        "filed": "2024-09-03",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "lng-20240830.htm",
+        "items": "5.03,9.01",
+        "query": "wrefusal15"
+      },
+      {
+        "id": "0001610618-24-000121",
+        "cik": 1610618,
+        "filed": "2024-09-12",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "cdtx-20240909.htm",
+        "items": "2.05,8.01",
+        "query": "wrefusal16"
+      },
+      {
+        "id": "0001031308-24-000010",
+        "cik": 1031308,
+        "filed": "2024-09-06",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "bsydeclares24q3dividend.htm",
+        "items": "5.02,8.01,9.01",
+        "query": "wrefusal0"
+      },
+      {
+        "id": "0001437749-23-031403",
+        "cik": 1518621,
+        "filed": "2023-11-13",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "orc20231110_8k.htm",
+        "items": "7.01,9.01",
+        "query": "wrefusal1"
+      },
+      {
+        "id": "0001213900-24-041045",
+        "cik": 1023994,
+        "filed": "2024-05-09",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "ea0205401-8k_safegreen.htm",
+        "items": "1.01,3.02,8.01,9.01",
+        "query": "wrefusal2"
+      },
+      {
+        "id": "0001140361-21-000710",
+        "cik": 1005409,
+        "filed": "2021-01-08",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "brhc10018759_ex99-1.htm",
+        "items": "7.01,9.01",
+        "query": "wrefusal3"
+      },
+      {
+        "id": "0001327978-24-000100",
+        "cik": 1327978,
+        "filed": "2024-08-06",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "are-20240731x8k.htm",
+        "items": "1.01,5.03,5.07,8.01,9.01",
+        "query": "wrefusal5"
+      },
+      {
+        "id": "0001654954-23-003324",
+        "cik": 843006,
+        "filed": "2023-03-22",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "isdr_8k.htm",
+        "items": "1.01,2.03,7.01,9.01",
+        "query": "wrefusal7"
+      },
+      {
+        "id": "0000027419-24-000135",
+        "cik": 27419,
+        "filed": "2024-06-14",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "tgt-20240612.htm",
+        "items": "5.07",
+        "query": "wrefusal8"
+      },
+      {
+        "id": "0001493152-23-046448",
+        "cik": 1308027,
+        "filed": "2023-12-29",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "form8-k.htm",
+        "items": "5.02",
+        "query": "wrefusal10"
+      },
+      {
+        "id": "0001493152-24-037645",
+        "cik": 64463,
+        "filed": "2024-09-20",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "form8-k.htm",
+        "items": "8.01,9.01",
+        "query": "wrefusal12"
+      },
+      {
+        "id": "0001193125-24-209967",
+        "cik": 1894630,
+        "filed": "2024-08-29",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "d70321d8k.htm",
+        "items": "4.02",
+        "query": "wrefusal13"
+      }
+    ],
+    "prospect": [
+      {
+        "id": "0001725160-24-000161",
+        "cik": 1725160,
+        "filed": "2024-09-16",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "zntlfdaliftspartialclinica.htm",
+        "items": "7.01,8.01,9.01",
+        "query": "wprospect0"
+      },
+      {
+        "id": "0001193125-22-012928",
+        "cik": 1866175,
+        "filed": "2022-01-20",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "d212628dex991.htm",
+        "items": "2.02,7.01,9.01",
+        "query": "wprospect1"
+      },
+      {
+        "id": "0001493152-24-024433",
+        "cik": 1902794,
+        "filed": "2024-06-20",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "ex99-1.htm",
+        "items": "1.01,7.01,9.01",
+        "query": "wprospect2"
+      },
+      {
+        "id": "0001104659-24-086300",
+        "cik": 783325,
+        "filed": "2024-08-06",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "tm2420952d1_8k.htm",
+        "items": "8.01,9.01",
+        "query": "wprospect3"
+      },
+      {
+        "id": "0001213900-24-079952",
+        "cik": 1805521,
+        "filed": "2024-09-18",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "ea0215043-8k_faraday.htm",
+        "items": "5.02,9.01",
+        "query": "wprospect4"
+      },
+      {
+        "id": "0001929980-24-000272",
+        "cik": 1956055,
+        "filed": "2024-06-24",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "buja_8k.htm",
+        "items": "8.01,9.01",
+        "query": "wprospect10"
+      },
+      {
+        "id": "0001140361-24-041258",
+        "cik": 1735948,
+        "filed": "2024-09-17",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "ny20035906x1_ex99-1.htm",
+        "items": "7.01,9.01",
+        "query": "wprospect11"
+      },
+      {
+        "id": "0001318568-24-000071",
+        "cik": 1318568,
+        "filed": "2024-05-06",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "exhibit991.htm",
+        "items": "8.01,9.01",
+        "query": "wprospect14"
+      },
+      {
+        "id": "0001157523-20-001518",
+        "cik": 109198,
+        "filed": "2020-11-18",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "a52330457ex99_1.htm",
+        "items": "2.02,9.01",
+        "query": "wprospect15"
+      },
+      {
+        "id": "0000950170-24-092272",
+        "cik": 1815442,
+        "filed": "2024-08-07",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "kymr-ex99_1.htm",
+        "items": "2.02,9.01",
+        "query": "wprospect16"
+      },
+      {
+        "id": "0001628280-23-038920",
+        "cik": 1784851,
+        "filed": "2023-11-14",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "shapeways-thirdquarter2023.htm",
+        "items": "2.02,9.01",
+        "query": "wprospect18"
+      },
+      {
+        "id": "0001831651-24-000109",
+        "cik": 1831651,
+        "filed": "2024-09-03",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "shls-prsinresponseitc93202.htm",
+        "items": "7.01,9.01",
+        "query": "wprospect0"
+      },
+      {
+        "id": "0001628280-20-002148",
+        "cik": 1289790,
+        "filed": "2020-02-25",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "exhibit99120191231.htm",
+        "items": "2.02,9.01",
+        "query": "wprospect1"
+      },
+      {
+        "id": "0001193125-24-085437",
+        "cik": 907654,
+        "filed": "2024-04-03",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "d794675dex991.htm",
+        "items": "1.01,3.02,5.01,5.02,7.01,9.01",
+        "query": "wprospect2"
+      },
+      {
+        "id": "0001628280-24-028861",
+        "cik": 1728951,
+        "filed": "2024-06-18",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "eprt-20240617.htm",
+        "items": "8.01,9.01",
+        "query": "wprospect3"
+      },
+      {
+        "id": "0001666071-24-000140",
+        "cik": 1666071,
+        "filed": "2024-08-21",
+        "form": "8-K/A",
+        "kind": "8-K/A",
+        "document": "cdlx-20240805.htm",
+        "items": "5.02",
+        "query": "wprospect4"
+      },
+      {
+        "id": "0001140361-24-030751",
+        "cik": 1680062,
+        "filed": "2024-06-20",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "ef20031385_8k.htm",
+        "items": "8.01,9.01",
+        "query": "wprospect10"
+      },
+      {
+        "id": "0000950170-24-067179",
+        "cik": 1556898,
+        "filed": "2024-05-31",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "ck0001556898-ex99_1.htm",
+        "items": "8.01,9.01",
+        "query": "wprospect11"
+      },
+      {
+        "id": "0001104659-23-029038",
+        "cik": 1023024,
+        "filed": "2023-03-06",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "tm238560d1_8k.htm",
+        "items": "5.03,9.01",
+        "query": "wprospect14"
+      },
+      {
+        "id": "0001564590-20-051597",
+        "cik": 899629,
+        "filed": "2020-11-06",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "akr-ex991_6.htm",
+        "items": "2.02,9.01",
+        "query": "wprospect15"
+      },
+      {
+        "id": "0001628280-24-017803",
+        "cik": 1785424,
+        "filed": "2024-04-25",
+        "form": "8-K/A",
+        "kind": "8-K/A",
+        "document": "kplt-20240422.htm",
+        "items": "5.02",
+        "query": "wprospect16"
+      },
+      {
+        "id": "0001104659-23-034553",
+        "cik": 1820875,
+        "filed": "2023-03-20",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "tm239336d1_8k.htm",
+        "items": "1.01,2.01,3.03,5.01,5.02,5.03,5.05,5.06,8.01,9.01",
+        "query": "wprospect18"
+      },
+      {
+        "id": "0001213900-24-046944",
+        "cik": 1168081,
+        "filed": "2024-05-28",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "ea0206831-8k_deserthawk.htm",
+        "items": "1.03,8.01",
+        "query": "wprospect0"
+      }
+    ],
+    "commence": [
+      {
+        "id": "0001628280-24-037966",
+        "cik": 1418819,
+        "filed": "2024-08-21",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "pressrelease82124.htm",
+        "items": "5.02,7.01,9.01",
+        "query": "wcommence0"
+      },
+      {
+        "id": "0001193125-24-138288",
+        "cik": 1687932,
+        "filed": "2024-05-14",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "d836828dex991.htm",
+        "items": "7.01,8.01,9.01",
+        "query": "wcommence1"
+      },
+      {
+        "id": "0001558370-24-009312",
+        "cik": 1828588,
+        "filed": "2024-06-20",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "hnvr-20240620xex99d1.htm",
+        "items": "7.01,9.01",
+        "query": "wcommence2"
+      },
+      {
+        "id": "0001104659-24-062054",
+        "cik": 1649989,
+        "filed": "2024-05-15",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "tm2414392d1_ex99-1.htm",
+        "items": "2.02,9.01",
+        "query": "wcommence3"
+      },
+      {
+        "id": "0001157523-20-000469",
+        "cik": 1157408,
+        "filed": "2020-04-06",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "a52198994ex99_1.htm",
+        "items": "5.02,7.01,9.01",
+        "query": "wcommence6"
+      },
+      {
+        "id": "0000927089-24-000021",
+        "cik": 1901637,
+        "filed": "2024-01-29",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "ex_620425.htm",
+        "items": "7.01,9.01",
+        "query": "wcommence7"
+      },
+      {
+        "id": "0001437749-24-007672",
+        "cik": 1113809,
+        "filed": "2024-03-13",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "ex_639101.htm",
+        "items": "8.01,9.01",
+        "query": "wcommence0"
+      },
+      {
+        "id": "0001493152-24-009070",
+        "cik": 1005731,
+        "filed": "2024-03-06",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "ex99-1.htm",
+        "items": "2.02,9.01",
+        "query": "wcommence1"
+      },
+      {
+        "id": "0001767042-23-000007",
+        "cik": 1767042,
+        "filed": "2023-11-08",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "kgs3q23earningsrelease1108.htm",
+        "items": "2.02,9.01",
+        "query": "wcommence2"
+      },
+      {
+        "id": "0000937098-24-000024",
+        "cik": 937098,
+        "filed": "2024-02-15",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "tnet-123123xexhibit991.htm",
+        "items": "2.02,9.01",
+        "query": "wcommence3"
+      }
+    ],
+    "ongoing": [
+      {
+        "id": "0001576940-24-000057",
+        "cik": 1576940,
+        "filed": "2024-07-24",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "ccs-20240722xex99_1.htm",
+        "items": "2.02,5.02,8.01,9.01",
+        "query": "wongoing1"
+      },
+      {
+        "id": "0000712537-24-000095",
+        "cik": 712537,
+        "filed": "2024-07-23",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "fcf-ex991_20240723x8k.htm",
+        "items": "2.02,7.01,9.01",
+        "query": "wongoing3"
+      },
+      {
+        "id": "0000804753-18-000035",
+        "cik": 804753,
+        "filed": "2018-09-10",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "a991pressreleasedatedsepte.htm",
+        "items": "5.02,7.01,9.01",
+        "query": "wongoing5"
+      },
+      {
+        "id": "0001174947-18-000079",
+        "cik": 811589,
+        "filed": "2018-01-29",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "ex99-1.htm",
+        "items": "2.02,8.01,9.01",
+        "query": "wongoing7"
+      },
+      {
+        "id": "0001437749-24-002631",
+        "cik": 1303942,
+        "filed": "2024-01-31",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "ex_558712.htm",
+        "items": "2.02,9.01",
+        "query": "wongoing1"
+      },
+      {
+        "id": "0001039684-24-000120",
+        "cik": 1039684,
+        "filed": "2024-07-18",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "oke-20240717.htm",
+        "items": "7.01,8.01,9.01",
+        "query": "wongoing3"
+      },
+      {
+        "id": "0000019617-23-000104",
+        "cik": 19617,
+        "filed": "2023-01-19",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "jpm-20230117.htm",
+        "items": "5.02,9.01",
+        "query": "wongoing1"
+      },
+      {
+        "id": "0000067716-23-000064",
+        "cik": 67716,
+        "filed": "2023-05-04",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "a2023exhibit99dividend.htm",
+        "items": "8.01,9.01",
+        "query": "wongoing3"
+      }
+    ],
+    "withdraw": [
+      {
+        "id": "0001362468-24-000034",
+        "cik": 1362468,
+        "filed": "2024-07-18",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "algt-20240708.htm",
+        "items": "1.01,5.02,8.01",
+        "query": "wwithdraw1"
+      },
+      {
+        "id": "0001193125-21-262280",
+        "cik": 1177394,
+        "filed": "2021-09-01",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "d210969dex991.htm",
+        "items": "8.01,9.01",
+        "query": "wwithdraw2"
+      },
+      {
+        "id": "0001140361-22-028285",
+        "cik": 1600626,
+        "filed": "2022-08-05",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "ny20004938x1_8k.htm",
+        "items": "5.03,8.01,9.01",
+        "query": "wwithdraw3"
+      },
+      {
+        "id": "0001552781-24-000522",
+        "cik": 876167,
+        "filed": "2024-09-09",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "e24386_prgs-8k.htm",
+        "items": "1.01,2.02,7.01,9.01",
+        "query": "wwithdraw4"
+      },
+      {
+        "id": "0001280058-20-000013",
+        "cik": 1280058,
+        "filed": "2020-04-06",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "form8-kcovidx19mar2020.htm",
+        "items": "8.01,9.01",
+        "query": "wwithdraw6"
+      },
+      {
+        "id": "0001104659-24-092427",
+        "cik": 1831874,
+        "filed": "2024-08-23",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "tm2422551d1_8k.htm",
+        "items": "8.01,9.01",
+        "query": "wwithdraw8"
+      },
+      {
+        "id": "0001193125-24-134842",
+        "cik": 1593548,
+        "filed": "2024-05-09",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "d784068dex991.htm",
+        "items": "1.01,7.01,9.01",
+        "query": "wwithdraw9"
+      },
+      {
+        "id": "0001062993-24-008533",
+        "cik": 351834,
+        "filed": "2024-04-18",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "form8k.htm",
+        "items": "1.01,7.01,9.01",
+        "query": "wwithdraw11"
+      },
+      {
+        "id": "0000731012-23-000016",
+        "cik": 731012,
+        "filed": "2023-02-15",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "hcsg-20230215.htm",
+        "items": "2.02,8.01,9.01",
+        "query": "wwithdraw1"
+      },
+      {
+        "id": "0001193125-21-025346",
+        "cik": 860730,
+        "filed": "2021-02-02",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "d66612dex991.htm",
+        "items": "1.02,2.02,7.01,8.01,9.01",
+        "query": "wwithdraw2"
+      },
+      {
+        "id": "0001558370-22-007078",
+        "cik": 1295810,
+        "filed": "2022-05-04",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "sho-20220504xex99d1.htm",
+        "items": "2.02,9.01",
+        "query": "wwithdraw3"
+      },
+      {
+        "id": "0001193125-23-271842",
+        "cik": 926282,
+        "filed": "2023-11-07",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "d578796dex991.htm",
+        "items": "2.02,7.01,9.01",
+        "query": "wwithdraw4"
+      }
+    ],
+    "resume": [
+      {
+        "id": "0001628280-23-028395",
+        "cik": 1786431,
+        "filed": "2023-08-09",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "reyn-20230809xex991.htm",
+        "items": "2.02,9.01",
+        "query": "wresume2"
+      },
+      {
+        "id": "0000717538-23-000218",
+        "cik": 717538,
+        "filed": "2023-10-26",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "arow-20231025.htm",
+        "items": "8.01,9.01",
+        "query": "wresume3"
+      },
+      {
+        "id": "0001104659-20-072244",
+        "cik": 763907,
+        "filed": "2020-06-11",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "tm2022322d1_ex99-1.htm",
+        "items": "7.01,9.01",
+        "query": "wresume4"
+      },
+      {
+        "id": "0001564590-21-031942",
+        "cik": 1687221,
+        "filed": "2021-06-07",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "revg-ex991_7.htm",
+        "items": "2.02,9.01",
+        "query": "wresume6"
+      },
+      {
+        "id": "0001559865-18-000053",
+        "cik": 1559865,
+        "filed": "2018-07-27",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "exhibit991dividend06302018.htm",
+        "items": "7.01,9.01",
+        "query": "wresume8"
+      },
+      {
+        "id": "0001213900-23-008720",
+        "cik": 1491419,
+        "filed": "2023-02-07",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "ea172780-8k_liveoneinc.htm",
+        "items": "1.01,2.03,3.02,5.02,5.03,7.01,9.01",
+        "query": "wresume2"
+      },
+      {
+        "id": "0001437749-20-015385",
+        "cik": 1616262,
+        "filed": "2020-07-20",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "ex_194434.htm",
+        "items": "2.02,9.01",
+        "query": "wresume3"
+      },
+      {
+        "id": "0001193125-21-138165",
+        "cik": 732834,
+        "filed": "2021-04-29",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "d124285dex991.htm",
+        "items": "2.02,7.01,9.01",
+        "query": "wresume6"
+      }
+    ],
+    "change": [
+      {
+        "id": "0000896622-24-000032",
+        "cik": 896622,
+        "filed": "2024-07-25",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "atr-20240630x8kexx991.htm",
+        "items": "2.02,9.01",
+        "query": "wchange3"
+      },
+      {
+        "id": "0001104659-24-098949",
+        "cik": 930236,
+        "filed": "2024-09-11",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "tm2423615d1_ex99-1.htm",
+        "items": "7.01,9.01",
+        "query": "wchange4"
+      },
+      {
+        "id": "0001437749-23-026762",
+        "cik": 1569994,
+        "filed": "2023-09-26",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "ex_565160.htm",
+        "items": "8.01",
+        "query": "wchange7"
+      },
+      {
+        "id": "0001144204-16-084347",
+        "cik": 1581091,
+        "filed": "2016-02-25",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "v432727_ex99-1.htm",
+        "items": "2.02,9.01",
+        "query": "wchange12"
+      },
+      {
+        "id": "0001193125-20-139759",
+        "cik": 912242,
+        "filed": "2020-05-12",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "d915312dex991.htm",
+        "items": "2.02,7.01,9.01",
+        "query": "wchange13"
+      },
+      {
+        "id": "0000715579-24-000052",
+        "cik": 715579,
+        "filed": "2024-04-24",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "pressrelease2024-9secondqu.htm",
+        "items": "8.01,9.01",
+        "query": "wchange3"
+      },
+      {
+        "id": "0001314152-24-000085",
+        "cik": 1314152,
+        "filed": "2024-08-08",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "jlliptpressrelease-q32024j.htm",
+        "items": "7.01,8.01,9.01",
+        "query": "wchange4"
+      },
+      {
+        "id": "0001326771-21-000014",
+        "cik": 1326771,
+        "filed": "2021-02-23",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "q42020earningsreleaseex991.htm",
+        "items": "2.02,9.01",
+        "query": "wchange7"
+      },
+      {
+        "id": "0001169770-19-000020",
+        "cik": 1169770,
+        "filed": "2019-05-07",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "a2q19investordeckfinal.htm",
+        "items": "7.01",
+        "query": "wchange13"
+      },
+      {
+        "id": "0001723089-24-000003",
+        "cik": 1723089,
+        "filed": "2024-02-05",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "championx-20240205.htm",
+        "items": "2.02,8.01,9.01",
+        "query": "wchange3"
+      },
+      {
+        "id": "0001289308-24-000029",
+        "cik": 1289308,
+        "filed": "2024-08-07",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "ens-20240807.htm",
+        "items": "2.02,8.01",
+        "query": "wchange4"
+      },
+      {
+        "id": "0001490906-20-000073",
+        "cik": 1490906,
+        "filed": "2020-10-28",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "earningsrelease0920.htm",
+        "items": "2.02,7.01,9.01",
+        "query": "wchange7"
+      },
+      {
+        "id": "0001104659-18-013746",
+        "cik": 1052100,
+        "filed": "2018-03-01",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "a18-7223_1ex99d1.htm",
+        "items": "7.01,9.01",
+        "query": "wchange13"
+      },
+      {
+        "id": "0001704715-23-000050",
+        "cik": 1704715,
+        "filed": "2023-08-04",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "amrinvestorpresentation8.htm",
+        "items": "7.01,9.01",
+        "query": "wchange3"
+      }
+    ],
+    "declare": [
+      {
+        "id": "0001213900-24-082638",
+        "cik": 1817825,
+        "filed": "2024-09-27",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "ea0215984-8k_steele.htm",
+        "items": "8.01",
+        "query": "wdeclare0"
+      },
+      {
+        "id": "0001474098-24-000111",
+        "cik": 1474098,
+        "filed": "2024-09-16",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "peb-20240913.htm",
+        "items": "7.01,8.01,9.01",
+        "query": "wdeclare2"
+      },
+      {
+        "id": "0000894671-18-000004",
+        "cik": 894671,
+        "filed": "2018-01-30",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "sec8kearningsrels123117ex-99.htm",
+        "items": "2.02,9.01",
+        "query": "wdeclare4"
+      },
+      {
+        "id": "0001428205-24-000207",
+        "cik": 1428205,
+        "filed": "2024-08-29",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "arr-20240829.htm",
+        "items": "8.01,9.01",
+        "query": "wdeclare5"
+      },
+      {
+        "id": "0001193125-21-223705",
+        "cik": 766701,
+        "filed": "2021-07-26",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "d182400d8k.htm",
+        "items": "1.01,2.02,5.03,7.01,9.01",
+        "query": "wdeclare6"
+      },
+      {
+        "id": "0001193125-23-300763",
+        "cik": 1726548,
+        "filed": "2023-12-21",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "d618168d8k.htm",
+        "items": "8.01",
+        "query": "wdeclare0"
+      },
+      {
+        "id": "0000883948-24-000073",
+        "cik": 883948,
+        "filed": "2024-07-25",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "aub-20240725xex99d1.htm",
+        "items": "8.01,9.01",
+        "query": "wdeclare2"
+      },
+      {
+        "id": "0001050441-24-000101",
+        "cik": 1050441,
+        "filed": "2024-06-28",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "june2024dividendpressrel.htm",
+        "items": "8.01,9.01",
+        "query": "wdeclare5"
+      },
+      {
+        "id": "0001104659-21-095615",
+        "cik": 1562528,
+        "filed": "2021-07-26",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "tm2123213d1_8k.htm",
+        "items": "1.01,2.02,7.01,9.01",
+        "query": "wdeclare6"
+      },
+      {
+        "id": "0001174947-23-000903",
+        "cik": 36840,
+        "filed": "2023-07-13",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "ex99-1.htm",
+        "items": "8.01,9.01",
+        "query": "wdeclare0"
+      },
+      {
+        "id": "0001493152-22-008948",
+        "cik": 752642,
+        "filed": "2022-04-04",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "ex99-1.htm",
+        "items": "7.01,9.01",
+        "query": "wdeclare2"
+      },
+      {
+        "id": "0000745981-19-000050",
+        "cik": 745981,
+        "filed": "2019-05-29",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "midsouth-form8xkdividend2q.htm",
+        "items": "8.01,9.01",
+        "query": "wdeclare5"
+      },
+      {
+        "id": "0001104659-20-133265",
+        "cik": 1047884,
+        "filed": "2020-12-08",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "tm2037817d3_8k.htm",
+        "items": "1.01,5.01,9.01",
+        "query": "wdeclare6"
+      },
+      {
+        "id": "0001140361-22-045604",
+        "cik": 1370755,
+        "filed": "2022-12-15",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "brhc10045463_ex99-1.htm",
+        "items": "7.01,9.01",
+        "query": "wdeclare0"
+      }
+    ],
+    "context": [
+      {
+        "id": "0001476765-24-000072",
+        "cik": 1476765,
+        "filed": "2024-08-05",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "gbdcfy2024q3earningsprxex.htm",
+        "items": "2.02,9.01",
+        "query": "wcontext0"
+      },
+      {
+        "id": "0001847903-24-000095",
+        "cik": 1847903,
+        "filed": "2024-06-25",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "cnta-20240625.htm",
+        "items": "5.07",
+        "query": "wcontext2"
+      },
+      {
+        "id": "0000049938-24-000053",
+        "cik": 49938,
+        "filed": "2024-09-18",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "imo-20240918.htm",
+        "items": "5.03,9.01",
+        "query": "wcontext3"
+      },
+      {
+        "id": "0001683168-24-004361",
+        "cik": 1759186,
+        "filed": "2024-06-20",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "coeptis_8k.htm",
+        "items": "3.02,5.02,8.01,9.01",
+        "query": "wcontext4"
+      },
+      {
+        "id": "0001437749-24-030213",
+        "cik": 63330,
+        "filed": "2024-09-30",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "mlp20240927_8k.htm",
+        "items": "1.02",
+        "query": "wcontext5"
+      },
+      {
+        "id": "0001185185-24-000756",
+        "cik": 942126,
+        "filed": "2024-08-02",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "taitron20240730_8k.htm",
+        "items": "7.01,9.01",
+        "query": "wcontext6"
+      },
+      {
+        "id": "0001193125-21-006305",
+        "cik": 1372807,
+        "filed": "2021-01-11",
+        "form": "8-K/A",
+        "kind": "EX-99.1",
+        "document": "d64910dex991.htm",
+        "items": "9.01",
+        "query": "wcontext8"
+      },
+      {
+        "id": "0000076605-24-000144",
+        "cik": 76605,
+        "filed": "2024-08-16",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "patk81624ex991.htm",
+        "items": "8.01",
+        "query": "wcontext9"
+      },
+      {
+        "id": "0001193125-24-190091",
+        "cik": 1787414,
+        "filed": "2024-08-01",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "d874724dex991.htm",
+        "items": "2.02,9.01",
+        "query": "wcontext10"
+      },
+      {
+        "id": "0001193125-24-002418",
+        "cik": 1692819,
+        "filed": "2024-01-04",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "d694804d8k.htm",
+        "items": "1.01,3.02,3.03,5.03,9.01",
+        "query": "wcontext12"
+      },
+      {
+        "id": "0001628280-24-033006",
+        "cik": 1722010,
+        "filed": "2024-07-25",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "opbk-20240630xex991.htm",
+        "items": "2.02,9.01",
+        "query": "wcontext14"
+      },
+      {
+        "id": "0001104659-24-099105",
+        "cik": 868857,
+        "filed": "2024-09-12",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "tm2423632d1_8k.htm",
+        "items": "8.01,9.01",
+        "query": "wcontext15"
+      },
+      {
+        "id": "0001558370-24-009751",
+        "cik": 1412502,
+        "filed": "2024-07-11",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "sret-20240620x8k.htm",
+        "items": "1.01,9.01",
+        "query": "wcontext0"
+      },
+      {
+        "id": "0001437749-24-017291",
+        "cik": 1506928,
+        "filed": "2024-05-16",
+        "form": "8-K",
+        "kind": "8-K",
+        "document": "avgr20240514c_8k.htm",
+        "items": "1.01,3.02,5.03,5.07,7.01,8.01,9.01",
+        "query": "wcontext2"
+      },
+      {
+        "id": "0001193125-24-183765",
+        "cik": 1913971,
+        "filed": "2024-07-24",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "d874226dex991.htm",
+        "items": "8.01,9.01",
+        "query": "wcontext3"
+      },
+      {
+        "id": "0000092380-24-000094",
+        "cik": 92380,
+        "filed": "2024-05-20",
+        "form": "8-K",
+        "kind": "EX-99.1",
+        "document": "aex991amendedandrestated.htm",
+        "items": "5.02,5.07,9.01",
+        "query": "wcontext4"
+      }
+    ]
+  }
+}
