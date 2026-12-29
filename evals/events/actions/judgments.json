@@ -1,0 +1,963 @@
+[
+  {
+    "code": "01041e016eac",
+    "panel": "action",
+    "state": "tentative",
+    "action": "pay",
+    "note": "Intention to pay under an existing policy."
+  },
+  {
+    "code": "053805153031",
+    "panel": "action",
+    "state": "tentative",
+    "action": "none",
+    "note": "Proposed salary payments concern employees."
+  },
+  {
+    "code": "05d444d409e7",
+    "panel": "action",
+    "state": "reported",
+    "action": "increase",
+    "note": "A higher quarterly distribution was approved by the board."
+  },
+  {
+    "code": "06006e73874c",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The issuer says options on its shares are available on two NYSE venues."
+  },
+  {
+    "code": "06adb2692b72",
+    "panel": "action",
+    "state": "reported",
+    "action": "declare",
+    "note": "An explicit cash declaration accompanies earnings."
+  },
+  {
+    "code": "09e9cae2509c",
+    "panel": "action",
+    "state": "negated",
+    "action": "none",
+    "note": "Distributions are denied without identifying a dividend."
+  },
+  {
+    "code": "0a1fc377b655",
+    "panel": "notice",
+    "subject": "named",
+    "note": "A memorandum covers a proposed relationship for battery development."
+  },
+  {
+    "code": "0cb8ced4375e",
+    "panel": "action",
+    "state": "reported",
+    "action": "mention",
+    "note": "The interruption concerns the reinvestment plan alone."
+  },
+  {
+    "code": "0ced4a9394a8",
+    "panel": "action",
+    "state": "tentative",
+    "action": "declare",
+    "note": "The issuer describes a future declaration as an intention."
+  },
+  {
+    "code": "0ecf1bf6c7f8",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The issuer reports expirations and results of two debt tenders."
+  },
+  {
+    "code": "0f5f512b8c6b",
+    "panel": "action",
+    "state": "negated",
+    "action": "none",
+    "note": "The company explicitly disclaims transaction plans with the named parties."
+  },
+  {
+    "code": "11c83c3d2ea8",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The release reports outcomes in a study of a treatment."
+  },
+  {
+    "code": "133fa279bb5e",
+    "panel": "action",
+    "state": "reported",
+    "action": "resume",
+    "note": "Quarterly payments were reinstated."
+  },
+  {
+    "code": "14a005ed1f50",
+    "panel": "action",
+    "state": "reported",
+    "action": "increase",
+    "note": "The issuer raised its quarterly rate between two stated amounts."
+  },
+  {
+    "code": "15a3b8bedd64",
+    "panel": "action",
+    "state": "reported",
+    "action": "none",
+    "note": "Earnings calls were cancelled."
+  },
+  {
+    "code": "1609c8380e32",
+    "panel": "action",
+    "state": "reported",
+    "action": "suspend",
+    "note": "The savings estimate refers to a suspension, not a proposed cash amount."
+  },
+  {
+    "code": "1ae58f8c4e23",
+    "panel": "notice",
+    "subject": "gap",
+    "note": "Shareholders received an update, but no corporate action or subject is identified."
+  },
+  {
+    "code": "1c112232cbf2",
+    "panel": "action",
+    "state": "negated",
+    "action": "declare",
+    "note": "Directors specifically decided against a final declaration."
+  },
+  {
+    "code": "1c1b0d12c086",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The updated investor materials discuss trial endpoints and their interpretation."
+  },
+  {
+    "code": "1cbc48e00f7d",
+    "panel": "action",
+    "state": "negated",
+    "action": "pay",
+    "note": "This share class explicitly pays no dividend."
+  },
+  {
+    "code": "1d556f30abf1",
+    "panel": "action",
+    "state": "reported",
+    "action": "maintain",
+    "note": "The board kept the rate at its previous level."
+  },
+  {
+    "code": "1da343224008",
+    "panel": "notice",
+    "subject": "named",
+    "note": "A subsidiary proposes adding to an existing series of senior notes."
+  },
+  {
+    "code": "1f8cf7c6b610",
+    "panel": "action",
+    "state": "tentative",
+    "action": "none",
+    "note": "Terms are still being negotiated and closing is uncertain."
+  },
+  {
+    "code": "23b315b252a6",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The notice concerns online access to a particular investor tax schedule."
+  },
+  {
+    "code": "25ee304f506d",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The release identifies a patient response in a named treatment program."
+  },
+  {
+    "code": "2835096db71a",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The passage describes litigation over worker classification."
+  },
+  {
+    "code": "296713c5faac",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The excerpt identifies a bank merger agreement and associated name change."
+  },
+  {
+    "code": "297bdb461219",
+    "panel": "action",
+    "state": "negated",
+    "action": "none",
+    "note": "The officer has received no remuneration."
+  },
+  {
+    "code": "29b94231183f",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The issuer reports availability of options on its stock."
+  },
+  {
+    "code": "2ba7bf01d159",
+    "panel": "action",
+    "state": "tentative",
+    "action": "mention",
+    "note": "Expected funding sources are described. The cancellation concerns shares."
+  },
+  {
+    "code": "2e02c5620ef8",
+    "panel": "action",
+    "state": "negated",
+    "action": "declare",
+    "note": "The issuer denies both declaration and payment of preferred dividends."
+  },
+  {
+    "code": "2e4f1b8a5057",
+    "panel": "notice",
+    "subject": "named",
+    "note": "A definitive acquisition agreement and a related investor webinar are both identified."
+  },
+  {
+    "code": "2fc48e4bc695",
+    "panel": "notice",
+    "subject": "named",
+    "note": "A board approved an expansion of a specific mining operation."
+  },
+  {
+    "code": "31104e0f0133",
+    "panel": "action",
+    "state": "reported",
+    "action": "suspend",
+    "note": "Alongside a skipped quarter the board decided to pause future dividends."
+  },
+  {
+    "code": "31fb0fedea26",
+    "panel": "action",
+    "state": "reported",
+    "action": "suspend",
+    "note": "An agreed pause covers regular dividends until closing."
+  },
+  {
+    "code": "394f665e4c55",
+    "panel": "action",
+    "state": "reported",
+    "action": "reduce",
+    "note": "The new declared rate is explicitly lower."
+  },
+  {
+    "code": "3abe9d438a93",
+    "panel": "notice",
+    "subject": "named",
+    "note": "A subsidiary reports the outcome of cash tenders for debt."
+  },
+  {
+    "code": "3e8df064f08e",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The company launched tenders for several note series."
+  },
+  {
+    "code": "3f74c55158a6",
+    "panel": "action",
+    "state": "reported",
+    "action": "suspend",
+    "note": "Payments are currently paused. Restart and cuts are hypothetical."
+  },
+  {
+    "code": "400a236bb674",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The company posted an investor presentation and plans a related letter."
+  },
+  {
+    "code": "41274e779f68",
+    "panel": "action",
+    "state": "reported",
+    "action": "increase",
+    "note": "The company states a percentage raise."
+  },
+  {
+    "code": "427e750a25b3",
+    "panel": "action",
+    "state": "reported",
+    "action": "cancel",
+    "note": "An earlier share dividend was subsequently reversed."
+  },
+  {
+    "code": "42aea8efee47",
+    "panel": "action",
+    "state": "reported",
+    "action": "cancel",
+    "note": "Processing difficulties caused withdrawal of the payout."
+  },
+  {
+    "code": "43ad64c5cbd8",
+    "panel": "notice",
+    "subject": "named",
+    "note": "Directors received a proposal to take the issuer private."
+  },
+  {
+    "code": "44160fb8e9b4",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The passage identifies a completed initial public offering of units."
+  },
+  {
+    "code": "44e37a3e382b",
+    "panel": "action",
+    "state": "reported",
+    "action": "resume",
+    "note": "A quarterly dividend restart accompanies acquisition news."
+  },
+  {
+    "code": "46047f93cae0",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The company refers to a specified merger with a trading platform."
+  },
+  {
+    "code": "497383046f5f",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The issuer identifies materials for a scheduled investor webinar."
+  },
+  {
+    "code": "4c54edc07b23",
+    "panel": "action",
+    "state": "reported",
+    "action": "increase",
+    "note": "The board approved a higher dividend with a scheduled date."
+  },
+  {
+    "code": "4cc58fb7e49b",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The release identifies a revised corporate presentation."
+  },
+  {
+    "code": "4cc6c7066924",
+    "panel": "action",
+    "state": "reported",
+    "action": "suspend",
+    "note": "Preferred stock payments were halted to conserve cash."
+  },
+  {
+    "code": "4f3f31509980",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The first paragraph describes a proposed combination under a merger agreement."
+  },
+  {
+    "code": "4f45f6952b09",
+    "panel": "action",
+    "state": "reported",
+    "action": "none",
+    "note": "A legal filing requested reversal of awards."
+  },
+  {
+    "code": "528812af6adc",
+    "panel": "action",
+    "state": "negated",
+    "action": "none",
+    "note": "The denial involves mineral reserves, not shareholder payments."
+  },
+  {
+    "code": "540dd7fd164d",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The board gives timing and alternatives for an announced distribution."
+  },
+  {
+    "code": "55198d23fb86",
+    "panel": "action",
+    "state": "reported",
+    "action": "none",
+    "note": "The issuer cancelled its earnings call after merger news."
+  },
+  {
+    "code": "558aaef596e9",
+    "panel": "action",
+    "state": "reported",
+    "action": "declare",
+    "note": "Directors authorized a fourth quarter cash distribution."
+  },
+  {
+    "code": "567f430b539a",
+    "panel": "notice",
+    "subject": "named",
+    "note": "This names quarterly portfolio activity and a capital allocation presentation."
+  },
+  {
+    "code": "57bec561d7b8",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The company reports interim clinical study data."
+  },
+  {
+    "code": "583495544d13",
+    "panel": "action",
+    "state": "tentative",
+    "action": "pay",
+    "note": "A payment is expected before closing."
+  },
+  {
+    "code": "58463c4e07a9",
+    "panel": "notice",
+    "subject": "named",
+    "note": "Regulators accepted a new submission for review. Approval is not established."
+  },
+  {
+    "code": "5a8928554b12",
+    "panel": "notice",
+    "subject": "named",
+    "note": "Trustees declared distributions on several share classes."
+  },
+  {
+    "code": "5aa03bbf6439",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The board extended the deadline for an existing repurchase program."
+  },
+  {
+    "code": "5ac2def5074e",
+    "panel": "action",
+    "state": "negated",
+    "action": "none",
+    "note": "No monthly cash distribution will be declared. Dividend status is unspecified."
+  },
+  {
+    "code": "5ae786666075",
+    "panel": "notice",
+    "subject": "named",
+    "note": "This names both tenders for older debt and new financing."
+  },
+  {
+    "code": "5b43a4161f8c",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The presentation concerns an analysis used to design a trial."
+  },
+  {
+    "code": "5bdd97a37efe",
+    "panel": "action",
+    "state": "tentative",
+    "action": "declare",
+    "note": "A proposed declaration depends on approval and another condition."
+  },
+  {
+    "code": "618ed17ef9fd",
+    "panel": "action",
+    "state": "reported",
+    "action": "declare",
+    "note": "A dated quarterly declaration by the board."
+  },
+  {
+    "code": "632c1201a23e",
+    "panel": "action",
+    "state": "negated",
+    "action": "none",
+    "note": "The company explicitly denies receipt of a written decision."
+  },
+  {
+    "code": "634048710a16",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The directors declared a special distribution and excluded reinvestment."
+  },
+  {
+    "code": "641887a574db",
+    "panel": "action",
+    "state": "tentative",
+    "action": "none",
+    "note": "The board has yet to select an alternative."
+  },
+  {
+    "code": "64ccbbbf5dc5",
+    "panel": "action",
+    "state": "tentative",
+    "action": "none",
+    "note": "Contract termination is subject to specific events."
+  },
+  {
+    "code": "64f7d69d96a1",
+    "panel": "notice",
+    "subject": "named",
+    "note": "A signed agreement concerns promotion of a travel product line."
+  },
+  {
+    "code": "67bd4c7dd078",
+    "panel": "action",
+    "state": "reported",
+    "action": "suspend",
+    "note": "The board halted a regular payment indefinitely."
+  },
+  {
+    "code": "68599282ce9e",
+    "panel": "notice",
+    "subject": "gap",
+    "note": "A release date and exhibit number appear with no description of the news."
+  },
+  {
+    "code": "69dcbbed8723",
+    "panel": "action",
+    "state": "tentative",
+    "action": "pay",
+    "note": "Next quarter payment is an expectation."
+  },
+  {
+    "code": "6ae8e65210ac",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The disclosure describes tenders for two types of subsidiary debt."
+  },
+  {
+    "code": "6eb9fb06f800",
+    "panel": "action",
+    "state": "reported",
+    "action": "mention",
+    "note": "Fewer shares held explain less dividend income, with no stated rate change."
+  },
+  {
+    "code": "6f6bc722308e",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The release title identifies a completed retail real estate sale."
+  },
+  {
+    "code": "723baf10d405",
+    "panel": "action",
+    "state": "negated",
+    "action": "none",
+    "note": "Investors rejected a proposal."
+  },
+  {
+    "code": "72a4156abf7d",
+    "panel": "action",
+    "state": "reported",
+    "action": "increase",
+    "note": "The board raised the quarterly amount again."
+  },
+  {
+    "code": "75725b5785f1",
+    "panel": "action",
+    "state": "reported",
+    "action": "declare",
+    "note": "A special distribution was authorized."
+  },
+  {
+    "code": "798260ca6760",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The text identifies an earlier public offering, including the unit structure."
+  },
+  {
+    "code": "7ae10effbae3",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The issuer updates its sales and profit expectations for a specific quarter."
+  },
+  {
+    "code": "7d9ff7b75d74",
+    "panel": "action",
+    "state": "unclear",
+    "action": "multiple",
+    "note": "The board retains several policy options without exercising one."
+  },
+  {
+    "code": "7e5ec818c6c8",
+    "panel": "action",
+    "state": "reported",
+    "action": "none",
+    "note": "The regulator reversed an order concerning products."
+  },
+  {
+    "code": "7f3b5d786955",
+    "panel": "notice",
+    "subject": "named",
+    "note": "Both the acquisition closing and a buyback update appear in the passage."
+  },
+  {
+    "code": "85245a1b937b",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The issuer reports results after its debt tenders expired."
+  },
+  {
+    "code": "8537d7421640",
+    "panel": "action",
+    "state": "tentative",
+    "action": "resume",
+    "note": "Reinstatement depends on further director approval."
+  },
+  {
+    "code": "88dfbfc72886",
+    "panel": "action",
+    "state": "tentative",
+    "action": "none",
+    "note": "The choice and completion of an alternative remain open."
+  },
+  {
+    "code": "8a925b911748",
+    "panel": "action",
+    "state": "unclear",
+    "action": "none",
+    "note": "A question about possible deals supplies no answer from the issuer."
+  },
+  {
+    "code": "8baee9c6fa1c",
+    "panel": "action",
+    "state": "negated",
+    "action": "pay",
+    "note": "Payment is explicitly barred until cumulative profits recover."
+  },
+  {
+    "code": "8be05e5e97ad",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The agreement concerns a service for members of a health plan."
+  },
+  {
+    "code": "9052ff41214b",
+    "panel": "action",
+    "state": "reported",
+    "action": "suspend",
+    "note": "A halt affects the specified preferred shares."
+  },
+  {
+    "code": "90c862972a59",
+    "panel": "action",
+    "state": "reported",
+    "action": "increase",
+    "note": "The board states a percentage increase."
+  },
+  {
+    "code": "91e3a40fe443",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The issuer describes a dividend increase with payment and record dates."
+  },
+  {
+    "code": "9308b3a53133",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The company identifies tenders for outstanding debt through a subsidiary."
+  },
+  {
+    "code": "938351ddaa5d",
+    "panel": "action",
+    "state": "tentative",
+    "action": "none",
+    "note": "Clinical work is planned."
+  },
+  {
+    "code": "95970e634ee5",
+    "panel": "action",
+    "state": "reported",
+    "action": "none",
+    "note": "A scheduled conference call was called off."
+  },
+  {
+    "code": "96795776cc2f",
+    "panel": "action",
+    "state": "reported",
+    "action": "declare",
+    "note": "The company declared a preferred cash dividend."
+  },
+  {
+    "code": "96892238a781",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The issuer reports trial data and a related investor webinar."
+  },
+  {
+    "code": "9cd1d42cbd5d",
+    "panel": "notice",
+    "subject": "named",
+    "note": "Supplementary proxy disclosures describe a shareholder lawsuit."
+  },
+  {
+    "code": "9eaaa5b31b04",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The text describes the outcome of tenders for two debt series."
+  },
+  {
+    "code": "9ffa5590fa0c",
+    "panel": "notice",
+    "subject": "named",
+    "note": "A named conference and dated investor meetings are identifiable. The business update itself is vague."
+  },
+  {
+    "code": "a212b986a580",
+    "panel": "action",
+    "state": "reported",
+    "action": "declare",
+    "note": "The announcement includes an explicit board declaration."
+  },
+  {
+    "code": "a5014a5c9c2d",
+    "panel": "action",
+    "state": "reported",
+    "action": "none",
+    "note": "Commitment amounts changed."
+  },
+  {
+    "code": "a74890daab87",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The company describes the launch of an expanded access program."
+  },
+  {
+    "code": "a7773c8abc23",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The notice announces redemption of a class of preferred shares."
+  },
+  {
+    "code": "aa4c7d817269",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The update gives the subjects of rent collections and occupancy."
+  },
+  {
+    "code": "aa61023c7663",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The update identifies a transaction with another named company."
+  },
+  {
+    "code": "aa7790a01e3d",
+    "panel": "action",
+    "state": "reported",
+    "action": "resume",
+    "note": "The explicit restart takes precedence over the routine declaration."
+  },
+  {
+    "code": "ac550579cef8",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The announcement concerns the reopening of specific facilities following a hurricane."
+  },
+  {
+    "code": "ad0633bf99e0",
+    "panel": "action",
+    "state": "reported",
+    "action": "reduce",
+    "note": "The company had announced a lower quarterly amount."
+  },
+  {
+    "code": "ad4d3747c6b1",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The call covers an industrial collaboration and launch of an operating company."
+  },
+  {
+    "code": "b5d12b59e8e7",
+    "panel": "action",
+    "state": "tentative",
+    "action": "reduce",
+    "note": "A cut depends on failure to obtain a waiver."
+  },
+  {
+    "code": "ba745457d19a",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The issuer identifies a new presentation for investors."
+  },
+  {
+    "code": "c36131b1e416",
+    "panel": "action",
+    "state": "tentative",
+    "action": "none",
+    "note": "Transaction completion is expressly uncertain."
+  },
+  {
+    "code": "c7347bb5c322",
+    "panel": "action",
+    "state": "reported",
+    "action": "cancel",
+    "note": "A dividend was cancelled alongside guidance withdrawal."
+  },
+  {
+    "code": "c853e526c196",
+    "panel": "action",
+    "state": "negated",
+    "action": "none",
+    "note": "There is no current plan for a direct replacement."
+  },
+  {
+    "code": "c899c0622187",
+    "panel": "notice",
+    "subject": "named",
+    "note": "Filing of a specific annual report for a named year is identifiable. The general update adds no details."
+  },
+  {
+    "code": "cbfda3c447b2",
+    "panel": "action",
+    "state": "reported",
+    "action": "none",
+    "note": "The partnership reduced its distribution without identifying a dividend."
+  },
+  {
+    "code": "cc56d923e297",
+    "panel": "notice",
+    "subject": "named",
+    "note": "Subsidiaries commenced debt tenders with a combined cap."
+  },
+  {
+    "code": "ce0fad8bc1bf",
+    "panel": "action",
+    "state": "reported",
+    "action": "suspend",
+    "note": "A transaction agreement immediately halts the quarterly payment."
+  },
+  {
+    "code": "ce84eb5e1973",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The passage describes the results of a late-stage study."
+  },
+  {
+    "code": "d355141475e8",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The issuer updated a presentation for investor meetings."
+  },
+  {
+    "code": "d3ac270108d6",
+    "panel": "notice",
+    "subject": "named",
+    "note": "A financing memorandum describes a loan subject to closing conditions."
+  },
+  {
+    "code": "db24d1bdf666",
+    "panel": "action",
+    "state": "tentative",
+    "action": "none",
+    "note": "The planned start concerns a clinical study."
+  },
+  {
+    "code": "dbfeb81c784d",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The issuer discusses data about an investigational compound."
+  },
+  {
+    "code": "dd19dca1ebdb",
+    "panel": "action",
+    "state": "tentative",
+    "action": "declare",
+    "note": "Board declaration and final terms remain conditional."
+  },
+  {
+    "code": "deb42d500343",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The release announces a launch of two consumer products."
+  },
+  {
+    "code": "e00119cf5fbd",
+    "panel": "action",
+    "state": "negated",
+    "action": "declare",
+    "note": "The issuer rules out a declaration this quarter."
+  },
+  {
+    "code": "e7fec22a582d",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The issuer reports an acquisition closing and explains its funding."
+  },
+  {
+    "code": "ea5ac29ceb75",
+    "panel": "notice",
+    "subject": "named",
+    "note": "Subsidiaries began tenders for multiple series of senior debt."
+  },
+  {
+    "code": "ec9f4094612c",
+    "panel": "action",
+    "state": "tentative",
+    "action": "mention",
+    "note": "The issuer identifies a proposed dividend among future matters."
+  },
+  {
+    "code": "ee92cf0380cb",
+    "panel": "action",
+    "state": "negated",
+    "action": "none",
+    "note": "No final purchase agreement has been signed. The acquisition is pending."
+  },
+  {
+    "code": "f05226c543e5",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The issuer changed the deadline and a trigger for outstanding warrants."
+  },
+  {
+    "code": "f058e13df5a1",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The regulator limited trial enrollment pending further study data."
+  },
+  {
+    "code": "f22204ab152f",
+    "panel": "notice",
+    "subject": "gap",
+    "note": "The letter and corporate update are referenced without any specific news."
+  },
+  {
+    "code": "f30d0f801f82",
+    "panel": "action",
+    "state": "reported",
+    "action": "declare",
+    "note": "A board declaration includes future entitlement and payment dates."
+  },
+  {
+    "code": "f57b5ccb0917",
+    "panel": "action",
+    "state": "negated",
+    "action": "none",
+    "note": "No award was made in connection with an appointment."
+  },
+  {
+    "code": "f5dbd102f188",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The notice covers technology, patents and research capacity."
+  },
+  {
+    "code": "f72e302bc18f",
+    "panel": "action",
+    "state": "reported",
+    "action": "increase",
+    "note": "The board adopted a higher quarterly dividend."
+  },
+  {
+    "code": "f7e26c2e9319",
+    "panel": "notice",
+    "subject": "named",
+    "note": "The issuer priced concurrent offerings of common and preferred shares."
+  },
+  {
+    "code": "f8b4676edfcc",
+    "panel": "action",
+    "state": "reported",
+    "action": "increase",
+    "note": "The issuer raised the rate alongside a larger buyback."
+  },
+  {
+    "code": "f92372f0e509",
+    "panel": "action",
+    "state": "reported",
+    "action": "reduce",
+    "note": "A dividend cut accompanies guidance and repurchase news."
+  },
+  {
+    "code": "f98a609908a7",
+    "panel": "action",
+    "state": "reported",
+    "action": "increase",
+    "note": "The present raise follows a historical restart."
+  },
+  {
+    "code": "fc07dc9b7ced",
+    "panel": "action",
+    "state": "reported",
+    "action": "suspend",
+    "note": "Expected savings refer to a suspension."
+  }
+]
