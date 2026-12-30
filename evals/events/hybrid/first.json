@@ -1,0 +1,1026 @@
+{
+  "panels": {
+    "wording": {
+      "panel": "wording",
+      "total": 96,
+      "readable": 96,
+      "baseline": "previous",
+      "methods": {
+        "previous": {
+          "correct": 63,
+          "status": 68,
+          "dividend": 29,
+          "unsafe": 0
+        },
+        "local": {
+          "correct": 63,
+          "status": 68,
+          "dividend": 29,
+          "unsafe": 0
+        },
+        "model": {
+          "correct": 58,
+          "status": 67,
+          "dividend": 26,
+          "unsafe": 4
+        },
+        "hybrid": {
+          "correct": 63,
+          "status": 69,
+          "dividend": 31,
+          "unsafe": 0
+        }
+      },
+      "fixed": 8,
+      "lost": 8,
+      "atRisk": 45,
+      "dividends": 43,
+      "classes": [
+        {
+          "field": "state",
+          "value": "reported",
+          "n": 33,
+          "previous": 21,
+          "local": 21,
+          "model": 26,
+          "hybrid": 21
+        },
+        {
+          "field": "state",
+          "value": "negated",
+          "n": 16,
+          "previous": 14,
+          "local": 14,
+          "model": 11,
+          "hybrid": 14
+        },
+        {
+          "field": "state",
+          "value": "tentative",
+          "n": 29,
+          "previous": 25,
+          "local": 25,
+          "model": 22,
+          "hybrid": 25
+        },
+        {
+          "field": "state",
+          "value": "unclear",
+          "n": 18,
+          "previous": 8,
+          "local": 8,
+          "model": 8,
+          "hybrid": 9
+        },
+        {
+          "field": "action",
+          "value": "declare",
+          "n": 9,
+          "previous": 8,
+          "local": 8,
+          "model": 5,
+          "hybrid": 6
+        },
+        {
+          "field": "action",
+          "value": "announce",
+          "n": 0,
+          "previous": 0,
+          "local": 0,
+          "model": 0,
+          "hybrid": 0
+        },
+        {
+          "field": "action",
+          "value": "increase",
+          "n": 7,
+          "previous": 7,
+          "local": 7,
+          "model": 7,
+          "hybrid": 7
+        },
+        {
+          "field": "action",
+          "value": "reduce",
+          "n": 2,
+          "previous": 0,
+          "local": 0,
+          "model": 2,
+          "hybrid": 1
+        },
+        {
+          "field": "action",
+          "value": "suspend",
+          "n": 3,
+          "previous": 3,
+          "local": 3,
+          "model": 3,
+          "hybrid": 3
+        },
+        {
+          "field": "action",
+          "value": "cancel",
+          "n": 0,
+          "previous": 0,
+          "local": 0,
+          "model": 0,
+          "hybrid": 0
+        },
+        {
+          "field": "action",
+          "value": "resume",
+          "n": 0,
+          "previous": 0,
+          "local": 0,
+          "model": 0,
+          "hybrid": 0
+        },
+        {
+          "field": "action",
+          "value": "initiate",
+          "n": 4,
+          "previous": 2,
+          "local": 2,
+          "model": 1,
+          "hybrid": 3
+        },
+        {
+          "field": "action",
+          "value": "maintain",
+          "n": 1,
+          "previous": 1,
+          "local": 1,
+          "model": 0,
+          "hybrid": 1
+        },
+        {
+          "field": "action",
+          "value": "pay",
+          "n": 7,
+          "previous": 3,
+          "local": 3,
+          "model": 5,
+          "hybrid": 5
+        },
+        {
+          "field": "action",
+          "value": "mention",
+          "n": 5,
+          "previous": 4,
+          "local": 4,
+          "model": 3,
+          "hybrid": 5
+        },
+        {
+          "field": "action",
+          "value": "multiple",
+          "n": 5,
+          "previous": 1,
+          "local": 1,
+          "model": 0,
+          "hybrid": 0
+        },
+        {
+          "field": "action",
+          "value": "none",
+          "n": 53,
+          "previous": 53,
+          "local": 53,
+          "model": 48,
+          "hybrid": 53
+        }
+      ],
+      "timing": {
+        "sent": 96,
+        "requested": 85,
+        "accepted": 86,
+        "used": 65,
+        "method": {
+          "previous": {
+            "calls": 0,
+            "accepted": 0,
+            "invalid": 0,
+            "errors": 0,
+            "priced": 0,
+            "input": 0,
+            "cached": 0,
+            "output": 0,
+            "usd": [
+              0,
+              0
+            ],
+            "n": 96,
+            "mean": 0.1514,
+            "p50": 0.1187,
+            "p95": 0.4106
+          },
+          "local": {
+            "calls": 0,
+            "accepted": 0,
+            "invalid": 0,
+            "errors": 0,
+            "priced": 0,
+            "input": 0,
+            "cached": 0,
+            "output": 0,
+            "usd": [
+              0,
+              0
+            ],
+            "n": 96,
+            "mean": 0.1934,
+            "p50": 0.1612,
+            "p95": 0.4848
+          },
+          "model": {
+            "calls": 96,
+            "accepted": 86,
+            "invalid": 10,
+            "errors": 0,
+            "priced": 96,
+            "input": 59175,
+            "cached": 39808,
+            "output": 1481,
+            "usd": [
+              0.003913074,
+              0.007826148
+            ],
+            "n": 96,
+            "mean": 397.7396,
+            "p50": 365,
+            "p95": 640
+          },
+          "hybrid": {
+            "calls": 85,
+            "accepted": 76,
+            "invalid": 9,
+            "errors": 0,
+            "priced": 85,
+            "input": 52526,
+            "cached": 35456,
+            "output": 1311,
+            "usd": [
+              0.003453468,
+              0.006906936
+            ],
+            "n": 96,
+            "mean": 352.8983,
+            "p50": 362.3265,
+            "p95": 618.473
+          }
+        }
+      }
+    },
+    "subject": {
+      "panel": "subject",
+      "total": 96,
+      "readable": 96,
+      "baseline": "previous",
+      "methods": {
+        "previous": {
+          "correct": 61,
+          "paused": 35,
+          "admitted": 0
+        },
+        "local": {
+          "correct": 61,
+          "paused": 35,
+          "admitted": 0
+        },
+        "model": {
+          "correct": 87,
+          "paused": 6,
+          "admitted": 0
+        },
+        "hybrid": {
+          "correct": 84,
+          "paused": 12,
+          "admitted": 0
+        }
+      },
+      "fixed": 23,
+      "lost": 0,
+      "gaps": 12,
+      "newGaps": 0,
+      "classes": [],
+      "timing": {
+        "sent": 96,
+        "requested": 71,
+        "accepted": 93,
+        "used": 53,
+        "method": {
+          "previous": {
+            "calls": 0,
+            "accepted": 0,
+            "invalid": 0,
+            "errors": 0,
+            "priced": 0,
+            "input": 0,
+            "cached": 0,
+            "output": 0,
+            "usd": [
+              0,
+              0
+            ],
+            "n": 96,
+            "mean": 0.3732,
+            "p50": 0.3269,
+            "p95": 0.804
+          },
+          "local": {
+            "calls": 0,
+            "accepted": 0,
+            "invalid": 0,
+            "errors": 0,
+            "priced": 0,
+            "input": 0,
+            "cached": 0,
+            "output": 0,
+            "usd": [
+              0,
+              0
+            ],
+            "n": 96,
+            "mean": 0.4938,
+            "p50": 0.4368,
+            "p95": 1.0632
+          },
+          "model": {
+            "calls": 96,
+            "accepted": 93,
+            "invalid": 3,
+            "errors": 0,
+            "priced": 96,
+            "input": 67452,
+            "cached": 46720,
+            "output": 1436,
+            "usd": [
+              0.00411156,
+              0.00822312
+            ],
+            "n": 96,
+            "mean": 409.875,
+            "p50": 387,
+            "p95": 603
+          },
+          "hybrid": {
+            "calls": 71,
+            "accepted": 68,
+            "invalid": 3,
+            "errors": 0,
+            "priced": 71,
+            "input": 51239,
+            "cached": 35584,
+            "output": 1068,
+            "usd": [
+              0.003095802,
+              0.006191604
+            ],
+            "n": 96,
+            "mean": 307.7613,
+            "p50": 347.937,
+            "p95": 601.2763
+          }
+        }
+      }
+    },
+    "scope": {
+      "panel": "scope",
+      "total": 60,
+      "readable": 56,
+      "baseline": "local",
+      "methods": {
+        "previous": {
+          "correct": 20
+        },
+        "local": {
+          "correct": 46
+        },
+        "model": {
+          "correct": 52
+        },
+        "hybrid": {
+          "correct": 50
+        }
+      },
+      "fixed": 4,
+      "lost": 0,
+      "single": 20,
+      "mixed": 35,
+      "classes": [
+        {
+          "field": "scope",
+          "value": "missing",
+          "n": 1,
+          "previous": 0,
+          "local": 0,
+          "model": 1,
+          "hybrid": 1
+        },
+        {
+          "field": "scope",
+          "value": "one",
+          "n": 20,
+          "previous": 20,
+          "local": 18,
+          "model": 19,
+          "hybrid": 19
+        },
+        {
+          "field": "scope",
+          "value": "mixed",
+          "n": 35,
+          "previous": 0,
+          "local": 28,
+          "model": 32,
+          "hybrid": 30
+        }
+      ],
+      "timing": {
+        "sent": 55,
+        "requested": 55,
+        "accepted": 54,
+        "used": 35,
+        "method": {
+          "previous": {
+            "calls": 0,
+            "accepted": 0,
+            "invalid": 0,
+            "errors": 0,
+            "priced": 0,
+            "input": 0,
+            "cached": 0,
+            "output": 0,
+            "usd": [
+              0,
+              0
+            ],
+            "n": 56,
+            "mean": 0.26,
+            "p50": 0.2617,
+            "p95": 0.4062
+          },
+          "local": {
+            "calls": 0,
+            "accepted": 0,
+            "invalid": 0,
+            "errors": 0,
+            "priced": 0,
+            "input": 0,
+            "cached": 0,
+            "output": 0,
+            "usd": [
+              0,
+              0
+            ],
+            "n": 56,
+            "mean": 0.3123,
+            "p50": 0.3206,
+            "p95": 0.501
+          },
+          "model": {
+            "calls": 55,
+            "accepted": 54,
+            "invalid": 1,
+            "errors": 0,
+            "priced": 55,
+            "input": 42257,
+            "cached": 27904,
+            "output": 863,
+            "usd": [
+              0.002754462,
+              0.005508924
+            ],
+            "n": 55,
+            "mean": 421.5455,
+            "p50": 380,
+            "p95": 626
+          },
+          "hybrid": {
+            "calls": 55,
+            "accepted": 54,
+            "invalid": 1,
+            "errors": 0,
+            "priced": 55,
+            "input": 42257,
+            "cached": 27904,
+            "output": 863,
+            "usd": [
+              0.002754462,
+              0.005508924
+            ],
+            "n": 56,
+            "mean": 414.8794,
+            "p50": 377.8588,
+            "p95": 627.018
+          }
+        }
+      }
+    },
+    "earlierWording": {
+      "panel": "wording",
+      "total": 128,
+      "readable": 128,
+      "baseline": "previous",
+      "methods": {
+        "previous": {
+          "correct": 97,
+          "status": 106,
+          "dividend": 77,
+          "unsafe": 0
+        },
+        "local": {
+          "correct": 98,
+          "status": 107,
+          "dividend": 77,
+          "unsafe": 0
+        },
+        "hybrid": {
+          "correct": 98,
+          "status": 112,
+          "dividend": 75,
+          "unsafe": 0
+        }
+      },
+      "fixed": 13,
+      "lost": 12,
+      "atRisk": 41,
+      "dividends": 91,
+      "classes": [
+        {
+          "field": "state",
+          "value": "reported",
+          "n": 67,
+          "previous": 55,
+          "local": 56,
+          "hybrid": 61
+        },
+        {
+          "field": "state",
+          "value": "negated",
+          "n": 19,
+          "previous": 19,
+          "local": 19,
+          "hybrid": 16
+        },
+        {
+          "field": "state",
+          "value": "tentative",
+          "n": 22,
+          "previous": 20,
+          "local": 20,
+          "hybrid": 20
+        },
+        {
+          "field": "state",
+          "value": "unclear",
+          "n": 20,
+          "previous": 12,
+          "local": 12,
+          "hybrid": 15
+        },
+        {
+          "field": "action",
+          "value": "declare",
+          "n": 19,
+          "previous": 18,
+          "local": 18,
+          "hybrid": 14
+        },
+        {
+          "field": "action",
+          "value": "announce",
+          "n": 2,
+          "previous": 2,
+          "local": 2,
+          "hybrid": 2
+        },
+        {
+          "field": "action",
+          "value": "increase",
+          "n": 8,
+          "previous": 8,
+          "local": 8,
+          "hybrid": 8
+        },
+        {
+          "field": "action",
+          "value": "reduce",
+          "n": 6,
+          "previous": 4,
+          "local": 4,
+          "hybrid": 6
+        },
+        {
+          "field": "action",
+          "value": "suspend",
+          "n": 8,
+          "previous": 7,
+          "local": 7,
+          "hybrid": 8
+        },
+        {
+          "field": "action",
+          "value": "cancel",
+          "n": 3,
+          "previous": 2,
+          "local": 2,
+          "hybrid": 3
+        },
+        {
+          "field": "action",
+          "value": "resume",
+          "n": 5,
+          "previous": 5,
+          "local": 5,
+          "hybrid": 5
+        },
+        {
+          "field": "action",
+          "value": "initiate",
+          "n": 9,
+          "previous": 8,
+          "local": 8,
+          "hybrid": 8
+        },
+        {
+          "field": "action",
+          "value": "maintain",
+          "n": 7,
+          "previous": 5,
+          "local": 5,
+          "hybrid": 4
+        },
+        {
+          "field": "action",
+          "value": "pay",
+          "n": 16,
+          "previous": 12,
+          "local": 12,
+          "hybrid": 12
+        },
+        {
+          "field": "action",
+          "value": "mention",
+          "n": 6,
+          "previous": 5,
+          "local": 5,
+          "hybrid": 5
+        },
+        {
+          "field": "action",
+          "value": "multiple",
+          "n": 2,
+          "previous": 1,
+          "local": 1,
+          "hybrid": 0
+        },
+        {
+          "field": "action",
+          "value": "none",
+          "n": 37,
+          "previous": 37,
+          "local": 37,
+          "hybrid": 37
+        }
+      ],
+      "timing": {
+        "requested": 96,
+        "used": 74,
+        "method": {
+          "previous": {
+            "calls": 0,
+            "accepted": 0,
+            "invalid": 0,
+            "errors": 0,
+            "priced": 0,
+            "input": 0,
+            "cached": 0,
+            "output": 0,
+            "usd": [
+              0,
+              0
+            ],
+            "n": 128,
+            "mean": 0.1734,
+            "p50": 0.1346,
+            "p95": 0.3974
+          },
+          "local": {
+            "calls": 0,
+            "accepted": 0,
+            "invalid": 0,
+            "errors": 0,
+            "priced": 0,
+            "input": 0,
+            "cached": 0,
+            "output": 0,
+            "usd": [
+              0,
+              0
+            ],
+            "n": 128,
+            "mean": 0.2099,
+            "p50": 0.1691,
+            "p95": 0.4625
+          },
+          "hybrid": {
+            "calls": 96,
+            "accepted": 84,
+            "invalid": 12,
+            "errors": 0,
+            "priced": 96,
+            "input": 59661,
+            "cached": 39680,
+            "output": 1463,
+            "usd": [
+              0.00399399,
+              0.00798798
+            ],
+            "n": 128,
+            "mean": 293.8164,
+            "p50": 344.6636,
+            "p95": 581.5639
+          }
+        }
+      }
+    },
+    "earlierSubject": {
+      "panel": "subject",
+      "total": 164,
+      "readable": 164,
+      "baseline": "previous",
+      "methods": {
+        "previous": {
+          "correct": 125,
+          "paused": 37,
+          "admitted": 0
+        },
+        "local": {
+          "correct": 127,
+          "paused": 37,
+          "admitted": 0
+        },
+        "hybrid": {
+          "correct": 153,
+          "paused": 11,
+          "admitted": 0
+        }
+      },
+      "fixed": 30,
+      "lost": 2,
+      "gaps": 26,
+      "newGaps": 0,
+      "classes": [],
+      "timing": {
+        "requested": 117,
+        "used": 79,
+        "method": {
+          "previous": {
+            "calls": 0,
+            "accepted": 0,
+            "invalid": 0,
+            "errors": 0,
+            "priced": 0,
+            "input": 0,
+            "cached": 0,
+            "output": 0,
+            "usd": [
+              0,
+              0
+            ],
+            "n": 164,
+            "mean": 0.3165,
+            "p50": 0.3053,
+            "p95": 0.6784
+          },
+          "local": {
+            "calls": 0,
+            "accepted": 0,
+            "invalid": 0,
+            "errors": 0,
+            "priced": 0,
+            "input": 0,
+            "cached": 0,
+            "output": 0,
+            "usd": [
+              0,
+              0
+            ],
+            "n": 164,
+            "mean": 0.4125,
+            "p50": 0.4036,
+            "p95": 0.8952
+          },
+          "hybrid": {
+            "calls": 117,
+            "accepted": 108,
+            "invalid": 9,
+            "errors": 0,
+            "priced": 117,
+            "input": 84525,
+            "cached": 58368,
+            "output": 1767,
+            "usd": [
+              0.005158854,
+              0.010317708
+            ],
+            "n": 164,
+            "mean": 290.1223,
+            "p50": 351.9519,
+            "p95": 562.7528
+          }
+        }
+      }
+    },
+    "replay": {
+      "panel": "subject",
+      "total": 35,
+      "readable": 35,
+      "baseline": "previous",
+      "methods": {
+        "previous": {
+          "correct": 35,
+          "paused": 0,
+          "admitted": 0
+        },
+        "local": {
+          "correct": 35,
+          "paused": 0,
+          "admitted": 0
+        },
+        "hybrid": {
+          "correct": 33,
+          "paused": 2,
+          "admitted": 0
+        }
+      },
+      "fixed": 0,
+      "lost": 2,
+      "gaps": 4,
+      "newGaps": 0,
+      "classes": [],
+      "timing": {
+        "requested": 27,
+        "used": 19,
+        "method": {
+          "previous": {
+            "calls": 0,
+            "accepted": 0,
+            "invalid": 0,
+            "errors": 0,
+            "priced": 0,
+            "input": 0,
+            "cached": 0,
+            "output": 0,
+            "usd": [
+              0,
+              0
+            ],
+            "n": 35,
+            "mean": 0.3253,
+            "p50": 0.2951,
+            "p95": 0.6256
+          },
+          "local": {
+            "calls": 0,
+            "accepted": 0,
+            "invalid": 0,
+            "errors": 0,
+            "priced": 0,
+            "input": 0,
+            "cached": 0,
+            "output": 0,
+            "usd": [
+              0,
+              0
+            ],
+            "n": 35,
+            "mean": 0.4401,
+            "p50": 0.4225,
+            "p95": 0.8649
+          },
+          "hybrid": {
+            "calls": 27,
+            "accepted": 26,
+            "invalid": 1,
+            "errors": 0,
+            "priced": 27,
+            "input": 20081,
+            "cached": 13696,
+            "output": 414,
+            "usd": [
+              0.001247238,
+              0.002494476
+            ],
+            "n": 35,
+            "mean": 323.5103,
+            "p50": 358.3007,
+            "p95": 589.2648
+          }
+        }
+      }
+    }
+  },
+  "stats": {
+    "sent": 247,
+    "requested": 211,
+    "accepted": 233,
+    "used": 153,
+    "method": {
+      "previous": {
+        "calls": 0,
+        "accepted": 0,
+        "invalid": 0,
+        "errors": 0,
+        "priced": 0,
+        "input": 0,
+        "cached": 0,
+        "output": 0,
+        "usd": [
+          0,
+          0
+        ],
+        "n": 248,
+        "mean": 0.2618,
+        "p50": 0.2171,
+        "p95": 0.6809
+      },
+      "local": {
+        "calls": 0,
+        "accepted": 0,
+        "invalid": 0,
+        "errors": 0,
+        "priced": 0,
+        "input": 0,
+        "cached": 0,
+        "output": 0,
+        "usd": [
+          0,
+          0
+        ],
+        "n": 248,
+        "mean": 0.3365,
+        "p50": 0.2724,
+        "p95": 0.8879
+      },
+      "model": {
+        "calls": 247,
+        "accepted": 233,
+        "invalid": 14,
+        "errors": 0,
+        "priced": 247,
+        "input": 168884,
+        "cached": 114432,
+        "output": 3780,
+        "usd": [
+          0.010779096,
+          0.021558192
+        ],
+        "n": 247,
+        "mean": 407.7571,
+        "p50": 374,
+        "p95": 611
+      },
+      "hybrid": {
+        "calls": 211,
+        "accepted": 198,
+        "invalid": 13,
+        "errors": 0,
+        "priced": 211,
+        "input": 146022,
+        "cached": 98944,
+        "output": 3242,
+        "usd": [
+          0.009303732,
+          0.018607464
+        ],
+        "n": 248,
+        "mean": 349.4216,
+        "p50": 362.3265,
+        "p95": 601.2763
+      }
+    }
+  },
+  "release": {
+    "valid": false,
+    "reduced": false,
+    "subject": false,
+    "wording": false,
+    "scope": false
+  },
+  "experiment": {
+    "calls": 556,
+    "accepted": 517,
+    "invalid": 39,
+    "errors": 0,
+    "priced": 556,
+    "input": 372052,
+    "cached": 252672,
+    "output": 8464,
+    "usd": [
+      0.023743416,
+      0.047486832
+    ]
+  }
+}
