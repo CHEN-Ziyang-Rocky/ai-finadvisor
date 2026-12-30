@@ -1,0 +1,898 @@
+[
+  {
+    "code": "00566d6f7cdc",
+    "panel": "confirm",
+    "state": "unclear",
+    "action": "pay",
+    "note": "The bylaw permits a payment method without scheduling a distribution."
+  },
+  {
+    "code": "00ae6c4151e3",
+    "panel": "confirm",
+    "state": "tentative",
+    "action": "none",
+    "note": "The issuer has yet to choose exemptions."
+  },
+  {
+    "code": "05131f9adafc",
+    "panel": "confirm",
+    "state": "negated",
+    "action": "none",
+    "note": "Both parties declined to proceed with the advances."
+  },
+  {
+    "code": "08eada6b367d",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "none",
+    "note": "The issuer reaffirmed operating guidance."
+  },
+  {
+    "code": "0c76cfd466db",
+    "panel": "confirm",
+    "state": "negated",
+    "action": "none",
+    "note": "Shareholders rejected the independent chair proposal."
+  },
+  {
+    "code": "0cc5317b6be2",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "increase",
+    "note": "The board raised its common dividend."
+  },
+  {
+    "code": "0ce444bc869e",
+    "panel": "confirm",
+    "state": "tentative",
+    "action": "declare",
+    "note": "A sales agreement references anticipated declarations."
+  },
+  {
+    "code": "0de43a303fa1",
+    "panel": "confirm",
+    "state": "tentative",
+    "action": "none",
+    "note": "Restoring distributions requires approval and no specific dividend is named."
+  },
+  {
+    "code": "10df7e3a0d8a",
+    "panel": "confirm",
+    "state": "tentative",
+    "action": "none",
+    "note": "Strategic options are still under review."
+  },
+  {
+    "code": "1410f56dcb5f",
+    "panel": "confirm",
+    "state": "tentative",
+    "action": "declare",
+    "note": "The forward pricing formula uses dividends expected to be declared."
+  },
+  {
+    "code": "16ae75211239",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "reduce",
+    "note": "A lower rate paid by another institution reduced income."
+  },
+  {
+    "code": "1739ae9d6ac9",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "declare",
+    "note": "A board declaration supports the special dividend announcement."
+  },
+  {
+    "code": "21e088f7bf92",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "maintain",
+    "note": "The issuer maintained its rate alongside share repurchases."
+  },
+  {
+    "code": "2590fb2335a5",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "increase",
+    "note": "The board raised the quarterly amount."
+  },
+  {
+    "code": "28ba813fa7ec",
+    "panel": "confirm",
+    "state": "negated",
+    "action": "none",
+    "note": "There will be no monthly unit distribution. A dividend is not specified."
+  },
+  {
+    "code": "28d2b3a5a170",
+    "panel": "confirm",
+    "state": "tentative",
+    "action": "none",
+    "note": "An additional equity award awaits approval."
+  },
+  {
+    "code": "29291ff9ab1d",
+    "panel": "confirm",
+    "state": "unclear",
+    "action": "mention",
+    "note": "This is a general condition for future dividends."
+  },
+  {
+    "code": "2c77071879e0",
+    "panel": "confirm",
+    "state": "tentative",
+    "action": "pay",
+    "note": "Regular payments are described as an intention."
+  },
+  {
+    "code": "2eacfb8a04bf",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "announce",
+    "note": "The issuer announced a cash dividend without describing a board decision."
+  },
+  {
+    "code": "35a38968afc7",
+    "panel": "confirm",
+    "state": "tentative",
+    "action": "pay",
+    "note": "The payment before merger closing is an expectation."
+  },
+  {
+    "code": "361323346ea8",
+    "panel": "confirm",
+    "state": "unclear",
+    "action": "declare",
+    "note": "Future declaration and payment are discretionary."
+  },
+  {
+    "code": "383231095e71",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "initiate",
+    "note": "A new quarterly cash dividend appears in abbreviated form."
+  },
+  {
+    "code": "394409b4e93b",
+    "panel": "confirm",
+    "state": "unclear",
+    "action": "mention",
+    "note": "A financing list includes a reinvestment plan with no clear action."
+  },
+  {
+    "code": "3b12cdf6e5e9",
+    "panel": "confirm",
+    "state": "tentative",
+    "action": "pay",
+    "note": "The guidance mentions an intended first quarter payment."
+  },
+  {
+    "code": "418ac912b9ce",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "resume",
+    "note": "Directors voted to bring back quarterly dividends."
+  },
+  {
+    "code": "4194170d1f1b",
+    "panel": "confirm",
+    "state": "tentative",
+    "action": "resume",
+    "note": "Reinstatement is an expectation awaiting board approval."
+  },
+  {
+    "code": "42e141a657a1",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "declare",
+    "note": "Directors authorized a preferred dividend and the issuer declared it."
+  },
+  {
+    "code": "45abb329a2c2",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "declare",
+    "note": "The board authorized a preferred quarterly dividend with a payment schedule."
+  },
+  {
+    "code": "46b7f1a3bc2f",
+    "panel": "confirm",
+    "state": "negated",
+    "action": "none",
+    "note": "The company rules out a present plan to draw on the credit line."
+  },
+  {
+    "code": "49d336f46736",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "cancel",
+    "note": "An executed amendment eliminated the specified preferred dividend rights."
+  },
+  {
+    "code": "4f2f74b7d5f2",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "declare",
+    "note": "Directors declared a special payout funded from an escrow release."
+  },
+  {
+    "code": "4ffd78ca4d6e",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "cancel",
+    "note": "Directors rescinded an existing policy and discontinued cash dividends."
+  },
+  {
+    "code": "522301a35b4e",
+    "panel": "confirm",
+    "state": "unclear",
+    "action": "none",
+    "note": "The agreement describes a termination right, without its exercise."
+  },
+  {
+    "code": "530159b580a7",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "declare",
+    "note": "A board decision sets a special common dividend."
+  },
+  {
+    "code": "53316ff28959",
+    "panel": "confirm",
+    "state": "tentative",
+    "action": "none",
+    "note": "A search for a new accounting officer is planned."
+  },
+  {
+    "code": "553aabbed4a3",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "increase",
+    "note": "The speaker refers to a historical dividend increase."
+  },
+  {
+    "code": "55747b97e31b",
+    "panel": "confirm",
+    "state": "negated",
+    "action": "declare",
+    "note": "A merger agreement precludes the usual declaration."
+  },
+  {
+    "code": "574bd5c27d3c",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "none",
+    "note": "Cash salary payments resumed."
+  },
+  {
+    "code": "578880f24bd1",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "maintain",
+    "note": "The company kept its rate throughout the year."
+  },
+  {
+    "code": "5bf63df17c8e",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "suspend",
+    "note": "The company stopped its regular common cash dividends."
+  },
+  {
+    "code": "5cafdfbcd03f",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "reduce",
+    "note": "Directors approved a lower payout with both stock and cash components."
+  },
+  {
+    "code": "5cdac79e88c5",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "initiate",
+    "note": "The issuer launched a quarterly distribution program with board approval."
+  },
+  {
+    "code": "63d97d7aebb8",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "pay",
+    "note": "Owners approved a proposed distribution to be paid to shareholders."
+  },
+  {
+    "code": "65052240a378",
+    "panel": "confirm",
+    "state": "unclear",
+    "action": "none",
+    "note": "The board has discretion to end a program. No actual decision is stated."
+  },
+  {
+    "code": "653a3cd6233c",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "resume",
+    "note": "The speaker refers to a board decision to restore distributions."
+  },
+  {
+    "code": "65d508071748",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "suspend",
+    "note": "The company announced a pandemic-related pause."
+  },
+  {
+    "code": "68965e82bb04",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "suspend",
+    "note": "An immediate suspension is attributed to fleet investment needs."
+  },
+  {
+    "code": "68bd3cdf9ba0",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "initiate",
+    "note": "The speaker refers to an explicit decision to start paying quarterly."
+  },
+  {
+    "code": "6977ebe373b9",
+    "panel": "confirm",
+    "state": "negated",
+    "action": "none",
+    "note": "Management rules out seeking more proxies or extending the deadline."
+  },
+  {
+    "code": "6a7a8e054b42",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "initiate",
+    "note": "A regular dividend was started with the first date specified."
+  },
+  {
+    "code": "6b179f2f1d51",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "maintain",
+    "note": "The dividend is at the same level as last quarter."
+  },
+  {
+    "code": "6cb43947f797",
+    "panel": "confirm",
+    "state": "negated",
+    "action": "none",
+    "note": "The issuer will not pay specified selling fees."
+  },
+  {
+    "code": "7032cd1ac841",
+    "panel": "confirm",
+    "state": "negated",
+    "action": "none",
+    "note": "Certain dealer payments are expressly excluded."
+  },
+  {
+    "code": "71073aa0db0c",
+    "panel": "confirm",
+    "state": "negated",
+    "action": "none",
+    "note": "The issuer disclaims an intention to amend prior quarterly reports."
+  },
+  {
+    "code": "724102cb529b",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "suspend",
+    "note": "Management announced a quarterly dividend pause amid pandemic uncertainty."
+  },
+  {
+    "code": "75488aa52360",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "increase",
+    "note": "The regular amount doubled alongside a special payment."
+  },
+  {
+    "code": "79070bec901f",
+    "panel": "confirm",
+    "state": "unclear",
+    "action": "multiple",
+    "note": "This generic caution lists a cut or cessation as possibilities."
+  },
+  {
+    "code": "7a76553e2090",
+    "panel": "confirm",
+    "state": "tentative",
+    "action": "pay",
+    "note": "No payment so far this year. The later pre-closing payment is an expectation."
+  },
+  {
+    "code": "7ac97c0a0f58",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "maintain",
+    "note": "The board kept the quarterly amount unchanged."
+  },
+  {
+    "code": "7b50c7e91e6e",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "declare",
+    "note": "An earlier declaration and scheduled payment day are given."
+  },
+  {
+    "code": "7ef217a5830c",
+    "panel": "confirm",
+    "state": "negated",
+    "action": "pay",
+    "note": "Directors do not recommend paying a dividend for the year."
+  },
+  {
+    "code": "80a1bc3441b6",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "none",
+    "note": "The directors called off a shareholder meeting."
+  },
+  {
+    "code": "812a515b9d57",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "suspend",
+    "note": "An active suspension remains in place pending conditions for a restart."
+  },
+  {
+    "code": "82798531c3af",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "mention",
+    "note": "A reinvestment plan amendment was approved without changing the dividend itself."
+  },
+  {
+    "code": "82c6abcbbe52",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "increase",
+    "note": "The release headline states a rate increase."
+  },
+  {
+    "code": "82f36bcada7a",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "reduce",
+    "note": "A quarterly cut accompanied a buyback plan."
+  },
+  {
+    "code": "839fe68af79f",
+    "panel": "confirm",
+    "state": "unclear",
+    "action": "mention",
+    "note": "A contractual voting provision concerns possible unpaid dividends."
+  },
+  {
+    "code": "847d17fed8ee",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "announce",
+    "note": "A payment calendar accompanies the company announcement. No formal declaration is described."
+  },
+  {
+    "code": "8522b7aef95c",
+    "panel": "confirm",
+    "state": "tentative",
+    "action": "none",
+    "note": "A new clinical trial is planned following completed preliminary studies."
+  },
+  {
+    "code": "8585b7de6e78",
+    "panel": "confirm",
+    "state": "unclear",
+    "action": "mention",
+    "note": "Rules about phantom shares describe entitlement only."
+  },
+  {
+    "code": "8a6ce463c7c9",
+    "panel": "confirm",
+    "state": "tentative",
+    "action": "none",
+    "note": "A return to normal reporting depends on funding and bankruptcy proceedings."
+  },
+  {
+    "code": "8d7e6318bfbb",
+    "panel": "confirm",
+    "state": "tentative",
+    "action": "none",
+    "note": "Proposed share awards depend on a probation period and approvals."
+  },
+  {
+    "code": "8f0010ac0cd8",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "resume",
+    "note": "The issuer describes the return of its dividend."
+  },
+  {
+    "code": "8f301a474dd8",
+    "panel": "confirm",
+    "state": "unclear",
+    "action": "declare",
+    "note": "The reinvestment rules describe what would happen after a hypothetical declaration."
+  },
+  {
+    "code": "8f4f3722f7e9",
+    "panel": "confirm",
+    "state": "negated",
+    "action": "none",
+    "note": "The officer received no grant in connection with the appointment."
+  },
+  {
+    "code": "924d11ea6eb1",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "declare",
+    "note": "The board declared a dividend. A separate restart concerns the reinvestment plan."
+  },
+  {
+    "code": "93747df0fad7",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "reduce",
+    "note": "Quarterly dividends were lowered by a decision of the directors."
+  },
+  {
+    "code": "946eb3b3c01d",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "suspend",
+    "note": "The company describes a pause as part of its new capital strategy."
+  },
+  {
+    "code": "97cac7d23fe4",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "initiate",
+    "note": "The company reports beginning a regular quarterly dividend."
+  },
+  {
+    "code": "981e884ac574",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "none",
+    "note": "The issuer sets a date for an investor call and announces results."
+  },
+  {
+    "code": "998a8a1aa1f6",
+    "panel": "confirm",
+    "state": "negated",
+    "action": "none",
+    "note": "There is no current plan for an additional capital raise."
+  },
+  {
+    "code": "9a8f58300092",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "none",
+    "note": "Operating expenses and deposit balances are reported."
+  },
+  {
+    "code": "9c63f5f9231b",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "initiate",
+    "note": "An earlier first dividend is described in an executive biography."
+  },
+  {
+    "code": "9f0f263b198b",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "initiate",
+    "note": "The company announced approval of a new program and the first declaration."
+  },
+  {
+    "code": "9f6aca4cfa2e",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "maintain",
+    "note": "The regular amount was retained."
+  },
+  {
+    "code": "a10fcc6a514d",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "none",
+    "note": "Publication of a quarterly financial measure was suspended."
+  },
+  {
+    "code": "a2c617211172",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "maintain",
+    "note": "The issuer explicitly compares the current rate with an equal prior rate."
+  },
+  {
+    "code": "a3415389b473",
+    "panel": "confirm",
+    "state": "negated",
+    "action": "none",
+    "note": "The parties chose against the transaction in its original form."
+  },
+  {
+    "code": "a37394eec2d5",
+    "panel": "confirm",
+    "state": "unclear",
+    "action": "pay",
+    "note": "Payment terms and future discretion are outlined without a new commitment."
+  },
+  {
+    "code": "a82a873a5aa6",
+    "panel": "confirm",
+    "state": "unclear",
+    "action": "pay",
+    "note": "Legal provisions list payments and other possible transactions."
+  },
+  {
+    "code": "a9f289bf8322",
+    "panel": "confirm",
+    "state": "unclear",
+    "action": "none",
+    "note": "The registration agreement lists hypothetical contingencies."
+  },
+  {
+    "code": "abf6557acef5",
+    "panel": "confirm",
+    "state": "tentative",
+    "action": "none",
+    "note": "The issuer expects to start one trial and disclaims plans for others."
+  },
+  {
+    "code": "ad6ee9f952ad",
+    "panel": "confirm",
+    "state": "unclear",
+    "action": "pay",
+    "note": "Generic risk factors could prevent a future payment without a specific decision."
+  },
+  {
+    "code": "addbe036f2e8",
+    "panel": "confirm",
+    "state": "tentative",
+    "action": "none",
+    "note": "The company plans to resume a court case after another proceeding."
+  },
+  {
+    "code": "af79bcd4c9cf",
+    "panel": "confirm",
+    "state": "negated",
+    "action": "none",
+    "note": "The issuer expressly denies the allegations."
+  },
+  {
+    "code": "b1fd5edb8b5a",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "declare",
+    "note": "Directors declared a special distribution and provided both dates."
+  },
+  {
+    "code": "b2ee16cd280a",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "pay",
+    "note": "The statement refers to a dividend paid to owners."
+  },
+  {
+    "code": "b428276c727d",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "initiate",
+    "note": "The company describes an earlier launch of quarterly dividends."
+  },
+  {
+    "code": "b4f466d78832",
+    "panel": "confirm",
+    "state": "tentative",
+    "action": "none",
+    "note": "A future research restart is among the stated plans."
+  },
+  {
+    "code": "b782b5a03e3e",
+    "panel": "confirm",
+    "state": "unclear",
+    "action": "pay",
+    "note": "Generic risk language describes possible payment decisions."
+  },
+  {
+    "code": "ba89a63d75ad",
+    "panel": "confirm",
+    "state": "negated",
+    "action": "none",
+    "note": "Compensation from the company and its subsidiaries is expressly denied."
+  },
+  {
+    "code": "c3a630ffbdde",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "increase",
+    "note": "The declaration includes a higher quarterly rate."
+  },
+  {
+    "code": "cad47b736f30",
+    "panel": "confirm",
+    "state": "negated",
+    "action": "declare",
+    "note": "The issuer disclaims plans to declare or pay dividends."
+  },
+  {
+    "code": "cf35b14ccbc7",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "reduce",
+    "note": "A lower dividend rate is expressly identified."
+  },
+  {
+    "code": "d057cb80bf49",
+    "panel": "confirm",
+    "state": "tentative",
+    "action": "cancel",
+    "note": "Proposals include dropping an earlier dividend share arrangement."
+  },
+  {
+    "code": "d954e804ac8b",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "none",
+    "note": "The payments that restarted reduced debt."
+  },
+  {
+    "code": "dbe10b248883",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "reduce",
+    "note": "A lower dividend will free funds for buybacks."
+  },
+  {
+    "code": "dc8afe9806a8",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "increase",
+    "note": "The latest declaration raises the rate again."
+  },
+  {
+    "code": "dcfe3a3371c3",
+    "panel": "confirm",
+    "state": "negated",
+    "action": "none",
+    "note": "Class A shareholders rejected a proposal."
+  },
+  {
+    "code": "dd48b9481317",
+    "panel": "confirm",
+    "state": "unclear",
+    "action": "mention",
+    "note": "Contractual restrictions describe eligibility for dividends."
+  },
+  {
+    "code": "df468a74ccf2",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "pay",
+    "note": "The merger agreement sets a schedule relative to closing."
+  },
+  {
+    "code": "dff718517669",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "resume",
+    "note": "Directors approved a return to regular payments."
+  },
+  {
+    "code": "e0cf44037cc0",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "increase",
+    "note": "Operating highlights include a larger quarterly amount."
+  },
+  {
+    "code": "e3bff4c06fcd",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "pay",
+    "note": "A merger agreement gives a definite payment rule relative to closing."
+  },
+  {
+    "code": "e3d7574173ae",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "suspend",
+    "note": "The company has decided to stop its regular dividend."
+  },
+  {
+    "code": "e5db7b52e38f",
+    "panel": "confirm",
+    "state": "tentative",
+    "action": "suspend",
+    "note": "The company plans a pause alongside a signed purchase agreement."
+  },
+  {
+    "code": "e766f8d9f750",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "maintain",
+    "note": "The current rate is unchanged from the previous quarter despite a higher annual comparison."
+  },
+  {
+    "code": "e7bda4928c83",
+    "panel": "confirm",
+    "state": "negated",
+    "action": "declare",
+    "note": "No common dividends were declared during these periods."
+  },
+  {
+    "code": "e86e75efc69b",
+    "panel": "confirm",
+    "state": "unclear",
+    "action": "pay",
+    "note": "Terms restrict payments depending on the treatment of preferred shares."
+  },
+  {
+    "code": "e99c0365c91a",
+    "panel": "confirm",
+    "state": "unclear",
+    "action": "none",
+    "note": "Proxy rules describe hypothetical conduct rather than a specific decision."
+  },
+  {
+    "code": "ecfcdab113e2",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "pay",
+    "note": "The parties agreed to a relative schedule for special payments."
+  },
+  {
+    "code": "f0e64660d2b4",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "initiate",
+    "note": "The issuer reports a first quarterly dividend."
+  },
+  {
+    "code": "f0e8b283108a",
+    "panel": "confirm",
+    "state": "reported",
+    "action": "none",
+    "note": "A pending deal prompted an actual cancellation of a call."
+  },
+  {
+    "code": "f1f9bd644951",
+    "panel": "confirm",
+    "state": "tentative",
+    "action": "declare",
+    "note": "A specific pre-merger distribution may be declared under an agreement."
+  },
+  {
+    "code": "f4afb042e4c2",
+    "panel": "confirm",
+    "state": "negated",
+    "action": "declare",
+    "note": "The board did not authorize a dividend on the specified date."
+  },
+  {
+    "code": "fb88285455da",
+    "panel": "confirm",
+    "state": "unclear",
+    "action": "multiple",
+    "note": "Policy language describes the options to suspend or cancel."
+  },
+  {
+    "code": "fdce054561e6",
+    "panel": "confirm",
+    "state": "tentative",
+    "action": "declare",
+    "note": "Plans for future declarations are among the forward-looking matters."
+  },
+  {
+    "code": "fec09aa4125a",
+    "panel": "confirm",
+    "state": "unclear",
+    "action": "declare",
+    "note": "The bylaws describe limits on committee powers."
+  }
+]
