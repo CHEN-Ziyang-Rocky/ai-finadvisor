@@ -18,7 +18,9 @@ Edit seven stock weights on the home page and choose **Check portfolio risk** fo
 
 [Check Tesla's quarterly figures](https://finance.imrocky.com/tools/assistant?event=0001628280-26-064366&sessions=5) against SEC exhibits or [inspect the 54-pair test](https://finance.imrocky.com/evaluation#matching/exhibits). A local check pauses comparisons when a release notice does not say what happened. On this targeted sample it increased agreement with project labels from 34 to 52 out of 54. The separate experiment with attachment summaries still missed a dividend comparison. [Results, limitations and offline replay](evals/events/exhibits/README.md)
 
-[Inspect the nine unnecessary pauses](https://finance.imrocky.com/evaluation#matching/subjects) in a follow-up check on 35 other companies. The revised rule reduced unnecessary pauses from 20 to 9 among 31 specific filings. Both versions held back all four vague notices. This tests whether a filing names a subject, using project labels and no model calls. [Protocol, source verification and replay](evals/events/subjects/README.md)
+[Try the SEC wording check](https://finance.imrocky.com/evaluation#matching/actions) or [verify Alphabet's dividend schedule](https://finance.imrocky.com/tools/assistant?event=0001652044-25-000040&sessions=5). The assistant distinguishes a proposed payment, a board decision and a cancellation. It can flag a doubtful historical comparison for review. On 128 separately reserved filings, agreement with the project's labels for both statement status and dividend action rose from 88 to 97. The revision recognized fewer definite statements. [All four panels, failures and replay](evals/events/actions/README.md)
+
+[Inspect the earlier nine unnecessary pauses](https://finance.imrocky.com/evaluation#matching/subjects) on 35 companies. All nine are now resolved as regression cases. On two further samples, unnecessary pauses fell from 38 to 17 and from 31 to 20. These tests used local rules and project labels. [Earlier study](evals/events/subjects/README.md)
 
 ## Three-minute walkthrough
 

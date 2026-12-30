@@ -5,7 +5,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { checkLocks, classify, hash } = require('./record.cjs');
 const { events } = require('../../../backend/events/risk/match');
-const { needsSubject } = require('../../../backend/events/risk/evidence');
+// Preserve the shipped version of this particular study. The new language
+// study compares its own rule against this same, frozen module.
+const { needsSubject } = require('../../../backend/events/risk/subject');
 const exhibits = require('../exhibits/run.cjs');
 const development = require('./development.json');
 const { candidates } = require('./manifest.json');

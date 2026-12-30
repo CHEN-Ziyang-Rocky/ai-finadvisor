@@ -1,4 +1,5 @@
 import { events, topics, verifiedFiling, anchorFor, currenciesFor } from './generated/match';
+import { dividendNotice } from './generated/evidence';
 
 const names = {
   AAPL: /\b(?:aapl|apple)\b|苹果/i,
@@ -10,6 +11,7 @@ const names = {
   TSLA: /\b(?:tsla|tesla)\b|特斯拉/i,
 };
 const intents = [
+  [/\bdividends?\b|分红|股息|派息/i, ['dividend']],
   [/\b(?:earnings|quarterly results)\b|财报|季度业绩/i, ['earnings']],
   [/\b(?:deliveries|production figures)\b|交付量?|产量/i, ['deliveries']],
   [
@@ -57,6 +59,7 @@ function unsupportedTerms(q) {
 // The index can resolve a small set of bilingual prompts. Never drop a name
 // or an unfamiliar subject simply because the title index is in English.
 const knownChinese = [
+  /分红|股息|派息|宣派|宣布/g,
   /(?:美元|欧元|英镑|加拿大元|加元|日元)(?:计价)?(?:债券?|票据)?|发行/g,
   /[一二两三四五六七八九十]+(?:个)?(?:交易日|天|周|月)/g,
   /苹果|亚马逊|英伟达|黄仁勋|微软|脸书|谷歌|特斯拉|美光|无人机/g,
@@ -150,7 +153,7 @@ export function sourceFor(id, sources) {
   if (!id) return null;
   return anchorFor(id) || sources.find((r) => r.id === id);
 }
-export function searchEvents(input, sources, positions) {
+export function searchEvents(input, sources, positions, filingGuard) {
   const q = input
     .trim()
     .normalize('NFKC')
@@ -189,6 +192,35 @@ export function searchEvents(input, sources, positions) {
   const references = q.match(/\b\d{10}-\d{2}-\d{6}\b/g) || [];
   if (references.length > 1) return { error: 'Choose one SEC accession at a time.' };
   const reference = references[0];
+  if (filter.some(([, tags]) => tags.includes('dividend'))) {
+    // Only return verified, historical statements. A question about a
+    // suspension, cut or actual receipt cannot be answered by a schedule.
+    const declare = /\bdeclar(?:e[ds]?|ation|ations|ing)\b|宣派/.test(q);
+    const other = q
+      .replace(/\b\d{10}-\d{2}-\d{6}\b|\b20\d{2}(?:-\d{2}){0,2}\b/g, ' ')
+      .replace(
+        /\b(?:alphabet|goog(?:le?)?|dividends?|cash|quarterly|declar(?:e[ds]?|ations?|ing)|announc(?:e[ds]?|ements?)|sec|8-k|filings?|historical|history|show|please|find|me|a|the|what|was|did|when|is|share|per|in|for|of|how|much)\b/g,
+        ' '
+      )
+      .replace(/谷歌|分红|股息|派息|宣派|宣布|公告|历史|查找|搜索|查看|查询|请|我|的/g, ' ');
+    if (!ticker || currentOnly || filter.length !== 1 || /[a-z0-9\u3400-\u9fff]/.test(other))
+      return {
+        error:
+          'Only historical cash dividend notices are indexed here. Try “Alphabet dividend 2025-04”. A notice cannot verify a payment or policy change.',
+      };
+    const matches = events.filter((r) => {
+      if (ticker !== r.ticker || (date && !r.at.startsWith(date)) || (reference && r.id !== reference))
+        return false;
+      const facts = dividendNotice(r, filingGuard);
+      return facts && (!declare || facts.action === 'declare');
+    });
+    return matches.length
+      ? { matches }
+      : {
+          error:
+            'No verified dividend notice matches those details in this edition. Check the original filing.',
+        };
+  }
   if (reference) {
     const row = anchorFor(reference);
     return row &&

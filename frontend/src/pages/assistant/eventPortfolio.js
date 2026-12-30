@@ -1,5 +1,6 @@
 import { holdingsSummary } from '../../components/research/RiskCheck';
-import { deliveryComparison } from './generated/evidence';
+import { deliveryComparison, dividendNotice } from './generated/evidence';
+import { wordingNote } from './generated/reading';
 import {
   events,
   symbols,
@@ -102,39 +103,52 @@ export function scenario(weight, delta, capital) {
 // typed question, dollar balance or session handle belongs in the file.
 export function eventRecord(plan, snapshot, panel, trial, reviews, guard) {
   const { anchor, history, related, skipped, horizon, date } = plan;
-  const describe = ({
-    id,
-    ticker,
-    topic,
-    at,
-    title,
-    items,
-    url,
-    sha256,
-    supplement,
-    supplementSha256,
-    additional,
-    hypothetical,
-  }) => ({
-    id,
-    ticker,
-    topic,
-    at,
-    title,
-    items,
-    url,
-    sha256,
-    supplement,
-    supplementSha256,
-    additional,
-    hypothetical,
-    ...(topic === 'notes'
-      ? {
-          note_currencies: currenciesFor({ id, topic }),
-          note_terms: termsFor({ id, topic, at }),
-        }
-      : {}),
-  });
+  const describe = (row) => {
+    const payout = dividendNotice(row, guard);
+    const {
+      id,
+      ticker,
+      topic,
+      at,
+      title,
+      items,
+      url,
+      sha256,
+      supplement,
+      supplementSha256,
+      additional,
+      hypothetical,
+    } = row;
+    return {
+      id,
+      ticker,
+      topic,
+      at,
+      title,
+      items,
+      url,
+      sha256,
+      supplement,
+      supplementSha256,
+      additional,
+      hypothetical,
+      ...(payout
+        ? {
+            dividend_notice: {
+              ...payout,
+              meaning:
+                'Amount in US cents per share. The payable date is scheduled. Payment has not been verified.',
+            },
+          }
+        : {}),
+      ...(topic === 'notes'
+        ? {
+            note_currencies: currenciesFor({ id, topic }),
+            note_terms: termsFor({ id, topic, at }),
+          }
+        : {}),
+    };
+  };
   const record = (row) => ({
     source: describe(row),
     starting_close: row.base,
@@ -203,6 +217,7 @@ export function eventRecord(plan, snapshot, panel, trial, reviews, guard) {
     comparisons: history.map((r, i) => ({
       ...record(r),
       rank: i + 1,
+      wording_caution: wordingNote(anchor, r) || undefined,
       ...(anchor.topic === 'notes'
         ? { currency_relation: currencyRelation(anchor, r), term_relation: termRelation(anchor, r) }
         : {}),

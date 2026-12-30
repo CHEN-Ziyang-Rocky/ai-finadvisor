@@ -20,7 +20,8 @@ import {
 import { downloadCalculation } from '../../components/research/CalculationRecord';
 import { scenario, replay, eventRecord, priceSource } from './eventPortfolio';
 import { rateNames, tierNames } from './bondLabels';
-import { deliveryComparison, reviewIndices } from './generated/evidence';
+import { deliveryComparison, dividendNotice, reviewIndices } from './generated/evidence';
+import { wordingNote } from './generated/reading';
 
 const percent = (n) => (n > 0 && n < 0.00005 ? '<0.01%' : (100 * n).toFixed(2) + '%');
 const signed = (n, unit = '%') =>
@@ -145,6 +146,47 @@ function Evidence({ row, plan, guard }) {
   );
 }
 
+function DividendFacts({ row, guard, compact = false }) {
+  const f = dividendNotice(row, guard);
+  if (!f) return null;
+  const label = f.action === 'declare' ? 'Board declared' : 'Company announced';
+  const amount = '$' + (f.cents / 100).toFixed(2);
+  if (compact)
+    return (
+      <p>
+        {label} {amount} per share · scheduled for {f.payableDate}
+      </p>
+    );
+  return (
+    <section className="er-deliveries" aria-label="Dividend notice">
+      <div className="er-topline">
+        <h4>{label} a cash dividend</h4>
+        <a href={f.primary} target="_blank" rel="noreferrer">
+          SEC Item 8.01 ↗
+        </a>
+      </div>
+      <dl>
+        <div>
+          <dt>Per share · USD</dt>
+          <dd>{amount}</dd>
+        </div>
+        <div>
+          <dt>Record date</dt>
+          <dd>{f.recordDate}</dd>
+        </div>
+        <div>
+          <dt>Scheduled payment</dt>
+          <dd>{f.payableDate}</dd>
+        </div>
+      </dl>
+      <p>
+        Applies to classes {f.classes.join(', ')}. The filing gives a schedule. It does not confirm payment or
+        isolate the dividend’s effect on the share price.
+      </p>
+      <a href="/evaluation#matching/actions">How we check dividend wording →</a>
+    </section>
+  );
+}
 const units = (n) => n.toLocaleString('en-US');
 const quarter = (fact) => 'Q' + fact.quarter + ' ' + fact.year;
 function DeliveryFacts({ row, guard }) {
@@ -330,7 +372,13 @@ function ReviewButton({ plan, capabilities, onReviewed }) {
   const [error, setError] = useState('');
   const [reply, setReply] = useState(null);
   const eligible = reviewIndices(plan.anchor, plan.history);
-  const checks = <a href="/evaluation#matching/subjects">How we check for a clear subject →</a>;
+  const checks = (
+    <>
+      <a href="/evaluation#matching/subjects">How we check for a clear subject →</a>
+      {' · '}
+      <a href="/evaluation#matching/actions">Check event wording →</a>
+    </>
+  );
   if (!eligible.length)
     return (
       <small>
@@ -394,8 +442,9 @@ function ReviewButton({ plan, capabilities, onReviewed }) {
         <>
           <strong>{reply.model} · comparison review</strong>
           <p>
-            AI labels flag differences in public summaries. Verified subjects and currencies take priority.
-            Check the filings yourself. All prior cases remain visible.
+            AI labels compare public summaries. A local check can flag a denial, a plan or a different
+            dividend action. All prior cases remain visible.{' '}
+            <a href="/evaluation#matching/actions">See examples →</a>
           </p>
           <TraceLink data={reply} />
         </>
@@ -444,6 +493,7 @@ function IssueTerms({ row, anchor }) {
 
 function ReplayCard({ row, anchor, n, snapshot, panel, review, selected, onTest, guard }) {
   const result = replay(snapshot, row, n, panel);
+  const caution = !selected && wordingNote(anchor, row);
   const relation = anchor && currencyRelation(anchor, row);
   const driver = result?.parts
     .filter((x) => x.change != null)
@@ -488,14 +538,25 @@ function ReplayCard({ row, anchor, n, snapshot, panel, review, selected, onTest,
       {!selected && <p>{row.title}</p>}
       {!selected && <Changes row={row} guard={guard} />}
       {!selected && row.additional && <p className="er-overlap">Also disclosed · {row.additional}</p>}
+      {!selected && row.additional && <DividendFacts row={row} guard={guard} compact />}
+      {caution && (
+        <p className="er-overlap">
+          <b>Check the wording.</b> {caution} <a href="/evaluation#matching/actions">See why →</a>
+        </p>
+      )}
       {review && (
         <strong className="er-flag">
           {review.basis === 'missing'
             ? 'Skipped locally'
             : review.basis === 'filing'
               ? 'SEC cross-check'
-              : 'AI review'}{' '}
+              : review.basis === 'wording'
+                ? 'Wording check'
+                : 'AI review'}{' '}
           · {labels[review.assessment]}
+          {review.basis === 'wording' &&
+            review.model_assessment === 'similar' &&
+            ' (AI initially marked comparable)'}
         </strong>
       )}
       {result ? (
@@ -745,6 +806,7 @@ export default function EventRisk({ row, snapshot, capabilities, initialHorizon 
   return (
     <div className="er-result">
       <Evidence row={row} plan={plan} guard={guard} />
+      {plan && row.additional && <DividendFacts row={row} guard={guard} />}
       {plan && row.topic === 'deliveries' && <DeliveryFacts row={row} guard={guard} />}
       <Shock
         position={snapshot?.issuers.get(row.ticker)}

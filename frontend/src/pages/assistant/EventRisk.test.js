@@ -471,3 +471,64 @@ test('one-click examples show the real SEC basis, partial overlap and an auditab
   expect(output.matching.order).toMatch(/Full note currency set/);
   expect(api.post).not.toHaveBeenCalled();
 });
+
+test('verified Alphabet dividend examples support date searches and never confirm receipt', async () => {
+  const id = '0001652044-25-000040';
+  for (const [q, n] of [
+    ['Alphabet dividend', 3],
+    ['Alphabet declarations of dividends', 2],
+    ['谷歌分红', 3],
+    ['GOOG dividends 2025-02', 1],
+    ['GOOGL dividends', 3],
+    ['谷歌2025年4月股息', 1],
+  ]) {
+    expect(eventQuestion(q)).toBe(true);
+    expect(searchEvents(q, []).matches?.length).toBe(n);
+  }
+  for (const q of [
+    'Google dividend cancellation',
+    'Google has not declared a dividend',
+    '谷歌取消分红',
+    'Alphabet declared dividend 2025-02',
+    'Apple dividend 2025-04',
+    'Alphabet dividend 2026',
+    'Alphabet increase in dividends',
+    'Alphabet dividends received',
+  ]) {
+    expect(searchEvents(q, []).matches).toBeUndefined();
+  }
+  expect(searchEvents('Alphabet dividend 2025-04', [], null, { held: [id] }).matches).toBeUndefined();
+  render(<EventResearch eventId={id} capabilities={caps} requestedHorizon="5" />);
+  const f = within(await screen.findByRole('region', { name: 'Dividend notice' }));
+  for (const value of ['$0.21', '2025-06-09', '2025-06-16']) expect(f.getByText(value)).toBeVisible();
+  expect(f.getByText(/does not confirm payment/)).toBeVisible();
+  const plan = planFor(id, 5);
+  const evidence = eventRecord(plan, null, null, { move: '-5' }, []).anchor.dividend_notice;
+  expect(evidence).toMatchObject({
+    action: 'declare',
+    cents: 21,
+    recordDate: '2025-06-09',
+    payableDate: '2025-06-16',
+    currency: 'USD',
+    paymentConfirmed: false,
+  });
+  expect(f.getByRole('link', { name: /SEC Item/ })).toHaveAttribute('href', evidence.primary);
+  expect(f.getByRole('link', { name: /How we check/ })).toHaveAttribute(
+    'href',
+    '/evaluation#matching/actions'
+  );
+  expect(
+    eventRecord(plan, null, null, { move: '-5' }, [], { held: [id] }).anchor.dividend_notice
+  ).toBeUndefined();
+  expect(api.post).not.toHaveBeenCalled();
+});
+
+test('a future intention carries the same caution in local replay and the record', async () => {
+  const id = '0001045810-26-000060';
+  render(<EventResearch eventId={id} requestedHorizon="5" />);
+  const record = eventRecord(planFor(id, 5), null, null, { move: '-5' }, []);
+  const caution = record.comparisons[0].wording_caution;
+  expect(caution).toMatch(/plan or condition/);
+  expect(await screen.findByText(/Verify whether the underlying event/)).toBeVisible();
+  expect(api.post).not.toHaveBeenCalled();
+});

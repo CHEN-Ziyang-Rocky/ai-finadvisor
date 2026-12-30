@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { BondStudy, MissingEvidence } from './BondStudy';
 import ExhibitStudy from './ExhibitStudy';
 import SubjectStudy from './SubjectStudy';
+import ActionsStudy from './ActionsStudy';
 import study from './similarity.json';
 import './similarity.css';
 
@@ -17,6 +18,7 @@ const protocol =
   'https://github.com/CHEN-Ziyang-Rocky/ai-finadvisor/blob/main/evals/events/similarity/PROTOCOL.md';
 const methods = [
   ['terms', 'Bond terms'],
+  ['actions', 'Event wording'],
   ['evidence', 'Missing evidence'],
   ['exhibits', 'Exhibit checks'],
   ['retrieval', 'Find past events'],
@@ -662,6 +664,7 @@ export default function Similarity({ children }) {
       {view === 'evidence' && <MissingEvidence />}
       {view === 'exhibits' && <ExhibitStudy />}
       {view === 'subjects' && <SubjectStudy />}
+      {view === 'actions' && <ActionsStudy />}
       {view === 'retrieval' && <Retrieval />}
       {view === 'review' && <Review />}
       {view === 'archive' && children}

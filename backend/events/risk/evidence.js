@@ -1,7 +1,8 @@
 // These rules cover the reviewed English release notices only. A pointer
 // to an exhibit, its number or a filing item alone cannot supply a subject.
 const deliveries = require('./deliveries.json');
-const { needsSubject } = require('./subject');
+const payouts = require('./payouts.json');
+const { needsSubject } = require('./semantics');
 
 // Preserve the mapping between the reduced outbound list and the original
 // comparison rows. Unresolved pairs never inherit a neighbouring verdict.
@@ -43,4 +44,27 @@ function deliveryComparison(anchor, events, guard) {
   };
   return { current, previousQuarter: compare(1), previousYear: compare(4) };
 }
-module.exports = { needsSubject, reviewIndices, deliveryComparison };
+// Item 8.01 was filed with earnings. Keep these verified details separate
+// from both the language experiment and the historical price calculation.
+function dividendNotice(row, guard) {
+  if (
+    row?.ticker !== 'GOOGL' ||
+    row.topic !== 'earnings' ||
+    row.hypothetical ||
+    guard?.held?.includes(row.id) ||
+    !Object.hasOwn(payouts, row.id)
+  )
+    return null;
+  const f = payouts[row.id];
+  if (
+    f.primary !== row.url ||
+    f.at !== row.at ||
+    f.catalogSha256 !== row.sha256 ||
+    typeof row.items !== 'string' ||
+    !row.items.split(',').includes('8.01') ||
+    !/\bdividend\b/i.test(row.additional)
+  )
+    return null;
+  return { ...f, item: '8.01', currency: 'USD', paymentConfirmed: false };
+}
+module.exports = { needsSubject, reviewIndices, deliveryComparison, dividendNotice };

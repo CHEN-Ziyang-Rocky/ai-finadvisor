@@ -1,5 +1,6 @@
 const { fail } = require('./safety');
 const { topics, planFor, reviewedLabel, currenciesFor } = require('../events/risk/match');
+const { restrictReview } = require('../events/risk/reading');
 const { reviewIndices } = require('../events/risk/evidence');
 
 // Only public references cross the boundary. A model can annotate an existing
@@ -87,7 +88,10 @@ async function reviewEvents({ body, provider, mark, guard }) {
   validateEventRisk(body, current());
   mark('retrieve');
   const { anchor, history } = planFor(body.event_id, body.horizon, current());
-  const reviews = await reviewWithEvidence({ anchor, history, provider, mark });
+  // Keep historical provider replays comparable. Only the application-facing
+  // result gets the final, downgrade-only wording check.
+  const raw = await reviewWithEvidence({ anchor, history, provider, mark });
+  const reviews = raw.map((item, i) => restrictReview(anchor, history[i], item));
   const latest = planFor(body.event_id, body.horizon, current());
   if (
     !latest ||

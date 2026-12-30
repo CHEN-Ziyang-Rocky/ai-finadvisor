@@ -1,0 +1,47 @@
+{
+  "0001652044-25-000010": {
+    "action": "announce",
+    "at": "2025-02-04T16:01:27-05:00",
+    "bodySha256": "cc630d16cf7d99b456cdc29ad833930261eee38f644eeb890ef2e9e56478e819",
+    "catalogSha256": "0ffc92d41f87264479a030afe7d66379aaf270f466430d139dfda3e9bf9ad9bc",
+    "cents": 20,
+    "classes": [
+      "A",
+      "B",
+      "C"
+    ],
+    "payableDate": "2025-03-17",
+    "primary": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000010/goog-20250204.htm",
+    "recordDate": "2025-03-10"
+  },
+  "0001652044-25-000040": {
+    "action": "declare",
+    "at": "2025-04-24T16:01:26-04:00",
+    "bodySha256": "fca1a27f8afb4f1f5b941b8ad6b34ec82a97dd81e75f3a8c34269a3e7c6a9d11",
+    "catalogSha256": "4f586f21219e3da58130c5b54ab14292d0186392b8839ecd584debec9a0b3392",
+    "cents": 21,
+    "classes": [
+      "A",
+      "B",
+      "C"
+    ],
+    "payableDate": "2025-06-16",
+    "primary": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000040/goog-20250423.htm",
+    "recordDate": "2025-06-09"
+  },
+  "0001652044-25-000056": {
+    "action": "declare",
+    "at": "2025-07-23T16:01:33-04:00",
+    "bodySha256": "01c4b67c04f32d64da5ad231f8af3dc96bacb9b86352e45f195fe49c65c826d7",
+    "catalogSha256": "1afdb29fa828943c58ab711c4362fc693ac78e88427e4dddb3ffb96fec958273",
+    "cents": 21,
+    "classes": [
+      "A",
+      "B",
+      "C"
+    ],
+    "payableDate": "2025-09-15",
+    "primary": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000056/goog-20250723.htm",
+    "recordDate": "2025-09-08"
+  }
+}

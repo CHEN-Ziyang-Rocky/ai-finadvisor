@@ -91,7 +91,7 @@ function Filings() {
             <span>{missing ? 'Pause and seek details' : 'Enough to start a review'}</span>
           </div>
           <Decision label="Before" paused={row.before} expected={missing} />
-          <Decision label="Current check" paused={row.after} expected={missing} />
+          <Decision label="Earlier subject rule" paused={row.after} expected={missing} />
         </div>
       </div>
     </section>
@@ -106,6 +106,10 @@ export default function SubjectStudy() {
           <h2>When does a filing get paused?</h2>
           <a href="#matching/exhibits">← Back to the 54 AI comparisons</a>
         </div>
+        <p className="ev-note">
+          This earlier study found nine unnecessary pauses.{' '}
+          <a href="#matching/actions">See the new wording check and all nine repairs →</a>
+        </p>
         <p>
           Before an optional AI comparison, the assistant checks whether each summary names a subject. A press
           release about a debt offering can go forward. A notice saying only “see Exhibit 99.1” needs more
@@ -155,7 +159,7 @@ export default function SubjectStudy() {
               <tr>
                 <th scope="col">Subject count</th>
                 <th scope="col">Before</th>
-                <th scope="col">Current</th>
+                <th scope="col">Earlier rule</th>
               </tr>
             </thead>
             <tbody>

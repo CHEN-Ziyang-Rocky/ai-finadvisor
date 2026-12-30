@@ -21,6 +21,7 @@ const examples = [
   [latest('NVDA', 'ceo'), 'NVIDIA CEO change'],
   [latest('AMZN', 'notes', 'USD'), 'Amazon USD bonds'],
   [latest('GOOGL', 'notes', 'EUR'), 'Alphabet EUR bonds'],
+  ['0001652044-25-000040', 'Alphabet dividend'],
 ];
 function fromPortfolio(portfolio, label) {
   return { snapshot: snapshotFor(portfolio), label };
@@ -151,7 +152,7 @@ export default function EventResearch({
   const sources = availableSources(data, failed);
   const offline = failed || data?.status === 'unavailable';
   const warming = !offline && (!data || data.status === 'warming');
-  const search = searchEvents(query, sources, positions);
+  const search = searchEvents(query, sources, positions, data?.filingGuard);
   const pool = Array.from(new Map([...sources, ...events].map((x) => [x.id, x])).values());
   const scope = filter === 'held' && !positions?.size ? 'all' : filter;
   const list = query

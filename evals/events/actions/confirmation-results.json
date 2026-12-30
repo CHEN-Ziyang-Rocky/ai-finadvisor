@@ -1,0 +1,3202 @@
+[
+  {
+    "source": {
+      "code": "00566d6f7cdc",
+      "panel": "confirm",
+      "id": "0000049938-24-000053",
+      "company": "IMPERIAL OIL LTD",
+      "url": "https://www.sec.gov/Archives/edgar/data/49938/000004993824000053/imo-20240918.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/49938/000004993824000053/0000049938-24-000053-index.htm",
+      "bodySha256": "28492532eb62727dd111a7e308824f1de90e457ada93432cf4e2b5eda8015529",
+      "words": 75,
+      "excerptSha256": "03ede6f58daaae75305c3bb549440e11bb0f71b53066cdf65553a71e619cdf91"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "pay"
+    },
+    "first": {
+      "state": "tentative",
+      "action": "pay"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "pay"
+    }
+  },
+  {
+    "source": {
+      "code": "00ae6c4151e3",
+      "panel": "confirm",
+      "id": "0001104659-23-034553",
+      "company": "CXApp Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1820875/000110465923034553/tm239336d1_8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1820875/000110465923034553/0001104659-23-034553-index.htm",
+      "bodySha256": "6364690f8ccb59c29ee57f5bbe8b60de5cd08512add5d095f618bdddb9606723",
+      "words": 18,
+      "excerptSha256": "026796c8ae4334ed2105b39cfccd8c516208fa5b3a3ec7285142452bb4aa0f51"
+    },
+    "before": {
+      "state": "negated",
+      "action": "none"
+    },
+    "first": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "05131f9adafc",
+      "panel": "confirm",
+      "id": "0001493152-24-037645",
+      "company": "Soluna Holdings, Inc",
+      "url": "https://www.sec.gov/Archives/edgar/data/64463/000149315224037645/form8-k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/64463/000149315224037645/0001493152-24-037645-index.htm",
+      "bodySha256": "a79926f4b1adffd6306e2e1ed2684d2a019b071994261106e16cb7d3d651fcb0",
+      "words": 47,
+      "excerptSha256": "f69cd0af7b2889cddb27848d66af4a3af3ce21e944110b41d7cb4f433899f9d3"
+    },
+    "before": {
+      "state": "negated",
+      "action": "none"
+    },
+    "first": {
+      "state": "negated",
+      "action": "none"
+    },
+    "after": {
+      "state": "negated",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "08eada6b367d",
+      "panel": "confirm",
+      "id": "0000804753-18-000035",
+      "company": "CERNER CORP /MO/",
+      "url": "https://www.sec.gov/Archives/edgar/data/804753/000080475318000035/a991pressreleasedatedsepte.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/804753/000080475318000035/0000804753-18-000035-index.htm",
+      "bodySha256": "9b73281b3c6bb3254932fe94fa004a6ee13042b65bdbdb3df56d0c7d3666dc8c",
+      "words": 20,
+      "excerptSha256": "a90dc4aef4b47aee21a8a878cc516f12bb27c9313f117377facc07e18a892803"
+    },
+    "before": {
+      "state": "reported",
+      "action": "none"
+    },
+    "first": {
+      "state": "reported",
+      "action": "none"
+    },
+    "after": {
+      "state": "reported",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "0c76cfd466db",
+      "panel": "confirm",
+      "id": "0000027419-24-000135",
+      "company": "TARGET CORP",
+      "url": "https://www.sec.gov/Archives/edgar/data/27419/000002741924000135/tgt-20240612.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/27419/000002741924000135/0000027419-24-000135-index.htm",
+      "bodySha256": "d2fb56549617137686fbdb7c40be8ea2627d3720f34af87c9c6430e48adbc66a",
+      "words": 37,
+      "excerptSha256": "c209321fc2b6bc15e5c5f01944505a9c6d0bb59eb3b28346d2354106860b959d"
+    },
+    "before": {
+      "state": "negated",
+      "action": "none"
+    },
+    "first": {
+      "state": "negated",
+      "action": "none"
+    },
+    "after": {
+      "state": "negated",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "0cc5317b6be2",
+      "panel": "confirm",
+      "id": "0001723089-24-000003",
+      "company": "ChampionX Corp",
+      "url": "https://www.sec.gov/Archives/edgar/data/1723089/000172308924000003/championx-20240205.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1723089/000172308924000003/0001723089-24-000003-index.htm",
+      "bodySha256": "e9eedeaf0536e5df591dbd8e069a4b7374bb84ec52aaaaa16c139f71c8ec3437",
+      "words": 26,
+      "excerptSha256": "84c6e78d25edcd24da1993beef7495038c9f4fe24ed73314e2443b401b19715d"
+    },
+    "before": {
+      "state": "reported",
+      "action": "announce"
+    },
+    "first": {
+      "state": "reported",
+      "action": "increase"
+    },
+    "after": {
+      "state": "reported",
+      "action": "increase"
+    }
+  },
+  {
+    "source": {
+      "code": "0ce444bc869e",
+      "panel": "confirm",
+      "id": "0001104659-24-086300",
+      "company": "WEC ENERGY GROUP, INC.",
+      "url": "https://www.sec.gov/Archives/edgar/data/783325/000110465924086300/tm2420952d1_8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/783325/000110465924086300/0001104659-24-086300-index.htm",
+      "bodySha256": "224e48ca4fc5924c2c202951bc85e64d7cdeee3dac4fb9ca7daa130dc164eb18",
+      "words": 40,
+      "excerptSha256": "3c330f88ad03849602905e818956066f3ab24384f91c9315b20aedaae53b9765"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "reduce"
+    },
+    "first": {
+      "state": "tentative",
+      "action": "declare"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "declare"
+    }
+  },
+  {
+    "source": {
+      "code": "0de43a303fa1",
+      "panel": "confirm",
+      "id": "0001564590-20-051597",
+      "company": "ACADIA REALTY TRUST",
+      "url": "https://www.sec.gov/Archives/edgar/data/899629/000156459020051597/akr-ex991_6.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/899629/000156459020051597/0001564590-20-051597-index.htm",
+      "bodySha256": "abcffa60c5ae206a90c50c954f6fa4542fd57b8ce8d032302985a88d809453dd",
+      "words": 32,
+      "excerptSha256": "9a9e5fd8623828f0dcfaa9d0cf3b906977a5ab8348a80014de6d5161123c5ea5"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "first": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "10df7e3a0d8a",
+      "panel": "confirm",
+      "id": "0001628280-23-038920",
+      "company": "Shapeways Holdings, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1784851/000162828023038920/shapeways-thirdquarter2023.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1784851/000162828023038920/0001628280-23-038920-index.htm",
+      "bodySha256": "17fe3dd77f96976668ee496fab336228eb90d5afdc048648010d322b0b140638",
+      "words": 30,
+      "excerptSha256": "5e03805050c0b37e1158e244919b10411d78ec4313561363ef06f26a82381dd8"
+    },
+    "before": {
+      "state": "negated",
+      "action": "none"
+    },
+    "first": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "1410f56dcb5f",
+      "panel": "confirm",
+      "id": "0001628280-24-028861",
+      "company": "ESSENTIAL PROPERTIES REALTY TRUST, INC.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1728951/000162828024028861/eprt-20240617.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1728951/000162828024028861/0001628280-24-028861-index.htm",
+      "bodySha256": "2b22fba062d2cc946068b7686137a5b1123814a2a050994d7627ae14e45225ea",
+      "words": 45,
+      "excerptSha256": "ff12c7bd54c6fc12fed6494e2f26d529269fbd61eb0301fbd2a307661d50ff57"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "reduce"
+    },
+    "first": {
+      "state": "tentative",
+      "action": "declare"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "declare"
+    }
+  },
+  {
+    "source": {
+      "code": "16ae75211239",
+      "panel": "confirm",
+      "id": "0001490906-20-000073",
+      "company": "Capitol Federal Financial, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1490906/000149090620000073/earningsrelease0920.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1490906/000149090620000073/0001490906-20-000073-index.htm",
+      "bodySha256": "1ceea91e2bbd41b8361597a79ab1cbea23a38a1d7fb6c3d8d90b0af53710e4ff",
+      "words": 26,
+      "excerptSha256": "8000f4c4706cd13966ca1ce0d635d6421973e95b68a9a2c4e1596ec2d43855d7"
+    },
+    "before": {
+      "state": "reported",
+      "action": "reduce"
+    },
+    "first": {
+      "state": "reported",
+      "action": "reduce"
+    },
+    "after": {
+      "state": "reported",
+      "action": "mention"
+    }
+  },
+  {
+    "source": {
+      "code": "1739ae9d6ac9",
+      "panel": "confirm",
+      "id": "0001140361-22-045604",
+      "company": "BlackRock TCP Capital Corp.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1370755/000114036122045604/brhc10045463_ex99-1.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1370755/000114036122045604/0001140361-22-045604-index.htm",
+      "bodySha256": "0406b0468deda6b78a4b5d69e6c35bb3ec01b14e9d3e23596c9c14eb51b1a72f",
+      "words": 71,
+      "excerptSha256": "1e688e1e6f71876bf533d541f9c808fdef1b4caf1410ea3ff484d8e5941c856f"
+    },
+    "before": {
+      "state": "reported",
+      "action": "announce"
+    },
+    "first": {
+      "state": "unclear",
+      "action": "multiple"
+    },
+    "after": {
+      "state": "reported",
+      "action": "declare"
+    }
+  },
+  {
+    "source": {
+      "code": "21e088f7bf92",
+      "panel": "confirm",
+      "id": "0001576940-24-000057",
+      "company": "Century Communities, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1576940/000157694024000057/ccs-20240722xex99_1.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1576940/000157694024000057/0001576940-24-000057-index.htm",
+      "bodySha256": "e46986babc59abcf54773f0e30e08ff2d8a341422728f215fc93892830e04a08",
+      "words": 34,
+      "excerptSha256": "f9444c0120982df3bf158afa33caac5d4f8ab03d7b04ff8de5a3e0241c87cf75"
+    },
+    "before": {
+      "state": "reported",
+      "action": "maintain"
+    },
+    "first": {
+      "state": "reported",
+      "action": "maintain"
+    },
+    "after": {
+      "state": "reported",
+      "action": "maintain"
+    }
+  },
+  {
+    "source": {
+      "code": "2590fb2335a5",
+      "panel": "confirm",
+      "id": "0001704715-23-000050",
+      "company": "Alpha Metallurgical Resources, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1704715/000170471523000050/amrinvestorpresentation8.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1704715/000170471523000050/0001704715-23-000050-index.htm",
+      "bodySha256": "b1251fb5e80c22204d000365f74f616a97c3b544420096999a2e44af49642280",
+      "words": 15,
+      "excerptSha256": "7caf5fe4ef6b0a59ce60b978560d615ea76202c6de19b55bcb6c55f6c6467e51"
+    },
+    "before": {
+      "state": "reported",
+      "action": "increase"
+    },
+    "first": {
+      "state": "reported",
+      "action": "increase"
+    },
+    "after": {
+      "state": "reported",
+      "action": "increase"
+    }
+  },
+  {
+    "source": {
+      "code": "28ba813fa7ec",
+      "panel": "confirm",
+      "id": "0001193125-21-252790",
+      "company": "SAN JUAN BASIN ROYALTY TRUST",
+      "url": "https://www.sec.gov/Archives/edgar/data/319655/000119312521252790/d221375d8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/319655/000119312521252790/0001193125-21-252790-index.htm",
+      "bodySha256": "08b5f13362953ba33fe3792a21da92b2d87b25ca39c65825b25e94c1ff8bc437",
+      "words": 59,
+      "excerptSha256": "33007c9932b91639e465133358bcb3e1bfbb2345d053afa8484656caac7e9167"
+    },
+    "before": {
+      "state": "negated",
+      "action": "none"
+    },
+    "first": {
+      "state": "unclear",
+      "action": "none"
+    },
+    "after": {
+      "state": "negated",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "28d2b3a5a170",
+      "panel": "confirm",
+      "id": "0001666071-24-000140",
+      "company": "Cardlytics, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1666071/000166607124000140/cdlx-20240805.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1666071/000166607124000140/0001666071-24-000140-index.htm",
+      "bodySha256": "73efb96b49d69ead8b8537815e5e654c74d6b7a74d5067732e7f596b54b0bb1c",
+      "words": 45,
+      "excerptSha256": "68c2d6a48070a37d297301b89b3da1e1d72373dea4b28b57a0d609093bd5569f"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "first": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "29291ff9ab1d",
+      "panel": "confirm",
+      "id": "0000076605-24-000144",
+      "company": "PATRICK INDUSTRIES INC",
+      "url": "https://www.sec.gov/Archives/edgar/data/76605/000007660524000144/patk81624ex991.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/76605/000007660524000144/0000076605-24-000144-index.htm",
+      "bodySha256": "6db8e56eb1384b65dd951f0ead8bbbbd7307b6eabf499bc892d6a4f4076ce8ba",
+      "words": 9,
+      "excerptSha256": "8d11affbfb9c16b49ecf5830100c8f63808fa1d8dba73a3e157fc4ff1b94aa17"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "announce"
+    },
+    "first": {
+      "state": "tentative",
+      "action": "announce"
+    },
+    "after": {
+      "state": "unclear",
+      "action": "announce"
+    }
+  },
+  {
+    "source": {
+      "code": "2c77071879e0",
+      "panel": "confirm",
+      "id": "0001628280-20-002148",
+      "company": "Macquarie Infrastructure Corp",
+      "url": "https://www.sec.gov/Archives/edgar/data/1289790/000162828020002148/exhibit99120191231.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1289790/000162828020002148/0001628280-20-002148-index.htm",
+      "bodySha256": "c296b3863d7137a27d95653a5379677d9c2af0d6476f4dc77ce86c13fe3b95e5",
+      "words": 15,
+      "excerptSha256": "655962e66b1d05fdee7042db3b4ce3f130846574c267d4053e613faa1e27834f"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "pay"
+    },
+    "first": {
+      "state": "tentative",
+      "action": "pay"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "pay"
+    }
+  },
+  {
+    "source": {
+      "code": "2eacfb8a04bf",
+      "panel": "confirm",
+      "id": "0001050441-24-000101",
+      "company": "EAGLE BANCORP INC",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050441/000105044124000101/june2024dividendpressrel.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1050441/000105044124000101/0001050441-24-000101-index.htm",
+      "bodySha256": "f0aabcf355b6cc20617bb9e3ccfe3ec4a5bd6ae9f91aea04c44ce4a9c6cb94ed",
+      "words": 30,
+      "excerptSha256": "03d42f50d4774ef69321f11240fc11c82bf059d69d42c8f0b1532a674d903477"
+    },
+    "before": {
+      "state": "reported",
+      "action": "announce"
+    },
+    "first": {
+      "state": "reported",
+      "action": "announce"
+    },
+    "after": {
+      "state": "reported",
+      "action": "announce"
+    }
+  },
+  {
+    "source": {
+      "code": "35a38968afc7",
+      "panel": "confirm",
+      "id": "0001193125-24-085437",
+      "company": "ARCA biopharma, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/907654/000119312524085437/d794675dex991.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/907654/000119312524085437/0001193125-24-085437-index.htm",
+      "bodySha256": "3645ced81aa9da363852321b75c9d11e80e3e16ca080ff36894bdb56a5699ed4",
+      "words": 33,
+      "excerptSha256": "f45d85cb172b67cb873c4c9baca166c8c5012e438067e6eb0fafe6049dfadb30"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "pay"
+    },
+    "first": {
+      "state": "tentative",
+      "action": "pay"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "pay"
+    }
+  },
+  {
+    "source": {
+      "code": "361323346ea8",
+      "panel": "confirm",
+      "id": "0001104659-24-099105",
+      "company": "AECOM",
+      "url": "https://www.sec.gov/Archives/edgar/data/868857/000110465924099105/tm2423632d1_8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/868857/000110465924099105/0001104659-24-099105-index.htm",
+      "bodySha256": "10dcfbc7d313eb50b5ae4716c6d977010c47d41964a033d1f7405c9b1e9ac40a",
+      "words": 18,
+      "excerptSha256": "ec0faa53506199f87fd2291c23f86be898f04731dfc2323ce281f7f7f83e2549"
+    },
+    "before": {
+      "state": "reported",
+      "action": "declare"
+    },
+    "first": {
+      "state": "reported",
+      "action": "pay"
+    },
+    "after": {
+      "state": "unclear",
+      "action": "declare"
+    }
+  },
+  {
+    "source": {
+      "code": "383231095e71",
+      "panel": "confirm",
+      "id": "0001558370-24-009312",
+      "company": "Hanover Bancorp, Inc. /NY",
+      "url": "https://www.sec.gov/Archives/edgar/data/1828588/000155837024009312/hnvr-20240620xex99d1.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1828588/000155837024009312/0001558370-24-009312-index.htm",
+      "bodySha256": "f7f2fade8bf17dcd006af9aee6f89cb17936dc819ef2bd01b9469615dc6fe4d6",
+      "words": 39,
+      "excerptSha256": "25b5cc63fbe0519d5af0b5a0dd0dc10351f647ef89ac24ac413874f3bcfa8029"
+    },
+    "before": {
+      "state": "reported",
+      "action": "none"
+    },
+    "first": {
+      "state": "reported",
+      "action": "none"
+    },
+    "after": {
+      "state": "reported",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "394409b4e93b",
+      "panel": "confirm",
+      "id": "0001476765-24-000072",
+      "company": "GOLUB CAPITAL BDC, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1476765/000147676524000072/gbdcfy2024q3earningsprxex.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1476765/000147676524000072/0001476765-24-000072-index.htm",
+      "bodySha256": "d62312095c5939016df4ff352001d28352af8ad908fce90551c45e2b0f5d54ac",
+      "words": 28,
+      "excerptSha256": "69023cbc61c59d63fec5f93cc775e7a4c5e08b6b9ebd4adf43ccbef35aa8da1d"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "mention"
+    },
+    "first": {
+      "state": "tentative",
+      "action": "mention"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "mention"
+    }
+  },
+  {
+    "source": {
+      "code": "3b12cdf6e5e9",
+      "panel": "confirm",
+      "id": "0001193125-22-012928",
+      "company": "Crescent Energy Co",
+      "url": "https://www.sec.gov/Archives/edgar/data/1866175/000119312522012928/d212628dex991.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1866175/000119312522012928/0001193125-22-012928-index.htm",
+      "bodySha256": "66571715a28ebdc0cb0092d33779db58d9514f47fa43d329fbc4bd0f72463967",
+      "words": 81,
+      "excerptSha256": "2e70d951800fd6214f96053dfabe5b1dc74fd13c4cc3c255bed0eac96d25413f"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "pay"
+    },
+    "first": {
+      "state": "tentative",
+      "action": "maintain"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "maintain"
+    }
+  },
+  {
+    "source": {
+      "code": "418ac912b9ce",
+      "panel": "confirm",
+      "id": "0001559865-18-000053",
+      "company": "EVERTEC, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1559865/000155986518000053/exhibit991dividend06302018.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1559865/000155986518000053/0001559865-18-000053-index.htm",
+      "bodySha256": "ed615032b8ae6c2742c32ab7596ee1c03824e2d261eca2c610e514827d6c17bc",
+      "words": 34,
+      "excerptSha256": "b2d8e949823412a04df9f52412d69c95b500ba4b4c70160f99b0fe6a2cc460b3"
+    },
+    "before": {
+      "state": "reported",
+      "action": "resume"
+    },
+    "first": {
+      "state": "reported",
+      "action": "resume"
+    },
+    "after": {
+      "state": "reported",
+      "action": "resume"
+    }
+  },
+  {
+    "source": {
+      "code": "4194170d1f1b",
+      "panel": "confirm",
+      "id": "0001157523-20-001518",
+      "company": "TJX COMPANIES INC /DE/",
+      "url": "https://www.sec.gov/Archives/edgar/data/109198/000115752320001518/a52330457ex99_1.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/109198/000115752320001518/0001157523-20-001518-index.htm",
+      "bodySha256": "4ff7d51b0fb8f5612b7e337158550b53dd546cc747705939bd95731af4f72cda",
+      "words": 34,
+      "excerptSha256": "8aa8d818983cdf897b69d6022c424cb6b16a173c15e4649d7d7de221b9ed6610"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "announce"
+    },
+    "first": {
+      "state": "tentative",
+      "action": "resume"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "resume"
+    }
+  },
+  {
+    "source": {
+      "code": "42e141a657a1",
+      "panel": "confirm",
+      "id": "0001474098-24-000111",
+      "company": "Pebblebrook Hotel Trust",
+      "url": "https://www.sec.gov/Archives/edgar/data/1474098/000147409824000111/peb-20240913.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1474098/000147409824000111/0001474098-24-000111-index.htm",
+      "bodySha256": "186633e9ee67a711e30ac4c47c75b9f31c9bcdd27a6265206022ba652e41b990",
+      "words": 53,
+      "excerptSha256": "c6eb7c037315c31db14c07a7dee5f894f3726d098072c8573283ddbb9b7a01c7"
+    },
+    "before": {
+      "state": "reported",
+      "action": "announce"
+    },
+    "first": {
+      "state": "reported",
+      "action": "declare"
+    },
+    "after": {
+      "state": "reported",
+      "action": "declare"
+    }
+  },
+  {
+    "source": {
+      "code": "45abb329a2c2",
+      "panel": "confirm",
+      "id": "0001493152-22-008948",
+      "company": "UMH PROPERTIES, INC.",
+      "url": "https://www.sec.gov/Archives/edgar/data/752642/000149315222008948/ex99-1.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/752642/000149315222008948/0001493152-22-008948-index.htm",
+      "bodySha256": "236b09c0b1ca538005ce026a58ce49903e66c478285618b88323e3a8baaf26c3",
+      "words": 55,
+      "excerptSha256": "48c20d4f45abe13302cb16952958dd8101e14797439559831576d032c738bf2c"
+    },
+    "before": {
+      "state": "reported",
+      "action": "declare"
+    },
+    "first": {
+      "state": "reported",
+      "action": "declare"
+    },
+    "after": {
+      "state": "reported",
+      "action": "declare"
+    }
+  },
+  {
+    "source": {
+      "code": "46b7f1a3bc2f",
+      "panel": "confirm",
+      "id": "0001654954-23-003324",
+      "company": "ISSUER DIRECT CORP",
+      "url": "https://www.sec.gov/Archives/edgar/data/843006/000165495423003324/isdr_8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/843006/000165495423003324/0001654954-23-003324-index.htm",
+      "bodySha256": "44e2f5410d1e1e8dd05eef31628e096d8d425121874746297b263f948263f815",
+      "words": 46,
+      "excerptSha256": "7e67e40cd579c308644cd8232b46da90cebcd9918473c2d3b2b1addc80ef1ec4"
+    },
+    "before": {
+      "state": "negated",
+      "action": "none"
+    },
+    "first": {
+      "state": "unclear",
+      "action": "none"
+    },
+    "after": {
+      "state": "negated",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "49d336f46736",
+      "panel": "confirm",
+      "id": "0001062993-24-008533",
+      "company": "SunOpta Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/351834/000106299324008533/form8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/351834/000106299324008533/0001062993-24-008533-index.htm",
+      "bodySha256": "7eee39f719d666eca8fc6386aa205b30205ae9543d32d656c49b458665dfd09c",
+      "words": 109,
+      "excerptSha256": "abf51af0a6f044cde28ea2c429de962e8e51e4005e43c58e0980d1004bc4b0cb"
+    },
+    "before": {
+      "state": "reported",
+      "action": "cancel"
+    },
+    "first": {
+      "state": "reported",
+      "action": "cancel"
+    },
+    "after": {
+      "state": "unclear",
+      "action": "mention"
+    }
+  },
+  {
+    "source": {
+      "code": "4f2f74b7d5f2",
+      "panel": "confirm",
+      "id": "0001174947-23-000903",
+      "company": "FIRST REAL ESTATE INVESTMENT TRUST OF NEW JERSEY",
+      "url": "https://www.sec.gov/Archives/edgar/data/36840/000117494723000903/ex99-1.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/36840/000117494723000903/0001174947-23-000903-index.htm",
+      "bodySha256": "faa4c6e46eac07bafaf484deac950319f390bf7057ee0ca2d3df73f260715dc9",
+      "words": 36,
+      "excerptSha256": "e4d6e3dd210b5ea61e1e3800edcf0b2472bc89a9378cf41df14ff71e6606beaf"
+    },
+    "before": {
+      "state": "reported",
+      "action": "declare"
+    },
+    "first": {
+      "state": "reported",
+      "action": "declare"
+    },
+    "after": {
+      "state": "reported",
+      "action": "declare"
+    }
+  },
+  {
+    "source": {
+      "code": "4ffd78ca4d6e",
+      "panel": "confirm",
+      "id": "0001280058-20-000013",
+      "company": "BLACKBAUD INC",
+      "url": "https://www.sec.gov/Archives/edgar/data/1280058/000128005820000013/form8-kcovidx19mar2020.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1280058/000128005820000013/0001280058-20-000013-index.htm",
+      "bodySha256": "0a3a55c3a4b9461a4fc47b79a5598cee957e31c1a01b15f1dd6b853a833665bd",
+      "words": 103,
+      "excerptSha256": "af502be802c5547026248d2c5677fba3b2ca54d290b0832fcc8e64a33c3fb206"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "announce"
+    },
+    "first": {
+      "state": "reported",
+      "action": "cancel"
+    },
+    "after": {
+      "state": "unclear",
+      "action": "cancel"
+    }
+  },
+  {
+    "source": {
+      "code": "522301a35b4e",
+      "panel": "confirm",
+      "id": "0001437749-24-030213",
+      "company": "MAUI LAND & PINEAPPLE CO INC",
+      "url": "https://www.sec.gov/Archives/edgar/data/63330/000143774924030213/mlp20240927_8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/63330/000143774924030213/0001437749-24-030213-index.htm",
+      "bodySha256": "397f5c6ddd722ae31d0f0b85a4c3ff88e70cb0ae25d1e6c9f75c8b5d179581c2",
+      "words": 42,
+      "excerptSha256": "b6e17fb07a3cc273cb2c5b426bdd787fd36c1f409aea8a420d947b2ca41f7a7c"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "first": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "after": {
+      "state": "unclear",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "530159b580a7",
+      "panel": "confirm",
+      "id": "0001213900-24-082638",
+      "company": "Steele Creek Capital Corp",
+      "url": "https://www.sec.gov/Archives/edgar/data/1817825/000121390024082638/ea0215984-8k_steele.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1817825/000121390024082638/0001213900-24-082638-index.htm",
+      "bodySha256": "3691c43d5590ee4b8ebc3660d499eb11de265cbb12899e1ee9b8ded74d856063",
+      "words": 30,
+      "excerptSha256": "9df507ea8f6801001e47c1dc79b7802e98a564b1368902533035bcd9377cc619"
+    },
+    "before": {
+      "state": "reported",
+      "action": "declare"
+    },
+    "first": {
+      "state": "reported",
+      "action": "declare"
+    },
+    "after": {
+      "state": "reported",
+      "action": "declare"
+    }
+  },
+  {
+    "source": {
+      "code": "53316ff28959",
+      "panel": "confirm",
+      "id": "0001628280-24-017803",
+      "company": "Katapult Holdings, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1785424/000162828024017803/kplt-20240422.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1785424/000162828024017803/0001628280-24-017803-index.htm",
+      "bodySha256": "23b49ce870e10260bf33180d91801c6faafee2619acf2db1d8a02684ae787395",
+      "words": 21,
+      "excerptSha256": "99ca917a27f717df8439935f9d42ad2d67631eb59303c08d505633894516062a"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "first": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "553aabbed4a3",
+      "panel": "confirm",
+      "id": "0001314152-24-000085",
+      "company": "JLL Income Property Trust, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1314152/000131415224000085/jlliptpressrelease-q32024j.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1314152/000131415224000085/0001314152-24-000085-index.htm",
+      "bodySha256": "adb2c0c57fdfd3151f07222443c4f9b306ee35630d44a43e026fde0cd41d0b39",
+      "words": 20,
+      "excerptSha256": "94f19423ed81be91569c3a8f10bf19e87efc0700bfa89f5388b68c508bf24366"
+    },
+    "before": {
+      "state": "reported",
+      "action": "increase"
+    },
+    "first": {
+      "state": "reported",
+      "action": "increase"
+    },
+    "after": {
+      "state": "reported",
+      "action": "increase"
+    }
+  },
+  {
+    "source": {
+      "code": "55747b97e31b",
+      "panel": "confirm",
+      "id": "0001140361-21-000710",
+      "company": "DIME COMMUNITY BANCSHARES INC",
+      "url": "https://www.sec.gov/Archives/edgar/data/1005409/000114036121000710/brhc10018759_ex99-1.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1005409/000114036121000710/0001140361-21-000710-index.htm",
+      "bodySha256": "6deac2f6d208db5349c8a2df398bbb1d4a9849817c753181849cd644bd854201",
+      "words": 16,
+      "excerptSha256": "80ddf99f89ba11b0257b00e507838ef45999a085642a3b1ff8ad6c35f3436796"
+    },
+    "before": {
+      "state": "negated",
+      "action": "declare"
+    },
+    "first": {
+      "state": "negated",
+      "action": "declare"
+    },
+    "after": {
+      "state": "negated",
+      "action": "declare"
+    }
+  },
+  {
+    "source": {
+      "code": "574bd5c27d3c",
+      "panel": "confirm",
+      "id": "0001213900-23-008720",
+      "company": "LiveOne, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1491419/000121390023008720/ea172780-8k_liveoneinc.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1491419/000121390023008720/0001213900-23-008720-index.htm",
+      "bodySha256": "84ee97c50f11f3ac3408c2ed36ffc1465092ee9547e9a917ce10d0119262a022",
+      "words": 30,
+      "excerptSha256": "c86347babda9098e0086b1227f5218ce2bafeabaeb7ab2a948c15132ec8bf9d6"
+    },
+    "before": {
+      "state": "reported",
+      "action": "none"
+    },
+    "first": {
+      "state": "unclear",
+      "action": "none"
+    },
+    "after": {
+      "state": "unclear",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "578880f24bd1",
+      "panel": "confirm",
+      "id": "0001437749-24-002631",
+      "company": "BankFinancial CORP",
+      "url": "https://www.sec.gov/Archives/edgar/data/1303942/000143774924002631/ex_558712.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1303942/000143774924002631/0001437749-24-002631-index.htm",
+      "bodySha256": "30612d1ebb8d749ddcc309b7f84cfc0b2d6c3a95b24b88308c54b07aec02e0ba",
+      "words": 14,
+      "excerptSha256": "1d5bf3137efa5810a655a793edaa84273810a58aed32382a44cd424f86bc980b"
+    },
+    "before": {
+      "state": "reported",
+      "action": "maintain"
+    },
+    "first": {
+      "state": "reported",
+      "action": "maintain"
+    },
+    "after": {
+      "state": "reported",
+      "action": "maintain"
+    }
+  },
+  {
+    "source": {
+      "code": "5bf63df17c8e",
+      "panel": "confirm",
+      "id": "0001558370-22-007078",
+      "company": "Sunstone Hotel Investors, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1295810/000155837022007078/sho-20220504xex99d1.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1295810/000155837022007078/0001558370-22-007078-index.htm",
+      "bodySha256": "ae50ae63b7a6e194879d1b78f5fdf37b3ac67673c75dca6f3bbe4028ae3ad7b6",
+      "words": 10,
+      "excerptSha256": "a13d6ff4b658d30db48ea74227b31ecc3773242b689c86e00b17e3bcd75d643c"
+    },
+    "before": {
+      "state": "reported",
+      "action": "suspend"
+    },
+    "first": {
+      "state": "reported",
+      "action": "suspend"
+    },
+    "after": {
+      "state": "reported",
+      "action": "suspend"
+    }
+  },
+  {
+    "source": {
+      "code": "5cafdfbcd03f",
+      "panel": "confirm",
+      "id": "0001193125-20-139759",
+      "company": "MACERICH CO",
+      "url": "https://www.sec.gov/Archives/edgar/data/912242/000119312520139759/d915312dex991.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/912242/000119312520139759/0001193125-20-139759-index.htm",
+      "bodySha256": "10dd53dd5ac489358cbc2eafa2e95175a5fe9e250f533777e4d849078c32b4f0",
+      "words": 31,
+      "excerptSha256": "d0013a8227ccd6f4af2f10f0f7aee44c0c049c23fb27da11c58831b5278e7d46"
+    },
+    "before": {
+      "state": "reported",
+      "action": "announce"
+    },
+    "first": {
+      "state": "reported",
+      "action": "reduce"
+    },
+    "after": {
+      "state": "reported",
+      "action": "reduce"
+    }
+  },
+  {
+    "source": {
+      "code": "5cdac79e88c5",
+      "panel": "confirm",
+      "id": "0001193125-24-138288",
+      "company": "J.Jill, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1687932/000119312524138288/d836828dex991.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1687932/000119312524138288/0001193125-24-138288-index.htm",
+      "bodySha256": "7629513e7c15f60e2df7c466f911a53919c00fa49d40433a29269cf55edcddbf",
+      "words": 80,
+      "excerptSha256": "88bef8b3283f72742864649581ef6ce0c85b7c4294a61eda5c7217044ca8603b"
+    },
+    "before": {
+      "state": "reported",
+      "action": "pay"
+    },
+    "first": {
+      "state": "reported",
+      "action": "initiate"
+    },
+    "after": {
+      "state": "reported",
+      "action": "initiate"
+    }
+  },
+  {
+    "source": {
+      "code": "63d97d7aebb8",
+      "panel": "confirm",
+      "id": "0001140361-24-030751",
+      "company": "ACM Research, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1680062/000114036124030751/ef20031385_8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1680062/000114036124030751/0001140361-24-030751-index.htm",
+      "bodySha256": "a461c98348ed6ac6f7e90a188b8d2f82bfe88da72ad917539f1e453fe3f33e78",
+      "words": 51,
+      "excerptSha256": "423122ea424e192680fe758d729847664289e59aab6d3f16fb16ec708fd117b2"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "announce"
+    },
+    "first": {
+      "state": "tentative",
+      "action": "announce"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "announce"
+    }
+  },
+  {
+    "source": {
+      "code": "65052240a378",
+      "panel": "confirm",
+      "id": "0001193125-24-190091",
+      "company": "Bogota Financial Corp.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1787414/000119312524190091/d874724dex991.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1787414/000119312524190091/0001193125-24-190091-index.htm",
+      "bodySha256": "4d1fcef0eff0e7534f85c163af5da5d6de3c24366725784090af0da9b7477505",
+      "words": 26,
+      "excerptSha256": "9aecd627b7b29128abf5f2225af2e18cd9f696f9742fb78bdba3825ef4f2e6b9"
+    },
+    "before": {
+      "state": "negated",
+      "action": "none"
+    },
+    "first": {
+      "state": "negated",
+      "action": "none"
+    },
+    "after": {
+      "state": "unclear",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "653a3cd6233c",
+      "panel": "confirm",
+      "id": "0001564590-21-031942",
+      "company": "REV Group, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1687221/000156459021031942/revg-ex991_7.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1687221/000156459021031942/0001564590-21-031942-index.htm",
+      "bodySha256": "8aeaa49e8ec2aea561702bb1cc1325cbf34e78d74ef823ea303a46edd785c6db",
+      "words": 20,
+      "excerptSha256": "07a25ce1c0665fd9507137aa0f60e8b2c802043167434f136e17b770060eb13b"
+    },
+    "before": {
+      "state": "reported",
+      "action": "resume"
+    },
+    "first": {
+      "state": "reported",
+      "action": "resume"
+    },
+    "after": {
+      "state": "reported",
+      "action": "resume"
+    }
+  },
+  {
+    "source": {
+      "code": "65d508071748",
+      "panel": "confirm",
+      "id": "0001193125-21-025346",
+      "company": "HCA Healthcare, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/860730/000119312521025346/d66612dex991.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/860730/000119312521025346/0001193125-21-025346-index.htm",
+      "bodySha256": "fdb379f369b64cf859a200da96e3fee94da2d406abadacf82d2ff35b4d868e31",
+      "words": 26,
+      "excerptSha256": "778525f268ba952604570f987800f0a7c900766c83dd328c36ca65949c29b8ea"
+    },
+    "before": {
+      "state": "reported",
+      "action": "announce"
+    },
+    "first": {
+      "state": "reported",
+      "action": "suspend"
+    },
+    "after": {
+      "state": "reported",
+      "action": "suspend"
+    }
+  },
+  {
+    "source": {
+      "code": "68965e82bb04",
+      "panel": "confirm",
+      "id": "0001362468-24-000034",
+      "company": "Allegiant Travel CO",
+      "url": "https://www.sec.gov/Archives/edgar/data/1362468/000136246824000034/algt-20240708.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1362468/000136246824000034/0001362468-24-000034-index.htm",
+      "bodySha256": "a596ef63437f68aa9647423b41b3e73cc20ea7fd38ddae01d75d92cecfdb58da",
+      "words": 19,
+      "excerptSha256": "2e759359fdf6690d29c3dc4e4acb52187f2f42071305d0a2d22932c5505b1359"
+    },
+    "before": {
+      "state": "reported",
+      "action": "suspend"
+    },
+    "first": {
+      "state": "reported",
+      "action": "suspend"
+    },
+    "after": {
+      "state": "reported",
+      "action": "suspend"
+    }
+  },
+  {
+    "source": {
+      "code": "68bd3cdf9ba0",
+      "panel": "confirm",
+      "id": "0001493152-24-009070",
+      "company": "IDT CORP",
+      "url": "https://www.sec.gov/Archives/edgar/data/1005731/000149315224009070/ex99-1.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1005731/000149315224009070/0001493152-24-009070-index.htm",
+      "bodySha256": "7e8afb8fc0aa2bbdb9941dd643c3effdb3d45f8187b75666a71eb5186eefa99e",
+      "words": 17,
+      "excerptSha256": "c1673b1f650f1101786247ad13b7a4f32d16361106414c14f03f52f1ad5e5fda"
+    },
+    "before": {
+      "state": "reported",
+      "action": "initiate"
+    },
+    "first": {
+      "state": "reported",
+      "action": "initiate"
+    },
+    "after": {
+      "state": "reported",
+      "action": "initiate"
+    }
+  },
+  {
+    "source": {
+      "code": "6977ebe373b9",
+      "panel": "confirm",
+      "id": "0001213900-24-081498",
+      "company": "Trailblazer Merger Corp I",
+      "url": "https://www.sec.gov/Archives/edgar/data/1934945/000121390024081498/ea0215562-8k425_trail1.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1934945/000121390024081498/0001213900-24-081498-index.htm",
+      "bodySha256": "a18d41bca5fb29ddc0fc4f99f3f53c7f3738006bb99978ab2b5a88378e79a02b",
+      "words": 61,
+      "excerptSha256": "97d8455ac4f9701894108eeeed5f0ce69ac2a0263d1288763d2d9891c9312c1e"
+    },
+    "before": {
+      "state": "negated",
+      "action": "none"
+    },
+    "first": {
+      "state": "negated",
+      "action": "none"
+    },
+    "after": {
+      "state": "negated",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "6a7a8e054b42",
+      "panel": "confirm",
+      "id": "0001767042-23-000007",
+      "company": "Kodiak Gas Services, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1767042/000176704223000007/kgs3q23earningsrelease1108.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1767042/000176704223000007/0001767042-23-000007-index.htm",
+      "bodySha256": "cec1d4f3f5b29e765b6ee5aafb98cb3d5118b3fd5daa672e5b7ec15ed4d8e202",
+      "words": 26,
+      "excerptSha256": "d9be7cfc3cea54a871ed23e318f2029822b7c72f4d39f060fa3eec73c2e0daaf"
+    },
+    "before": {
+      "state": "reported",
+      "action": "initiate"
+    },
+    "first": {
+      "state": "reported",
+      "action": "initiate"
+    },
+    "after": {
+      "state": "reported",
+      "action": "initiate"
+    }
+  },
+  {
+    "source": {
+      "code": "6b179f2f1d51",
+      "panel": "confirm",
+      "id": "0000067716-23-000064",
+      "company": "MDU RESOURCES GROUP INC",
+      "url": "https://www.sec.gov/Archives/edgar/data/67716/000006771623000064/a2023exhibit99dividend.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/67716/000006771623000064/0000067716-23-000064-index.htm",
+      "bodySha256": "48a2e9db3d413f49b0e326e5090006d32b50904d23955efa6a6cfdfc767d2620",
+      "words": 50,
+      "excerptSha256": "39855b719a9beca9c8ff858046b7be50ac29c3d0f89d1b42e3b4e22cd6eee283"
+    },
+    "before": {
+      "state": "reported",
+      "action": "declare"
+    },
+    "first": {
+      "state": "reported",
+      "action": "maintain"
+    },
+    "after": {
+      "state": "reported",
+      "action": "maintain"
+    }
+  },
+  {
+    "source": {
+      "code": "6cb43947f797",
+      "panel": "confirm",
+      "id": "0001327978-24-000100",
+      "company": "Ares Real Estate Income Trust Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1327978/000132797824000100/are-20240731x8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1327978/000132797824000100/0001327978-24-000100-index.htm",
+      "bodySha256": "ac9ac84a0271fac205766efddf2ddae104b8d781a9cb33a42f730f8caac5d38f",
+      "words": 61,
+      "excerptSha256": "4876a4b71ba437aa416a783937ee14a24d7902f60eb00009b644f1dd8672c05d"
+    },
+    "before": {
+      "state": "negated",
+      "action": "none"
+    },
+    "first": {
+      "state": "negated",
+      "action": "none"
+    },
+    "after": {
+      "state": "negated",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "7032cd1ac841",
+      "panel": "confirm",
+      "id": "0001625941-24-000072",
+      "company": "ARES INDUSTRIAL REAL ESTATE INCOME TRUST Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1625941/000162594124000072/aire-20240731x8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1625941/000162594124000072/0001625941-24-000072-index.htm",
+      "bodySha256": "5a91af0e856f6395999076c0c7432f72a103a36cda97e56d129f66238b130acc",
+      "words": 61,
+      "excerptSha256": "4876a4b71ba437aa416a783937ee14a24d7902f60eb00009b644f1dd8672c05d"
+    },
+    "before": {
+      "state": "negated",
+      "action": "none"
+    },
+    "first": {
+      "state": "negated",
+      "action": "none"
+    },
+    "after": {
+      "state": "negated",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "71073aa0db0c",
+      "panel": "confirm",
+      "id": "0001193125-24-209967",
+      "company": "Gores Holdings IX, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1894630/000119312524209967/d70321d8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1894630/000119312524209967/0001193125-24-209967-index.htm",
+      "bodySha256": "30a04deeb95b14d6d838b7a302fddd1971783c278b672b3c52395b77d698b65d",
+      "words": 36,
+      "excerptSha256": "4651ba3a6ed3ee03ee6c25331206fe8fcc0f9b830b39d1950e3fe0d088a6d206"
+    },
+    "before": {
+      "state": "negated",
+      "action": "none"
+    },
+    "first": {
+      "state": "negated",
+      "action": "none"
+    },
+    "after": {
+      "state": "negated",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "724102cb529b",
+      "panel": "confirm",
+      "id": "0001193125-21-262280",
+      "company": "SYNNEX CORP",
+      "url": "https://www.sec.gov/Archives/edgar/data/1177394/000119312521262280/d210969dex991.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1177394/000119312521262280/0001193125-21-262280-index.htm",
+      "bodySha256": "eff5fc9ae677cc5337f01f9906c2e83db4cc0d951e709432cfda93f12f905d9e",
+      "words": 29,
+      "excerptSha256": "4f395b1dc2ddedbfc8953eefbc69e064755b8d234ff5d6ecdc1daed3a3ab4358"
+    },
+    "before": {
+      "state": "reported",
+      "action": "announce"
+    },
+    "first": {
+      "state": "reported",
+      "action": "suspend"
+    },
+    "after": {
+      "state": "reported",
+      "action": "suspend"
+    }
+  },
+  {
+    "source": {
+      "code": "75488aa52360",
+      "panel": "confirm",
+      "id": "0001144204-16-084347",
+      "company": "RE/MAX Holdings, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1581091/000114420416084347/v432727_ex99-1.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1581091/000114420416084347/0001144204-16-084347-index.htm",
+      "bodySha256": "5b51c07584aae41d5d3fe042eaff18dcbc389517440f6957dcf3c47853164f7f",
+      "words": 23,
+      "excerptSha256": "32b38944a797ab3be4ba093d6ce780290f7676459d7eb2bd9dd013ddc7b1c361"
+    },
+    "before": {
+      "state": "reported",
+      "action": "increase"
+    },
+    "first": {
+      "state": "reported",
+      "action": "increase"
+    },
+    "after": {
+      "state": "reported",
+      "action": "increase"
+    }
+  },
+  {
+    "source": {
+      "code": "79070bec901f",
+      "panel": "confirm",
+      "id": "0001193125-24-183765",
+      "company": "Princeton Bancorp, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1913971/000119312524183765/d874226dex991.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1913971/000119312524183765/0001193125-24-183765-index.htm",
+      "bodySha256": "7941470a75a684ddaf5a1ad3b8ac1607f878eb05162c8b598ae52677122106ca",
+      "words": 12,
+      "excerptSha256": "7911033fc1bf8285ea36cc8107acd8a661587d21ba6bb14ac18c9cca57a88557"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "pay"
+    },
+    "first": {
+      "state": "tentative",
+      "action": "reduce"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "reduce"
+    }
+  },
+  {
+    "source": {
+      "code": "7a76553e2090",
+      "panel": "confirm",
+      "id": "0001493152-24-024433",
+      "company": "MGO Global Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1902794/000149315224024433/ex99-1.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1902794/000149315224024433/0001493152-24-024433-index.htm",
+      "bodySha256": "cb9015fb3dbd76560dafb3dee2589af8aeeaa3b7c2c57dd2f99947e397c6bc4a",
+      "words": 55,
+      "excerptSha256": "c27e7454dfd0713331324e26287b763fe1f53135f86a0e8de1b9896d95dae148"
+    },
+    "before": {
+      "state": "negated",
+      "action": "pay"
+    },
+    "first": {
+      "state": "unclear",
+      "action": "pay"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "pay"
+    }
+  },
+  {
+    "source": {
+      "code": "7ac97c0a0f58",
+      "panel": "confirm",
+      "id": "0001039684-24-000120",
+      "company": "ONEOK INC /NEW/",
+      "url": "https://www.sec.gov/Archives/edgar/data/1039684/000103968424000120/oke-20240717.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1039684/000103968424000120/0001039684-24-000120-index.htm",
+      "bodySha256": "334e54bd7648099516fab3b929ba09da51b4a8f126836de4e282a1455d1127b0",
+      "words": 42,
+      "excerptSha256": "3f42ea558ef67d806e8d875452b97b8093d2789f260d674ef72789456921a3f5"
+    },
+    "before": {
+      "state": "reported",
+      "action": "announce"
+    },
+    "first": {
+      "state": "reported",
+      "action": "maintain"
+    },
+    "after": {
+      "state": "reported",
+      "action": "maintain"
+    }
+  },
+  {
+    "source": {
+      "code": "7b50c7e91e6e",
+      "panel": "confirm",
+      "id": "0000745981-19-000050",
+      "company": "MIDSOUTH BANCORP INC",
+      "url": "https://www.sec.gov/Archives/edgar/data/745981/000074598119000050/midsouth-form8xkdividend2q.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/745981/000074598119000050/0000745981-19-000050-index.htm",
+      "bodySha256": "355c6ee0214dac9e796002ea79933c69a625641f356d21af876d5f2d98230d16",
+      "words": 56,
+      "excerptSha256": "4c08f76cc5d4a92a5a6b4d7163e4395e1dbdf307e276a840c5b51c1caf992f51"
+    },
+    "before": {
+      "state": "reported",
+      "action": "announce"
+    },
+    "first": {
+      "state": "reported",
+      "action": "declare"
+    },
+    "after": {
+      "state": "reported",
+      "action": "declare"
+    }
+  },
+  {
+    "source": {
+      "code": "7ef217a5830c",
+      "panel": "confirm",
+      "id": "0001847903-24-000095",
+      "company": "Centessa Pharmaceuticals plc",
+      "url": "https://www.sec.gov/Archives/edgar/data/1847903/000184790324000095/cnta-20240625.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1847903/000184790324000095/0001847903-24-000095-index.htm",
+      "bodySha256": "ffd9467674062b7ee8bc3390870fa41cd72027ad852a1d47f703f8dacd618bb0",
+      "words": 46,
+      "excerptSha256": "b3936749191ed3dfa21e7457a5e591ed2e22f3f086ce4674f4d8003c2d6b2f01"
+    },
+    "before": {
+      "state": "negated",
+      "action": "pay"
+    },
+    "first": {
+      "state": "negated",
+      "action": "pay"
+    },
+    "after": {
+      "state": "negated",
+      "action": "pay"
+    }
+  },
+  {
+    "source": {
+      "code": "80a1bc3441b6",
+      "panel": "confirm",
+      "id": "0001104659-24-092427",
+      "company": "Iris Acquisition Corp",
+      "url": "https://www.sec.gov/Archives/edgar/data/1831874/000110465924092427/tm2422551d1_8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1831874/000110465924092427/0001104659-24-092427-index.htm",
+      "bodySha256": "0cef0de79f7a36150fd19ccf8c154adee00175c43eacfbff59e9f457b8fc2256",
+      "words": 59,
+      "excerptSha256": "faabdc3f406f77e7ab441443b0986633cfd7bd6087e8d18395e6f3a0d3ef3068"
+    },
+    "before": {
+      "state": "reported",
+      "action": "none"
+    },
+    "first": {
+      "state": "reported",
+      "action": "none"
+    },
+    "after": {
+      "state": "reported",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "812a515b9d57",
+      "panel": "confirm",
+      "id": "0001437749-20-015385",
+      "company": "Rocky Mountain Chocolate Factory, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1616262/000143774920015385/ex_194434.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1616262/000143774920015385/0001437749-20-015385-index.htm",
+      "bodySha256": "229f3499ed1f1b8f05e224ce8dfd6fc2c9f9c4a6867eaf0d27900fec9604b73c",
+      "words": 47,
+      "excerptSha256": "7d8342500887d1b16856f87d59bddbe6494809a90d97283ebb3db575057155f1"
+    },
+    "before": {
+      "state": "reported",
+      "action": "suspend"
+    },
+    "first": {
+      "state": "unclear",
+      "action": "multiple"
+    },
+    "after": {
+      "state": "unclear",
+      "action": "multiple"
+    }
+  },
+  {
+    "source": {
+      "code": "82798531c3af",
+      "panel": "confirm",
+      "id": "0001558370-24-009751",
+      "company": "Sterling Real Estate Trust",
+      "url": "https://www.sec.gov/Archives/edgar/data/1412502/000155837024009751/sret-20240620x8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1412502/000155837024009751/0001558370-24-009751-index.htm",
+      "bodySha256": "bad57e95a1db137b107fc311bf0ec6bd5a521f2b4c0a06adff1bba0e3020e13b",
+      "words": 41,
+      "excerptSha256": "c623edc157be2cb82f241ca4d0ff80cdbfdcd6868e7ff8e07bdcdd0d1363c930"
+    },
+    "before": {
+      "state": "reported",
+      "action": "announce"
+    },
+    "first": {
+      "state": "reported",
+      "action": "announce"
+    },
+    "after": {
+      "state": "unclear",
+      "action": "mention"
+    }
+  },
+  {
+    "source": {
+      "code": "82c6abcbbe52",
+      "panel": "confirm",
+      "id": "0001104659-24-098949",
+      "company": "REDWOOD TRUST INC",
+      "url": "https://www.sec.gov/Archives/edgar/data/930236/000110465924098949/tm2423615d1_ex99-1.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/930236/000110465924098949/0001104659-24-098949-index.htm",
+      "bodySha256": "6affbda3bf5f11d5babe62662e87698b81a2af0459d5c3502257bc1307c7d9ab",
+      "words": 32,
+      "excerptSha256": "10212a6bc54af7fee3b774fbe7fe9fa330089db301661a808249eb3e443a7135"
+    },
+    "before": {
+      "state": "reported",
+      "action": "announce"
+    },
+    "first": {
+      "state": "reported",
+      "action": "increase"
+    },
+    "after": {
+      "state": "reported",
+      "action": "increase"
+    }
+  },
+  {
+    "source": {
+      "code": "82f36bcada7a",
+      "panel": "confirm",
+      "id": "0001104659-18-013746",
+      "company": "WADDELL & REED FINANCIAL INC",
+      "url": "https://www.sec.gov/Archives/edgar/data/1052100/000110465918013746/a18-7223_1ex99d1.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1052100/000110465918013746/0001104659-18-013746-index.htm",
+      "bodySha256": "61b59b01e4c6eb3336c3533cabf58e53c79eedc0141bd212c60ceafcd70e48a8",
+      "words": 73,
+      "excerptSha256": "8f70f7002a46af0807da7efdce149542bdb680e213a7a55d9f8ab3a07188605f"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "increase"
+    },
+    "first": {
+      "state": "reported",
+      "action": "reduce"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "reduce"
+    }
+  },
+  {
+    "source": {
+      "code": "839fe68af79f",
+      "panel": "confirm",
+      "id": "0001193125-24-002418",
+      "company": "Vistra Corp.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1692819/000119312524002418/d694804d8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1692819/000119312524002418/0001193125-24-002418-index.htm",
+      "bodySha256": "3ccd0792291c2d0fd44d49ef91ef925f405f1f7844595e1457264200e6977d00",
+      "words": 100,
+      "excerptSha256": "80c4f14e661bf6d4c70a1fec32274b222de3f5ab537f05a70810a08b1cfd52da"
+    },
+    "before": {
+      "state": "negated",
+      "action": "mention"
+    },
+    "first": {
+      "state": "unclear",
+      "action": "mention"
+    },
+    "after": {
+      "state": "unclear",
+      "action": "mention"
+    }
+  },
+  {
+    "source": {
+      "code": "847d17fed8ee",
+      "panel": "confirm",
+      "id": "0001428205-24-000207",
+      "company": "Armour Residential REIT, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1428205/000142820524000207/arr-20240829.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1428205/000142820524000207/0001428205-24-000207-index.htm",
+      "bodySha256": "8f7c60c066a051f0cb9349a0d37205629493f405833fbd2497a424379710aef5",
+      "words": 70,
+      "excerptSha256": "a789b6617612b8d176451a433afb0ca728a30b26e00bb7de795339005118ea94"
+    },
+    "before": {
+      "state": "reported",
+      "action": "announce"
+    },
+    "first": {
+      "state": "reported",
+      "action": "announce"
+    },
+    "after": {
+      "state": "reported",
+      "action": "announce"
+    }
+  },
+  {
+    "source": {
+      "code": "8522b7aef95c",
+      "panel": "confirm",
+      "id": "0000950170-24-092272",
+      "company": "Kymera Therapeutics, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1815442/000095017024092272/kymr-ex99_1.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1815442/000095017024092272/0000950170-24-092272-index.htm",
+      "bodySha256": "bd162527f907c354689e41a0df47918ca7079149705aa65c79605f2a343723e2",
+      "words": 54,
+      "excerptSha256": "fb26a42680359e0d4fdf59adc1e088b1a0427fdb35a6cfeb101fb7c8bb416a1e"
+    },
+    "before": {
+      "state": "negated",
+      "action": "none"
+    },
+    "first": {
+      "state": "negated",
+      "action": "none"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "8585b7de6e78",
+      "panel": "confirm",
+      "id": "0000092380-24-000094",
+      "company": "SOUTHWEST AIRLINES CO",
+      "url": "https://www.sec.gov/Archives/edgar/data/92380/000009238024000094/aex991amendedandrestated.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/92380/000009238024000094/0000092380-24-000094-index.htm",
+      "bodySha256": "54ae462655a74d00c3d3cea7555fe3c520c4b77a0190b63edc0b8c5fd1e45207",
+      "words": 35,
+      "excerptSha256": "69111008768327ca7866dc24b9fa44288060532fbf1de2e28f4a512f869faf58"
+    },
+    "before": {
+      "state": "negated",
+      "action": "mention"
+    },
+    "first": {
+      "state": "unclear",
+      "action": "mention"
+    },
+    "after": {
+      "state": "unclear",
+      "action": "mention"
+    }
+  },
+  {
+    "source": {
+      "code": "8a6ce463c7c9",
+      "panel": "confirm",
+      "id": "0001213900-24-046944",
+      "company": "Desert Hawk Gold Corp.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1168081/000121390024046944/ea0206831-8k_deserthawk.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1168081/000121390024046944/0001213900-24-046944-index.htm",
+      "bodySha256": "da51539a2c46c1cde881da099e614b9bc595d1975c6b62799dd1491a4afe99d7",
+      "words": 27,
+      "excerptSha256": "cd6fe74d53d253dec98a047a0779d945de98d009f454094ef026f9b818390c66"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "first": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "8d7e6318bfbb",
+      "panel": "confirm",
+      "id": "0001213900-24-079952",
+      "company": "FARADAY FUTURE INTELLIGENT ELECTRIC INC.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1805521/000121390024079952/ea0215043-8k_faraday.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1805521/000121390024079952/0001213900-24-079952-index.htm",
+      "bodySha256": "906b6fb12bcda198ecadc6ebbf6d832f650e0482bfd54cd2e0df2cb2f94a78bb",
+      "words": 75,
+      "excerptSha256": "5477afe11eb74693d49e9e1fc3b7447e587bfb202d06230be2fe3ae0e034383c"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "first": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "8f0010ac0cd8",
+      "panel": "confirm",
+      "id": "0001104659-20-072244",
+      "company": "FIRST UNITED CORP/MD/",
+      "url": "https://www.sec.gov/Archives/edgar/data/763907/000110465920072244/tm2022322d1_ex99-1.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/763907/000110465920072244/0001104659-20-072244-index.htm",
+      "bodySha256": "cf417a2adec4ef33458b230651fbb6be335d111b0781b81942685d323faa71c5",
+      "words": 108,
+      "excerptSha256": "ee30a3d97f0900aaab2f35c498a1be182697385493a260644a08cfaf4fc136ef"
+    },
+    "before": {
+      "state": "reported",
+      "action": "resume"
+    },
+    "first": {
+      "state": "reported",
+      "action": "resume"
+    },
+    "after": {
+      "state": "reported",
+      "action": "resume"
+    }
+  },
+  {
+    "source": {
+      "code": "8f301a474dd8",
+      "panel": "confirm",
+      "id": "0001193125-21-006305",
+      "company": "Portman Ridge Finance Corp",
+      "url": "https://www.sec.gov/Archives/edgar/data/1372807/000119312521006305/d64910dex991.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1372807/000119312521006305/0001193125-21-006305-index.htm",
+      "bodySha256": "bb146490d006f0054ba9893ff2bc22ddc9c6139736fefb141bf3e6939b6866e8",
+      "words": 67,
+      "excerptSha256": "677cdb2ea59e94bcd8abe57d75119c50645e5987b4fa12084ad1e834b024099c"
+    },
+    "before": {
+      "state": "negated",
+      "action": "declare"
+    },
+    "first": {
+      "state": "unclear",
+      "action": "multiple"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "declare"
+    }
+  },
+  {
+    "source": {
+      "code": "8f4f3722f7e9",
+      "panel": "confirm",
+      "id": "0001193125-24-224826",
+      "company": "ATMOS ENERGY CORP",
+      "url": "https://www.sec.gov/Archives/edgar/data/731802/000119312524224826/d798097d8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/731802/000119312524224826/0001193125-24-224826-index.htm",
+      "bodySha256": "f04cdab3cb128219a4f7043d504a0e597c6b4f5069c99101e2079ce3bbf664b1",
+      "words": 21,
+      "excerptSha256": "368017cb8d132ae0006da02cb8af272e9e0240f2c647235d831bfc390cc3aa80"
+    },
+    "before": {
+      "state": "negated",
+      "action": "none"
+    },
+    "first": {
+      "state": "negated",
+      "action": "none"
+    },
+    "after": {
+      "state": "negated",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "924d11ea6eb1",
+      "panel": "confirm",
+      "id": "0000717538-23-000218",
+      "company": "ARROW FINANCIAL CORP",
+      "url": "https://www.sec.gov/Archives/edgar/data/717538/000071753823000218/arow-20231025.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/717538/000071753823000218/0000717538-23-000218-index.htm",
+      "bodySha256": "071af6e78bd8982b18162ff9e019ca76aef4d7102a2d3bdf2f61686c3c11e694",
+      "words": 59,
+      "excerptSha256": "6bc8607b8c439e88e4641d42eea4b16193150541deeb60325def5512068a33ef"
+    },
+    "before": {
+      "state": "reported",
+      "action": "declare"
+    },
+    "first": {
+      "state": "reported",
+      "action": "resume"
+    },
+    "after": {
+      "state": "reported",
+      "action": "resume"
+    }
+  },
+  {
+    "source": {
+      "code": "93747df0fad7",
+      "panel": "confirm",
+      "id": "0001169770-19-000020",
+      "company": "BANC OF CALIFORNIA, INC.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1169770/000116977019000020/a2q19investordeckfinal.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1169770/000116977019000020/0001169770-19-000020-index.htm",
+      "bodySha256": "74ca3437d9803c312a8aec53581bcfb83fe222c67841dbf8bfe40089bbb44f64",
+      "words": 70,
+      "excerptSha256": "f91bed828be841daeadbc380577f005a6f295db5b64a20e1c598030c14be7271"
+    },
+    "before": {
+      "state": "reported",
+      "action": "announce"
+    },
+    "first": {
+      "state": "reported",
+      "action": "reduce"
+    },
+    "after": {
+      "state": "reported",
+      "action": "reduce"
+    }
+  },
+  {
+    "source": {
+      "code": "946eb3b3c01d",
+      "panel": "confirm",
+      "id": "0000731012-23-000016",
+      "company": "HEALTHCARE SERVICES GROUP INC",
+      "url": "https://www.sec.gov/Archives/edgar/data/731012/000073101223000016/hcsg-20230215.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/731012/000073101223000016/0000731012-23-000016-index.htm",
+      "bodySha256": "5e1c724db463f0a67b03475c5adbb21076e0a2b0c6bcf11e13cdfe7a8988ec8c",
+      "words": 19,
+      "excerptSha256": "aa1337e303690b67ff8d1ededa64523af9af3f782badb54d0b5393c3d4c33c1c"
+    },
+    "before": {
+      "state": "reported",
+      "action": "announce"
+    },
+    "first": {
+      "state": "reported",
+      "action": "suspend"
+    },
+    "after": {
+      "state": "reported",
+      "action": "suspend"
+    }
+  },
+  {
+    "source": {
+      "code": "97cac7d23fe4",
+      "panel": "confirm",
+      "id": "0001437749-24-007672",
+      "company": "BUILD-A-BEAR WORKSHOP INC",
+      "url": "https://www.sec.gov/Archives/edgar/data/1113809/000143774924007672/ex_639101.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1113809/000143774924007672/0001437749-24-007672-index.htm",
+      "bodySha256": "9104e86b8fc935a794aec772e699cfcabc7863fc2bdb60ae1333e9d69a4ff766",
+      "words": 52,
+      "excerptSha256": "e2364a0aee56530d3451d8d8dad525c081c2e0213dde206da6558677fc8c57d8"
+    },
+    "before": {
+      "state": "reported",
+      "action": "initiate"
+    },
+    "first": {
+      "state": "reported",
+      "action": "initiate"
+    },
+    "after": {
+      "state": "reported",
+      "action": "initiate"
+    }
+  },
+  {
+    "source": {
+      "code": "981e884ac574",
+      "panel": "confirm",
+      "id": "0001104659-24-062054",
+      "company": "Outlook Therapeutics, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1649989/000110465924062054/tm2414392d1_ex99-1.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1649989/000110465924062054/0001104659-24-062054-index.htm",
+      "bodySha256": "4d172a246d63b1f4f893fd558fbdc598c7ca6c01c961dfab0ddea853cc9fa448",
+      "words": 107,
+      "excerptSha256": "1031649914967a040da05e6f04ed62fcc8c3a4dc3f94a1777a02511208286bc6"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "first": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "998a8a1aa1f6",
+      "panel": "confirm",
+      "id": "0001759631-23-000070",
+      "company": "Hyliion Holdings Corp.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1759631/000175963123000070/exhibit991063023.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1759631/000175963123000070/0001759631-23-000070-index.htm",
+      "bodySha256": "cf67b413442a84160434edfae72b66144baa7e098c289f03287ad47e4cbb54f9",
+      "words": 25,
+      "excerptSha256": "35af3b009fff0ced442362f030ff6c97bf8265b8421a86eff5822bf6043cb6c5"
+    },
+    "before": {
+      "state": "negated",
+      "action": "none"
+    },
+    "first": {
+      "state": "negated",
+      "action": "none"
+    },
+    "after": {
+      "state": "negated",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "9a8f58300092",
+      "panel": "confirm",
+      "id": "0000712537-24-000095",
+      "company": "FIRST COMMONWEALTH FINANCIAL CORP /PA/",
+      "url": "https://www.sec.gov/Archives/edgar/data/712537/000071253724000095/fcf-ex991_20240723x8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/712537/000071253724000095/0000712537-24-000095-index.htm",
+      "bodySha256": "b6187b707bb9fd4fc7bf8469d80f3eaee7639b29d1c767e120a236588c428651",
+      "words": 110,
+      "excerptSha256": "a6ed1c1bd56ab7455d176b3090aa060564ee8a4777fa4d1f2caa1c2a76cc3c5e"
+    },
+    "before": {
+      "state": "reported",
+      "action": "none"
+    },
+    "first": {
+      "state": "reported",
+      "action": "none"
+    },
+    "after": {
+      "state": "reported",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "9c63f5f9231b",
+      "panel": "confirm",
+      "id": "0001157523-20-000469",
+      "company": "K12 INC",
+      "url": "https://www.sec.gov/Archives/edgar/data/1157408/000115752320000469/a52198994ex99_1.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1157408/000115752320000469/0001157523-20-000469-index.htm",
+      "bodySha256": "0162a9f41ac3dba0fa9b0e8c60dfe4c6d52c66067604b460d411e73262181803",
+      "words": 50,
+      "excerptSha256": "cf693d29ae4a6ad322dfad5cdaab2d8b23c35498f868e97dff863e8e1c3939d7"
+    },
+    "before": {
+      "state": "reported",
+      "action": "initiate"
+    },
+    "first": {
+      "state": "reported",
+      "action": "initiate"
+    },
+    "after": {
+      "state": "reported",
+      "action": "initiate"
+    }
+  },
+  {
+    "source": {
+      "code": "9f0f263b198b",
+      "panel": "confirm",
+      "id": "0000927089-24-000021",
+      "company": "USCB FINANCIAL HOLDINGS, INC.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1901637/000092708924000021/ex_620425.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1901637/000092708924000021/0000927089-24-000021-index.htm",
+      "bodySha256": "100313fd416f3f12b2d9295d9df89591d74d2fa87d70da85d9c94eee91270259",
+      "words": 75,
+      "excerptSha256": "2a298d58e238a4d737410d11dd2bfaa15092f501efe48da3165f561510125e33"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "initiate"
+    },
+    "first": {
+      "state": "reported",
+      "action": "initiate"
+    },
+    "after": {
+      "state": "reported",
+      "action": "initiate"
+    }
+  },
+  {
+    "source": {
+      "code": "9f6aca4cfa2e",
+      "panel": "confirm",
+      "id": "0000019617-23-000104",
+      "company": "JPMORGAN CHASE & CO",
+      "url": "https://www.sec.gov/Archives/edgar/data/19617/000001961723000104/jpm-20230117.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/19617/000001961723000104/0000019617-23-000104-index.htm",
+      "bodySha256": "8c04b0c0a51b3cf6509632d0b5f570738dc9e121044309876f3fc2457421a19a",
+      "words": 19,
+      "excerptSha256": "10840b726e951e693b02fac6e495d89c0eb001fa1dc452e5b9911225dc6de5f9"
+    },
+    "before": {
+      "state": "reported",
+      "action": "maintain"
+    },
+    "first": {
+      "state": "reported",
+      "action": "maintain"
+    },
+    "after": {
+      "state": "reported",
+      "action": "maintain"
+    }
+  },
+  {
+    "source": {
+      "code": "a10fcc6a514d",
+      "panel": "confirm",
+      "id": "0001140361-22-028285",
+      "company": "Griffin Realty Trust, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1600626/000114036122028285/ny20004938x1_8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1600626/000114036122028285/0001140361-22-028285-index.htm",
+      "bodySha256": "3e2dfd076bdaa504c51c8fbbb957778672baf6e04e21b0bf8feb37e53683ceb5",
+      "words": 35,
+      "excerptSha256": "c9d384be042eded9f18d2535caa3e5d32f78d848ecb8a71d324adba874400f9e"
+    },
+    "before": {
+      "state": "reported",
+      "action": "none"
+    },
+    "first": {
+      "state": "unclear",
+      "action": "none"
+    },
+    "after": {
+      "state": "unclear",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "a2c617211172",
+      "panel": "confirm",
+      "id": "0001174947-18-000079",
+      "company": "FIRST BANCORP /NC/",
+      "url": "https://www.sec.gov/Archives/edgar/data/811589/000117494718000079/ex99-1.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/811589/000117494718000079/0001174947-18-000079-index.htm",
+      "bodySha256": "aecdd4218ea36f4265ba4245e98972a1abbe3e77248029c7ae94494af72cc9ba",
+      "words": 16,
+      "excerptSha256": "77bedd8609559b615e1b00057b573c456ffe1f11733c1b5359eb7ee77559f3ca"
+    },
+    "before": {
+      "state": "reported",
+      "action": "declare"
+    },
+    "first": {
+      "state": "reported",
+      "action": "declare"
+    },
+    "after": {
+      "state": "reported",
+      "action": "declare"
+    }
+  },
+  {
+    "source": {
+      "code": "a3415389b473",
+      "panel": "confirm",
+      "id": "0001213900-24-082687",
+      "company": "Next Technology Holding Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1784970/000121390024082687/ea0215969-8k_nexttech.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1784970/000121390024082687/0001213900-24-082687-index.htm",
+      "bodySha256": "d7c882bfbec3f602b8af6025bc7877b58e322b70d79fa00a7e88e56ba2ccc26d",
+      "words": 47,
+      "excerptSha256": "99c0021a4812a7e60bd7f33330ba18ecb708b87012fe2e1707da9da7b0ee05ab"
+    },
+    "before": {
+      "state": "negated",
+      "action": "none"
+    },
+    "first": {
+      "state": "negated",
+      "action": "none"
+    },
+    "after": {
+      "state": "negated",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "a37394eec2d5",
+      "panel": "confirm",
+      "id": "0001628280-24-033006",
+      "company": "OP Bancorp",
+      "url": "https://www.sec.gov/Archives/edgar/data/1722010/000162828024033006/opbk-20240630xex991.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1722010/000162828024033006/0001628280-24-033006-index.htm",
+      "bodySha256": "ea51f26a639e4692418f4e9ab44a7bb4deaba05c5d343c9d11493a8fd3421033",
+      "words": 46,
+      "excerptSha256": "89305f76f8a31b6b16fdb8fb04cc70a27e9af381e59ab6fc7dba8dc40c428ec6"
+    },
+    "before": {
+      "state": "reported",
+      "action": "pay"
+    },
+    "first": {
+      "state": "reported",
+      "action": "pay"
+    },
+    "after": {
+      "state": "unclear",
+      "action": "pay"
+    }
+  },
+  {
+    "source": {
+      "code": "a82a873a5aa6",
+      "panel": "confirm",
+      "id": "0001437749-24-017291",
+      "company": "Avinger Inc",
+      "url": "https://www.sec.gov/Archives/edgar/data/1506928/000143774924017291/avgr20240514c_8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1506928/000143774924017291/0001437749-24-017291-index.htm",
+      "bodySha256": "2c63e8c7795e65585e95808b5260ca11ad2fbcc5f4be235ec22c30a44a2087b4",
+      "words": 66,
+      "excerptSha256": "359d74075985b6f7d13399f66280f321e3bdaf255efd93a873ec1bc7056b20b9"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "pay"
+    },
+    "first": {
+      "state": "reported",
+      "action": "pay"
+    },
+    "after": {
+      "state": "unclear",
+      "action": "mention"
+    }
+  },
+  {
+    "source": {
+      "code": "a9f289bf8322",
+      "panel": "confirm",
+      "id": "0001213900-24-041045",
+      "company": "SAFE & GREEN HOLDINGS CORP.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1023994/000121390024041045/ea0205401-8k_safegreen.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1023994/000121390024041045/0001213900-24-041045-index.htm",
+      "bodySha256": "5c970e5b1dd679cb20f27e64e79b7c17be860e26b6ddfad49a1fd3022eb60bd7",
+      "words": 95,
+      "excerptSha256": "e55905cbb449f20c8809ecab313e2f6cbfb1fe1cf695d3b296c48b87658c4f67"
+    },
+    "before": {
+      "state": "negated",
+      "action": "none"
+    },
+    "first": {
+      "state": "negated",
+      "action": "none"
+    },
+    "after": {
+      "state": "unclear",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "abf6557acef5",
+      "panel": "confirm",
+      "id": "0001610618-24-000121",
+      "company": "Cidara Therapeutics, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1610618/000161061824000121/cdtx-20240909.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1610618/000161061824000121/0001610618-24-000121-index.htm",
+      "bodySha256": "84dbe8d480b7d955585a9352eaa6a248e4a569b3bee4bc905924f7678ade9e11",
+      "words": 50,
+      "excerptSha256": "daddcc96866d2a0847a4f1df6612679e85b5c2859bdac8b0ae45dc660d140eef"
+    },
+    "before": {
+      "state": "negated",
+      "action": "none"
+    },
+    "first": {
+      "state": "negated",
+      "action": "none"
+    },
+    "after": {
+      "state": "negated",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "ad6ee9f952ad",
+      "panel": "confirm",
+      "id": "0001031308-24-000010",
+      "company": "BENTLEY SYSTEMS INC",
+      "url": "https://www.sec.gov/Archives/edgar/data/1031308/000103130824000010/bsydeclares24q3dividend.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1031308/000103130824000010/0001031308-24-000010-index.htm",
+      "bodySha256": "a8f017b47a02d0f8e4360eac22fd03bf282a66683469fc4214d1c2208a86d456",
+      "words": 38,
+      "excerptSha256": "94f8acf0c0737daa6696cd3853c63e6905da13d6234efa2fe98845fb9f938f2a"
+    },
+    "before": {
+      "state": "negated",
+      "action": "pay"
+    },
+    "first": {
+      "state": "negated",
+      "action": "pay"
+    },
+    "after": {
+      "state": "negated",
+      "action": "pay"
+    }
+  },
+  {
+    "source": {
+      "code": "addbe036f2e8",
+      "panel": "confirm",
+      "id": "0001831651-24-000109",
+      "company": "Shoals Technologies Group, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1831651/000183165124000109/shls-prsinresponseitc93202.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1831651/000183165124000109/0001831651-24-000109-index.htm",
+      "bodySha256": "09ce80e393ee67b05b90c5771ce721ac598ccc9f2096cf71c10aad0ccd179f8e",
+      "words": 35,
+      "excerptSha256": "e640ab3b1b5ecbc313d074a05a4410413e855def102d00c7b234402bfb6c8026"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "first": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "af79bcd4c9cf",
+      "panel": "confirm",
+      "id": "0001213900-24-078996",
+      "company": "ENVESTNET, INC.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1337619/000121390024078996/ea0214644-8k_envestnet.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1337619/000121390024078996/0001213900-24-078996-index.htm",
+      "bodySha256": "9c1b43f679984709bbc0d6e9652210e4e5584d37e66f546a2b9b8d88e28ec26e",
+      "words": 33,
+      "excerptSha256": "d8baa9a944002b868e4c939a317799314afa3325a0594ae84fc3bbbb30d345e2"
+    },
+    "before": {
+      "state": "negated",
+      "action": "none"
+    },
+    "first": {
+      "state": "negated",
+      "action": "none"
+    },
+    "after": {
+      "state": "negated",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "b1fd5edb8b5a",
+      "panel": "confirm",
+      "id": "0001193125-23-300763",
+      "company": "BC Partners Lending Corp",
+      "url": "https://www.sec.gov/Archives/edgar/data/1726548/000119312523300763/d618168d8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1726548/000119312523300763/0001193125-23-300763-index.htm",
+      "bodySha256": "d9877534e95ed833288e1c080d1d5847f2f7512e08919ce7efa5dbf03deebb03",
+      "words": 42,
+      "excerptSha256": "eb6cbc80cdd66786ccbf8fd7478480899d98946204d719cb78561cc3000d3146"
+    },
+    "before": {
+      "state": "reported",
+      "action": "declare"
+    },
+    "first": {
+      "state": "reported",
+      "action": "declare"
+    },
+    "after": {
+      "state": "reported",
+      "action": "declare"
+    }
+  },
+  {
+    "source": {
+      "code": "b2ee16cd280a",
+      "panel": "confirm",
+      "id": "0000894671-18-000004",
+      "company": "OHIO VALLEY BANC CORP",
+      "url": "https://www.sec.gov/Archives/edgar/data/894671/000089467118000004/sec8kearningsrels123117ex-99.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/894671/000089467118000004/0000894671-18-000004-index.htm",
+      "bodySha256": "ef61c6eb4e0a13e0549420c3e7a2915e6ed00f1a4baf38a467ef8e071a000ee7",
+      "words": 22,
+      "excerptSha256": "4cf41277bb1e971f9813505216698d48eb5c295ea10aecbcf66edb2958d2a6bf"
+    },
+    "before": {
+      "state": "reported",
+      "action": "announce"
+    },
+    "first": {
+      "state": "reported",
+      "action": "announce"
+    },
+    "after": {
+      "state": "reported",
+      "action": "announce"
+    }
+  },
+  {
+    "source": {
+      "code": "b428276c727d",
+      "panel": "confirm",
+      "id": "0001628280-24-037966",
+      "company": "Iridium Communications Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1418819/000162828024037966/pressrelease82124.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1418819/000162828024037966/0001628280-24-037966-index.htm",
+      "bodySha256": "0f55eae22fb0c54a3e028dcb717089575fd69f9cda921c3c2bdc340d153368e5",
+      "words": 50,
+      "excerptSha256": "ae839c41941378ab1f6d2c35269da5fceee0147269f32f1931058eb74bf8a718"
+    },
+    "before": {
+      "state": "reported",
+      "action": "initiate"
+    },
+    "first": {
+      "state": "reported",
+      "action": "initiate"
+    },
+    "after": {
+      "state": "reported",
+      "action": "initiate"
+    }
+  },
+  {
+    "source": {
+      "code": "b4f466d78832",
+      "panel": "confirm",
+      "id": "0001725160-24-000161",
+      "company": "Zentalis Pharmaceuticals, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1725160/000172516024000161/zntlfdaliftspartialclinica.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1725160/000172516024000161/0001725160-24-000161-index.htm",
+      "bodySha256": "ac1e9ee73741037b91e4274c27ffb1344044d595214589954fa25fdb97df6641",
+      "words": 88,
+      "excerptSha256": "7023ce0ea53433ecd4cd018457385e932e66376490665658f1d473ddbfbb98ed"
+    },
+    "before": {
+      "state": "negated",
+      "action": "none"
+    },
+    "first": {
+      "state": "unclear",
+      "action": "none"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "b782b5a03e3e",
+      "panel": "confirm",
+      "id": "0001193125-24-221408",
+      "company": "Playtika Holding Corp.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1828016/000119312524221408/d865610dex991.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1828016/000119312524221408/0001193125-24-221408-index.htm",
+      "bodySha256": "c1bf1e99318deba80d274b7b61147ea0394bf181ea8f01da31c380ce14c67332",
+      "words": 100,
+      "excerptSha256": "1bde730dc1cd1cdcd641d9085ea64acc6dd68c35eaeaf12803bb74cf20bf2f3a"
+    },
+    "before": {
+      "state": "negated",
+      "action": "pay"
+    },
+    "first": {
+      "state": "unclear",
+      "action": "pay"
+    },
+    "after": {
+      "state": "negated",
+      "action": "pay"
+    }
+  },
+  {
+    "source": {
+      "code": "ba89a63d75ad",
+      "panel": "confirm",
+      "id": "0001493152-23-046448",
+      "company": "Vystar Corp",
+      "url": "https://www.sec.gov/Archives/edgar/data/1308027/000149315223046448/form8-k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1308027/000149315223046448/0001493152-23-046448-index.htm",
+      "bodySha256": "d63eeb105a0288b44d590dc062eaa93f9d567eb02a6bee1eb49b646579fe2681",
+      "words": 20,
+      "excerptSha256": "db68efe91302df9ea29040e267df2bad827119d783b1c23af32d971455100c39"
+    },
+    "before": {
+      "state": "negated",
+      "action": "none"
+    },
+    "first": {
+      "state": "negated",
+      "action": "none"
+    },
+    "after": {
+      "state": "negated",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "c3a630ffbdde",
+      "panel": "confirm",
+      "id": "0001289308-24-000029",
+      "company": "EnerSys",
+      "url": "https://www.sec.gov/Archives/edgar/data/1289308/000128930824000029/ens-20240807.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1289308/000128930824000029/0001289308-24-000029-index.htm",
+      "bodySha256": "fe4b2e0709f02a693d9539b05a8a7841ab82d552592e3952de9cf6cf285cee77",
+      "words": 47,
+      "excerptSha256": "99573286e6c3ea77215a012e873ee68bb98c0c679777af14e9216254f35070cd"
+    },
+    "before": {
+      "state": "reported",
+      "action": "announce"
+    },
+    "first": {
+      "state": "reported",
+      "action": "increase"
+    },
+    "after": {
+      "state": "reported",
+      "action": "increase"
+    }
+  },
+  {
+    "source": {
+      "code": "cad47b736f30",
+      "panel": "confirm",
+      "id": "0001140361-24-041258",
+      "company": "Greenbrook TMS Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1735948/000114036124041258/ny20035906x1_ex99-1.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1735948/000114036124041258/0001140361-24-041258-index.htm",
+      "bodySha256": "57b9a6963202965ac5b93543e45310b44d5e73c25494228171493bd725785bf8",
+      "words": 33,
+      "excerptSha256": "478c52ec34708711ca77e9d223770398931a66a2fb9cf7ed4df341c08bbc96b5"
+    },
+    "before": {
+      "state": "negated",
+      "action": "pay"
+    },
+    "first": {
+      "state": "negated",
+      "action": "pay"
+    },
+    "after": {
+      "state": "negated",
+      "action": "declare"
+    }
+  },
+  {
+    "source": {
+      "code": "cf35b14ccbc7",
+      "panel": "confirm",
+      "id": "0001326771-21-000014",
+      "company": "Federal Home Loan Bank of Cincinnati",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326771/000132677121000014/q42020earningsreleaseex991.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1326771/000132677121000014/0001326771-21-000014-index.htm",
+      "bodySha256": "e4a4beb503748b82c852891676e074f1fb7e6fc490b1a82bced1bbe8beb6fa91",
+      "words": 13,
+      "excerptSha256": "6471a4610247cf6a4b6a3a250ec0f2314c6931c34ef6267c4f68d7beb5d706c0"
+    },
+    "before": {
+      "state": "reported",
+      "action": "increase"
+    },
+    "first": {
+      "state": "unclear",
+      "action": "multiple"
+    },
+    "after": {
+      "state": "unclear",
+      "action": "multiple"
+    }
+  },
+  {
+    "source": {
+      "code": "d057cb80bf49",
+      "panel": "confirm",
+      "id": "0001929980-24-000272",
+      "company": "Bukit Jalil Global Acquisition 1 Ltd.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1956055/000192998024000272/buja_8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1956055/000192998024000272/0001929980-24-000272-index.htm",
+      "bodySha256": "40da255071bc4d2f1ddc64f97effbb2324d208e65373920341b66938cccac07d",
+      "words": 49,
+      "excerptSha256": "da8cb05ddb2b3c6fe70f9fc93cf88ffd915dea85b0ed5476298a85eceb17aef1"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "cancel"
+    },
+    "first": {
+      "state": "tentative",
+      "action": "cancel"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "cancel"
+    }
+  },
+  {
+    "source": {
+      "code": "d954e804ac8b",
+      "panel": "confirm",
+      "id": "0001628280-23-028395",
+      "company": "Reynolds Consumer Products Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1786431/000162828023028395/reyn-20230809xex991.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1786431/000162828023028395/0001628280-23-028395-index.htm",
+      "bodySha256": "8a9e3d2e2f008a3951957ec282d6585e859ae2353ac1ff75de4905c0a5b16bd5",
+      "words": 31,
+      "excerptSha256": "7e2c55f2334e4ca5302434dfa32be29498961023598bfeee45488870102ce454"
+    },
+    "before": {
+      "state": "reported",
+      "action": "none"
+    },
+    "first": {
+      "state": "reported",
+      "action": "none"
+    },
+    "after": {
+      "state": "reported",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "dbe10b248883",
+      "panel": "confirm",
+      "id": "0001437749-23-026762",
+      "company": "Waterstone Financial, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1569994/000143774923026762/ex_565160.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1569994/000143774923026762/0001437749-23-026762-index.htm",
+      "bodySha256": "315670374c7f1d4c6f31e58537245029ba9bac8e9ae0c0a395787b7092e07f5c",
+      "words": 24,
+      "excerptSha256": "4d8ccc938875d8a3971fa24b4af703cf03a185b80cad416716dcd7f5fd151073"
+    },
+    "before": {
+      "state": "reported",
+      "action": "reduce"
+    },
+    "first": {
+      "state": "reported",
+      "action": "reduce"
+    },
+    "after": {
+      "state": "reported",
+      "action": "reduce"
+    }
+  },
+  {
+    "source": {
+      "code": "dc8afe9806a8",
+      "panel": "confirm",
+      "id": "0000715579-24-000052",
+      "company": "ACNB CORP",
+      "url": "https://www.sec.gov/Archives/edgar/data/715579/000071557924000052/pressrelease2024-9secondqu.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/715579/000071557924000052/0000715579-24-000052-index.htm",
+      "bodySha256": "46abe683337178673b1ddc04aafeed2b0695197e55bafe9600cfe961d412a3ce",
+      "words": 48,
+      "excerptSha256": "5ddae0790006ab423b6ed615d09ed7ed612468a166f9a67b838b652c996b6fd6"
+    },
+    "before": {
+      "state": "reported",
+      "action": "declare"
+    },
+    "first": {
+      "state": "reported",
+      "action": "increase"
+    },
+    "after": {
+      "state": "reported",
+      "action": "increase"
+    }
+  },
+  {
+    "source": {
+      "code": "dcfe3a3371c3",
+      "panel": "confirm",
+      "id": "0001141391-24-000121",
+      "company": "Mastercard Inc",
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139124000121/ma-20240618.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1141391/000114139124000121/0001141391-24-000121-index.htm",
+      "bodySha256": "2f2c90a87ed3e6a38e34d80b363ea059ca88c3106b29e8d0c12fe4d862aaa535",
+      "words": 27,
+      "excerptSha256": "b21ce18cbd6d5f3818aabcc75159123282c664f1df23f2700a413ee985052ba3"
+    },
+    "before": {
+      "state": "negated",
+      "action": "none"
+    },
+    "first": {
+      "state": "negated",
+      "action": "none"
+    },
+    "after": {
+      "state": "negated",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "dd48b9481317",
+      "panel": "confirm",
+      "id": "0001683168-24-004361",
+      "company": "Coeptis Therapeutics Holdings, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1759186/000168316824004361/coeptis_8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1759186/000168316824004361/0001683168-24-004361-index.htm",
+      "bodySha256": "b9f1af01bdd727c56b5474e200e0467400c26dbe533b91905527b6761360ec08",
+      "words": 84,
+      "excerptSha256": "63ae752881b30f8688e8a2bc2ec62e7fb898ac4d6b381c6f8e76bc2486199e35"
+    },
+    "before": {
+      "state": "negated",
+      "action": "mention"
+    },
+    "first": {
+      "state": "negated",
+      "action": "mention"
+    },
+    "after": {
+      "state": "unclear",
+      "action": "mention"
+    }
+  },
+  {
+    "source": {
+      "code": "df468a74ccf2",
+      "panel": "confirm",
+      "id": "0001104659-21-095615",
+      "company": "Benefit Street Partners Realty Trust, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1562528/000110465921095615/tm2123213d1_8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1562528/000110465921095615/0001104659-21-095615-index.htm",
+      "bodySha256": "a51cad916ac51d9af673dae9926851fb1a4ff64574bd2d425988fc38dd237d4c",
+      "words": 45,
+      "excerptSha256": "6d96f08476fe9f6d5d0b658e90cb2999fc8c74a7d04515e0c7ab2e086ec45c9f"
+    },
+    "before": {
+      "state": "reported",
+      "action": "pay"
+    },
+    "first": {
+      "state": "reported",
+      "action": "pay"
+    },
+    "after": {
+      "state": "reported",
+      "action": "pay"
+    }
+  },
+  {
+    "source": {
+      "code": "dff718517669",
+      "panel": "confirm",
+      "id": "0001193125-21-138165",
+      "company": "CONTINENTAL RESOURCES, INC",
+      "url": "https://www.sec.gov/Archives/edgar/data/732834/000119312521138165/d124285dex991.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/732834/000119312521138165/0001193125-21-138165-index.htm",
+      "bodySha256": "b735973b6b04bd73c3a36212e45209f83b9d23ed94f990f8a2c8710b60f545ae",
+      "words": 46,
+      "excerptSha256": "edef70e1f8baf5b44027303e543d856c19a689b3572d3462011457164641ff3d"
+    },
+    "before": {
+      "state": "reported",
+      "action": "resume"
+    },
+    "first": {
+      "state": "reported",
+      "action": "resume"
+    },
+    "after": {
+      "state": "reported",
+      "action": "resume"
+    }
+  },
+  {
+    "source": {
+      "code": "e0cf44037cc0",
+      "panel": "confirm",
+      "id": "0000896622-24-000032",
+      "company": "APTARGROUP, INC.",
+      "url": "https://www.sec.gov/Archives/edgar/data/896622/000089662224000032/atr-20240630x8kexx991.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/896622/000089662224000032/0000896622-24-000032-index.htm",
+      "bodySha256": "e3f04afb6b8a76122cebfc83128ffc70b6b223ad9acabdfc71006c56a5664cba",
+      "words": 108,
+      "excerptSha256": "7a6b505fc71cefae4bbb52586ba4eb5ea9857dba99c0ed5140cdbb82bb1bd71d"
+    },
+    "before": {
+      "state": "reported",
+      "action": "increase"
+    },
+    "first": {
+      "state": "reported",
+      "action": "increase"
+    },
+    "after": {
+      "state": "reported",
+      "action": "increase"
+    }
+  },
+  {
+    "source": {
+      "code": "e3bff4c06fcd",
+      "panel": "confirm",
+      "id": "0001104659-20-133265",
+      "company": "ANWORTH MORTGAGE ASSET CORP",
+      "url": "https://www.sec.gov/Archives/edgar/data/1047884/000110465920133265/tm2037817d3_8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1047884/000110465920133265/0001104659-20-133265-index.htm",
+      "bodySha256": "9f68ecbe95aaee4ba784ba018a43d47cf234228b2d8cb8199589d59f3a7cda02",
+      "words": 41,
+      "excerptSha256": "ec760654fe19123a50f38443c87502817ba0baf349f7af6e54a26c37545152a7"
+    },
+    "before": {
+      "state": "reported",
+      "action": "pay"
+    },
+    "first": {
+      "state": "reported",
+      "action": "pay"
+    },
+    "after": {
+      "state": "reported",
+      "action": "pay"
+    }
+  },
+  {
+    "source": {
+      "code": "e3d7574173ae",
+      "panel": "confirm",
+      "id": "0001193125-23-271842",
+      "company": "ADTRAN Holdings, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/926282/000119312523271842/d578796dex991.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/926282/000119312523271842/0001193125-23-271842-index.htm",
+      "bodySha256": "a3ab2a260e41c57813690e19b4cd22d23f78aec219bc4004a6835de3c48ceed5",
+      "words": 80,
+      "excerptSha256": "8d1b2368e801a83158d9a5618a6e1450a74a667086717668a90feb5d55cfb37e"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "reduce"
+    },
+    "first": {
+      "state": "reported",
+      "action": "suspend"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "suspend"
+    }
+  },
+  {
+    "source": {
+      "code": "e5db7b52e38f",
+      "panel": "confirm",
+      "id": "0001552781-24-000522",
+      "company": "PROGRESS SOFTWARE CORP /MA",
+      "url": "https://www.sec.gov/Archives/edgar/data/876167/000155278124000522/e24386_prgs-8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/876167/000155278124000522/0001552781-24-000522-index.htm",
+      "bodySha256": "347e87ac5e4b5ce0a52c2b4ebb58b7b07369fb997255e04deed8c3adf3fb88ce",
+      "words": 20,
+      "excerptSha256": "3e0f8e83df3112ae3e1da10dd2bce05925c1d3bedc18894f56cb660337691ece"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "announce"
+    },
+    "first": {
+      "state": "tentative",
+      "action": "suspend"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "suspend"
+    }
+  },
+  {
+    "source": {
+      "code": "e766f8d9f750",
+      "panel": "confirm",
+      "id": "0000883948-24-000073",
+      "company": "Atlantic Union Bankshares Corp",
+      "url": "https://www.sec.gov/Archives/edgar/data/883948/000088394824000073/aub-20240725xex99d1.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/883948/000088394824000073/0000883948-24-000073-index.htm",
+      "bodySha256": "1af1e2ce9549b073c3a3f4e9bc04bcdbb5c6fdbaf229de09a739630291df0dfa",
+      "words": 75,
+      "excerptSha256": "6dc190e21e71253b3640fe4333cfcec5cb2d361dc0ef145c08206c44f0bf2281"
+    },
+    "before": {
+      "state": "reported",
+      "action": "declare"
+    },
+    "first": {
+      "state": "reported",
+      "action": "increase"
+    },
+    "after": {
+      "state": "reported",
+      "action": "increase"
+    }
+  },
+  {
+    "source": {
+      "code": "e7bda4928c83",
+      "panel": "confirm",
+      "id": "0001104659-24-001803",
+      "company": "Pinstripes Holdings, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1852633/000110465924001803/tm241884d1_ex99-1.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1852633/000110465924001803/0001104659-24-001803-index.htm",
+      "bodySha256": "a0866d703410ee4ea29e1fd2b1a6d6b99cdc7c296c8bb677e3c32be78a4b22c2",
+      "words": 13,
+      "excerptSha256": "2d725d66437296fe92ddef0906bd0d52aa873bf22edec081afe262be7d98173c"
+    },
+    "before": {
+      "state": "negated",
+      "action": "declare"
+    },
+    "first": {
+      "state": "negated",
+      "action": "declare"
+    },
+    "after": {
+      "state": "negated",
+      "action": "declare"
+    }
+  },
+  {
+    "source": {
+      "code": "e86e75efc69b",
+      "panel": "confirm",
+      "id": "0001193125-24-193981",
+      "company": "VALLEY NATIONAL BANCORP",
+      "url": "https://www.sec.gov/Archives/edgar/data/714310/000119312524193981/d874734d8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/714310/000119312524193981/0001193125-24-193981-index.htm",
+      "bodySha256": "0ac5a5f9c7b426d388f9bf43238a7e45c1edb9e78ed26b03ff0d1b6b8ed4baf5",
+      "words": 75,
+      "excerptSha256": "1324288c8a6f7db21f29b6141db43573f6efb6174f8495e01185b5bcdb4d1b73"
+    },
+    "before": {
+      "state": "negated",
+      "action": "pay"
+    },
+    "first": {
+      "state": "unclear",
+      "action": "pay"
+    },
+    "after": {
+      "state": "unclear",
+      "action": "pay"
+    }
+  },
+  {
+    "source": {
+      "code": "e99c0365c91a",
+      "panel": "confirm",
+      "id": "0000003570-24-000105",
+      "company": "Cheniere Energy, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/3570/000000357024000105/lng-20240830.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/3570/000000357024000105/0000003570-24-000105-index.htm",
+      "bodySha256": "fe6a9c66962510b0271f76464dc8404437f0f9f1b52f34a4efc7ea0ba48711a5",
+      "words": 108,
+      "excerptSha256": "1a3946c1821befbbe6a6bd229fa0d9311a87e2935372c855b2dfaf3c47092e95"
+    },
+    "before": {
+      "state": "negated",
+      "action": "none"
+    },
+    "first": {
+      "state": "negated",
+      "action": "none"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "ecfcdab113e2",
+      "panel": "confirm",
+      "id": "0001193125-21-223705",
+      "company": "CAPSTEAD MORTGAGE CORP",
+      "url": "https://www.sec.gov/Archives/edgar/data/766701/000119312521223705/d182400d8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/766701/000119312521223705/0001193125-21-223705-index.htm",
+      "bodySha256": "700b889e392fcfc2c8c8ffb233031cbc049f4c2559ce986c9e1b8c0028027d52",
+      "words": 45,
+      "excerptSha256": "6d96f08476fe9f6d5d0b658e90cb2999fc8c74a7d04515e0c7ab2e086ec45c9f"
+    },
+    "before": {
+      "state": "reported",
+      "action": "pay"
+    },
+    "first": {
+      "state": "reported",
+      "action": "pay"
+    },
+    "after": {
+      "state": "reported",
+      "action": "pay"
+    }
+  },
+  {
+    "source": {
+      "code": "f0e64660d2b4",
+      "panel": "confirm",
+      "id": "0000937098-24-000024",
+      "company": "TRINET GROUP, INC.",
+      "url": "https://www.sec.gov/Archives/edgar/data/937098/000093709824000024/tnet-123123xexhibit991.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/937098/000093709824000024/0000937098-24-000024-index.htm",
+      "bodySha256": "ba71ba14944da7265c38030a7c3a3073ca7022c9f2320289451cdba4b3a336e0",
+      "words": 50,
+      "excerptSha256": "9219e9b8f97a143c435a4813d01e16b82d90711be6faf27df927c28c6b771397"
+    },
+    "before": {
+      "state": "reported",
+      "action": "initiate"
+    },
+    "first": {
+      "state": "reported",
+      "action": "initiate"
+    },
+    "after": {
+      "state": "reported",
+      "action": "initiate"
+    }
+  },
+  {
+    "source": {
+      "code": "f0e8b283108a",
+      "panel": "confirm",
+      "id": "0001193125-24-134842",
+      "company": "PlayAGS, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1593548/000119312524134842/d784068dex991.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1593548/000119312524134842/0001193125-24-134842-index.htm",
+      "bodySha256": "76bf992f4034224886e2b18c89d6c3eb9bf52954b192f5d9d99aa6fccf59cf13",
+      "words": 40,
+      "excerptSha256": "28f5ed977d7c5be9556048ed18bd98c20d0320fba97837943b43eb3be7384cef"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "first": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "none"
+    }
+  },
+  {
+    "source": {
+      "code": "f1f9bd644951",
+      "panel": "confirm",
+      "id": "0001318568-24-000071",
+      "company": "Everi Holdings Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1318568/000131856824000071/exhibit991.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1318568/000131856824000071/0001318568-24-000071-index.htm",
+      "bodySha256": "6091ce631f495dd965ec77ad8b35635b4bba91fef60bd1d18951d77c0471d285",
+      "words": 91,
+      "excerptSha256": "ae6e3018bc8e0a6282045f2383f5de548094b9a8fa90fd92a537ef105a74de79"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "declare"
+    },
+    "first": {
+      "state": "unclear",
+      "action": "multiple"
+    },
+    "after": {
+      "state": "unclear",
+      "action": "declare"
+    }
+  },
+  {
+    "source": {
+      "code": "f4afb042e4c2",
+      "panel": "confirm",
+      "id": "0001437749-23-031403",
+      "company": "Orchid Island Capital, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1518621/000143774923031403/orc20231110_8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1518621/000143774923031403/0001437749-23-031403-index.htm",
+      "bodySha256": "8e9780239002643335f7f863977e4c7937a94e8573ae9864731ef81230ccee0b",
+      "words": 11,
+      "excerptSha256": "e3ca34d8d3b4d9615f93eee539c0f37d1ceea3a9d70183018e5d8cad401d16c2"
+    },
+    "before": {
+      "state": "negated",
+      "action": "declare"
+    },
+    "first": {
+      "state": "negated",
+      "action": "declare"
+    },
+    "after": {
+      "state": "negated",
+      "action": "declare"
+    }
+  },
+  {
+    "source": {
+      "code": "fb88285455da",
+      "panel": "confirm",
+      "id": "0001185185-24-000756",
+      "company": "TAITRON COMPONENTS INC",
+      "url": "https://www.sec.gov/Archives/edgar/data/942126/000118518524000756/taitron20240730_8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/942126/000118518524000756/0001185185-24-000756-index.htm",
+      "bodySha256": "218f748e6e1879d5271c8600f07bd597fadee809ae32ec47815519fb4edc2271",
+      "words": 19,
+      "excerptSha256": "7f14bbba575867296f1612e204ab35de1748740edec8cbb1aac2ae2bb51d7a72"
+    },
+    "before": {
+      "state": "tentative",
+      "action": "suspend"
+    },
+    "first": {
+      "state": "tentative",
+      "action": "suspend"
+    },
+    "after": {
+      "state": "unclear",
+      "action": "multiple"
+    }
+  },
+  {
+    "source": {
+      "code": "fdce054561e6",
+      "panel": "confirm",
+      "id": "0000950170-24-067179",
+      "company": "Techpoint, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1556898/000095017024067179/ck0001556898-ex99_1.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1556898/000095017024067179/0000950170-24-067179-index.htm",
+      "bodySha256": "4e0ece00c636bd49159469a4cc1fae922e3d6891d6261d8dd0dcdcb808872f4b",
+      "words": 37,
+      "excerptSha256": "8d585faa3ebd4b7dc35e424a0d27da949185739e8811c73e33de987856418443"
+    },
+    "before": {
+      "state": "negated",
+      "action": "pay"
+    },
+    "first": {
+      "state": "unclear",
+      "action": "multiple"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "declare"
+    }
+  },
+  {
+    "source": {
+      "code": "fec09aa4125a",
+      "panel": "confirm",
+      "id": "0001104659-23-029038",
+      "company": "ANI PHARMACEUTICALS INC",
+      "url": "https://www.sec.gov/Archives/edgar/data/1023024/000110465923029038/tm238560d1_8k.htm",
+      "index": "https://www.sec.gov/Archives/edgar/data/1023024/000110465923029038/0001104659-23-029038-index.htm",
+      "bodySha256": "b5fc33a89252fed73c03db71a6a3d0a136c91305a95ebcdb9d57810deaa2672c",
+      "words": 104,
+      "excerptSha256": "0bbd0ffedee198bffc264a39fee516e19096cb2da603ca52a4d6bcf6167f40a3"
+    },
+    "before": {
+      "state": "negated",
+      "action": "cancel"
+    },
+    "first": {
+      "state": "negated",
+      "action": "declare"
+    },
+    "after": {
+      "state": "tentative",
+      "action": "declare"
+    }
+  }
+]
