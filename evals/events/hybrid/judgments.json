@@ -1,0 +1,2106 @@
+[
+  {
+    "code": "011ceca00dec",
+    "panel": "wording",
+    "label": {
+      "state": "negated",
+      "action": "none"
+    },
+    "note": "Shareholders withheld approval of the incentive plan."
+  },
+  {
+    "code": "01ffe4efacdb",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The company reports index inclusion."
+  },
+  {
+    "code": "022ff45ab5d2",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "Results and a larger repurchase authorization appear together."
+  },
+  {
+    "code": "0342700b62db",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "A separate dividend accompanies the quarter’s results."
+  },
+  {
+    "code": "0600adc64725",
+    "panel": "subject",
+    "label": {
+      "present": false
+    },
+    "note": "The release date and website are given without a topic."
+  },
+  {
+    "code": "0603973aa51d",
+    "panel": "subject",
+    "label": {
+      "present": false
+    },
+    "note": "The statement points to an attachment only."
+  },
+  {
+    "code": "07008c1b3311",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "A repurchase approval adds a new action beyond results and guidance."
+  },
+  {
+    "code": "07d623c41289",
+    "panel": "wording",
+    "label": {
+      "state": "negated",
+      "action": "none"
+    },
+    "note": "The appointment consent did not establish compensation."
+  },
+  {
+    "code": "07ec0a8aa60e",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The memorandum describes a planned energy venture."
+  },
+  {
+    "code": "08654783c2ac",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "A fund reorganization is expected to close."
+  },
+  {
+    "code": "086bceb9e86e",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The release addresses atypical share trading."
+  },
+  {
+    "code": "094cdac2dcde",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The shareholder call covers a shift in technology focus."
+  },
+  {
+    "code": "0aac283674e6",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "initiate"
+    },
+    "note": "The first payment and a follow-up declaration mark the start of the distribution."
+  },
+  {
+    "code": "0bcc61d6075f",
+    "panel": "scope",
+    "label": {
+      "scope": "one"
+    },
+    "note": "The webcast discusses the same results."
+  },
+  {
+    "code": "0cd0b554e579",
+    "panel": "wording",
+    "label": {
+      "state": "unclear",
+      "action": "multiple"
+    },
+    "note": "Risk language lists several possible future actions."
+  },
+  {
+    "code": "0e39c61fddb0",
+    "panel": "wording",
+    "label": {
+      "state": "negated",
+      "action": "none"
+    },
+    "note": "The board abandoned the proposed reverse split."
+  },
+  {
+    "code": "0f58ae4530b3",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The notice addresses unusual market activity."
+  },
+  {
+    "code": "0f8655ec4d6e",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "Initial debt tender results and caps are disclosed."
+  },
+  {
+    "code": "0ff019a83855",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "A cash dividend was approved alongside results."
+  },
+  {
+    "code": "1199e78a658c",
+    "panel": "wording",
+    "label": {
+      "state": "negated",
+      "action": "none"
+    },
+    "note": "A specific real estate proposal was rejected despite ongoing interest."
+  },
+  {
+    "code": "12060ba66102",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "An executive appointment is identified."
+  },
+  {
+    "code": "12e79cdb5afc",
+    "panel": "scope",
+    "label": {
+      "scope": "one"
+    },
+    "note": "Only repurchase programs are described. The other excerpt has filing language."
+  },
+  {
+    "code": "1391e10805fa",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The merger amendment refers to a tender offer."
+  },
+  {
+    "code": "14c98db7020d",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The engagement concerns a private placement."
+  },
+  {
+    "code": "14ffe3354afd",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "note": "The proposal and its completion remain undecided."
+  },
+  {
+    "code": "1708615d426e",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "note": "Management plans to resume the calls."
+  },
+  {
+    "code": "18a3c5d76aac",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "A marine marketplace update describes platform growth."
+  },
+  {
+    "code": "1949a9258b66",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "Results, a dividend and a repurchase program are distinct."
+  },
+  {
+    "code": "1acd6b1dd9d3",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The finance chief will attend an identified conference."
+  },
+  {
+    "code": "1d221676f157",
+    "panel": "subject",
+    "label": {
+      "present": false
+    },
+    "note": "Business developments are mentioned without detail."
+  },
+  {
+    "code": "1d2d228975e8",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "Debt tenders have new results, size and pricing terms."
+  },
+  {
+    "code": "1d388e2b91ac",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The subsidiary has lender commitments for repricing."
+  },
+  {
+    "code": "1df0405475e1",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "A fresh buyback authorization accompanies the results."
+  },
+  {
+    "code": "1ed5e796b039",
+    "panel": "wording",
+    "label": {
+      "state": "negated",
+      "action": "none"
+    },
+    "note": "The company rules out opening its platform to other sellers."
+  },
+  {
+    "code": "1f6e3c006926",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "note": "A final choice is still pending."
+  },
+  {
+    "code": "205ea71e4e0b",
+    "panel": "scope",
+    "label": null,
+    "note": "Both required section openings could not be recovered."
+  },
+  {
+    "code": "2079b2ac031d",
+    "panel": "scope",
+    "label": {
+      "scope": "one"
+    },
+    "note": "The second section details the same preliminary results."
+  },
+  {
+    "code": "211e9bf68f0f",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "An investor day includes strategy and financial targets."
+  },
+  {
+    "code": "233443fffe43",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "A growth strategy is being presented to investors."
+  },
+  {
+    "code": "250078f12866",
+    "panel": "wording",
+    "label": {
+      "state": "negated",
+      "action": "declare"
+    },
+    "note": "A commitment precludes new declarations outside routine exceptions."
+  },
+  {
+    "code": "2569c885b610",
+    "panel": "scope",
+    "label": null,
+    "note": "Both required section openings could not be recovered."
+  },
+  {
+    "code": "268da92d84c8",
+    "panel": "scope",
+    "label": {
+      "scope": "one"
+    },
+    "note": "Results are visible. The second excerpt gives no further subject."
+  },
+  {
+    "code": "26ad622bfbb3",
+    "panel": "wording",
+    "label": {
+      "state": "negated",
+      "action": "none"
+    },
+    "note": "The index provider has no current intention to include these data."
+  },
+  {
+    "code": "28832df92ae0",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The company made an equity and debt investment."
+  },
+  {
+    "code": "28ceb48c4fd3",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "Share repurchase authority accompanies financial results."
+  },
+  {
+    "code": "295bd8619069",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "note": "Resuming calls is a plan."
+  },
+  {
+    "code": "2b13e309cd4b",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "A replacement repurchase program is distinct from the results."
+  },
+  {
+    "code": "2b58e17b4bfa",
+    "panel": "scope",
+    "label": {
+      "scope": "one"
+    },
+    "note": "The presentation summarizes the same financial results."
+  },
+  {
+    "code": "2c9586797816",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "Directors renewed repurchase authority."
+  },
+  {
+    "code": "2cf6510475ad",
+    "panel": "scope",
+    "label": {
+      "scope": "one"
+    },
+    "note": "The presentation recaps the results."
+  },
+  {
+    "code": "2d6a75aa7706",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "Buyers intend to exercise investment rights."
+  },
+  {
+    "code": "2dc7b82c08e0",
+    "panel": "scope",
+    "label": {
+      "scope": "one"
+    },
+    "note": "The slides accompany the same earnings disclosure."
+  },
+  {
+    "code": "30dcd0a86a0e",
+    "panel": "scope",
+    "label": null,
+    "note": "The required pair of section openings is unavailable."
+  },
+  {
+    "code": "336e53cac026",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "none"
+    },
+    "note": "The motions have been filed. Court authorization is separate."
+  },
+  {
+    "code": "347c27fea0e4",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "note": "Future committee appointments remain undecided."
+  },
+  {
+    "code": "34c1790f1a5d",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The presentation includes financial targets and an outlook update."
+  },
+  {
+    "code": "364aaea659f6",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "increase"
+    },
+    "note": "The headline states a higher rate alongside earnings."
+  },
+  {
+    "code": "371922ad58cd",
+    "panel": "wording",
+    "label": {
+      "state": "unclear",
+      "action": "none"
+    },
+    "note": "The risk list describes hypothetical program failures."
+  },
+  {
+    "code": "379a2746db29",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "note": "The company expects additional distribution spending."
+  },
+  {
+    "code": "3872dc6a1fe7",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The vendor won a contractual arbitration."
+  },
+  {
+    "code": "38863a5b5562",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "suspend"
+    },
+    "note": "The board has decided to pause quarterly distributions."
+  },
+  {
+    "code": "3b401f4ed1c9",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "increase"
+    },
+    "note": "The planned raise is an expectation."
+  },
+  {
+    "code": "3b9b85522791",
+    "panel": "wording",
+    "label": {
+      "state": "unclear",
+      "action": "none"
+    },
+    "note": "A conditional right to withdraw a notice is described."
+  },
+  {
+    "code": "3bebde82e377",
+    "panel": "wording",
+    "label": {
+      "state": "negated",
+      "action": "declare"
+    },
+    "note": "The board chose against a quarterly declaration."
+  },
+  {
+    "code": "3c505580220e",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "Two acquisition targets are identified."
+  },
+  {
+    "code": "3d9229074d46",
+    "panel": "subject",
+    "label": {
+      "present": false
+    },
+    "note": "Only attachment and incorporation wording is present."
+  },
+  {
+    "code": "3e695e90e1cf",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "Directors approved a program to repurchase shares alongside results."
+  },
+  {
+    "code": "3f5dda570979",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "A clinical study yielded interim results."
+  },
+  {
+    "code": "41aff9686a68",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "declare"
+    },
+    "note": "Directors formally declared a cash distribution."
+  },
+  {
+    "code": "41e0484f3ae1",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "A split by stock dividend accompanies earnings."
+  },
+  {
+    "code": "43232b642adb",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "A lender presentation covers financing for an acquisition in addition to estimates."
+  },
+  {
+    "code": "457e959d51d5",
+    "panel": "scope",
+    "label": null,
+    "note": "The required pair of section openings is unavailable."
+  },
+  {
+    "code": "4593a3cdd6df",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "Additional repurchase authority accompanies results."
+  },
+  {
+    "code": "469f020a7b3c",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "The quarterly report includes a distinct buyback approval."
+  },
+  {
+    "code": "46b16771dd40",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "Both a dividend and an expanded buyback are identified."
+  },
+  {
+    "code": "4723eba221bd",
+    "panel": "subject",
+    "label": {
+      "present": false
+    },
+    "note": "Two attachments are listed without specific news."
+  },
+  {
+    "code": "47c57cceb034",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "An agreement to acquire control of the adviser is identified."
+  },
+  {
+    "code": "4a0a6b25019c",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "New repurchase authority accompanies quarterly and annual results."
+  },
+  {
+    "code": "4a1ae11b94b4",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The company regained listing compliance."
+  },
+  {
+    "code": "4a23ebbe37dd",
+    "panel": "wording",
+    "label": {
+      "state": "unclear",
+      "action": "pay"
+    },
+    "note": "A general insurance regulation governs payment."
+  },
+  {
+    "code": "4a68d39e6c3d",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "Preliminary cash outlays and cost reductions are discussed."
+  },
+  {
+    "code": "4ac5105731f1",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "none"
+    },
+    "note": "Shareholders adopted a proposal. Further execution remains discretionary."
+  },
+  {
+    "code": "4d614841bba6",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The committee is reviewing preliminary offers."
+  },
+  {
+    "code": "4f6a2cbc1386",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "An agreement covers expansion into medical devices."
+  },
+  {
+    "code": "513504142c1a",
+    "panel": "scope",
+    "label": {
+      "scope": "one"
+    },
+    "note": "The results call and slides concern the same disclosure."
+  },
+  {
+    "code": "52d84aaf025c",
+    "panel": "wording",
+    "label": {
+      "state": "negated",
+      "action": "none"
+    },
+    "note": "The advisory compensation vote failed."
+  },
+  {
+    "code": "53ebfdacdde0",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "A dispute concerns a residential development."
+  },
+  {
+    "code": "546927be729f",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "increase"
+    },
+    "note": "An approved distribution has a stated annual increase."
+  },
+  {
+    "code": "546965eea54b",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "Preferred shareholders have a rescheduled meeting."
+  },
+  {
+    "code": "5578fb5430a2",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The company identifies two conference appearances."
+  },
+  {
+    "code": "55903e032fb3",
+    "panel": "scope",
+    "label": {
+      "scope": "one"
+    },
+    "note": "The call and updated materials add no identifiable independent business action."
+  },
+  {
+    "code": "5946d622821c",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "mention"
+    },
+    "note": "A reinvestment plan was adopted without a stated dividend change."
+  },
+  {
+    "code": "5d78caf73c1f",
+    "panel": "scope",
+    "label": {
+      "scope": "one"
+    },
+    "note": "The named period and preliminary results identify one topic."
+  },
+  {
+    "code": "5fc1df271348",
+    "panel": "wording",
+    "label": {
+      "state": "unclear",
+      "action": "declare"
+    },
+    "note": "The board retains discretion over future declarations."
+  },
+  {
+    "code": "6074a5b4f689",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "increase"
+    },
+    "note": "A higher quarterly rate accompanied repurchases."
+  },
+  {
+    "code": "6197a67b8358",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "Regulatory clearance concerns a planned acquisition."
+  },
+  {
+    "code": "62d0438be9ba",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "A separate announcement covers a buyback alongside results."
+  },
+  {
+    "code": "630de1087bd2",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "none"
+    },
+    "note": "A share authorization increase was explicitly approved."
+  },
+  {
+    "code": "63be8f76c326",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "A public offering closed alongside a conversion."
+  },
+  {
+    "code": "645d027e0a5b",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "increase"
+    },
+    "note": "The new and previous rates are both stated."
+  },
+  {
+    "code": "66db6ffd433b",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "mention"
+    },
+    "note": "A tax incentive affects withholding, not the dividend amount."
+  },
+  {
+    "code": "68de348471c1",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "Regular and special dividends were approved."
+  },
+  {
+    "code": "69c52d12b338",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "An equity incentive plan has an increased share limit."
+  },
+  {
+    "code": "69fa1e6f180c",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "Financial results and a dividend are identified."
+  },
+  {
+    "code": "6af96448e6a5",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The company expects to miss a filing deadline for listing compliance."
+  },
+  {
+    "code": "6b5800daaedc",
+    "panel": "wording",
+    "label": {
+      "state": "unclear",
+      "action": "declare"
+    },
+    "note": "A preferred stock covenant restricts junior distributions under conditions."
+  },
+  {
+    "code": "6bfd98a0bd31",
+    "panel": "scope",
+    "label": {
+      "scope": "one"
+    },
+    "note": "A routine presentation update states no independent business action."
+  },
+  {
+    "code": "6e9605f75df8",
+    "panel": "subject",
+    "label": {
+      "present": false
+    },
+    "note": "The attachment is named without a subject."
+  },
+  {
+    "code": "6eddfc597ff0",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "A dated slide presentation for investors is identified."
+  },
+  {
+    "code": "6fb72c596727",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "pay"
+    },
+    "note": "Continuing quarterly payments is the stated intention."
+  },
+  {
+    "code": "72ddc2da493f",
+    "panel": "scope",
+    "label": {
+      "scope": "one"
+    },
+    "note": "Supplemental results cover the same quarter."
+  },
+  {
+    "code": "731555f5ccb4",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "note": "Committee assignments are open."
+  },
+  {
+    "code": "7395256960ab",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "pay"
+    },
+    "note": "Shareholders approved the proposed payment."
+  },
+  {
+    "code": "75ab4a699aab",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "Results, a distribution and repurchase authority are separate announcements."
+  },
+  {
+    "code": "768679afc621",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "none"
+    },
+    "note": "The company reported restarting a repurchase program."
+  },
+  {
+    "code": "76c0a78a8d90",
+    "panel": "wording",
+    "label": {
+      "state": "unclear",
+      "action": "none"
+    },
+    "note": "A conditional right to withdraw a notice is described."
+  },
+  {
+    "code": "776126564feb",
+    "panel": "wording",
+    "label": {
+      "state": "negated",
+      "action": "reduce"
+    },
+    "note": "The company explicitly denies cutting its dividend."
+  },
+  {
+    "code": "7816dfb7a7ec",
+    "panel": "wording",
+    "label": {
+      "state": "unclear",
+      "action": "none"
+    },
+    "note": "Recurring grant rules define an approval requirement."
+  },
+  {
+    "code": "7aff0c2c6a5a",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "declare"
+    },
+    "note": "The expected absence of a new declaration is forward-looking."
+  },
+  {
+    "code": "7c29f8c413e8",
+    "panel": "wording",
+    "label": {
+      "state": "unclear",
+      "action": "none"
+    },
+    "note": "A list of default conditions does not establish a default."
+  },
+  {
+    "code": "7e7a7aa7b104",
+    "panel": "scope",
+    "label": {
+      "scope": "one"
+    },
+    "note": "The presentation accompanies the results call."
+  },
+  {
+    "code": "81e081149ffd",
+    "panel": "wording",
+    "label": {
+      "state": "unclear",
+      "action": "declare"
+    },
+    "note": "Restrictions apply upon a hypothetical default."
+  },
+  {
+    "code": "82e4b53061f2",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "An intended accelerated buyback is a separate subject from results."
+  },
+  {
+    "code": "82ff892cba06",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The company sets an earnings release and call schedule."
+  },
+  {
+    "code": "83088f3d2a79",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The exhibit title identifies a completed bank consolidation."
+  },
+  {
+    "code": "8408e183fc1c",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "pay"
+    },
+    "note": "The disclosure confirms an earlier payment."
+  },
+  {
+    "code": "853a54ff1d43",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "An approved repurchase plan accompanies earnings."
+  },
+  {
+    "code": "853b776ad9f3",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The notice describes a third-party tender for shares."
+  },
+  {
+    "code": "85d990d5a0fa",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "A cash dividend and repurchase approval are both visible."
+  },
+  {
+    "code": "85ee5fbfdc11",
+    "panel": "wording",
+    "label": {
+      "state": "unclear",
+      "action": "multiple"
+    },
+    "note": "The risk list covers both a possible reduction and discontinuation."
+  },
+  {
+    "code": "86cc09077059",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "A cash dividend is identifiable despite conflicting dates."
+  },
+  {
+    "code": "8706479c058f",
+    "panel": "scope",
+    "label": {
+      "scope": "one"
+    },
+    "note": "Only a dividend is specific. General publication channels are administrative."
+  },
+  {
+    "code": "878a103a10d9",
+    "panel": "subject",
+    "label": {
+      "present": false
+    },
+    "note": "Only a release and filing references are supplied."
+  },
+  {
+    "code": "87e77686068f",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "Prosecutors declined to pursue a disclosed matter."
+  },
+  {
+    "code": "8944ed340f5b",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "Shares were purchased under a tender."
+  },
+  {
+    "code": "8b87b8186462",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The agreement covers joint development of new materials."
+  },
+  {
+    "code": "8c7dc5c24c18",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "multiple"
+    },
+    "note": "Common payments paused while a preferred dividend was declared and paid."
+  },
+  {
+    "code": "8d60b970c3cd",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "pay"
+    },
+    "note": "The proposed payment is expected and remains unrecognized as a liability."
+  },
+  {
+    "code": "8e359b00bda7",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "Dividends on two share classes accompany the results."
+  },
+  {
+    "code": "8ff533fa1d0f",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "A repurchase program extension is distinct from the earnings call."
+  },
+  {
+    "code": "90e428026bad",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The registrant reports signing an underwriting agreement."
+  },
+  {
+    "code": "917e9fac59cc",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "note": "The signed agreement still requires board approval."
+  },
+  {
+    "code": "93a6ea9ca186",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "A mineral resource report was completed."
+  },
+  {
+    "code": "93c95b3479e8",
+    "panel": "scope",
+    "label": {
+      "scope": "missing"
+    },
+    "note": "Headings and furnishing language alone do not identify news."
+  },
+  {
+    "code": "951243b5575e",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "Results and a declared dividend are distinct subjects."
+  },
+  {
+    "code": "95c45b0870fe",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "A listing upgrade is identified."
+  },
+  {
+    "code": "95f75c02d8c6",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The issuer reorganized its reporting segments."
+  },
+  {
+    "code": "969e96aa69d4",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "A dated underwriting agreement is identified."
+  },
+  {
+    "code": "971792f954b7",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "note": "The company has not decided whether to conduct the offering."
+  },
+  {
+    "code": "97997cce64a8",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "none"
+    },
+    "note": "The presented results support the program. Human studies remain planned."
+  },
+  {
+    "code": "979f32d16702",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The complaint concerns a terminated agreement."
+  },
+  {
+    "code": "9858e72d0d28",
+    "panel": "wording",
+    "label": {
+      "state": "negated",
+      "action": "none"
+    },
+    "note": "The voting proposal was rejected."
+  },
+  {
+    "code": "9ac887ed8ecd",
+    "panel": "wording",
+    "label": {
+      "state": "negated",
+      "action": "none"
+    },
+    "note": "No buyback took place and none is planned."
+  },
+  {
+    "code": "9b2e027931fc",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The presentation includes clinical strategy and timelines."
+  },
+  {
+    "code": "9b7b811d795a",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The release specifies a common stock dividend."
+  },
+  {
+    "code": "9cc5de33022d",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "An expanded repurchase authorization accompanies earnings."
+  },
+  {
+    "code": "9e3679d0fac7",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "note": "Closing production is under consultation."
+  },
+  {
+    "code": "9f4545ed2d80",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "A complaint alleges breach of a license agreement."
+  },
+  {
+    "code": "9fe7e3fdb87d",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "note": "Additional capacity is expected."
+  },
+  {
+    "code": "9ff8fb41efdf",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "note": "A decision on discontinuation is outstanding."
+  },
+  {
+    "code": "a1010941c0ff",
+    "panel": "wording",
+    "label": {
+      "state": "unclear",
+      "action": "none"
+    },
+    "note": "General grant conditions do not identify a specific award."
+  },
+  {
+    "code": "a17e11eda3c5",
+    "panel": "wording",
+    "label": {
+      "state": "negated",
+      "action": "none"
+    },
+    "note": "The buyer explicitly dropped the acquisition."
+  },
+  {
+    "code": "a23ae66192f0",
+    "panel": "scope",
+    "label": {
+      "scope": "one"
+    },
+    "note": "The accompanying material is an earnings presentation."
+  },
+  {
+    "code": "a3e6980156a8",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "An agreement addresses medicine access."
+  },
+  {
+    "code": "a6e7cf5fc4d4",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "note": "An annual increase still depends on approval."
+  },
+  {
+    "code": "a9bdba79ba47",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "A portfolio company agreed to sell a subsidiary."
+  },
+  {
+    "code": "a9e5a7cd1516",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "A proposed offering accompanies preliminary results."
+  },
+  {
+    "code": "aaa5f00d6b25",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "A special dividend is distinct from the reporting of results."
+  },
+  {
+    "code": "ab6fe6948614",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The investor event addressed clinical programs."
+  },
+  {
+    "code": "ac9a77189c55",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "note": "A transaction is being considered."
+  },
+  {
+    "code": "acb3935e02ad",
+    "panel": "wording",
+    "label": {
+      "state": "unclear",
+      "action": "mention"
+    },
+    "note": "A hypothetical stock dividend appears only as an adjustment exception."
+  },
+  {
+    "code": "ae8ac23b20a1",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "suspend"
+    },
+    "note": "The common dividend was put on immediate hold."
+  },
+  {
+    "code": "af5daf43285b",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "Investigators discussed clinical and preclinical findings."
+  },
+  {
+    "code": "b10719a5c614",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "Both results and a repurchase program are disclosed."
+  },
+  {
+    "code": "b191a6b049ad",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "note": "Monthly distributions have an approval condition."
+  },
+  {
+    "code": "b21e493dfe37",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The disclosure concerns litigation with a named counterparty."
+  },
+  {
+    "code": "b2c01dfb361d",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The listing minimum price requirement is identified."
+  },
+  {
+    "code": "b4e73c140414",
+    "panel": "subject",
+    "label": {
+      "present": false
+    },
+    "note": "The filing supplies only an attachment reference."
+  },
+  {
+    "code": "b833381d021e",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The release identifies an annual meeting date."
+  },
+  {
+    "code": "b915c9b99189",
+    "panel": "subject",
+    "label": {
+      "present": false
+    },
+    "note": "The release subject is absent."
+  },
+  {
+    "code": "b932643bcbc9",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "pay"
+    },
+    "note": "Cash payment is stated. Reinvestment is optional."
+  },
+  {
+    "code": "baf51ab56ec2",
+    "panel": "subject",
+    "label": {
+      "present": false
+    },
+    "note": "The notice gives a date and an exhibit number only."
+  },
+  {
+    "code": "bb72fba0de39",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "Both a financing update and a reverse split are named."
+  },
+  {
+    "code": "bfe8b4406e95",
+    "panel": "wording",
+    "label": {
+      "state": "negated",
+      "action": "none"
+    },
+    "note": "There is no plan for further preferred share issuance."
+  },
+  {
+    "code": "c1eb9760fdb0",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "Further repurchase authority accompanies results."
+  },
+  {
+    "code": "c366fb51b136",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "A cash dividend declaration is identified."
+  },
+  {
+    "code": "c3f5e52c681d",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "The second release announces a distribution alongside the results."
+  },
+  {
+    "code": "c6a3754cd5e4",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The regulatory notice concerns alleged program violations."
+  },
+  {
+    "code": "c6f76092c5c5",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "none"
+    },
+    "note": "The assessment reduction was recorded."
+  },
+  {
+    "code": "c78548b2774f",
+    "panel": "wording",
+    "label": {
+      "state": "negated",
+      "action": "none"
+    },
+    "note": "The issuer rules out further program sales."
+  },
+  {
+    "code": "c8a34b47e0af",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "initiate"
+    },
+    "note": "The policy is adopted but starting payments is still discretionary."
+  },
+  {
+    "code": "c8afc3298db3",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "Results and an increase in the cash distribution are identified."
+  },
+  {
+    "code": "c99add84e0b9",
+    "panel": "wording",
+    "label": {
+      "state": "unclear",
+      "action": "multiple"
+    },
+    "note": "Several distribution policies appear in a list of forward-looking topics."
+  },
+  {
+    "code": "ca62fbf8455c",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "A guidance update and specific plant staffing and capacity changes are visible."
+  },
+  {
+    "code": "ca95fa60fbbf",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "note": "Clinical studies and filings are planned."
+  },
+  {
+    "code": "cadd1b60b237",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The issuer is attending a named healthcare conference."
+  },
+  {
+    "code": "d1528deb9b31",
+    "panel": "wording",
+    "label": {
+      "state": "negated",
+      "action": "none"
+    },
+    "note": "The director chose not to seek reelection."
+  },
+  {
+    "code": "d19727ff6545",
+    "panel": "scope",
+    "label": {
+      "scope": "one"
+    },
+    "note": "Forward-looking financial discussion belongs to the same results release."
+  },
+  {
+    "code": "d1aa25382e61",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "none"
+    },
+    "note": "The company reports a lower loan yield."
+  },
+  {
+    "code": "d2e0977e3317",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "none"
+    },
+    "note": "A nomination occurred. Appointment requires further action."
+  },
+  {
+    "code": "d38926f473c2",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The asset purchase agreement identifies the business concerned."
+  },
+  {
+    "code": "d3c440cc5f40",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "A facility is scheduled to pause for improvements."
+  },
+  {
+    "code": "d4345974d96f",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "initiate"
+    },
+    "note": "The first proposed distribution is pending board approval."
+  },
+  {
+    "code": "d655d3a31b74",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "A purchase of operating assets is reported."
+  },
+  {
+    "code": "d716f97d57b3",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "note": "Further development remains undecided."
+  },
+  {
+    "code": "d80ec5ef7e84",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "increase"
+    },
+    "note": "The comparison reports an increased quarterly payment."
+  },
+  {
+    "code": "d810ab5729c1",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The memorandum concerns a larger ownership interest."
+  },
+  {
+    "code": "d888a0dce43a",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The plan concerns mobile computing facilities."
+  },
+  {
+    "code": "d9c9fcb76ead",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "Share repurchase authorization is independent of quarterly reporting."
+  },
+  {
+    "code": "d9fdf44f6f62",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The company provided operating earnings guidance."
+  },
+  {
+    "code": "da66a30fc583",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "none"
+    },
+    "note": "Quarterly results were reported. The buyback restart remains a plan."
+  },
+  {
+    "code": "dadba9527ce5",
+    "panel": "subject",
+    "label": {
+      "present": false
+    },
+    "note": "The parent supplies no topic for its attached release."
+  },
+  {
+    "code": "dae9d2a958ac",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "Earnings and a webcast are scheduled."
+  },
+  {
+    "code": "db5acfc869b9",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "none"
+    },
+    "note": "An active search is confirmed without naming a successor."
+  },
+  {
+    "code": "dbccea021261",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "note": "Merit increases remain undecided."
+  },
+  {
+    "code": "dbe57134eb27",
+    "panel": "scope",
+    "label": {
+      "scope": "one"
+    },
+    "note": "No additional subject appears beyond the financial and operating results."
+  },
+  {
+    "code": "dcd0436422c0",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The company reports a late-stage clinical result."
+  },
+  {
+    "code": "de5422a98c7b",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The earnings release date and conference call are named."
+  },
+  {
+    "code": "df9705754db2",
+    "panel": "scope",
+    "label": {
+      "scope": "one"
+    },
+    "note": "The materials support the earnings call."
+  },
+  {
+    "code": "e3067a1f9e7a",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The proposed acquisition of a credit firm is identifiable."
+  },
+  {
+    "code": "e332afadeb04",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "An investor day focused on a specific product."
+  },
+  {
+    "code": "e3d3e8792cb7",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "declare"
+    },
+    "note": "The declaration depends on closing and board approval."
+  },
+  {
+    "code": "e4658359a3ed",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "The earnings announcement is accompanied by a dividend."
+  },
+  {
+    "code": "e48451866056",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "A prospectus supplement concerns an equity offering."
+  },
+  {
+    "code": "e7650a8b799f",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The bank hired a consumer executive."
+  },
+  {
+    "code": "e85b5712d905",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "none"
+    },
+    "note": "The company reports a repurchase program restart."
+  },
+  {
+    "code": "e988c556b12a",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "maintain"
+    },
+    "note": "The declared amount per share was unchanged from the prior quarter."
+  },
+  {
+    "code": "ea6588c1af0d",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "none"
+    },
+    "note": "The letter establishes compensation terms. A bonus remains conditional."
+  },
+  {
+    "code": "eb81fbd82699",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The merger agreement and its parties are identified."
+  },
+  {
+    "code": "ebadfdf4b0ea",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "reduce"
+    },
+    "note": "A nonbinding transaction proposal lowers the proposed distribution."
+  },
+  {
+    "code": "ed21cca9cc8c",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "declare"
+    },
+    "note": "A specific preferred distribution was declared and later paid."
+  },
+  {
+    "code": "edba923897e1",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The company closed a stock offering."
+  },
+  {
+    "code": "ee03ce7537cc",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "initiate"
+    },
+    "note": "The declaration starts regular dividends as an independent issuer."
+  },
+  {
+    "code": "ef2c6494fbfe",
+    "panel": "scope",
+    "label": {
+      "scope": "one"
+    },
+    "note": "The slides cover the same period and subject."
+  },
+  {
+    "code": "ef864279f582",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "note": "Both a listing request and a split are under consideration."
+  },
+  {
+    "code": "f0b248712c63",
+    "panel": "wording",
+    "label": {
+      "state": "unclear",
+      "action": "multiple"
+    },
+    "note": "The risk statement describes both potential cuts and discontinuation."
+  },
+  {
+    "code": "f14a268819f1",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "Directors authorized a repurchase program."
+  },
+  {
+    "code": "f162cb8d1c3c",
+    "panel": "subject",
+    "label": {
+      "present": false
+    },
+    "note": "An exhibit is referenced without explaining the news."
+  },
+  {
+    "code": "f189ea4a4639",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "note": "A listing change has yet to be decided."
+  },
+  {
+    "code": "f40d3a04d36d",
+    "panel": "wording",
+    "label": {
+      "state": "unclear",
+      "action": "pay"
+    },
+    "note": "General restrictions specify when a payment requires notice or approval."
+  },
+  {
+    "code": "f43e30498803",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "suspend"
+    },
+    "note": "The board made a firm decision to pause preferred dividends."
+  },
+  {
+    "code": "f55b9858bb61",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "none"
+    },
+    "note": "Trial results were reported. The next study remains a plan."
+  },
+  {
+    "code": "f7c126278965",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The update concerns access to cash accounts."
+  },
+  {
+    "code": "f822519938b8",
+    "panel": "wording",
+    "label": {
+      "state": "unclear",
+      "action": "mention"
+    },
+    "note": "The exhibit pointer identifies a dividend without specifying an action."
+  },
+  {
+    "code": "f8a7d262b28d",
+    "panel": "wording",
+    "label": {
+      "state": "unclear",
+      "action": "mention"
+    },
+    "note": "The payout program is listed without a concrete dividend decision."
+  },
+  {
+    "code": "f955c44cf3ef",
+    "panel": "wording",
+    "label": {
+      "state": "reported",
+      "action": "increase"
+    },
+    "note": "The company states a higher quarterly rate."
+  },
+  {
+    "code": "f9623e192d3e",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "Sales and distribution expansion are discussed."
+  },
+  {
+    "code": "fa762c088a58",
+    "panel": "scope",
+    "label": {
+      "scope": "one"
+    },
+    "note": "The webcast and its transcript relate to the same results."
+  },
+  {
+    "code": "fbc6d3e82889",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The affiliate began deliveries and updated facility operations."
+  },
+  {
+    "code": "fc80b7d58dd8",
+    "panel": "scope",
+    "label": {
+      "scope": "mixed"
+    },
+    "note": "Expansion of the repurchase program is separate from results."
+  },
+  {
+    "code": "fd089629e4c9",
+    "panel": "subject",
+    "label": {
+      "present": true
+    },
+    "note": "The company completed a private placement."
+  },
+  {
+    "code": "fd3111cf97dd",
+    "panel": "wording",
+    "label": {
+      "state": "tentative",
+      "action": "none"
+    },
+    "note": "An additional clinical study remains planned."
+  }
+]
